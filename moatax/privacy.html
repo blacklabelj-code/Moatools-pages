@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — MoaTax / 모아택스</title>
+<meta name="description" content="Privacy policy for the MoaTax Chrome extension: no server, no account, no network requests.">
+<style>
+  :root { --ink:#0f172a; --muted:#5b6779; --line:#e3e8f0; --brand:#1b4de4; --bg:#f6f8fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+  main { max-width:820px; margin:0 auto; padding:56px 24px 96px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:36px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:750; font-size:15px; color:var(--brand); letter-spacing:-.01em; }
+  .brand span { width:28px; height:28px; border-radius:9px; background:var(--brand); display:grid; place-items:center; }
+  h1 { font-size:32px; line-height:1.25; letter-spacing:-.02em; margin:18px 0 8px; }
+  .meta { color:var(--muted); font-size:14px; }
+  h2 { font-size:20px; letter-spacing:-.01em; margin:38px 0 10px; }
+  h3 { font-size:16px; margin:24px 0 6px; }
+  p, li { color:#25313f; }
+  ul { padding-left:20px; }
+  .lede { background:#fff; border:1px solid var(--line); border-left:4px solid var(--brand); border-radius:10px; padding:16px 18px; font-weight:600; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14.5px; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#eef3ff; font-weight:700; }
+  tr:last-child td { border-bottom:0; }
+  code { background:#eef2f8; padding:1px 5px; border-radius:5px; font-size:13.5px; }
+  .ko { border-top:1px dashed var(--line); margin-top:56px; padding-top:8px; }
+  footer { margin-top:48px; color:var(--muted); font-size:13.5px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8eef8; --muted:#9aa8bd; --line:#25324a; --bg:#0b1220; }
+    body { background:var(--bg); }
+    p, li { color:#cfd9ea; }
+    .lede, table { background:#111c31; }
+    th { background:#16233c; }
+    code { background:#1a2740; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span>✓</span>MoaTools · MoaTax</div>
+    <h1>Privacy Policy — MoaTax (모아택스)</h1>
+    <div class="meta">Effective 15 December 2026 · Last updated 15 December 2026 · Contact blacklabel.j@gmail.com</div>
+  </header>
+
+  <p class="lede">MoaTax makes no network requests. There is no server, no account and no analytics. Everything is processed inside your browser, and exported files are saved to your own computer.</p>
+
+  <h2>1. What MoaTax does</h2>
+  <p>MoaTax is a Chrome extension that reads the electronic tax invoice list already displayed on the Korean National Tax Service screen (hometax.go.kr), groups the rows into sales and purchases, and exports CSV files and a print-ready PDF.</p>
+
+  <h2>2. Data the extension handles</h2>
+  <table>
+    <tr><th>Data</th><th>Purpose</th><th>Where it lives</th><th>Sent off the device</th></tr>
+    <tr><td>Rows of the hometax list you already have open: date, approval number, counterparty name, business registration number, item, supply amount, VAT, total, sales/purchase flag, note</td><td>Show the summary in the popup and build the CSV / print output</td><td>Browser memory; the extension's local storage (<code>storage</code>) only so its own print page can render the same rows</td><td><strong>No</strong></td></tr>
+    <tr><td>URL and title of the tab you clicked</td><td>Confirm the page is hometax and label where the rows came from</td><td>Memory during the run</td><td><strong>No</strong></td></tr>
+    <tr><td>Exported CSV / PDF files</td><td>The output you asked for</td><td>Your Downloads folder</td><td><strong>No</strong></td></tr>
+    <tr><td>Number of rows exported this month (a <code>YYYY-MM</code> key and one number)</td><td>To count the free-trial allowance (30 rows a month)</td><td>The extension's local storage</td><td><strong>No</strong></td></tr>
+  </table>
+  <ul>
+    <li>MoaTax does <strong>not</strong> read or store login credentials, public certificates, national ID numbers or passwords. You sign in to hometax yourself, in the page.</li>
+    <li>It does not fetch data that is not already rendered on screen.</li>
+    <li>It does not handle payment data, location, contacts, photos or browsing history.</li>
+  </ul>
+
+  <h2>3. Why “no transmission” is verifiable</h2>
+  <ul>
+    <li>The extension code contains no network calls (<code>fetch</code>, <code>XMLHttpRequest</code>, WebSocket) at all.</li>
+    <li>It loads no remote code (Manifest V3, no external scripts).</li>
+    <li>It bundles no analytics or tracking libraries.</li>
+    <li>The only permissions requested are <code>activeTab</code>, <code>scripting</code>, <code>storage</code> and the host permission <code>https://www.hometax.go.kr/*</code>.</li>
+  </ul>
+
+  <h2>4. Permissions and why they are needed</h2>
+  <table>
+    <tr><th>Permission</th><th>Why</th></tr>
+    <tr><td><code>activeTab</code></td><td>Read the URL and title of the tab you were on when you clicked the toolbar icon, to confirm it is a hometax screen.</td></tr>
+    <tr><td><code>scripting</code></td><td>hometax renders its list inside iframes, so the table parser is injected into the frames of that tab at the moment of the click.</td></tr>
+    <tr><td><code>storage</code></td><td>Hand the rows you asked to print to the extension's own print page, locally on your device.</td></tr>
+    <tr><td><code>https://www.hometax.go.kr/*</code></td><td>hometax is the only site the parser runs on.</td></tr>
+  </table>
+
+  <h2>5. Retention and deletion</h2>
+  <ul>
+    <li>Rows kept for the print view may remain in extension storage after the print tab is closed. They are removed when you uninstall the extension or clear its data in the browser.</li>
+    <li>The trial counter keeps only a year-month key and a number, resets to 0 when the month changes, and never leaves the device.</li>
+    <li>Exported CSV / PDF files live on your computer and are managed and deleted by you.</li>
+    <li>The provider runs no server that stores user data, so there is nothing for the provider to delete.</li>
+  </ul>
+
+  <h2>6. Sharing, processors, international transfer</h2>
+  <p>None. MoaTax does not share, sell or transfer any data to third parties and uses no processors.</p>
+
+  <h2>7. Your rights</h2>
+  <p>MoaTax creates no account, so the provider holds no personal data about you. Data on your device can be removed at any time by uninstalling the extension or clearing browser extension data.</p>
+
+  <h2>8. Children</h2>
+  <p>MoaTax is not directed to children and does not knowingly collect data from children.</p>
+
+  <h2>9. Changes</h2>
+  <p>If this policy changes, the new version is published with its effective date. Any change that would start collecting or transmitting data will also be noted in the extension's update notes.</p>
+
+  <h2>10. Contact</h2>
+  <p>Provider: MoaTools · Email: blacklabel.j@gmail.com<br>
+  MoaTax is an independent tool, <strong>not affiliated with the Korean National Tax Service</strong>. Final review of any tax filing remains with the user and their tax professional.</p>
+
+  <section class="ko" lang="ko">
+    <h1>개인정보처리방침 — 모아택스</h1>
+    <div class="meta">시행일 2026년 12월 15일 · 최종 개정 2026년 12월 15일 · 문의 blacklabel.j@gmail.com</div>
+    <p class="lede">모아택스는 어떤 정보도 외부로 전송하지 않습니다. 서버·계정·분석 도구가 없고, 모든 처리는 사용자의 브라우저 안에서 이루어지며 내려받은 파일은 사용자의 컴퓨터에 저장됩니다.</p>
+
+    <h2>무엇을 하는 확장인가요</h2>
+    <p>홈택스(국세청) 화면에 이미 조회된 전자세금계산서 발급목록을 읽어 매출·매입으로 구분하고, CSV와 인쇄용 PDF로 내보내는 크롬 확장 프로그램입니다.</p>
+
+    <h2>처리하는 정보</h2>
+    <table>
+      <tr><th>정보</th><th>목적</th><th>보관 위치</th><th>외부 전송</th></tr>
+      <tr><td>사용자가 연 홈택스 발급목록 표의 내용(작성일자, 승인번호, 상호, 사업자등록번호, 품목, 공급가액, 세액, 합계, 매입매출구분, 비고)</td><td>요약 표시와 CSV·인쇄 파일 생성</td><td>브라우저 메모리, 인쇄 화면을 열 때 확장 프로그램의 로컬 저장소</td><td><strong>없음</strong></td></tr>
+      <tr><td>현재 탭의 주소(URL)·제목</td><td>홈택스 화면인지 확인</td><td>처리 중 메모리에만 존재</td><td><strong>없음</strong></td></tr>
+      <tr><td>내보낸 CSV·PDF 파일</td><td>사용자가 요청한 결과물</td><td>사용자의 다운로드 폴더</td><td><strong>없음</strong></td></tr>
+      <tr><td>이번 달 내보낸 건수(연월과 숫자 하나)</td><td>무료 체험(월 30건) 한도 계산</td><td>확장 프로그램 로컬 저장소</td><td><strong>없음</strong></td></tr>
+    </table>
+    <ul>
+      <li>로그인 정보·공동인증서·주민등록번호·비밀번호를 읽거나 저장하지 않습니다. 로그인은 사용자가 홈택스 화면에서 직접 합니다.</li>
+      <li>화면에 표시되지 않은 정보는 가져오지 않습니다.</li>
+      <li>결제 정보, 위치, 연락처, 사진, 방문 기록은 다루지 않습니다.</li>
+    </ul>
+
+    <h2>권한을 요청하는 이유</h2>
+    <table>
+      <tr><th>권한</th><th>이유</th></tr>
+      <tr><td><code>activeTab</code></td><td>아이콘을 누른 그 탭의 주소·제목만 확인해 홈택스 화면인지 판단합니다.</td></tr>
+      <tr><td><code>scripting</code></td><td>홈택스는 목록을 iframe 안에 그리므로, 클릭 시점에 해당 탭의 프레임에 목록 파서를 넣어 표를 읽습니다.</td></tr>
+      <tr><td><code>storage</code></td><td>인쇄 화면이 같은 목록을 그릴 수 있도록 기기에 임시로 넣어 둡니다.</td></tr>
+      <tr><td><code>https://www.hometax.go.kr/*</code></td><td>목록 파서가 동작해야 하는 유일한 사이트입니다.</td></tr>
+    </table>
+
+    <h2>보관·삭제 · 제3자 제공</h2>
+    <ul>
+      <li>인쇄용으로 임시 저장한 목록은 확장 프로그램을 삭제하거나 브라우저의 확장 데이터를 지우면 함께 삭제됩니다.</li>
+      <li>제공자는 사용자의 데이터를 보관하는 서버를 운영하지 않으며, 어떤 정보도 제3자에게 제공·판매·이전하지 않습니다.</li>
+      <li>계정을 만들지 않으므로 제공자 쪽에 열람·정정·삭제할 개인정보가 없습니다.</li>
+    </ul>
+
+    <h2>문의</h2>
+    <p>제공자 MoaTools · 이메일 blacklabel.j@gmail.com<br>
+    이 확장 프로그램은 <strong>국세청과 무관한 독립 도구</strong>이며, 세무 신고 결과의 최종 확인은 사용자와 세무 전문가의 몫입니다.</p>
+  </section>
+
+  <footer>© 2026 MoaTools. MoaTax is not affiliated with the Korean National Tax Service (국세청).</footer>
+</main>
+</body>
+</html>
