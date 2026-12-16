@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbnb CSV → payouts, profit &amp; Schedule E summary — free host tool</title>
+<meta name="description" content="Drop your Airbnb transaction history CSV and get gross earnings, host fees, cleaning, occupancy tax, net payouts, a monthly chart and the Schedule E lines you can fill from it — entirely in your browser.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="MoaTools">
+<meta property="og:title" content="Airbnb CSV → payouts, profit &amp; Schedule E summary">
+<meta property="og:description" content="Free, private, browser-only. No upload, no sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E7B66'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='18' font-weight='bold' text-anchor='middle' fill='%23052A22'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand">
+      <span class="mark">M</span>
+      <span><b>MoaTools</b><small>STR host toolkit</small></span>
+    </div>
+    <div class="bar-right">
+      <span class="pill">Free · no sign-up</span>
+      <a class="btn btn-ghost btn-sm" href="https://blacklabel00.gumroad.com/l/str-host-finance-os" target="_blank" rel="noopener">Pro workbook — $27</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Airbnb &amp; short-term rental hosts</p>
+    <h1>Your Airbnb CSV → payouts, profit and a Schedule&nbsp;E summary.</h1>
+    <p class="lede">Drop the transaction history you export from Airbnb. In a second you get gross earnings, host fees, cleaning fees, occupancy tax, net payouts, a month-by-month view and the Schedule&nbsp;E lines this file can fill. <b>Nothing is uploaded</b> — it is read inside this page, on your own machine.</p>
+
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="Drop your Airbnb CSV here or press Enter to choose a file">
+      <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+      <div class="drop-ico">↑</div>
+      <p class="drop-big">Drop your CSV here</p>
+      <p class="drop-small">Airbnb transaction history, or any booking / payout CSV with a header row · 20 MB max</p>
+      <div class="drop-actions">
+        <button class="btn btn-primary" id="pick" type="button">Choose a CSV</button>
+        <button class="btn btn-ghost" id="demo" type="button">See it with sample data</button>
+      </div>
+    </div>
+
+    <ul class="trust">
+      <li>Runs offline in your browser</li>
+      <li>No account, no upload, no tracking</li>
+      <li>US, UK and EU number formats</li>
+    </ul>
+  </div>
+</section>
+
+<main id="report" hidden>
+  <div class="wrap">
+    <div class="print-only print-head">
+      <h1>Airbnb income &amp; Schedule E summary</h1>
+      <p id="print-meta"></p>
+    </div>
+
+    <div class="report-top">
+      <div>
+        <p class="eyebrow2">Your report</p>
+        <h2 id="rep-title">Rental income summary</h2>
+        <p class="meta" id="rep-meta"></p>
+      </div>
+      <div class="report-actions">
+        <button class="btn btn-light btn-sm" id="print" type="button">Print / save PDF</button>
+        <button class="btn btn-light btn-sm" id="export" type="button">Download cleaned CSV</button>
+        <button class="btn btn-light btn-sm" id="reset" type="button">Start over</button>
+      </div>
+    </div>
+
+    <div class="warn-box" id="warnings" hidden></div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h3>By listing</h3>
+            <p class="sub">Nights, income and what the platform kept, per property.</p>
+          </div>
+        </div>
+        <div id="tbl-listing"></div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h3>What was read</h3>
+            <p class="sub">Every line of your file, accounted for.</p>
+          </div>
+        </div>
+        <div id="tbl-quality"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Month by month</h3>
+          <p class="sub" id="chart-sub">Gross earnings against net payout.</p>
+        </div>
+      </div>
+      <div class="chart" id="chart"></div>
+      <div id="tbl-month"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>IRS Schedule E — Part I lines this file fills</h3>
+          <p class="sub">Supplementary income and expense figures for a rental you materially participated in.</p>
+        </div>
+        <label class="tag gray" style="cursor:pointer;display:flex;align-items:center;gap:7px;font-weight:600">
+          <input type="checkbox" id="taxflag"> Occupancy tax is inside gross earnings
+        </label>
+      </div>
+      <div id="tbl-schedule"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h3>Payout check</h3>
+            <p class="sub">Does money-in match income minus platform fees?</p>
+          </div>
+        </div>
+        <div id="recon"></div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h3>What this file cannot tell you</h3>
+            <p class="sub">Read this before you hand numbers to a CPA.</p>
+          </div>
+        </div>
+        <div id="limits"></div>
+      </section>
+    </div>
+
+    <section class="upsell">
+      <div>
+        <h3>The full year, in one workbook: MoaTools STR Host Finance &amp; Schedule E OS</h3>
+        <p>Expenses on the right Schedule E line, depreciation from your basis, mortgage interest, per-property net income, occupancy rate, ADR and RevPAR — plus a file your tax preparer can read. Excel and Google Sheets, no macros.</p>
+      </div>
+      <div class="cta">
+        <span class="price">$27</span>
+        <a class="btn btn-primary" href="https://blacklabel00.gumroad.com/l/str-host-finance-os" target="_blank" rel="noopener">Get the workbook</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>MoaTools · free tools for short-term rental hosts · <a href="mailto:blacklabel.j@gmail.com">blacklabel.j@gmail.com</a></span>
+    <span>This page runs entirely in your browser. No data is sent anywhere.</span>
+  </div>
+</footer>
+
+<script src="assets/sample-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
