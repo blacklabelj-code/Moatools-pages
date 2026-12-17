@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor payment CSV → 1099-NEC checklist (free, in your browser)</title>
+<meta name="description" content="Drop a bank, QuickBooks, Wave, Stripe or PayPal CSV and get every vendor's 1099-NEC total for 2026 ($2,000) or 2025 ($600): who needs a form, who owes you a W-9, what is exempt because of a corporation, a card payment or 1099-K. Nothing is uploaded.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="MoaTools">
+<meta property="og:title" content="Vendor payment CSV → 1099-NEC checklist">
+<meta property="og:description" content="Free, private, browser-only. No upload, no sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E7B66'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='18' font-weight='bold' text-anchor='middle' fill='%23052A22'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0E1E38; --navy2:#1B3A63; --ink:#1A2433; --muted:#5C6879;
+  --em:#0E7B66; --em2:#12A47F; --emL:#E0F1EC;
+  --bg:#F6F8FB; --card:#FFFFFF; --line:#DDE4EE; --line2:#EDF0F5;
+  --amber:#8A5200; --amberL:#FFF3DE; --red:#B3261E; --redL:#FBE9E7;
+  --green:#17603A; --greenL:#E3F3E9;
+  --radius:14px; --shadow:0 10px 30px rgba(14,30,56,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+a{color:var(--em);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- header ---------- */
+.bar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30}
+.bar-in{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.2px}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--em2);color:#052A22;
+  font-weight:800;display:grid;place-items:center;font-size:16px}
+.brand b{font-weight:700}
+.brand small{display:block;font-size:11px;color:#9FB3CC;font-weight:500;letter-spacing:.3px}
+.bar-right{display:flex;align-items:center;gap:10px}
+.pill{font-size:12px;color:#BFD3E8;border:1px solid #2C4A70;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:650;cursor:pointer;
+  font-family:inherit;transition:transform .06s ease,box-shadow .15s ease;display:inline-flex;
+  align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--em);color:#fff;box-shadow:0 6px 16px rgba(14,123,102,.28)}
+.btn-primary:hover{background:#0C6B59;text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border:1px solid #37547A}
+.btn-ghost:hover{background:#16294A;text-decoration:none}
+.btn-light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-light:hover{background:#F2F6FB;text-decoration:none}
+.btn-sm{padding:8px 12px;font-size:12.5px;border-radius:9px}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 8px}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--em);font-weight:750}
+.hero h1{font-size:38px;line-height:1.15;letter-spacing:-.6px;margin:10px 0 14px;max-width:20ch;font-weight:800}
+.hero .lede{font-size:16.5px;color:#3A4658;max-width:70ch}
+.hero .lede b{color:var(--ink)}
+
+/* ---------- drop ---------- */
+.drop{margin:26px 0 10px;background:var(--card);border:2px dashed #BFCEE0;border-radius:18px;
+  padding:34px 24px;text-align:center;transition:.15s;cursor:pointer}
+.drop:hover,.drop:focus{border-color:var(--em2);background:#FBFDFD;outline:none}
+.drop.over{border-color:var(--em);background:var(--emL)}
+.drop-ico{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;background:var(--emL);
+  color:var(--em);display:grid;place-items:center;font-size:22px;font-weight:700}
+.drop-big{font-size:19px;font-weight:750}
+.drop-small{color:var(--muted);font-size:13.5px;margin-top:4px}
+.drop-actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.trust{display:flex;gap:18px;flex-wrap:wrap;list-style:none;justify-content:center;
+  color:var(--muted);font-size:12.5px;margin-top:14px}
+.trust li::before{content:"✓";color:var(--em);font-weight:800;margin-right:6px}
+
+/* ---------- settings ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px 22px;margin:18px 0}
+.panel h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:750}
+.settings-grid{display:grid;grid-template-columns:1.1fr 1fr 1.6fr;gap:18px;margin-top:14px;align-items:start}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#3A4658;margin-bottom:6px}
+.seg{display:inline-flex;background:#EFF3F9;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:650;
+  color:#43516A;padding:8px 13px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(14,30,56,.18)}
+.num{width:100%;max-width:190px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;
+  font-family:inherit;font-size:14px;font-weight:650;color:var(--ink);background:#fff}
+.num:focus{outline:2px solid var(--emL);border-color:var(--em2)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#3A4658;cursor:pointer}
+.check input{margin-top:3px;width:16px;height:16px;accent-color:var(--em)}
+
+/* ---------- mapping ---------- */
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.map-item label{display:block;font-size:11.5px;font-weight:750;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.map-item select{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 9px;
+  font-family:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.map-item select.miss{border-color:#E9B4AE;background:var(--redL)}
+.map-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.chip{display:inline-block;background:var(--emL);color:#0B5C4C;font-size:11.5px;font-weight:700;
+  border-radius:999px;padding:2px 9px;margin-left:6px}
+
+/* ---------- results ---------- */
+.report-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;
+  flex-wrap:wrap;margin:8px 0 16px}
+.report-top h2{font-size:24px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;margin-top:3px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card .k{font-size:11.5px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.card .v{font-size:27px;font-weight:800;letter-spacing:-.7px;margin-top:6px;line-height:1.1}
+.card .s{font-size:12px;color:var(--muted);margin-top:5px}
+.card.necro .v{color:var(--green)} .card.warn{background:var(--redL);border-color:#F0C6C1}
+.card.warn .v{color:var(--red)} .card.info .v{color:var(--navy)}
+.cards2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.mini{background:#fff;border:1px solid var(--line2);border-radius:11px;padding:11px 14px}
+.mini .k{font-size:11.5px;color:var(--muted);font-weight:650}
+.mini .v{font-size:17px;font-weight:750;margin-top:2px}
+
+.tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:1040px}
+thead th{background:var(--navy);color:#fff;text-align:left;font-size:11.5px;letter-spacing:.05em;
+  text-transform:uppercase;padding:11px 12px;font-weight:700;white-space:nowrap;position:sticky;top:0}
+thead th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+tbody tr:hover{background:#FAFCFE}
+td.vend{font-weight:650;white-space:nowrap}
+td.nowrap{white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;font-weight:750;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.t-file{background:var(--greenL);color:var(--green)}
+.t-w9{background:var(--redL);color:var(--red)}
+.t-misc{background:var(--amberL);color:var(--amber)}
+.t-off{background:#EFF3F9;color:#4A5A72}
+.muted{color:var(--muted)}
+.bar-line{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:14px;background:var(--line2)}
+.bar-line i{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:14px;padding:0}
+details summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:14px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--muted);margin-right:8px;display:inline-block}
+details[open] summary::before{content:"▾"}
+details .inner{padding:0 16px 16px}
+.warnbox{background:var(--amberL);border:1px solid #EFD9B4;border-radius:12px;padding:13px 16px;
+  font-size:13px;color:#6B4A12;margin-top:14px}
+.errbox{background:var(--redL);border:1px solid #F0C6C1;border-radius:12px;padding:14px 16px;
+  font-size:13.5px;color:#7C2620;margin-top:16px}
+.cta{margin-top:22px;background:var(--navy);color:#fff;border-radius:18px;padding:26px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.cta h3{font-size:19px;letter-spacing:-.2px}
+.cta p{color:#AFBED3;font-size:13.5px;margin-top:5px;max-width:62ch}
+.cta .btn-primary{padding:13px 20px;font-size:14.5px}
+.cta-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 16px;margin:14px 0 0;
+  font-size:13px;color:#3A4658;box-shadow:var(--shadow)}
+footer{margin:34px 0 40px;color:var(--muted);font-size:12px;line-height:1.7}
+footer b{color:#3A4658}
+.hidden{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:860px){
+  .hero h1{font-size:29px}
+  .settings-grid{grid-template-columns:1fr 1fr}
+  .cards,.cards2{grid-template-columns:1fr 1fr}
+  .bar-right .pill{display:none}
+}
+@media (max-width:560px){
+  .hero{padding:28px 0 4px}
+  .hero h1{font-size:25px}
+  .cards,.cards2{grid-template-columns:1fr}
+  .settings-grid{grid-template-columns:1fr}
+  .drop{padding:26px 16px}
+  .card .v{font-size:24px}
+}
+@media print{
+  .bar,.hero,.drop,.trust,.panel,.cta,.cta-top,.report-actions,footer,.print-hide{display:none !important}
+  body{background:#fff}
+  .tbl-wrap{box-shadow:none;border:0}
+  thead th{background:#0E1E38 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand">
+      <span class="mark">M</span>
+      <span><b>MoaTools</b><small>1099-NEC checker</small></span>
+    </div>
+    <div class="bar-right">
+      <span class="pill">Free · no sign-up · nothing uploaded</span>
+      <a class="btn btn-ghost btn-sm" href="https://blacklabel00.gumroad.com/l/1099-nec-w9-kit"
+         target="_blank" rel="noopener" id="cta-top">W-9 kit — $24</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <p class="eyebrow">US small business · contractors &amp; vendors</p>
+  <h1>Your vendor payment CSV → who needs a 1099-NEC.</h1>
+  <p class="lede">Drop the payment history you export from your bank, QuickBooks, Wave, Stripe or
+    PayPal. In a second you get each vendor's calendar-year total, whether it crosses the
+    <b>$2,000</b> threshold for 2026 (or <b>$600</b> for 2025), and what is left out because of a card
+    payment, a corporation or a 1099-K. <b>Nothing is uploaded</b> — the file is read inside this page.</p>
+
+  <div class="drop" id="drop" role="button" tabindex="0"
+       aria-label="Drop your payment CSV here, or press Enter to choose a file">
+    <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+    <div class="drop-ico">↑</div>
+    <p class="drop-big">Drop your CSV here</p>
+    <p class="drop-small">Date, vendor and amount are enough · comma, semicolon or tab · 20 MB max</p>
+    <div class="drop-actions">
+      <button class="btn btn-primary" id="pick" type="button">Choose a CSV</button>
+      <button class="btn btn-light" id="demo" type="button">Try it with sample data</button>
+    </div>
+  </div>
+  <ul class="trust">
+    <li>Runs offline in your browser</li>
+    <li>No account, no upload, no tracking</li>
+    <li>US and European number formats</li>
+  </ul>
+</section>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="settings-h">
+    <h2 id="settings-h">1 · Tax year and rules</h2>
+    <div class="settings-grid">
+      <div class="field">
+        <label>Tax year</label>
+        <div class="seg" id="yearSeg" role="group" aria-label="Tax year">
+          <button type="button" data-year="2026" aria-pressed="true">2026 · $2,000</button>
+          <button type="button" data-year="2025" aria-pressed="false">2025 · $600</button>
+        </div>
+        <p class="hint">The 2026 threshold of $2,000 comes from the One Big Beautiful Bill Act.</p>
+      </div>
+      <div class="field">
+        <label for="thr">Threshold (editable)</label>
+        <input class="num" id="thr" type="text" inputmode="decimal" value="2000" aria-label="Threshold in dollars">
+        <p class="hint">Change it only if your CPA gave you a different number.</p>
+      </div>
+      <div class="field">
+        <label>Corporation exception</label>
+        <label class="check"><input type="checkbox" id="incCorp" checked>
+          <span>Include corporations' <b>legal</b> and <b>medical</b> payments
+          <span class="muted">(1099-MISC box 10 / box 6). Uncheck to treat every corporation as exempt.</span></span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="mapPanel" aria-labelledby="map-h">
+    <h2 id="map-h">2 · Columns found <span class="chip" id="autoChip">auto-detected</span></h2>
+    <div class="map-grid" id="mapGrid"></div>
+    <p class="map-note" id="mapNote"></p>
+  </section>
+
+  <section id="report" class="hidden">
+    <div class="cta-top print-hide">
+      <span><b>Need the paperwork side?</b> W-9 request emails, the tracker workbook and the CPA handoff.</span>
+      <a class="btn btn-primary btn-sm" href="https://blacklabel00.gumroad.com/l/1099-nec-w9-kit"
+         target="_blank" rel="noopener">1099-NEC &amp; W-9 Compliance Kit — $24</a>
+    </div>
+
+    <div class="report-top">
+      <div>
+        <h2 id="rep-title">1099-NEC check</h2>
+        <p class="meta" id="rep-meta"></p>
+      </div>
+      <div class="report-actions print-hide">
+        <button class="btn btn-light btn-sm" id="print" type="button">Print / save PDF</button>
+        <button class="btn btn-primary btn-sm" id="export" type="button">Download results CSV</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card info">
+        <div class="k">Paid to vendors</div>
+        <div class="v" id="c-total">$0</div>
+        <div class="s" id="c-total-sub">in the selected tax year</div>
+      </div>
+      <div class="card necro">
+        <div class="k">Vendors to file 1099-NEC</div>
+        <div class="v" id="c-necv">0</div>
+        <div class="s" id="c-nec-sub">$0 reportable</div>
+      </div>
+      <div class="card warn">
+        <div class="k">W-9 to collect</div>
+        <div class="v" id="c-w9">0</div>
+        <div class="s">every vendor getting a form</div>
+      </div>
+      <div class="card">
+        <div class="k">Left off your 1099s</div>
+        <div class="v" id="c-off">$0</div>
+        <div class="s">card, corporation, exempt, goods</div>
+      </div>
+    </div>
+
+    <div class="cards2">
+      <div class="mini"><div class="k">1099-NEC total</div><div class="v" id="m-nec">$0</div></div>
+      <div class="mini"><div class="k">1099-MISC total</div><div class="v" id="m-misc">$0</div></div>
+      <div class="mini"><div class="k">Paid by card / network</div><div class="v" id="m-card">$0</div></div>
+      <div class="mini"><div class="k">Corp, exempt &amp; goods</div><div class="v" id="m-rest">$0</div></div>
+    </div>
+
+    <div class="bar-line" id="barline" aria-hidden="true"></div>
+    <div class="legend">
+      <span style="--c:var(--green)"><i style="background:var(--green);display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px"></i>1099-NEC</span>
+      <span><i style="background:#C08A2E;display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px"></i>1099-MISC</span>
+      <span><i style="background:#8FA3BC;display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px"></i>Card / 1099-K</span>
+      <span><i style="background:#CBD6E4;display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px"></i>Corp, exempt, goods</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th>Vendor</th><th>Entity type</th><th class="num">Payments</th>
+            <th class="num">Paid</th><th class="num">Card / network</th>
+            <th class="num">1099-NEC</th><th class="num">1099-MISC</th>
+            <th>Form</th><th>Status</th><th>Next step</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div id="notes"></div>
+
+    <details id="payDetail">
+      <summary>Every payment and how it was treated</summary>
+      <div class="inner"><div class="tbl-wrap" style="box-shadow:none;margin-top:0">
+        <table id="ptbl" style="min-width:780px">
+          <thead><tr><th>Date</th><th>Vendor</th><th>Method</th><th>Category</th>
+          <th class="num">Amount</th><th>Treatment</th></tr></thead>
+          <tbody id="ptbody"></tbody>
+        </table>
+      </div></div>
+    </details>
+
+    <div class="cta print-hide">
+      <div>
+        <h3>The CSV tells you who. The kit gets them to send a W-9.</h3>
+        <p>Word-for-word W-9 request, reminder and escalation emails · a tracker workbook with
+           W-9 aging, the 150-vendor and 1,000-payment registers, the 1099-MISC boxes and a
+           one-page CPA handoff · 2027 deadline calendar.</p>
+      </div>
+      <a class="btn btn-primary" href="https://blacklabel00.gumroad.com/l/1099-nec-w9-kit"
+         target="_blank" rel="noopener">Get the kit — $24</a>
+    </div>
+  </section>
+
+  <div id="errHost"></div>
+
+  <footer>
+    <p><b>MoaTools · 1099-NEC checker.</b> Organizing tool, not tax or legal advice. The rules applied
+      here are the reporting thresholds and exemptions in the IRS Instructions for Forms 1099-MISC and
+      1099-NEC (rev. 12/2026): $2,000 for payments made in 2026, $600 before that; card and third-party
+      network payments belong on Form 1099-K from the processor; corporations are exempt except gross
+      proceeds to attorneys and medical payments. Your state, your industry or an unusual payment can
+      change the answer — confirm anything that matters at IRS.gov or with your CPA.</p>
+    <p style="margin-top:8px">Your file never leaves this page. There is no server call, no analytics and
+      no cookie; close the tab and it is gone.</p>
+  </footer>
+</main>
+
+<script>
+/* ------------------------------------------------------------------ data */
+window.MOA_SAMPLE = {name: "sample-vendor-payments.csv", csv: "Date,Payee,Payment Method,Category,Amount,Memo,Entity Type\n01/15/2026,Alex Rivera,ACH,Contract labor,\"$3,000.00\",Q1 unit turns,Sole prop\n2026-04-02,Alex Rivera,Check,Contract labor,2000.00,Spring repairs,Individual\n06/10/2026,Alex Rivera,Bank transfer,Contract labor,(150.00),Credit for overbilling,Individual / Sole prop\n\"Nov 12, 2026\",Alex Rivera,Zelle,Contract labor,$500.00,Emergency callout,Sole prop\n12/28/2025,Alex Rivera,ACH,Contract labor,900.00,December 2025 work,Individual\n03/05/2026,Northbeam Studio LLC,ACH,Contract labor,1200.00,Website build — phase 1,Single member LLC\n2026-06-05,Northbeam Studio LLC,Bank transfer,Contract labor,\"$1,200.00\",Website build — phase 2,Single-member LLC\n09/05/2026,Northbeam Studio LLC,ACH debit,Contract labor,800.00,Photography day,LLC\n10/05/2026,Northbeam Studio LLC,Cash,Contract labor,300.00,Site shoot — cash,Single member LLC\n02/10/2026,Oakridge Property LLC,ACH,Contract labor,\"$1,000.00\",Turnover crew,Partnership\n\"Aug 10, 2026\",Oakridge Property LLC,Bank transfer,Contract labor,1000.00,Turnover crew,Partnership\n2026-01-20,Harbor Design Co.,ACH debit,Contract labor,1200.00,Signage package,C Corporation\n03/20/2026,Harbor Design Co.,ACH,Contract labor,$700.00,Brand refresh,C-Corp\n02/20/2026,Harbor Design Co.,Visa,Contract labor,500.00,Rush artwork,C Corp\n04/20/2026,Harbor Design Co.,Credit card,Contract labor,300.00,Proof revisions,C Corporation\n02/14/2026,Summit Electrical Inc.,ACH debit,Other services,\"$1,200.00\",Panel upgrade,S-Corp\n2026-07-14,Summit Electrical Inc.,Check,Other services,1200.00,Recessed lighting,S Corp\n\"Mar 30, 2026\",Brightline Legal LLP,ACH,Legal services,1500.00,Lease review,Partnership\n10/16/2026,Brightline Legal LLP,Bank transfer,Legal services,\"$2,000.00\",Contract dispute,Partnership\n04/15/2026,Cobalt Law Group PC,ACH debit,Legal services,2100.00,Litigation retainer,C Corp\n09/15/2026,Cobalt Law Group PC,ACH,Legal services,2100.00,Litigation retainer,C Corporation\n2026-01-31,Cedar Clinic Inc.,ACH,Medical / health,\"$1,625.00\",Staff health screening,C-Corp\n04/30/2026,Cedar Clinic Inc.,Bank transfer,Medical / health,1625.00,Staff health screening,C Corp\n07/31/2026,Cedar Clinic Inc.,ACH debit,Medical / health,1625.00,Staff health screening,C Corporation\n\"Nov 30, 2026\",Cedar Clinic Inc.,ACH,Medical / health,\"$1,625.00\",Staff health screening,C-Corp\n01/01/2026,Maple Street Properties,ACH,Rent,2000.00,January rent,Individual\n2026-02-01,Maple Street Properties,Bank transfer,Rent,2000.00,February rent,Individual / Sole prop\n03/01/2026,Maple Street Properties,ACH debit,Rent,\"$2,000.00\",March rent,Sole prop\n04/01/2026,Maple Street Properties,ACH,Rent,2000.00,April rent,Individual\n05/01/2026,Maple Street Properties,ACH,Rent,2000.00,May rent,Individual / Sole prop\n06/01/2026,Maple Street Properties,Bank transfer,Rent,\"$2,000.00\",June rent,Sole prop\n\"Jul 1, 2026\",Maple Street Properties,ACH debit,Rent,2000.00,July rent,Individual\n08/01/2026,Maple Street Properties,ACH,Rent,2000.00,August rent,Individual / Sole prop\n09/01/2026,Maple Street Properties,ACH,Rent,\"$2,000.00\",September rent,Sole prop\n10/01/2026,Maple Street Properties,Bank transfer,Rent,2000.00,October rent,Individual\n11/01/2026,Maple Street Properties,ACH debit,Rent,2000.00,November rent,Individual / Sole prop\n2026-12-01,Maple Street Properties,ACH,Rent,\"$2,000.00\",December rent,Sole prop\n02/14/2026,Ironwood Supply Co.,ACH,Materials / goods,3800.00,Fittings and valves,Partnership\n\"May 14, 2026\",Ironwood Supply Co.,Bank transfer,Materials / goods,2000.00,Water heaters,Partnership\n09/14/2026,Ironwood Supply Co.,ACH debit,Materials / goods,\"$2,000.00\",Van shelving,Partnership\n03/01/2026,Studio Nine Media,Stripe,Contract labor,400.00,Photo set,Individual\n2026-04-01,Studio Nine Media,Square,Contract labor,400.00,Photo set,Individual / Sole prop\n05/01/2026,Studio Nine Media,Stripe,Contract labor,$400.00,Photo set,Sole prop\n10/01/2026,Studio Nine Media,ACH debit,Contract labor,400.00,Video edit,Individual\n05/05/2026,Kestrel Analytics,PayPal,Other services,900.00,Route analytics,Single member LLC\n\"Aug 5, 2026\",Kestrel Analytics,Venmo,Other services,$900.00,Route analytics,Single-member LLC\n2026-11-05,Kestrel Analytics,PayPal,Other services,900.00,Route analytics,LLC\n12/03/2026,Kestrel Analytics,Venmo,Other services,200.00,Extra dashboard,Single member LLC\n06/01/2026,Pinecrest Community Fund,ACH,Other services,\"$1,500.00\",Neighborhood clean-up,Nonprofit\n11/20/2026,Pinecrest Community Fund,ACH,Other services,1500.00,Holiday repairs,501(c)(3)\n09/10/2026,Vera Lang,Bank transfer,Professional fees,2750.00,Bookkeeping catch-up,Individual / Sole prop\n2026-06-20,Hollis Freelance,Check,Contract labor,\"$1,150.00\",Dispatch process,Sole prop\n\"Dec 1, 2026\",Hollis Freelance,Check,Software / subscriptions,849.99,Scheduling tool build,Individual\n08/01/2026,Quarry Fitness LLC,ACH,Other services,2200.00,Gym build-out labor,LLC S-Corp\n"};
+var PRO_URL = "https://blacklabel00.gumroad.com/l/1099-nec-w9-kit";
+
+/* ------------------------------------------------------------------ rules
+   The same rule set as the workbook (src/rules.py) — keep the three in step. */
+var RULES = {
+  card: ["Credit card","Debit card","PayPal / Venmo","Stripe / Square"],
+  corp: ["S-Corp","C-Corp","LLC (S-corp)","LLC (C-corp)"],
+  org:  ["Nonprofit","Government"],
+  T: {nec:"1099-NEC", m1:"1099-MISC Box 1", m6:"1099-MISC Box 6", m10:"1099-MISC Box 10",
+      k:"1099-K (card/network)", corp:"Corp exempt", org:"Exempt entity",
+      goods:"Not reportable (goods)", out:"Outside tax year"},
+  methods: ["ACH / bank transfer","Check","Cash","Zelle","Wise / wire","Credit card",
+            "Debit card","PayPal / Venmo","Stripe / Square","Other"],
+  categories: ["Contract labor","Professional fees","Legal services","Medical / health","Rent",
+               "Materials / goods","Software / subscriptions","Other services"],
+  entities: ["Individual / Sole prop","Single-member LLC","Partnership","LLC (partnership)",
+             "LLC (S-corp)","LLC (C-corp)","S-Corp","C-Corp","Trust / Estate","Nonprofit",
+             "Government","Unknown"]
+};
+
+function thresholdFor(year){ return year >= 2026 ? 2000 : 600; }
+
+function treatment(pay, entity, opt){
+  var a = pay.amount;
+  if (pay.year !== opt.year) return [RULES.T.out, 0, 0];
+  if (RULES.card.indexOf(pay.method) >= 0) return [RULES.T.k, 0, 0];
+  if (pay.category === "Materials / goods") return [RULES.T.goods, 0, 0];
+  if (RULES.corp.indexOf(entity) >= 0){
+    if (opt.incCorp && pay.category === "Legal services") return [RULES.T.m10, 0, a];
+    if (opt.incCorp && pay.category === "Medical / health") return [RULES.T.m6, 0, a];
+    return [RULES.T.corp, 0, 0];
+  }
+  if (RULES.org.indexOf(entity) >= 0) return [RULES.T.org, 0, 0];
+  if (pay.category === "Rent") return [RULES.T.m1, 0, a];
+  if (pay.category === "Medical / health") return [RULES.T.m6, 0, a];
+  return [RULES.T.nec, a, 0];
+}
+
+function formOf(t, thr){
+  if (t.nec >= thr) return RULES.T.nec;
+  if (t.misc >= thr){
+    if (t.boxes.indexOf(RULES.T.m10) >= 0) return RULES.T.m10;
+    if (t.boxes.indexOf(RULES.T.m6)  >= 0) return RULES.T.m6;
+    if (t.boxes.indexOf(RULES.T.m1)  >= 0) return RULES.T.m1;
+  }
+  return "—";
+}
+
+function statusOf(t, thr){
+  if (t.nec >= thr) return "File 1099-NEC";
+  if (t.nec > 0) return "Below threshold";
+  if (t.misc >= thr) return "1099-MISC ready";
+  if (t.misc > 0) return "Below threshold (MISC)";
+  if (t.nCard > 0) return "1099-K only";
+  if (t.nCorp > 0) return "Corp exempt";
+  if (t.nOrg > 0) return "Exempt entity";
+  if (t.nGoods > 0) return "Goods only";
+  if (Math.abs(t.paid) < 0.005) return "No payments";
+  return "No 1099";
+}
+
+function actionOf(status){
+  if (status === "File 1099-NEC") return "Issue 1099-NEC";
+  if (status === "1099-MISC ready") return "Issue 1099-MISC";
+  if (status.indexOf("Below") === 0) return "Keep records";
+  if (status === "1099-K only") return "1099-K from processor";
+  if (status === "Corp exempt") return "Exempt: corporation";
+  if (status === "Exempt entity") return "Exempt payee";
+  if (status === "Goods only") return "Not reportable";
+  return "Review";
+}
+
+/* ------------------------------------------------------------------ csv */
+function stripBOM(t){ return t.charCodeAt(0) === 0xFEFF ? t.slice(1) : t; }
+
+function parseDelimited(text, delim){
+  var rows = [], row = [], field = "", q = false, i = 0, c;
+  text = stripBOM(text);
+  while (i < text.length){
+    c = text[i];
+    if (q){
+      if (c === '"'){
+        if (text[i+1] === '"'){ field += '"'; i += 2; continue; }
+        q = false; i++; continue;
+      }
+      field += c; i++; continue;
+    }
+    if (c === '"'){ q = true; i++; continue; }
+    if (c === delim){ row.push(field); field = ""; i++; continue; }
+    if (c === "\r"){ i++; continue; }
+    if (c === "\n"){ row.push(field); rows.push(row); row = []; field = ""; i++; continue; }
+    field += c; i++;
+  }
+  if (field !== "" || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(f){ return f.trim() !== ""; }); });
+}
+
+function scoreRows(rows){
+  if (!rows.length) return -1;
+  var counts = {}, best = 0, bestN = 0;
+  rows.slice(0, 60).forEach(function(r){
+    var n = r.length; counts[n] = (counts[n] || 0) + 1;
+  });
+  Object.keys(counts).forEach(function(k){
+    if (counts[k] > bestN || (counts[k] === bestN && +k > +best)){ best = +k; bestN = counts[k]; }
+  });
+  if (best < 2) return -1;
+  var off = 0;
+  rows.slice(0, 60).forEach(function(r){ if (r.length !== best) off++; });
+  return best * 1000 + bestN * 10 - off * 25;
+}
+
+function detectDelimiter(text){
+  var cands = ["\t", ";", ",", "|"], best = ",", bestScore = -1e9, bestRows = null;
+  cands.forEach(function(d){
+    var rows = parseDelimited(text, d), s = scoreRows(rows);
+    if (s > bestScore){ bestScore = s; best = d; bestRows = rows; }
+  });
+  return {delim: best, rows: bestRows};
+}
+
+var ALIASES = {
+  date: ["date","transaction date","txn date","posting date","post date","payment date",
+         "paid date","pay date","value date","datum","buchungstag","date paid","transaction"],
+  vendor: ["vendor","payee","vendor name","payee name","name","recipient","supplier",
+           "contractor","merchant","beneficiary","empfaenger","party","payee / vendor"],
+  amount: ["amount","total","payment amount","net amount","sum","value","betrag","gross",
+           "amount paid","debit","credit amount"],
+  method: ["payment method","method","payment type","paid with","pay method","source",
+           "card type","payment channel","zahlungsart","type of payment"],
+  category: ["category","expense category","account","expense account","spend category",
+             "kategorie","expense type","class"],
+  entity: ["entity type","vendor type","tax classification","legal entity","business type",
+           "entity","tax type","classification","vendor entity"]
+};
+
+function normHeader(s){
+  return String(s || "").toLowerCase().replace(/[_\-.]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function headerScore(h, field){
+  var n = normHeader(h), best = 0;
+  ALIASES[field].forEach(function(a){
+    if (n === a) best = Math.max(best, 4);
+    else if (n.indexOf(a) === 0 || n.indexOf(a) >= 0) best = Math.max(best, 2);
+  });
+  return best;
+}
+
+function findHeader(rows){
+  var best = -1, bestRow = -1, bestScore = 0;
+  for (var i = 0; i < Math.min(rows.length, 12); i++){
+    var r = rows[i];
+    if (r.length < 3) continue;
+    var sc = 0, hits = 0;
+    Object.keys(ALIASES).forEach(function(f){
+      var colBest = 0;
+      r.forEach(function(h){ colBest = Math.max(colBest, headerScore(h, f)); });
+      if (colBest >= 2) hits++;
+      sc += colBest;
+    });
+    if (hits >= 2 && sc > bestScore){ bestScore = sc; bestRow = i; }
+  }
+  if (bestRow >= 0) return bestRow;
+  for (var j = 0; j < Math.min(rows.length, 3); j++){
+    if (rows[j].length >= 3 && rows[j].every(function(c){ return !/\d{1,2}[\/.\-]\d{1,2}/.test(c); }))
+      return j;
+  }
+  return -1;
+}
+
+function mapColumns(header, rows){
+  var map = {}, taken = {};
+  var fields = ["date","vendor","amount","method","category","entity"];
+  fields.forEach(function(f){
+    var bestCol = -1, best = 0;
+    header.forEach(function(h, i){
+      if (taken[i]) return;
+      var sc = headerScore(h, f);
+      // amount must look numeric in the data
+      if (f === "amount" && sc > 0 && !looksNumeric(rows, i)) sc = 0;
+      if (f === "date" && sc > 0 && !looksDate(rows, i)) sc = 0;
+      if (sc > best){ best = sc; bestCol = i; }
+    });
+    if (bestCol >= 0){ map[f] = bestCol; taken[bestCol] = 1; }
+  });
+  return map;
+}
+
+function looksNumeric(rows, col){
+  var n = 0, ok = 0;
+  for (var i = 0; i < Math.min(rows.length, 40); i++){
+    var v = rows[i][col]; if (v == null || v === "") continue;
+    n++; if (!isNaN(parseAmount(v))) ok++;
+  }
+  return n > 0 && ok / n >= 0.6;
+}
+function looksDate(rows, col){
+  var n = 0, ok = 0;
+  for (var i = 0; i < Math.min(rows.length, 40); i++){
+    var v = rows[i][col]; if (v == null || v === "") continue;
+    n++; if (parseDate(v)) ok++;
+  }
+  return n > 0 && ok / n >= 0.6;
+}
+
+/* --------------------------------------------------------------- parsing */
+var MONTHS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12,
+              january:1,february:2,march:3,april:4,june:6,july:7,august:8,september:9,
+              october:10,november:11,december:12};
+
+function mkDate(y, m, d){
+  if (!y || !m || !d) return null;
+  if (y < 100) y += 2000;
+  if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+  var dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCMonth() !== m - 1) return null;
+  return dt;
+}
+
+function parseDate(raw){
+  if (raw == null) return null;
+  var s = String(raw).trim().replace(/^["']|["']$/g, "");
+  if (!s) return null;
+  var m;
+  if ((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/)))
+    return mkDate(+m[1], +m[2], +m[3]);
+  if ((m = s.match(/^(\d{1,2})[.](\d{1,2})[.](\d{2,4})$/)))
+    return mkDate(+m[3], +m[2], +m[1]);          // dotted = European day first
+  if ((m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/))){
+    var a = +m[1], b = +m[2];
+    if (a > 12 && b <= 12) return mkDate(+m[3], b, a);   // 15/01/2026
+    return mkDate(+m[3], a, b);                          // US month first
+  }
+  if ((m = s.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{2,4})$/))){
+    var mo = MONTHS[m[1].toLowerCase()];
+    if (mo) return mkDate(+m[3], mo, +m[2]);
+  }
+  if ((m = s.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\.?\s+(\d{2,4})$/))){
+    var mo2 = MONTHS[m[2].toLowerCase()];
+    if (mo2) return mkDate(+m[3], mo2, +m[1]);
+  }
+  return null;
+}
+
+function parseAmount(raw){
+  if (raw == null) return NaN;
+  var s = String(raw).trim();
+  if (!s) return NaN;
+  var neg = /^\(.*\)$/.test(s) || /-\s*$/.test(s);
+  s = s.replace(/[()]/g, "").replace(/[^0-9.,\-]/g, "");
+  if (s === "" || s === "-") return NaN;
+  if (s.indexOf(",") >= 0 && s.indexOf(".") < 0 && /,\d{1,2}$/.test(s)){
+    s = s.replace(/\./g, "").replace(",", ".");            // 1.234,56 / 1234,56
+  } else if (s.indexOf(",") >= 0 && s.indexOf(".") >= 0){
+    if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g, "").replace(",", ".");
+    else s = s.replace(/,/g, "");
+  } else {
+    s = s.replace(/,/g, "");
+  }
+  var v = parseFloat(s);
+  if (isNaN(v)) return NaN;
+  return neg ? -Math.abs(v) : v;
+}
+
+/* ------------------------------------------------------- value normalising */
+function methodNorm(raw){
+  var s = String(raw == null ? "" : raw).toLowerCase().replace(/[_\-]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!s) return "ACH / bank transfer";
+  if (s.indexOf("zelle") >= 0) return "Zelle";
+  if (s.indexOf("paypal") >= 0 || s.indexOf("venmo") >= 0 || s.indexOf("cash app") >= 0)
+    return "PayPal / Venmo";
+  if (/stripe|square|shopify|braintree|authorize/.test(s)) return "Stripe / Square";
+  // a debit CARD is a card; an ACH debit / direct debit is a bank transfer
+  if (s.indexOf("debit") >= 0 && /card|visa|master|amex|discover/.test(s)) return "Debit card";
+  if (s.indexOf("debit") >= 0 && !/ach|bank|direct/.test(s)) return "Debit card";
+  if (/credit|visa|master|amex|american express|discover|\bcc\b|card/.test(s)) return "Credit card";
+  if (/check|cheque/.test(s)) return "Check";
+  if (/cash/.test(s)) return "Cash";
+  if (/wise|wire|swift/.test(s)) return "Wise / wire";
+  if (/ach|eft|sepa|transfer|bank|ueberweisung|\u00fcberweisung|direct debit/.test(s))
+    return "ACH / bank transfer";
+  return "Other";
+}
+
+function entityNorm(raw){
+  var s = String(raw || "").toLowerCase().trim();
+  if (!s) return "Individual / Sole prop";
+  var corpS = /s[\s\-]*corp|1120s|s corporation/.test(s);
+  var corpC = /c[\s\-]*corp|1120|c corporation/.test(s);
+  if (s.indexOf("llc") >= 0){
+    if (corpS) return "LLC (S-corp)";
+    if (corpC) return "LLC (C-corp)";
+    if (s.indexOf("partner") >= 0) return "LLC (partnership)";
+    return "Single-member LLC";
+  }
+  if (/non[\s\-]*profit|501|charit|not[\s\-]*for[\s\-]*profit|church/.test(s)) return "Nonprofit";
+  if (/government|gov\b|city of|state of|county|municipal|federal/.test(s)) return "Government";
+  if (corpS) return "S-Corp";
+  if (corpC) return "C-Corp";
+  if (s.indexOf("partner") >= 0 || s === "lp" || s === "llp") return "Partnership";
+  if (s.indexOf("trust") >= 0 || s.indexOf("estate") >= 0) return "Trust / Estate";
+  if (s.indexOf("sole") >= 0 || s.indexOf("individual") >= 0 || s.indexOf("self") >= 0
+      || s.indexOf("propriet") >= 0) return "Individual / Sole prop";
+  if (s.indexOf("unknown") >= 0) return "Unknown";
+  return "Individual / Sole prop";
+}
+
+function categoryNorm(raw){
+  var s = String(raw || "").toLowerCase().trim();
+  if (!s) return "Other services";
+  if (/legal|attorney|law\b|counsel|litigat/.test(s)) return "Legal services";
+  if (/medical|health|clinic|dental|doctor|physician|hospital/.test(s)) return "Medical / health";
+  if (/rent|lease|landlord|property rent/.test(s)) return "Rent";
+  if (/goods|merchandise|material|supplies|supply|inventory|equipment|parts|hardware/.test(s))
+    return "Materials / goods";
+  if (/software|subscription|saas|licen[cs]e|app\b|tool/.test(s)) return "Software / subscriptions";
+  if (/professional|consult|account|bookkeep|advis|design|market|architect|engineer/.test(s))
+    return "Professional fees";
+  if (/contract|labor|labour|sub[\s\-]*contract|crew|handyman|repair|install|clean/.test(s))
+    return "Contract labor";
+  return "Other services";
+}
+
+/* ------------------------------------------------------------------ state */
+var STATE = {
+  rows: null, header: null, map: {}, fileName: "", preamble: 0, rowsSkipped: 0,
+  bad: 0, badSamples: [], year: 2026, thr: 2000, incCorp: true, result: null
+};
+
+/* ------------------------------------------------------------------- ui */
+function $(id){ return document.getElementById(id); }
+
+function money(v){
+  var sign = v < 0 ? "-" : "";
+  var abs = Math.abs(v);
+  return sign + "$" + abs.toLocaleString("en-US", {minimumFractionDigits: 2,
+                                                  maximumFractionDigits: 2});
+}
+
+function money0(v){
+  var sign = v < 0 ? "-" : "";
+  return sign + "$" + Math.round(Math.abs(v)).toLocaleString("en-US");
+}
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];
+  });
+}
+
+function showError(msg, detail){
+  var host = $("errHost");
+  host.innerHTML = '<div class="errbox"><b>That file could not be read.</b><br>' + esc(msg) +
+    (detail ? '<br><span style="opacity:.8">' + esc(detail) + "</span>" : "") + "</div>";
+  $("report").classList.add("hidden");
+  $("mapPanel").classList.add("hidden");
+}
+
+function clearError(){ $("errHost").innerHTML = ""; }
+
+/* ------------------------------------------------------------- processing */
+function loadText(text, fileName){
+  clearError();
+  var det = detectDelimiter(text);
+  var rows = det.rows || [];
+  if (rows.length < 2){
+    showError("Only " + rows.length + " line could be read. Export the payments as CSV, TSV or a tab-separated text file and try again.");
+    return;
+  }
+  var hIdx = findHeader(rows);
+  if (hIdx < 0){
+    showError("No header row found.",
+      "The first line must name the columns, for example: Date, Payee, Amount, Payment Method. " +
+      "If your export starts with account details, delete those lines and try again.");
+    return;
+  }
+  var header = rows[hIdx].map(function(h){ return String(h).trim(); });
+  var body = rows.slice(hIdx + 1);
+  var map = mapColumns(header, body);
+  if (map.date == null || map.vendor == null || map.amount == null){
+    showError("Could not find the date, vendor and amount columns.",
+      "Found: " + header.slice(0, 10).join(" · ") + ". Pick them by hand below if they are there.");
+    STATE.preamble = hIdx; STATE.header = header; STATE.rows = body;
+    STATE.map = map; STATE.fileName = fileName;
+    renderMapping(true);
+    $("mapPanel").classList.remove("hidden");
+    return;
+  }
+  STATE.preamble = hIdx; STATE.header = header; STATE.rows = body;
+  STATE.map = map; STATE.fileName = fileName;
+  STATE.year = currentYear(); STATE.thr = currentThr(); STATE.incCorp = $("incCorp").checked;
+  renderMapping(false);
+  $("mapPanel").classList.remove("hidden");
+  run();
+}
+
+function fieldLabel(f){
+  return {date:"Date",vendor:"Vendor / payee",amount:"Amount",method:"Payment method",
+          category:"Category",entity:"Entity type"}[f];
+}
+
+function renderMapping(missingRequired){
+  var grid = $("mapGrid"), html = "";
+  ["date","vendor","amount","method","category","entity"].forEach(function(f){
+    var opts = '<option value="">— not in this file —</option>';
+    STATE.header.forEach(function(h, i){
+      opts += '<option value="' + i + '"' + (STATE.map[f] === i ? " selected" : "") + '>' +
+              esc(h || ("column " + (i + 1))) + "</option>";
+    });
+    var miss = (f === "date" || f === "vendor" || f === "amount") && STATE.map[f] == null;
+    html += '<div class="map-item"><label for="m-' + f + '">' + fieldLabel(f) + "</label>" +
+            '<select id="m-' + f + '" data-field="' + f + '" class="' + (miss ? "miss" : "") + '">' +
+            opts + "</select></div>";
+  });
+  grid.innerHTML = html;
+  Array.prototype.forEach.call(grid.querySelectorAll("select"), function(sel){
+    sel.addEventListener("change", function(){
+      var v = sel.value;
+      STATE.map[sel.getAttribute("data-field")] = v === "" ? undefined : +v;
+      run();
+    });
+  });
+  var need = STATE.map.method == null || STATE.map.category == null || STATE.map.entity == null;
+  $("autoChip").textContent = missingRequired ? "choose by hand" : "auto-detected";
+  $("mapNote").innerHTML = need
+    ? "No <b>payment method</b>, <b>category</b> or <b>entity type</b> column found — every payment is treated as services to an individual paid by bank transfer, which is the conservative default. Add a category column (Contract labor, Rent, Materials / goods…) for a sharper answer."
+    : "Dates, vendors and amounts are read from the columns above. Method, category and entity type come from your file; adjust the dropdowns if a column was matched wrongly.";
+}
+
+function run(){
+  if (!STATE.rows || !STATE.header) return;
+  var opt = {year: STATE.year, thr: STATE.thr, incCorp: STATE.incCorp};
+  var map = STATE.map;
+  if (map.date == null || map.vendor == null || map.amount == null) return;
+
+  var pays = [], bad = 0, badSamples = [], outside = 0, outAmt = 0;
+  STATE.rows.forEach(function(r){
+    var d = parseDate(r[map.date]);
+    var v = (r[map.vendor] == null ? "" : String(r[map.vendor])).replace(/\s+/g, " ").trim();
+    var a = parseAmount(r[map.amount]);
+    if (!v || isNaN(a)){
+      if (r.some(function(c){ return String(c).trim() !== ""; })){
+        bad++;
+        if (badSamples.length < 5) badSamples.push(r.slice(0, 6).join(" · "));
+      }
+      return;
+    }
+    if (!d){
+      bad++; if (badSamples.length < 5) badSamples.push(r.slice(0, 6).join(" · "));
+      return;
+    }
+    var method = map.method == null ? "ACH / bank transfer" : methodNorm(r[map.method]);
+    var category = map.category == null ? "Other services" : categoryNorm(r[map.category]);
+    var entity = map.entity == null ? "Individual / Sole prop" : entityNorm(r[map.entity]);
+    pays.push({date: d, year: d.getUTCFullYear(), vendor: v, amount: Math.round(a * 100) / 100,
+               method: method, category: category, entity: entity});
+  });
+
+  var byV = {}, order = [];
+  pays.forEach(function(p){
+    var t = treatment(p, p.entity, opt);
+    p.treatment = t[0]; p.nec = t[1]; p.misc = t[2];
+    if (p.year !== opt.year){ outside++; outAmt += p.amount; return; }
+    var key = p.vendor.toLowerCase();
+    if (!byV[key]){
+      byV[key] = {name: p.vendor, entity: p.entity, paid: 0, nec: 0, misc: 0, card: 0,
+                  corp: 0, org: 0, goods: 0, n: 0, nCard: 0, nCorp: 0, nOrg: 0, nGoods: 0,
+                  boxes: [], entities: {}};
+      order.push(key);
+    }
+    var t2 = byV[key];
+    t2.n++;
+    t2.paid += p.amount;
+    t2.nec += p.nec;
+    t2.misc += p.misc;
+    t2.entities[p.entity] = (t2.entities[p.entity] || 0) + 1;
+    if (p.treatment === RULES.T.k){ t2.card += p.amount; t2.nCard++; }
+    else if (p.treatment === RULES.T.corp){ t2.corp += p.amount; t2.nCorp++; }
+    else if (p.treatment === RULES.T.org){ t2.org += p.amount; t2.nOrg++; }
+    else if (p.treatment === RULES.T.goods){ t2.goods += p.amount; t2.nGoods++; }
+    else if ([RULES.T.m1, RULES.T.m6, RULES.T.m10].indexOf(p.treatment) >= 0 &&
+             t2.boxes.indexOf(p.treatment) < 0) t2.boxes.push(p.treatment);
+  });
+
+  var vendors = order.map(function(k){
+    var v = byV[k];
+    var dominant = Object.keys(v.entities).sort(function(a, b){
+      return v.entities[b] - v.entities[a];
+    })[0];
+    v.entity = dominant;
+    v.paid = Math.round(v.paid * 100) / 100;
+    v.nec = Math.round(v.nec * 100) / 100;
+    v.misc = Math.round(v.misc * 100) / 100;
+    v.card = Math.round(v.card * 100) / 100;
+    v.form = formOf(v, opt.thr);
+    v.status = statusOf(v, opt.thr);
+    v.action = actionOf(v.status);
+    return v;
+  });
+  vendors.sort(function(a, b){
+    var pa = priority(a.status), pb = priority(b.status);
+    if (pa !== pb) return pb - pa;
+    return b.nec + b.misc - (a.nec + a.misc) || a.name.localeCompare(b.name);
+  });
+
+  var tot = {paid: 0, nec: 0, misc: 0, card: 0, corp: 0, org: 0, goods: 0};
+  vendors.forEach(function(v){
+    tot.paid += v.paid; tot.nec += v.nec; tot.misc += v.misc;
+    tot.card += v.card; tot.corp += v.corp; tot.org += v.org; tot.goods += v.goods;
+  });
+
+  STATE.result = {vendors: vendors, pays: pays, tot: tot, outside: outside,
+                  outAmt: outAmt, bad: bad, badSamples: badSamples, opt: opt};
+  render();
+}
+
+function priority(s){
+  if (s === "File 1099-NEC") return 6;
+  if (s === "1099-MISC ready") return 5;
+  if (s.indexOf("Below") === 0) return 4;
+  if (s === "No 1099" || s === "No payments") return 2;
+  return 3;
+}
+
+function render(){
+  var R = STATE.result, opt = R.opt, v = R.vendors, t = R.tot;
+  var toFile = v.filter(function(x){ return x.status === "File 1099-NEC"; }).length;
+  var miscReady = v.filter(function(x){ return x.status === "1099-MISC ready"; }).length;
+  var w9 = v.filter(function(x){ return x.nec >= opt.thr || x.misc >= opt.thr; }).length;
+  $("report").classList.remove("hidden");
+
+  $("rep-title").textContent = "1099-NEC check · tax year " + opt.year;
+  $("rep-meta").textContent = STATE.fileName + " · " + (STATE.rows.length) + " rows read · " +
+    v.length + " vendors · threshold " + money0(opt.thr) +
+    (opt.incCorp ? " · corporation legal/medical included" : " · corporations fully exempt");
+
+  $("c-total").textContent = money(t.paid);
+  $("c-total-sub").textContent = "in " + opt.year + (R.outside ? " · " + R.outside +
+    " payment" + (R.outside === 1 ? "" : "s") + " from other years ignored" : "");
+  $("c-necv").textContent = String(toFile);
+  $("c-nec-sub").textContent = money(t.nec) + " reportable";
+  $("c-w9").textContent = String(w9);
+  $("c-off").textContent = money(t.paid - t.nec - t.misc);
+  $("m-nec").textContent = money(t.nec);
+  $("m-misc").textContent = money(t.misc);
+  $("m-card").textContent = money(t.card);
+  $("m-rest").textContent = money(t.paid - t.nec - t.misc - t.card);
+
+  var parts = [[t.nec, "var(--green)"], [t.misc, "#C08A2E"], [t.card, "#8FA3BC"],
+               [Math.max(0, t.paid - t.nec - t.misc - t.card), "#CBD6E4"]];
+  var sum = parts.reduce(function(a, p){ return a + Math.max(0, p[0]); }, 0) || 1;
+  $("barline").innerHTML = parts.map(function(p){
+    var w = Math.max(0, p[0]) / sum * 100;
+    return '<i style="width:' + w.toFixed(2) + '%;background:' + p[1] + '"></i>';
+  }).join("");
+
+  var tb = $("tbody"), html = "";
+  v.forEach(function(x){
+    var cls = x.status === "File 1099-NEC" ? "t-file" :
+              x.status === "1099-MISC ready" ? "t-misc" :
+              x.status.indexOf("Below") === 0 ? "t-off" : "t-off";
+    html += "<tr><td class='vend'>" + esc(x.name) + "</td><td class='muted'>" + esc(x.entity) +
+      "</td><td class='num muted'>" + x.n + "</td><td class='num'>" + money(x.paid) +
+      "</td><td class='num muted'>" + (x.card ? money(x.card) : "—") +
+      "</td><td class='num'><b>" + (x.nec >= opt.thr ? money(x.nec) : (x.nec ? money(x.nec) : "—")) +
+      "</b></td><td class='num'>" + (x.misc ? money(x.misc) : "—") +
+      "</td><td class='nowrap'>" + (x.form === "—" ? "<span class='muted'>—</span>" : esc(x.form)) +
+      "</td><td class='nowrap'><span class='tag " + cls + "'>" + esc(x.status) + "</span></td>" +
+      "<td class='muted nowrap'>" + esc(x.action) + "</td></tr>";
+  });
+  if (!v.length) html = "<tr><td colspan='10' class='muted' style='padding:22px'>" +
+    "No payments found in " + opt.year + ".</td></tr>";
+  tb.innerHTML = html;
+
+  var pb = $("ptbody"), ph = "";
+  R.pays.slice().sort(function(a, b){ return a.date - b.date; }).forEach(function(p){
+    var short = p.treatment.replace("1099-MISC Box ", "MISC box ").replace(" (card/network)", "");
+    ph += "<tr><td>" + p.date.toISOString().slice(0, 10) + "</td><td>" + esc(p.vendor) +
+      "</td><td class='muted'>" + esc(p.method) + "</td><td class='muted'>" + esc(p.category) +
+      "</td><td class='num'>" + money(p.amount) + "</td><td>" + esc(short) + "</td></tr>";
+  });
+  pb.innerHTML = ph;
+
+  var notes = [];
+  if (R.outside) notes.push("<div class='warnbox'><b>" + R.outside + " payment" +
+    (R.outside === 1 ? "" : "s") + " worth " + money0(R.outAmt) + " dated outside " + opt.year +
+    (R.outside === 1 ? " was" : " were") + " left out.</b> A 1099 is a calendar-year form — the year runs January 1 to December 31, " +
+    "not your fiscal year.</div>");
+  if (R.bad) notes.push("<div class='warnbox'><b>" + R.bad + " row" + (R.bad === 1 ? "" : "s") +
+    " could not be read</b> and skipped. Check the date and amount formats in your export." +
+    (R.badSamples.length ? "<br><span style='font-size:12px;opacity:.85'>" +
+      R.badSamples.map(esc).join("<br>") + "</span>" : "") + "</div>");
+  if (miscReady) notes.push("<div class='warnbox'><b>" + miscReady + " vendor" +
+    (miscReady === 1 ? "" : "s") + " land on 1099-MISC, not 1099-NEC.</b> Rent is box 1, medical " +
+    "and health care box 6, and gross proceeds to an attorney box 10. Different form, same January 31 " +
+    "deadline for the copy your vendor gets — the IRS copy is due February 28 on paper or March 31 " +
+    "electronically.</div>");
+  notes.push("<div class='warnbox' style='background:#F4F7FB;border-color:#DDE4EE;color:#3A4658'>" +
+    "<b>W-9.</b> The CSV cannot tell you who has already given you one, so this page counts every " +
+    "vendor that gets a form. Ask for a W-9 <i>before</i> the first payment: without a TIN " +
+    "you must withhold 24% and the vendor's name on the form will not match IRS records.</div>");
+  $("notes").innerHTML = notes.join("");
+}
+
+/* ----------------------------------------------------------------- import */
+function thresholdInput(){ return $("thr"); }
+
+function currentYear(){
+  var b = $("yearSeg").querySelector('button[aria-pressed="true"]');
+  return b ? +b.getAttribute("data-year") : 2026;
+}
+function currentThr(){
+  var v = parseAmount(thresholdInput().value);
+  return isNaN(v) || v <= 0 ? thresholdFor(currentYear()) : v;
+}
+
+function readFile(file){
+  if (!file) return;
+  if (file.size > 20 * 1024 * 1024){
+    showError("That file is larger than 20 MB.", "Split the export by year and try again.");
+    return;
+  }
+  var fr = new FileReader();
+  fr.onload = function(){
+    try { loadText(String(fr.result), file.name); }
+    catch (e){ showError("The file was read but could not be processed.", String(e && e.message || e)); }
+  };
+  fr.onerror = function(){ showError("The file could not be read from disk."); };
+  fr.readAsText(file, "utf-8");
+}
+
+function readSample(){
+  loadText(window.MOA_SAMPLE.csv, window.MOA_SAMPLE.name);
+}
+
+/* --------------------------------------------------------------- exports */
+function csvCell(s){
+  s = s == null ? "" : String(s);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function download(name, text){
+  var blob = new Blob(["\ufeff" + text], {type: "text/csv;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+}
+
+function exportCsv(){
+  var R = STATE.result;
+  if (!R) return;
+  var lines = [["Vendor","Entity type","Payments","Paid in year","Card / network",
+                "1099-NEC","1099-MISC","Form","Status","Next step"].join(",")];
+  R.vendors.forEach(function(v){
+    lines.push([v.name, v.entity, v.n, v.paid.toFixed(2), v.card.toFixed(2),
+                v.nec.toFixed(2), v.misc.toFixed(2), v.form, v.status, v.action]
+      .map(csvCell).join(","));
+  });
+  lines.push("");
+  lines.push(["Total","","","" + R.tot.paid.toFixed(2),"",R.tot.nec.toFixed(2),
+              R.tot.misc.toFixed(2),"","",""].map(csvCell).join(","));
+  lines.push(["Tax year", R.opt.year, "Threshold", R.opt.thr].map(csvCell).join(","));
+  lines.push(["Source", STATE.fileName].map(csvCell).join(","));
+  download("1099-check-" + R.opt.year + ".csv", lines.join("\r\n"));
+}
+
+/* ------------------------------------------------------------------ wiring */
+function init(){
+  var drop = $("drop"), file = $("file");
+  $("pick").addEventListener("click", function(e){ e.stopPropagation(); file.click(); });
+  drop.addEventListener("click", function(){ file.click(); });
+  drop.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); file.click(); }
+  });
+  file.addEventListener("change", function(){ readFile(file.files && file.files[0]); file.value = ""; });
+  $("demo").addEventListener("click", function(e){ e.stopPropagation(); readSample(); });
+
+  ["dragenter","dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); drop.classList.add("over"); });
+  });
+  ["dragleave","dragend"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    e.preventDefault(); e.stopPropagation(); drop.classList.remove("over");
+    var dt = e.dataTransfer;
+    if (dt && dt.files && dt.files.length) readFile(dt.files[0]);
+  });
+  window.addEventListener("dragover", function(e){ e.preventDefault(); });
+  window.addEventListener("drop", function(e){ e.preventDefault(); });
+
+  $("yearSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-year]");
+    if (!b) return;
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    var y = +b.getAttribute("data-year");
+    STATE.year = y;
+    thresholdInput().value = String(thresholdFor(y));
+    STATE.thr = thresholdFor(y);
+    run();
+  });
+  thresholdInput().addEventListener("input", function(){
+    STATE.thr = currentThr();
+    run();
+  });
+  $("incCorp").addEventListener("change", function(){
+    STATE.incCorp = this.checked;
+    run();
+  });
+  $("export").addEventListener("click", exportCsv);
+  $("print").addEventListener("click", function(){ window.print(); });
+  Array.prototype.forEach.call(document.querySelectorAll('a[href*="gumroad"]'), function(a){
+    a.setAttribute("href", PRO_URL);
+  });
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+</script>
+</body>
+</html>

@@ -9,3 +9,4 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 ## Free tools
 
 - Airbnb CSV → Payout & Schedule E Summary — `/str-calculator/`
+- 1099-NEC Checker — `/1099-checker/`
