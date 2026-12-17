@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 S-Corp vs LLC Calculator — Reasonable Salary &amp; Solo 401(k) | MoaTools</title>
+<meta name="description" content="Free 2026 calculator: compare a single-member LLC against an S-Corp. Reasonable salary, payroll tax, QBI and Solo 401(k), with a net annual savings verdict. Runs entirely in your browser.">
+<meta name="author" content="MoaTools">
+<meta name="theme-color" content="#0B1220">
+<style>
+  :root{
+    --ink:#0B1220; --navy:#132135; --navy2:#1B2C45;
+    --teal:#0F766E; --teal2:#0D9488; --teal-soft:#E6F5F2; --teal-line:#BFE3DC;
+    --bg:#F6F8FB; --card:#FFFFFF; --line:#D8E0EA; --grey:#5B6B82; --grey2:#8794A7;
+    --amber:#B45309; --amber-soft:#FDF3E3; --amber-line:#F0C98A;
+    --red:#B42318; --red-soft:#FDECEA; --red-line:#F3B7B0;
+    --green:#0B7A53; --green-soft:#E9F7F1; --green-line:#A9DCC6;
+    --radius:14px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",FreeSans,sans-serif;
+    font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0; line-height:1.2; letter-spacing:-0.01em}
+  p{margin:0}
+  a{color:var(--teal); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:100%; max-width:1120px; margin:0 auto; padding:0 20px}
+  @media (max-width:520px){ .wrap{padding:0 14px} }
+
+  /* ---------- header ---------- */
+  .top{background:var(--ink); color:#fff; border-bottom:1px solid #22314A}
+  .top .wrap{display:flex; align-items:center; gap:14px; height:58px}
+  .brand{font-weight:800; letter-spacing:.14em; font-size:13px; text-transform:uppercase; color:#fff}
+  .brand span{color:#5EEAD4}
+  .top nav{margin-left:auto; display:flex; align-items:center; gap:16px}
+  .top nav a{color:#C7D2E0; font-size:13.5px; font-weight:500}
+  .top nav a:hover{color:#fff; text-decoration:none}
+  @media (max-width:640px){ .top nav .hide-sm{display:none} }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border-radius:10px; font-weight:700; font-size:14.5px; padding:12px 18px;
+    border:1px solid transparent; cursor:pointer; text-decoration:none; white-space:nowrap;
+    transition:transform .06s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal2); color:#04231F; box-shadow:0 6px 18px rgba(13,148,136,.28)}
+  .btn-primary:hover{background:#14b3a5; text-decoration:none}
+  .btn-dark{background:#fff; color:var(--ink); border-color:#fff}
+  .btn-dark:hover{text-decoration:none; background:#EFF6FF}
+  .btn-ghost{background:transparent; color:var(--navy); border-color:var(--line)}
+  .btn-ghost:hover{background:#fff; text-decoration:none}
+  .btn-sm{padding:9px 13px; font-size:13px; border-radius:9px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 340px at 12% -20%, rgba(13,148,136,.38), transparent 60%),
+      radial-gradient(700px 300px at 92% 0%, rgba(56,189,248,.16), transparent 60%),
+      var(--ink);
+    color:#fff; padding:34px 0 30px;
+  }
+  .hero h1{font-size:clamp(26px,4.4vw,40px); font-weight:800; letter-spacing:-0.025em; max-width:20ch}
+  .hero p{margin-top:10px; color:#B9C6D8; font-size:clamp(14.5px,1.7vw,17px); max-width:62ch}
+  .pills{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .pill{
+    display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600;
+    padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.16); color:#D6E2F0;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:#34D399; box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .hero-cta .btn{flex:0 1 auto}
+  @media (max-width:420px){ .hero-cta .btn{flex:1 1 100%} }
+
+  /* ---------- layout ---------- */
+  main{padding:26px 0 60px}
+  .grid{display:grid; gap:18px; grid-template-columns:minmax(0,1fr)}
+  @media (min-width:960px){ .grid{grid-template-columns:minmax(0,410px) minmax(0,1fr); align-items:start} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card-pad{padding:20px}
+  @media (max-width:520px){ .card-pad{padding:16px} }
+  .card h2{font-size:15px; text-transform:uppercase; letter-spacing:.1em; color:var(--grey); font-weight:800}
+  .card h3{font-size:15px; color:var(--ink)}
+
+  /* ---------- inputs ---------- */
+  .field{margin-top:16px}
+  .field:first-of-type{margin-top:4px}
+  .lbl{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:13.5px; font-weight:600; color:var(--navy)}
+  .lbl .hint{font-weight:500; font-size:12px; color:var(--grey2)}
+  .inp{
+    margin-top:7px; display:flex; align-items:center; gap:8px;
+    border:1px solid var(--line); border-radius:10px; background:#fff; padding:0 12px; height:46px;
+  }
+  .inp:focus-within{border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .inp .cur{color:var(--grey); font-weight:700; font-size:15px}
+  .inp input{
+    border:0; outline:0; width:100%; min-width:0; font:inherit; font-size:17px; font-weight:700;
+    color:var(--navy); background:transparent; padding:0; text-align:right; font-variant-numeric:tabular-nums;
+  }
+  .inp input::-webkit-outer-spin-button,
+  .inp input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .inp input[type=number]{-moz-appearance:textfield}
+  select{
+    width:100%; margin-top:7px; height:46px; border-radius:10px; border:1px solid var(--line);
+    background:#fff; color:var(--navy); font:inherit; font-size:15px; font-weight:600; padding:0 12px;
+  }
+  select:focus{outline:0; border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .range{margin-top:10px; display:flex; align-items:center; gap:10px}
+  input[type=range]{
+    -webkit-appearance:none; appearance:none; width:100%; min-width:0; height:26px; background:transparent; margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:999px; background:var(--line)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:20px; height:20px; margin-top:-7px; border-radius:50%; background:var(--teal2); border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  input[type=range]::-moz-range-track{height:6px; border-radius:999px; background:var(--line)}
+  input[type=range]::-moz-range-thumb{width:16px; height:16px; border-radius:50%; background:var(--teal2); border:3px solid #fff}
+  .ratio-tags{display:flex; justify-content:space-between; font-size:11.5px; color:var(--grey2); margin-top:2px}
+
+  .two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px}
+  @media (max-width:400px){ .two{grid-template-columns:minmax(0,1fr)} }
+
+  .switch{display:flex; align-items:center; gap:10px; margin-top:16px; padding:12px; border:1px solid var(--line); border-radius:10px; background:#FBFCFE}
+  .switch input{width:20px; height:20px; accent-color:var(--teal2); margin:0}
+  .switch label{font-size:14px; font-weight:600; color:var(--navy); cursor:pointer}
+  .switch .sub{display:block; font-size:12px; font-weight:500; color:var(--grey2)}
+
+  details{margin-top:14px; border-top:1px dashed var(--line); padding-top:12px}
+  summary{cursor:pointer; font-size:13px; font-weight:700; color:var(--teal); list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ "; }
+  details[open] summary::before{content:"▾ "}
+
+  /* ---------- results ---------- */
+  .kpi{
+    background:linear-gradient(180deg,#FFFFFF, #FAFCFD); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px; box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .kpi .eyebrow{font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:var(--grey)}
+  .kpi .big{font-size:clamp(38px,7vw,56px); font-weight:800; letter-spacing:-0.03em; color:var(--teal); line-height:1.05; margin-top:4px; font-variant-numeric:tabular-nums}
+  .kpi .big.neg{color:var(--amber)}
+  .kpi .verdict{margin-top:8px; font-size:15px; color:var(--navy); font-weight:600}
+  .kpi .meta{margin-top:12px; display:flex; flex-wrap:wrap; gap:8px}
+  .chip{font-size:12px; font-weight:700; padding:5px 10px; border-radius:999px; border:1px solid var(--line); color:var(--grey); background:#fff}
+  .chip.good{border-color:var(--green-line); background:var(--green-soft); color:var(--green)}
+  .chip.warn{border-color:var(--amber-line); background:var(--amber-soft); color:var(--amber)}
+  .chip.bad{border-color:var(--red-line); background:var(--red-soft); color:var(--red)}
+
+  .tablewrap{margin-top:16px; overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table{width:100%; border-collapse:collapse; font-size:14px; min-width:420px}
+  caption{caption-side:top; text-align:left; font-size:12px; color:var(--grey2); padding-bottom:8px}
+  th,td{padding:9px 10px; border-bottom:1px solid var(--line); text-align:right; vertical-align:bottom}
+  th:first-child, td:first-child{text-align:left}
+  thead th{font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--grey); font-weight:800; border-bottom:2px solid var(--navy)}
+  tbody tr.section td{background:#F1F5F9; font-weight:800; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); padding:7px 10px}
+  tbody tr.total td{font-weight:800; border-top:2px solid var(--navy); border-bottom:0; background:#FBFDFF}
+  td.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.pos{color:var(--teal); font-weight:700}
+  td.neg{color:var(--amber); font-weight:700}
+  .muted{color:var(--grey2)}
+
+  .risk{margin-top:16px; border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; background:#fff}
+  .risk .head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .badge{font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:6px 11px; border-radius:8px}
+  .badge.safe{background:var(--green-soft); color:var(--green); border:1px solid var(--green-line)}
+  .badge.caution{background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-line)}
+  .badge.high{background:var(--red-soft); color:var(--red); border:1px solid var(--red-line)}
+  .risk p{margin-top:8px; font-size:13.5px; color:var(--grey)}
+  .meter{margin-top:12px; height:10px; border-radius:999px; background:linear-gradient(90deg,#B42318 0%,#B42318 20%,#F0C98A 26%,#F0C98A 36%,#A9DCC6 42%,#A9DCC6 68%,#F0C98A 74%,#F0C98A 100%); position:relative}
+  .meter .mark{position:absolute; top:-4px; width:4px; height:18px; border-radius:2px; background:var(--navy); transform:translateX(-2px); transition:left .12s ease}
+  .meter-legend{display:flex; justify-content:space-between; font-size:11px; color:var(--grey2); margin-top:5px}
+
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+  @media (max-width:420px){ .toolbar .btn{flex:1 1 100%} }
+
+  .note{font-size:12.5px; color:var(--grey2); line-height:1.6}
+  .disclaimer{margin-top:14px; padding:14px 16px; border-radius:12px; background:#FBFCFE; border:1px solid var(--line); font-size:12px; color:var(--grey); line-height:1.65}
+
+  /* ---------- cta ---------- */
+  .cta{
+    margin-top:22px; background:linear-gradient(135deg,#132135,#0B1220 60%); color:#fff;
+    border-radius:16px; padding:26px; display:grid; gap:16px;
+    grid-template-columns:minmax(0,1fr);
+  }
+  @media (min-width:760px){ .cta{grid-template-columns:minmax(0,1fr) auto; align-items:center; padding:28px 30px} }
+  .cta h2{font-size:clamp(20px,3vw,26px); font-weight:800; letter-spacing:-.02em}
+  .cta p{color:#B9C6D8; font-size:14.5px; margin-top:8px; max-width:60ch}
+  .cta .price{font-weight:800; color:#5EEAD4}
+  .cta ul{margin:8px 0 0; padding-left:18px; color:#C7D2E0; font-size:13.5px}
+  .cta li{margin-top:3px}
+  .cta .actions{display:flex; flex-direction:column; gap:10px}
+
+  .features{display:grid; gap:14px; margin-top:18px; grid-template-columns:minmax(0,1fr)}
+  @media (min-width:700px){ .features{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .feat{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
+  .feat h3{font-size:14px; margin-bottom:5px}
+  .feat p{font-size:13px; color:var(--grey)}
+
+  footer{border-top:1px solid var(--line); background:#fff; padding:22px 0 34px; color:var(--grey2); font-size:12px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center}
+
+  /* ---------- print ---------- */
+  .print-head{display:none}
+  @media print{
+    @page{size:letter; margin:14mm}
+    body{background:#fff; font-size:10.5pt}
+    .top,.hero,.inputs,.toolbar,.cta,.features,footer,.no-print,.hero-cta{display:none !important}
+    main{padding:0}
+    .wrap{max-width:none; padding:0}
+    .grid{display:block}
+    .print-head{display:block; margin-bottom:10px; border-bottom:2px solid #0B1220; padding-bottom:8px}
+    .print-head h1{font-size:17pt}
+    .print-head p{font-size:9pt; color:#444}
+    .card,.kpi,.risk{border:1px solid #ccc; box-shadow:none; break-inside:avoid}
+    .kpi{padding:12px 14px}
+    .kpi .big{font-size:24pt; color:#0B1220}
+    .kpi .eyebrow{font-size:8pt}
+    .kpi .verdict{font-size:10pt}
+    .card-pad{padding:12px 14px}
+    .tablewrap{break-inside:auto; margin-top:10px}
+    tr{break-inside:avoid}
+    .risk{padding:10px 12px; break-inside:avoid}
+    .results > *{margin-top:8px !important}
+    .cta,.features{display:none !important}
+    .disclaimer{break-inside:avoid; font-size:7.8pt}
+    table{min-width:0; font-size:8.6pt}
+    thead{display:table-header-group}
+    thead th{font-size:7.6pt}
+    .results > *{margin-top:8px}
+    .tablewrap{overflow:visible}
+    .meter,.meter-legend{display:none}
+    a{color:#0B1220; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top no-print">
+  <div class="wrap">
+    <div class="brand">Moa<span>Tools</span></div>
+    <nav>
+      <a href="#calc">Calculator</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#kit">2026 Tax Kit</a>
+      <a class="btn btn-primary btn-sm" href="https://blacklabel00.gumroad.com/l/scorp-tax-kit" target="_blank" rel="noopener">Get the kit · $27</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero no-print">
+  <div class="wrap">
+    <h1>2026 S-Corp vs LLC calculator</h1>
+    <p>One net profit, two structures. See the payroll tax an S-Corp saves, what its paperwork costs, how much of a salary you can defend, and what the Solo 401(k) does to the number.</p>
+    <div class="pills">
+      <span class="pill"><span class="dot"></span>0 bytes sent to any server — 100% local in your browser</span>
+      <span class="pill">2026 IRS numbers · Notice 2025-67 · Rev. Proc. 2025-32</span>
+      <span class="pill">Form 2553 deadline: March 16, 2026</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#calc">Run my numbers</a>
+      <a class="btn btn-dark" href="https://blacklabel00.gumroad.com/l/scorp-tax-kit" target="_blank" rel="noopener">Get the 2026 Tax Kit — $27</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="print-head">
+      <h1>MoaTools · 2026 S-Corp vs LLC Calculator</h1>
+      <p id="printSub">Result summary. Federal only, standard deduction, 2026 parameters. Educational model, not tax advice.</p>
+    </div>
+
+    <div class="grid" id="calc">
+      <!-- ---------------- inputs ---------------- -->
+      <aside class="card card-pad inputs no-print" aria-label="Your numbers">
+        <h2>Your numbers</h2>
+
+        <div class="field">
+          <div class="lbl"><label for="profit">Net profit for 2026</label><span class="hint">before salary</span></div>
+          <div class="inp"><span class="cur">$</span><input id="profit" type="number" min="0" step="1000" value="165000" inputmode="numeric" aria-describedby="profitHelp"></div>
+          <div class="ratio-tags"><span id="profitHelp">Business profit before owner pay</span><span id="profitFmt"></span></div>
+        </div>
+
+        <div class="field">
+          <div class="lbl"><label for="salary">Reasonable salary (S-Corp W-2)</label><span class="hint" id="salaryPct">44% of profit</span></div>
+          <div class="inp"><span class="cur">$</span><input id="salary" type="number" min="0" step="500" value="72000" inputmode="numeric"></div>
+          <div class="range"><input id="salaryRange" type="range" min="0" max="165000" step="1000" value="72000" aria-label="Reasonable salary slider"></div>
+          <div class="ratio-tags"><span>0%</span><span>40–70% is the defensible band</span><span>100%</span></div>
+        </div>
+
+        <div class="two">
+          <div class="field" style="margin-top:16px">
+            <div class="lbl"><label for="status">Filing status</label></div>
+            <select id="status">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married filing jointly</option>
+              <option value="hoh">Head of household</option>
+            </select>
+          </div>
+          <div class="field" style="margin-top:16px">
+            <div class="lbl"><label for="age">Age at year end</label></div>
+            <select id="age">
+              <option value="under50" selected>Under 50</option>
+              <option value="50-59">50 – 59</option>
+              <option value="60-63">60 – 63</option>
+              <option value="64plus">64 and over</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field" style="margin-top:16px">
+            <div class="lbl"><label for="fees">Payroll &amp; accounting</label><span class="hint">/yr</span></div>
+            <div class="inp"><span class="cur">$</span><input id="fees" type="number" min="0" step="100" value="2050" inputmode="numeric"></div>
+          </div>
+          <div class="field" style="margin-top:16px">
+            <div class="lbl"><label for="state">State SUI &amp; fees</label><span class="hint">/yr</span></div>
+            <div class="inp"><span class="cur">$</span><input id="state" type="number" min="0" step="50" value="350" inputmode="numeric"></div>
+          </div>
+        </div>
+
+        <div class="switch">
+          <input id="max401" type="checkbox" checked>
+          <label for="max401">Max out the Solo 401(k)
+            <span class="sub" id="max401sub">$24,500 deferral + 25%/20% employer match</span>
+          </label>
+        </div>
+        <div id="deferralWrap" style="display:none">
+          <div class="field">
+            <div class="lbl"><label for="deferral">Employee deferral</label><span class="hint" id="deferralMax">max $24,500</span></div>
+            <div class="inp"><span class="cur">$</span><input id="deferral" type="number" min="0" step="500" value="24500" inputmode="numeric"></div>
+            <div class="range"><input id="deferralRange" type="range" min="0" max="24500" step="500" value="24500" aria-label="Employee deferral slider"></div>
+          </div>
+        </div>
+
+        <details>
+          <summary>Advanced: other income &amp; business type</summary>
+          <div class="field">
+            <div class="lbl"><label for="other">Other household W-2 income</label><span class="hint">/yr</span></div>
+            <div class="inp"><span class="cur">$</span><input id="other" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+          </div>
+          <div class="field">
+            <div class="lbl"><label for="sstb">Specified service business (SSTB)?</label></div>
+            <select id="sstb">
+              <option value="no" selected>No — product, e-commerce, real estate</option>
+              <option value="yes">Yes — consulting, professional, health, law, finance</option>
+            </select>
+            <div class="note" style="margin-top:6px">Above the QBI threshold an SSTB loses most of the 199A deduction.</div>
+          </div>
+        </details>
+
+        <div class="toolbar no-print">
+          <button class="btn btn-primary btn-sm" id="doPrint" type="button">Print / save as PDF</button>
+          <button class="btn btn-ghost btn-sm" id="doCsv" type="button">Export CSV</button>
+          <button class="btn btn-ghost btn-sm" id="doReset" type="button">Reset</button>
+        </div>
+      </aside>
+
+      <!-- ---------------- results ---------------- -->
+      <div class="results" id="results" aria-live="polite">
+        <div class="kpi">
+          <div class="eyebrow">Net annual tax savings with an S-Corp</div>
+          <div class="big" id="savingsBig">$5,592</div>
+          <div class="verdict" id="verdictText">S-Corp wins: $5,592 less in tax and admin per year.</div>
+          <div class="meta">
+            <span class="chip" id="chipRatio">Salary = 44% of profit</span>
+            <span class="chip" id="chipAdmin">Admin cost $2,400</span>
+            <span class="chip" id="chipBreakeven">Clears its overhead by $5,592</span>
+          </div>
+        </div>
+
+        <div class="tablewrap card" style="margin-top:16px">
+          <table id="cmp">
+            <caption>2026 federal comparison. Retirement contributions are your own money, shown separately.</caption>
+            <thead>
+              <tr><th scope="col">Line</th><th scope="col">Sole prop / LLC</th><th scope="col">S-Corp</th><th scope="col">S-Corp advantage</th></tr>
+            </thead>
+            <tbody id="cmpBody"></tbody>
+          </table>
+        </div>
+
+        <div class="risk">
+          <div class="head">
+            <span class="badge safe" id="riskBadge">Safe</span>
+            <strong id="riskTitle">Salary is 44% of net profit</strong>
+          </div>
+          <p id="riskText">40–70% of net profit is the band most defensible for a service business, and it is usually where the savings are best.</p>
+          <div class="meter"><span class="mark" id="riskMark" style="left:44%"></span></div>
+          <div class="meter-legend"><span>0%</span><span>25%</span><span>40%</span><span>70%</span><span>100%</span></div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:16px" id="how">
+          <h3>What this number is made of</h3>
+          <p class="note" style="margin-top:8px">
+            An S-Corp pays you a reasonable W-2 salary and takes the rest as a distribution. Payroll tax is owed only on
+            the salary (15.3% split between you and the company), not on the distribution — that is the saving. Against
+            it: employer payroll tax, FUTA, state SUI, payroll and accounting fees, and usually a smaller Solo 401(k)
+            employer contribution (25% of salary instead of 20% of net SE earnings). Salary is never QBI, so the 199A
+            deduction moves too. This tool prices all of it at once.
+          </p>
+          <p class="note" style="margin-top:8px" id="detailNote"></p>
+        </div>
+
+        <div class="cta" id="kit">
+          <div>
+            <h2>The 2026 S-Corp Tax Kit — <span class="price">$27</span></h2>
+            <p>The calculator gives you the number. The kit gives you the file your CPA asks for, the salary defense, and the payroll calendar for the whole year.</p>
+            <ul>
+              <li>2 Excel planners (blank + worked example) — 6 sheets, Google Sheets compatible</li>
+              <li>12-page guide: breakeven, reasonable compensation, Solo 401(k), Form 2553 checklist</li>
+              <li>CPA handoff page, accountable plan log, 2026 payroll calendar</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://blacklabel00.gumroad.com/l/scorp-tax-kit" target="_blank" rel="noopener">Get the kit — $27</a>
+            <a class="btn btn-dark" href="#calc">Back to the calculator</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features no-print">
+      <div class="feat"><h3>Built for the March 16 deadline</h3><p>Form 2553 for a 2026 calendar-year election is due March 16, 2026 — the statutory 15th falls on a Sunday. The kit works backwards from that date.</p></div>
+      <div class="feat"><h3>Reasonable compensation, defended</h3><p>Three methods, an audit-risk signal and the IRS factors an examiner actually asks about.</p></div>
+      <div class="feat"><h3>Nothing leaves your browser</h3><p>No account, no analytics, no upload. Close the tab and the numbers are gone.</p></div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Not tax advice.</strong> This is an educational model using 2026 federal parameters (Social Security wage
+      base $184,500; Solo 401(k) limits from IRS Notice 2025-67; brackets and standard deduction from Rev. Proc.
+      2025-32). It assumes federal tax only, the standard deduction, no itemized deductions, no self-employed health
+      insurance, no other credits, no UBIA, and a non-SSTB business unless you select otherwise. State tax, payroll
+      provider fees and your actual facts will change the answer. Confirm every number with a licensed CPA or Enrolled
+      Agent before you file an election or set a salary.
+    </div>
+  </div>
+</main>
+
+<footer class="no-print">
+  <div class="wrap">
+    <span>MoaTools · 2026 S-Corp vs LLC Calculator</span>
+    <span>No cookies · no analytics · no network requests</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ------------------------------------------------------------------ 2026 parameters */
+  var P26 = {
+    ssBase: 184500,
+    ssRate: 0.124,
+    medRate: 0.029,
+    seFactor: 0.9235,
+    futaRate: 0.006,
+    futaWage: 7000,
+    futaMax: 42,
+    deferral: 24500,
+    cu50: 8000,
+    cu60: 11250,
+    lim415: 72000,
+    compCap: 360000,
+    std: { single: 16100, mfj: 32200, hoh: 24150 },
+    addlThr: { single: 200000, mfj: 250000, hoh: 200000 },
+    qbiThr: { single: 201750, mfj: 403500, hoh: 201750 },
+    qbiRange: { single: 50000, mfj: 100000, hoh: 50000 },
+    brackets: {
+      single: [[0,.10],[12400,.12],[50400,.22],[105700,.24],[201775,.32],[256225,.35],[640600,.37]],
+      mfj:    [[0,.10],[24800,.12],[100800,.22],[211400,.24],[403550,.32],[512450,.35],[768700,.37]],
+      hoh:    [[0,.10],[17700,.12],[67450,.22],[105700,.24],[201750,.32],[256200,.35],[640600,.37]]
+    }
+  };
+
+  function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
+  function catchup(age){
+    if(age === "60-63") return P26.cu60;
+    if(age === "50-59" || age === "64plus") return P26.cu50;
+    return 0;
+  }
+  function incomeTax(taxable, status){
+    if(taxable <= 0) return 0;
+    var br = P26.brackets[status] || P26.brackets.single, tax = 0;
+    for(var i=0;i<br.length;i++){
+      var lo = br[i][0], hi = (i+1 < br.length) ? br[i+1][0] : Infinity;
+      if(taxable > lo) tax += (Math.min(taxable, hi) - lo) * br[i][1];
+    }
+    return tax;
+  }
+  function qbiDeduction(qbi, taxableBefore, w2, status, sstb){
+    if(qbi <= 0 || taxableBefore <= 0) return 0;
+    var tentative = 0.20 * Math.min(qbi, taxableBefore);
+    var t = P26.qbiThr[status], rng = P26.qbiRange[status];
+    var excess = Math.max(0, taxableBefore - t);
+    var wageLimit = 0.5 * w2;
+    var applicable;
+    if(sstb){
+      applicable = excess >= rng ? 0 : (excess <= 0 ? tentative : tentative * (1 - excess / rng));
+    } else {
+      if(excess >= rng) applicable = Math.min(tentative, wageLimit);
+      else if(excess <= 0) applicable = tentative;
+      else applicable = tentative - (excess / rng) * Math.max(0, tentative - wageLimit);
+    }
+    return Math.max(0, Math.min(applicable, tentative));
+  }
+
+  /* ------------------------------------------------------------------ engines */
+  function soleProp(o){
+    var P = Math.max(0, o.profit), other = Math.max(0, o.other), st = o.status;
+    var sei = P26.seFactor * P;
+    var room = Math.max(0, P26.ssBase - other);
+    var ss = P26.ssRate * Math.min(sei, room);
+    var med = P26.medRate * sei;
+    var addl = 0.009 * Math.max(0, sei + other - P26.addlThr[st]);
+    var seTax = ss + med + addl, half = seTax / 2;
+    var cu = catchup(o.age);
+    var nese = Math.max(0, P - half);
+    var deferralCap = Math.min(P26.deferral + cu, nese);
+    var deferral = o.max401 ? deferralCap : Math.min(Math.max(0, o.deferral), deferralCap);
+    var employer = Math.max(0, Math.min(0.20 * nese, P26.lim415 - deferral));
+    var totalRet = Math.min(deferral + employer, P26.lim415 + cu, nese);
+    if(deferral + employer > totalRet) employer = Math.max(0, totalRet - deferral);
+
+    var agi = P - half - totalRet + other;
+    var std = P26.std[st];
+    var tb = Math.max(0, agi - std);
+    var qbi = Math.max(0, P - half - totalRet);
+    var qd = qbiDeduction(qbi, tb, 0, st, o.sstb);
+    var taxable = Math.max(0, tb - qd);
+    var fed = incomeTax(taxable, st);
+    var burden = fed + seTax;
+    return {entity:"Sole Prop / SMLLC", profit:P, salary:0, seTax:seTax, halfSE:half,
+      eeFica:0, erFica:0, futa:0, sui:0, fees:0,
+      deferral:deferral, employer:employer, retTotal:totalRet, k1:P,
+      agi:agi, std:std, qbi:qbi, qbiDed:qd, taxable:taxable, fed:fed,
+      payrollTax:seTax, admin:0, burden:burden, netCash:P - burden - totalRet};
+  }
+
+  function sCorp(o){
+    var P = Math.max(0, o.profit), other = Math.max(0, o.other), st = o.status;
+    var S = Math.max(0, Math.min(o.salary, P));
+    var room = Math.max(0, P26.ssBase - other);
+    var ssBase = Math.min(S, room);
+    var erFica = 0.062 * ssBase + 0.0145 * S;
+    var eeFica = 0.062 * ssBase + 0.0145 * S + 0.009 * Math.max(0, S + other - P26.addlThr[st]);
+    var futa = S >= P26.futaWage ? P26.futaMax : P26.futaRate * S;
+    var cu = catchup(o.age);
+    var deferralCap = Math.min(P26.deferral + cu, S);
+    var deferral = o.max401 ? deferralCap : Math.min(Math.max(0, o.deferral), deferralCap);
+    var employer = Math.max(0, Math.min(0.25 * Math.min(S, P26.compCap), P26.lim415 - deferral));
+    var totalRet = Math.min(deferral + employer, P26.lim415 + cu);
+    if(deferral + employer > totalRet) employer = Math.max(0, totalRet - deferral);
+
+    var k1 = P - S - erFica - futa - o.state - o.fees - employer;
+    var agi = S - deferral + k1 + other;
+    var std = P26.std[st];
+    var tb = Math.max(0, agi - std);
+    var qbi = Math.max(0, k1);
+    var qd = qbiDeduction(qbi, tb, S, st, o.sstb);
+    var taxable = Math.max(0, tb - qd);
+    var fed = incomeTax(taxable, st);
+    var payrollTax = eeFica + erFica + futa + o.state;
+    var admin = o.fees + o.state;
+    var burden = fed + payrollTax + o.fees;
+    return {entity:"S-Corp", profit:P, salary:S, seTax:0, halfSE:0,
+      eeFica:eeFica, erFica:erFica, futa:futa, sui:o.state, fees:o.fees,
+      deferral:deferral, employer:employer, retTotal:totalRet, k1:k1,
+      agi:agi, std:std, qbi:qbi, qbiDed:qd, taxable:taxable, fed:fed,
+      payrollTax:payrollTax, admin:admin, burden:burden, netCash:P - burden - totalRet,
+      ratio: P > 0 ? S / P : 0};
+  }
+
+  /* ------------------------------------------------------------------ formatting */
+  function usd(n){
+    if(!isFinite(n)) return "—";
+    var neg = n < 0, v = Math.abs(Math.round(n));
+    return (neg ? "-$" : "$") + v.toLocaleString("en-US");
+  }
+  function pct(n, d){ return (n*100).toFixed(d === undefined ? 0 : d) + "%"; }
+
+  /* ------------------------------------------------------------------ state */
+  var els = {
+    profit: document.getElementById("profit"),
+    salary: document.getElementById("salary"),
+    salaryRange: document.getElementById("salaryRange"),
+    status: document.getElementById("status"),
+    age: document.getElementById("age"),
+    fees: document.getElementById("fees"),
+    state: document.getElementById("state"),
+    other: document.getElementById("other"),
+    sstb: document.getElementById("sstb"),
+    max401: document.getElementById("max401"),
+    deferral: document.getElementById("deferral"),
+    deferralRange: document.getElementById("deferralRange"),
+    deferralWrap: document.getElementById("deferralWrap"),
+    salaryPct: document.getElementById("salaryPct"),
+    profitFmt: document.getElementById("profitFmt"),
+    max401sub: document.getElementById("max401sub"),
+    deferralMax: document.getElementById("deferralMax")
+  };
+
+  function num(el, fallback){
+    var v = parseFloat(el.value);
+    return isFinite(v) ? Math.max(0, v) : (fallback || 0);
+  }
+
+  function readInputs(){
+    return {
+      profit: num(els.profit),
+      salary: num(els.salary),
+      status: els.status.value,
+      age: els.age.value,
+      fees: num(els.fees),
+      state: num(els.state),
+      other: num(els.other),
+      sstb: els.sstb.value === "yes",
+      max401: els.max401.checked,
+      deferral: num(els.deferral)
+    };
+  }
+
+  /* ------------------------------------------------------------------ render */
+  var tbody = document.getElementById("cmpBody");
+
+  function row(label, a, b, adv, cls){
+    var tr = document.createElement("tr");
+    if(cls) tr.className = cls;
+    tr.innerHTML = '<td>' + label + '</td>' +
+      '<td class="num">' + a + '</td>' +
+      '<td class="num">' + b + '</td>' +
+      '<td class="num ' + (typeof adv === "object" ? adv.cls : "") + '">' + (typeof adv === "object" ? adv.text : adv) + '</td>';
+    tbody.appendChild(tr);
+  }
+  function sectionRow(t){
+    var tr = document.createElement("tr");
+    tr.className = "section";
+    tr.innerHTML = '<td colspan="4">' + t + '</td>';
+    tbody.appendChild(tr);
+  }
+  function advSpan(v){
+    if(Math.abs(v) < 1) return {text:"—", cls:"muted"};
+    return {text:(v > 0 ? "+" : "") + usd(v), cls:v > 0 ? "pos" : "neg"};
+  }
+
+  function render(){
+    var o = readInputs();
+
+    // sliders / limits
+    els.salaryRange.max = String(Math.max(1000, Math.round(o.profit)));
+    if(+els.salaryRange.value !== Math.round(o.salary)) els.salaryRange.value = String(Math.round(o.salary));
+    if(o.salary > o.profit){
+      o.salary = o.profit;
+      els.salary.value = String(Math.round(o.salary));
+      els.salaryRange.value = String(Math.round(o.salary));
+    }
+    var cu = catchup(o.age);
+    var dmax = P26.deferral + cu;
+    els.deferralRange.max = String(dmax);
+    els.deferralMax.textContent = "max " + usd(dmax);
+    els.deferralWrap.style.display = o.max401 ? "none" : "block";
+    els.max401sub.textContent = usd(P26.deferral + cu) + " deferral + 25%/20% employer contribution";
+    els.profitFmt.textContent = usd(o.profit) + " profit";
+    var sp = soleProp(o), sc = sCorp(o);
+    var savings = sp.burden - sc.burden;
+
+    // KPI
+    var big = document.getElementById("savingsBig");
+    big.textContent = (savings < 0 ? "-" : "") + usd(Math.abs(savings)).replace("-", "");
+    big.className = "big" + (savings < 0 ? " neg" : "");
+    var vt = document.getElementById("verdictText");
+    if(savings > 250){
+      vt.textContent = "S-Corp wins: " + usd(savings) + " less in tax and admin per year.";
+    } else if(savings < -250){
+      vt.textContent = "Stay an LLC: an S-Corp would cost " + usd(-savings) + " more per year at these numbers.";
+    } else {
+      vt.textContent = "Roughly a wash — inside $250 a year. Keep the simpler structure.";
+    }
+    var ratio = o.profit > 0 ? o.salary / o.profit : 0;
+    els.salaryPct.textContent = pct(ratio) + " of profit";
+    document.getElementById("chipRatio").textContent = "Salary = " + pct(ratio) + " of profit";
+    document.getElementById("chipAdmin").textContent = "Admin cost " + usd(o.fees + o.state);
+    document.getElementById("chipBreakeven").textContent =
+      savings >= 0 ? "Clears its overhead by " + usd(savings) : "Short of its overhead by " + usd(-savings);
+
+    // table
+    tbody.innerHTML = "";
+    sectionRow("Owner pay");
+    row("Net profit before owner salary", usd(sp.profit), usd(sc.profit), {text:"", cls:""});
+    row("Reasonable W-2 salary", "—", usd(sc.salary), {text:"", cls:""});
+    row("K-1 distribution", usd(sp.k1), usd(sc.k1), {text:"", cls:""});
+    row("Salary as % of net profit", "—", pct(sc.ratio), {text:"", cls:""});
+    row("Solo 401(k) contribution", usd(sp.retTotal), usd(sc.retTotal), advSpan(sc.retTotal - sp.retTotal));
+
+    sectionRow("Payroll tax");
+    row("Self-employment tax", usd(sp.seTax), "—", {text:"", cls:""});
+    row("Employee FICA withheld", "—", usd(sc.eeFica), {text:"", cls:""});
+    row("Employer FICA", "—", usd(sc.erFica), {text:"", cls:""});
+    row("FUTA", "—", usd(sc.futa), {text:"", cls:""});
+    row("State SUI & franchise", "—", usd(sc.sui), {text:"", cls:""});
+    row("Total payroll tax", usd(sp.payrollTax), usd(sc.payrollTax), advSpan(sp.payrollTax - sc.payrollTax));
+
+    sectionRow("Federal income tax");
+    row("Adjusted gross income", usd(sp.agi), usd(sc.agi), {text:"", cls:""});
+    row("Standard deduction", usd(sp.std), usd(sc.std), {text:"", cls:""});
+    row("QBI deduction (199A)", usd(sp.qbiDed), usd(sc.qbiDed), {text:"", cls:""});
+    row("Taxable income", usd(sp.taxable), usd(sc.taxable), {text:"", cls:""});
+    row("Federal income tax", usd(sp.fed), usd(sc.fed), advSpan(sp.fed - sc.fed));
+
+    sectionRow("S-Corp overhead");
+    row("Payroll, accounting &amp; state fees", "—", usd(sc.admin), {text:"", cls:""});
+
+    sectionRow("Bottom line");
+    row("Total annual tax &amp; admin", usd(sp.burden), usd(sc.burden), advSpan(savings), "total");
+    row("Effective burden (% of profit)", pct(sp.burden / (o.profit || 1), 1), pct(sc.burden / (o.profit || 1), 1), {text:"", cls:""});
+    row("Net cash to you after tax &amp; retirement", usd(sp.netCash), usd(sc.netCash), advSpan(sc.netCash - sp.netCash));
+
+    // risk
+    var badge = document.getElementById("riskBadge"), title = document.getElementById("riskTitle"),
+        text = document.getElementById("riskText"), mark = document.getElementById("riskMark");
+    var level, msg;
+    if(o.profit <= 0){ level = "caution"; msg = "Enter your net profit to see the signal."; }
+    else if(o.salary <= 0){ level = "high"; msg = "No salary at all: an S-Corp owner who takes only distributions is the pattern the IRS treats as payroll-tax avoidance."; }
+    else if(ratio < 0.25){ level = "high"; msg = "Salary is under 25% of net profit. Distributions carry most of the profit — the pattern IRS exams look for first."; }
+    else if(ratio < 0.40){ level = "caution"; msg = "25–40% of net profit. Defensible for a capital-intensive business with staff or equipment; thin for a one-person service business. Keep the worksheet and comparables in your file."; }
+    else if(ratio <= 0.70){ level = "safe"; msg = "40–70% of net profit is the band most defensible for a service business, and it is usually where the savings are best. This is the safe place to file from."; }
+    else { level = "caution"; msg = "Above 70% of net profit you are safe on audit but paying payroll tax on money that could have been a distribution. Trim toward 70% and re-check the saving."; }
+    badge.className = "badge " + (level === "safe" ? "safe" : level === "caution" ? "caution" : "high");
+    badge.textContent = level === "safe" ? "Safe" : level === "caution" ? "Caution" : "High risk";
+    title.textContent = "Salary is " + pct(ratio) + " of net profit";
+    text.textContent = msg;
+    mark.style.left = clamp(ratio * 100, 0, 100) + "%";
+
+    document.getElementById("detailNote").textContent =
+      "Payroll tax saved " + usd(sc.payrollTax > 0 ? sp.payrollTax - sc.payrollTax : sp.payrollTax) +
+      ", federal income tax " + (sp.fed - sc.fed >= 0 ? "lower" : "higher") + " by " + usd(Math.abs(sp.fed - sc.fed)) +
+      ", admin cost " + usd(sc.admin) + ". Retirement contribution " + usd(sp.retTotal) + " as an LLC vs " + usd(sc.retTotal) + " as an S-Corp.";
+
+    window.__moatools = { sp: sp, sc: sc, savings: savings, inputs: o };
+  }
+
+  /* ------------------------------------------------------------------ events */
+  function onChange(){ render(); }
+  Object.keys(els).forEach(function(k){
+    var el = els[k];
+    if(!el) return;
+    el.addEventListener("input", function(){
+      if(el === els.salaryRange){ els.salary.value = els.salaryRange.value; }
+      if(el === els.profit){ els.salaryRange.max = String(Math.max(1000, Math.round(num(els.profit)))); }
+      if(el === els.deferralRange){ els.deferral.value = els.deferralRange.value; }
+      render();
+    });
+    el.addEventListener("change", render);
+  });
+
+  document.getElementById("doPrint").addEventListener("click", function(){ window.print(); });
+
+  document.getElementById("doReset").addEventListener("click", function(){
+    els.profit.value = 165000; els.salary.value = 72000; els.status.value = "single";
+    els.age.value = "under50"; els.fees.value = 2050; els.state.value = 350;
+    els.other.value = 0; els.sstb.value = "no"; els.max401.checked = true; els.deferral.value = 24500;
+    render();
+  });
+
+  document.getElementById("doCsv").addEventListener("click", function(){
+    var o = readInputs(), sp = soleProp(o), sc = sCorp(o);
+    var lines = [
+      ["MoaTools 2026 S-Corp vs LLC Calculator","",""],
+      ["Generated","localhost (nothing was sent anywhere)",""],
+      ["","",""],
+      ["Input","Value",""],
+      ["Net profit", o.profit, ""],
+      ["Reasonable salary", o.salary, ""],
+      ["Salary % of profit", (o.profit ? (o.salary/o.profit*100).toFixed(1) : "") + "%", ""],
+      ["Filing status", o.status, ""],
+      ["Age bracket", o.age, ""],
+      ["Other W-2 income", o.other, ""],
+      ["SSTB", o.sstb ? "yes" : "no", ""],
+      ["Payroll & accounting fees", o.fees, ""],
+      ["State SUI & franchise", o.state, ""],
+      ["Solo 401(k) mode", o.max401 ? "maximized" : "custom", ""],
+      ["","",""],
+      ["Line","Sole Prop / LLC","S-Corp"],
+      ["Self-employment tax / payroll tax", sp.payrollTax.toFixed(2), sc.payrollTax.toFixed(2)],
+      ["Employee FICA", sp.eeFica.toFixed(2), sc.eeFica.toFixed(2)],
+      ["Employer FICA", sp.erFica.toFixed(2), sc.erFica.toFixed(2)],
+      ["FUTA", sp.futa.toFixed(2), sc.futa.toFixed(2)],
+      ["State SUI & franchise", sp.sui.toFixed(2), sc.sui.toFixed(2)],
+      ["Federal income tax", sp.fed.toFixed(2), sc.fed.toFixed(2)],
+      ["Retirement contribution", sp.retTotal.toFixed(2), sc.retTotal.toFixed(2)],
+      ["Adjusted gross income", sp.agi.toFixed(2), sc.agi.toFixed(2)],
+      ["QBI deduction", sp.qbiDed.toFixed(2), sc.qbiDed.toFixed(2)],
+      ["Taxable income", sp.taxable.toFixed(2), sc.taxable.toFixed(2)],
+      ["Admin & compliance cost", sp.admin.toFixed(2), sc.admin.toFixed(2)],
+      ["Total annual burden", sp.burden.toFixed(2), sc.burden.toFixed(2)],
+      ["","",""],
+      ["Net annual savings with an S-Corp", (sp.burden - sc.burden).toFixed(2), ""],
+      ["Note","Educational model, 2026 federal parameters, not tax advice",""]
+    ];
+    var csv = lines.map(function(r){
+      return r.map(function(c){
+        var s = String(c === undefined || c === null ? "" : c);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(",");
+    }).join("\r\n");
+    var blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "MoaTools_2026_SCorp_vs_LLC_summary.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
