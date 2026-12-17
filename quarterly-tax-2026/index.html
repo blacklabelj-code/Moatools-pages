@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="MoaTools">
+<meta name="description" content="Free 2026 US freelancer and solo LLC estimated tax calculator: federal income tax, self-employment tax, 1040-ES quarterly payments, mileage and home office deductions. Runs entirely in your browser.">
+<title>2026 Freelancer &amp; Solo LLC Tax Calculator | MoaTools</title>
+<style>
+  :root{
+    --ink:#0b1220; --ink-2:#1e293b; --muted:#5b6b82; --line:#e3e8f0;
+    --bg:#f5f7fb; --card:#ffffff;
+    --teal:#0f766e; --teal-2:#0d9488; --teal-soft:#e6f5f2;
+    --amber:#b45309; --amber-soft:#fef3e2;
+    --blue:#1d4ed8; --blue-soft:#eef3ff;
+    --red:#b42318;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(11,18,32,.04), 0 8px 24px rgba(11,18,32,.07);
+    --shadow-sm:0 1px 2px rgba(11,18,32,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  button,input,select,textarea,label,summary{font-family:inherit}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Liberation Sans",Arial,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+  }
+  h1,h2,h3,h4{margin:0; line-height:1.2; letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--teal); text-underline-offset:3px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky; top:0; z-index:40; background:rgba(255,255,255,.88); backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex; align-items:center; gap:16px; height:64px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:750; letter-spacing:-.02em; font-size:17px; color:var(--ink); text-decoration:none}
+  .mark{width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#0d9488,#0f766e 55%,#115e59); display:grid; place-items:center; color:#fff; font-size:14px; font-weight:800; letter-spacing:-.03em; box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .brand small{display:block; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; line-height:1}
+  .spacer{flex:1}
+  .topnav{display:flex; gap:20px; font-size:14px; font-weight:550}
+  .topnav a{color:var(--muted); text-decoration:none}
+  .topnav a:hover{color:var(--ink)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid transparent; border-radius:11px; padding:11px 18px; font:inherit; font-weight:650; font-size:14.5px; cursor:pointer; text-decoration:none; transition:transform .06s ease, box-shadow .15s ease, background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(180deg,#12907f,#0f766e); color:#fff; box-shadow:0 1px 2px rgba(15,118,110,.35), 0 6px 16px rgba(15,118,110,.22)}
+  .btn-primary:hover{background:linear-gradient(180deg,#149e8b,#0e6b64)}
+  .btn-amber{background:linear-gradient(180deg,#f59e0b,#d97706); color:#231603; box-shadow:0 1px 2px rgba(180,83,9,.3), 0 8px 20px rgba(217,119,6,.25)}
+  .btn-ghost{background:#fff; border-color:var(--line); color:var(--ink-2); box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{border-color:#c9d3e3; background:#fbfcfe}
+  .btn-sm{padding:7px 12px; font-size:13px; border-radius:9px}
+  .btn .price{background:rgba(255,255,255,.2); padding:2px 8px; border-radius:999px; font-size:12.5px; font-weight:750}
+  .btn-amber .price{background:rgba(0,0,0,.12)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line); background:
+     radial-gradient(1100px 420px at 78% -8%, #d9f3ee 0%, rgba(217,243,238,0) 62%),
+     radial-gradient(900px 380px at 6% 0%, #e8eeff 0%, rgba(232,238,255,0) 55%),
+     #fff;}
+  .hero-in{padding-top:52px; padding-bottom:44px; display:grid; grid-template-columns:1.35fr .85fr; gap:40px; align-items:center}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); background:var(--teal-soft); border:1px solid #c9e9e2; padding:6px 12px; border-radius:999px}
+  h1{font-size:44px; font-weight:800; margin-top:18px; letter-spacing:-.035em}
+  h1 em{font-style:normal; background:linear-gradient(180deg,transparent 64%, #b7ece2 64%); padding:0 2px}
+  .lede{margin-top:16px; font-size:17.5px; color:var(--muted); max-width:56ch}
+  .privacy{display:inline-flex; align-items:center; gap:10px; margin-top:22px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; font-size:14px; box-shadow:var(--shadow-sm)}
+  .dot{width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 0 4px rgba(16,185,129,.16)}
+  .hero-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+  .hero-card h3{font-size:13px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); font-weight:700}
+  .hero-facts{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:12px}
+  .hero-facts li{display:flex; gap:11px; font-size:14.5px; color:var(--ink-2)}
+  .tick{flex:0 0 20px; height:20px; border-radius:6px; background:var(--teal-soft); color:var(--teal); display:grid; place-items:center; font-size:11px; font-weight:800; margin-top:2px}
+
+  /* ---------- sections ---------- */
+  main{padding:36px 0 80px}
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px}
+  .stack{display:grid; grid-template-columns:minmax(0,1fr); gap:22px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px}
+  .card-h{display:flex; align-items:flex-start; gap:14px; margin-bottom:18px}
+  .step{flex:0 0 30px; height:30px; border-radius:9px; background:var(--ink); color:#fff; display:grid; place-items:center; font-size:13.5px; font-weight:750}
+  .card-h h2{font-size:19.5px; font-weight:750}
+  .card-h p{font-size:13.5px; color:var(--muted); margin-top:3px}
+  .hint{font-size:12.5px; color:var(--muted); margin-top:7px; line-height:1.45}
+  .hint.warn{color:var(--amber); background:var(--amber-soft); border:1px solid #f6e0be; padding:9px 11px; border-radius:9px}
+
+  label.field{display:block}
+  label.field .lbl{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:13px; font-weight:650; color:var(--ink-2); margin-bottom:6px}
+  label.field .lbl span.opt{font-size:11.5px; font-weight:600; color:#8a97a8; text-transform:uppercase; letter-spacing:.05em}
+  .input, select.input{width:100%; font:inherit; font-size:15.5px; padding:11px 13px; border:1px solid #d7dfea; border-radius:10px; background:#fff; color:var(--ink); outline:none; transition:border-color .12s, box-shadow .12s}
+  .input:focus{border-color:var(--teal-2); box-shadow:0 0 0 3px rgba(13,148,136,.15)}
+  .input-money{position:relative}
+  .input-money .cur{position:absolute; left:13px; top:50%; transform:translateY(-50%); color:#94a3b8; font-weight:600; font-size:15px}
+  .input-money .input{padding-left:28px; font-weight:650}
+  .fields{display:grid; gap:16px}
+  .fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+  .seg{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:2px}
+  .seg label{position:relative; display:flex; align-items:center; justify-content:center; text-align:center; padding:11px 8px; border:1px solid #d7dfea; border-radius:10px; font-size:13.5px; font-weight:600; cursor:pointer; background:#fff; transition:.12s}
+  .seg input{position:absolute; opacity:0; pointer-events:none}
+  .seg input:checked + span{color:var(--teal)}
+  .seg label:has(input:checked){border-color:var(--teal-2); background:var(--teal-soft); box-shadow:inset 0 0 0 1px var(--teal-2)}
+
+  .tabs{display:inline-flex; gap:4px; background:#eef1f6; padding:4px; border-radius:11px; margin-bottom:16px}
+  .tab{border:0; background:transparent; font:inherit; font-size:13.5px; font-weight:650; color:var(--muted); padding:7px 14px; border-radius:8px; cursor:pointer}
+  .tab[aria-selected="true"]{background:#fff; color:var(--ink); box-shadow:var(--shadow-sm)}
+
+  .drop{border:1.5px dashed #c6d2e3; border-radius:12px; padding:22px; text-align:center; background:#fbfcfe; transition:.15s}
+  .drop.hot{border-color:var(--teal-2); background:var(--teal-soft)}
+  .drop strong{display:block; font-size:14.5px}
+  .drop small{color:var(--muted); font-size:12.5px}
+  .file-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px}
+
+  table.data{width:100%; border-collapse:collapse; font-size:13.5px}
+  table.data th{text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap}
+  table.data td{padding:9px 10px; border-bottom:1px solid #f0f3f8; vertical-align:top}
+  table.data td.r, table.data th.r{text-align:right; white-space:nowrap}
+  table.data tr:last-child td{border-bottom:0}
+  table.data tfoot td{font-weight:750; border-top:1.5px solid var(--line); border-bottom:0; background:#fafbfe}
+  .scroll{overflow:auto; max-height:320px; border:1px solid var(--line); border-radius:11px}
+
+  .thumb{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; letter-spacing:.03em}
+  .thumb.in{background:#eafaf1; color:#087443}
+  .thumb.ex{background:#fdf1ee; color:#a3361f}
+
+  .result{background:radial-gradient(700px 260px at 100% -30%, #123a43 0%, #0b1220 60%); color:#e9eff6; border:1px solid #17263a}
+  .result .card-h h2{color:#fff}
+  .result .card-h p{color:#9fb0c6}
+  .result .step{background:rgba(255,255,255,.12); color:#fff}
+  .big{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr); gap:1px; background:#1d2c40; border-radius:12px; overflow:hidden; margin-top:4px}
+  .big > div{background:#0e1727; padding:16px 18px}
+  .big .k{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:#8ea2ba; font-weight:700}
+  .big .v{font-size:29px; font-weight:800; letter-spacing:-.03em; margin-top:6px; color:#fff}
+  .big .s{font-size:12px; color:#93a6bd; margin-top:3px}
+  .big .v.accent{color:#5eead4}
+  .lines{margin-top:18px; display:grid; gap:1px; background:#1d2c40; border-radius:12px; overflow:hidden}
+  .lines .row{display:flex; justify-content:space-between; gap:16px; background:#0e1727; padding:11px 16px; font-size:14px}
+  .lines .row .l{color:#b6c5d8}
+  .lines .row .r{font-weight:650; color:#fff; white-space:nowrap}
+  .lines .row.sum{background:#132135; font-weight:750}
+  .lines .row.sub .l{color:#93a6bd; font-size:13px}
+  .lines .row.sub .r{font-weight:600; color:#dbe4ee}
+  .lines.light{background:#e5eaf2}
+  .lines.light .row{background:#f7f9fc}
+  .lines.light .row .l{color:var(--ink-2)}
+  .lines.light .row .r{color:var(--ink)}
+  .lines.light .row.sub .l{color:var(--muted); font-size:13px}
+  .lines.light .row.sub .r{color:var(--ink-2); font-weight:650}
+  .lines.light .row.hi .r{color:var(--teal)}
+  .checklist{list-style:none; margin:16px 0 0; padding:16px 0 0; border-top:1px dashed var(--line); display:grid; gap:9px}
+  .checklist li{display:flex; gap:9px; font-size:13.2px; color:var(--ink-2)}
+  .checklist .b{flex:0 0 18px; height:18px; border-radius:5px; display:grid; place-items:center; font-size:10px; font-weight:800; margin-top:2px}
+  .checklist .b.y{background:#eafaf1; color:#087443}
+  .checklist .b.n{background:#fdf1ee; color:#a3361f}
+  .checklist .k{font-weight:700; color:var(--muted); font-size:11px; letter-spacing:.06em; text-transform:uppercase; display:block; margin-bottom:2px}
+
+  .note{margin-top:14px; font-size:12.5px; color:#93a6bd; line-height:1.5}
+  .result a{color:#5eead4}
+
+  .bracket{margin-top:18px}
+  .bracket table{width:100%; border-collapse:collapse; font-size:13px}
+  .bracket th{text-align:left; color:#8ea2ba; font-size:11px; letter-spacing:.07em; text-transform:uppercase; padding:6px 8px; border-bottom:1px solid #1d2c40}
+  .bracket td{padding:7px 8px; border-bottom:1px solid #16233a; color:#cbd7e6}
+  .bracket td.r{text-align:right}
+  .bracket tr.active td{color:#fff; font-weight:650}
+  .bracket tr.active td:first-child{box-shadow:inset 3px 0 0 #5eead4}
+  .bracket tr.idle td{color:#5d6f86}
+  .bracket tr.idle td.r{color:#4b5c72}
+
+  .qsched td.badge{white-space:nowrap}
+  .chip{display:inline-block; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; background:#eef3ff; color:#1d4ed8}
+
+  .cta-band{margin-top:30px; border-radius:20px; padding:30px 32px; background:linear-gradient(120deg,#0b1220,#123a43 55%,#0f766e); color:#fff; display:flex; align-items:center; gap:28px; box-shadow:var(--shadow)}
+  .cta-band h2{font-size:25px; font-weight:800}
+  .cta-band p{color:#b9cbd8; font-size:14.5px; margin-top:8px; max-width:62ch}
+  .cta-band .offer{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .offer span{font-size:12.5px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); padding:5px 10px; border-radius:999px}
+  .cta-band .act{flex:0 0 auto; text-align:center}
+  .cta-band .act small{display:block; color:#9fb6c6; margin-top:8px; font-size:12px}
+
+  footer{border-top:1px solid var(--line); background:#fff; padding:30px 0 46px; font-size:13px; color:var(--muted)}
+  .foot-in{display:flex; gap:20px; justify-content:space-between; align-items:flex-start; flex-wrap:wrap}
+  .disc{max-width:74ch; line-height:1.6}
+  .disc strong{color:var(--ink-2)}
+
+  .print-only{display:none}
+  .show-sm{display:none}
+
+  @media (max-width:980px){
+    .hero-in{grid-template-columns:1fr; gap:26px}
+    h1{font-size:34px}
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .topnav{display:none}
+    .big{grid-template-columns:minmax(0,1fr)}
+    .cta-band{flex-direction:column; align-items:flex-start}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .card{padding:18px}
+    h1{font-size:28px}
+    .lede{font-size:15.5px}
+    .fields.two,.fields.three{grid-template-columns:minmax(0,1fr)}
+    .seg{grid-template-columns:minmax(0,1fr)}
+    .topbar-in{height:58px; gap:10px}
+    .brand{font-size:15px}
+    .brand small{display:none}
+    .hide-sm{display:none}
+    .show-sm{display:inline}
+    .hero-in{padding-top:30px; padding-bottom:26px}
+    .big .v{font-size:24px}
+    .cta-band{padding:22px}
+    .cta-band h2{font-size:21px}
+  }
+
+  @media print{
+    @page{size:letter; margin:12mm}
+    body{background:#fff; font-size:11pt}
+    .topbar,.hero .hero-card,.no-print,.cta-band,footer .foot-in, .tabs, .drop, .file-row,
+    .checklist, .hint, details, .seg, .eyebrow, table.data .btn{display:none !important}
+    .input{border-color:#cbd5e1 !important; background:#fff !important; box-shadow:none !important}
+    #income, #deductions{display:none !important}
+    .stack{display:block}
+    .stack > *{margin-bottom:10px}
+    .card{padding:14px}
+    .card-h{margin-bottom:10px}
+    .grid{gap:12px}
+    .stack{gap:12px}
+    .hero h1{font-size:24pt}
+    .result, .lines, .big{color:#000}
+    .result{break-inside:auto}
+    #quarterly{break-inside:avoid; page-break-inside:avoid}
+    .big > div{padding:10px 12px}
+    .big .v{font-size:20pt}
+    .lines .row{padding:6px 12px; font-size:9.5pt}
+    .bracket{display:none !important}
+    .note{font-size:8pt}
+    .card-h{margin-bottom:6px}
+    #printAssumptions table{width:100%; border-collapse:collapse; font-size:10pt; margin-top:6px}
+    #printAssumptions th{text-align:left; font-size:8pt; letter-spacing:.06em; text-transform:uppercase; color:#5b6b82; border-bottom:1px solid #cbd5e1; padding:4px 6px}
+    #printAssumptions td{padding:4px 6px; border-bottom:1px solid #e3e8f0}
+    #printAssumptions td.r{text-align:right; font-weight:600}
+    .hero{background:#fff; border:0}
+    .hero-in{padding:0 0 8px}
+    main{padding:0}
+    .card,.result{box-shadow:none; border:1px solid #cbd5e1; color:#000; background:#fff; break-inside:auto}
+    .result .card-h h2,.result .card-h p{color:#000}
+    .big,.lines,.bracket{background:#e2e8f0}
+    .big > div,.lines .row{background:#fff}
+    .big .v,.big .k,.big .s,.lines .row .l,.lines .row .r,.lines .row.sub .l,.lines .row.sub .r,.bracket td,.bracket th{color:#000}
+    .lines .row.sum{background:#f1f5f9}
+    .print-only{display:block}
+    .print-head{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #0f766e; padding-bottom:8px; margin-bottom:14px}
+    .print-head .t{font-size:16pt; font-weight:800}
+    .print-head .m{font-size:9pt; color:#475569}
+    a{color:#000; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar no-print">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <span class="mark">M</span>
+      <span>MoaTools<small>Freelance tax kit 2026</small></span>
+    </a>
+    <div class="spacer"></div>
+    <nav class="topnav">
+      <a href="#income">Income</a>
+      <a href="#deductions">Mileage &amp; home office</a>
+      <a href="#quarterly">1040-ES</a>
+    </nav>
+    <a class="btn btn-amber btn-sm" href="https://blacklabel00.gumroad.com/l/quarterly-tax-kit" target="_blank" rel="noopener"><span class="hide-sm">Get the full toolkit</span><span class="show-sm">Full kit</span> <span class="price">$24</span></a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">Tax year 2026 · Schedule C + 1040-ES</span>
+      <h1>Know your <em>2026 tax bill</em> before the IRS does.</h1>
+      <p class="lede">Estimate federal income tax and self-employment tax for your freelance or solo LLC income, split it into the four 1040-ES payments, and size up your mileage and home office deductions in the same place.</p>
+      <div class="privacy"><span class="dot"></span><span>Runs 100% in this browser tab — <strong>0 bytes</strong> of your numbers are sent to any server.</span></div>
+    </div>
+    <aside class="hero-card">
+      <h3>What this free calculator does</h3>
+      <ul class="hero-facts">
+        <li><span class="tick">✓</span><span>2026 federal brackets, standard deduction and $184,500 Social Security wage base built in</span></li>
+        <li><span class="tick">✓</span><span>Self-employment tax with the 92.35% factor and the ½ SE tax deduction</span></li>
+        <li><span class="tick">✓</span><span>Q1–Q4 amounts with the official 2026–27 due dates</span></li>
+        <li><span class="tick">✓</span><span>Standard mileage and home office: simplified vs. actual, compared</span></li>
+        <li><span class="tick">✓</span><span>CSV in, CSV out, print-friendly summary</span></li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <div class="wrap stack">
+    <div class="print-only print-head">
+      <div class="t">2026 Federal Tax Estimate</div>
+      <div class="m">Prepared with the MoaTools Free 2026 Tax Calculator</div>
+    </div>
+
+    <!-- ---------- income + filing ---------- -->
+    <div class="grid" id="income">
+      <section class="card">
+        <div class="card-h">
+          <span class="step">1</span>
+          <div>
+            <h2>Your business numbers</h2>
+            <p>Annual net profit before mileage and home office.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tab-manual" aria-selected="true" onclick="showPane('manual')">Enter a total</button>
+          <button class="tab" role="tab" id="tab-csv" aria-selected="false" onclick="showPane('csv')">Import CSV</button>
+        </div>
+
+        <div id="pane-manual">
+          <label class="field">
+            <span class="lbl">2026 net profit <span class="opt">Schedule C line 31, only</span></span>
+            <div class="input-money">
+              <span class="cur">$</span>
+              <input class="input" id="netProfit" type="text" inputmode="decimal" value="96000" autocomplete="off" aria-describedby="netProfitHint">
+            </div>
+          </label>
+          <p class="hint" id="netProfitHint">Gross receipts minus ordinary business expenses. Leave mileage and home office out — they are added below so the comparison shows the real tax effect.</p>
+          <ul class="checklist">
+            <li><span class="b y">✓</span><span><span class="k">Counts as business income</span>Client invoices, retainers, product and course sales, consulting, speaking fees, 1099-NEC amounts</span></li>
+            <li><span class="b y">✓</span><span><span class="k">Counts as an expense</span>Software, contractors, ads, insurance, equipment, travel, bank and payment fees</span></li>
+            <li><span class="b n">×</span><span><span class="k">Leave out of this box</span>Mileage, home office, owner draws, federal tax payments, and anything personal</span></li>
+          </ul>
+        </div>
+
+        <div id="pane-csv" hidden>
+          <div class="drop" id="drop">
+            <strong>Drop your income &amp; expense CSV here</strong>
+            <small>or choose a file — it is read in your browser and never uploaded</small>
+            <div class="file-row">
+              <button class="btn btn-ghost btn-sm" type="button" onclick="document.getElementById('csvFile').click()">Choose CSV</button>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="downloadSampleCsv()">Download sample CSV</button>
+            </div>
+            <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+          </div>
+          <p class="hint">Columns: <code>date,type,category,description,amount</code>. <code>type</code> is <code>income</code> or <code>expense</code>. Rows marked <code>mileage</code> or <code>home office</code> are skipped — enter those in step 3.</p>
+          <div id="csvReport" hidden style="margin-top:14px">
+            <div class="scroll">
+              <table class="data" id="csvTable"></table>
+            </div>
+            <p class="hint" id="csvNote"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h">
+          <span class="step">2</span>
+          <div>
+            <h2>Filing details</h2>
+            <p>These change your bracket, deduction and SE tax cap.</p>
+          </div>
+        </div>
+
+        <div class="fields">
+          <div>
+            <span class="lbl" style="display:block;font-size:13px;font-weight:650;margin-bottom:6px">Filing status</span>
+            <div class="seg">
+              <label><input type="radio" name="status" value="single" checked><span>Single</span></label>
+              <label><input type="radio" name="status" value="mfj"><span>Married filing jointly</span></label>
+              <label><input type="radio" name="status" value="hoh"><span>Head of household</span></label>
+            </div>
+          </div>
+          <div class="fields two">
+            <label class="field">
+              <span class="lbl">W-2 wages <span class="opt">optional</span></span>
+              <div class="input-money"><span class="cur">$</span><input class="input" id="w2" type="text" inputmode="decimal" value="" placeholder="0" autocomplete="off"></div>
+              <p class="hint">Counts toward the $184,500 Social Security cap.</p>
+            </label>
+            <label class="field">
+              <span class="lbl">Other taxable income <span class="opt">optional</span></span>
+              <div class="input-money"><span class="cur">$</span><input class="input" id="otherIncome" type="text" inputmode="decimal" value="" placeholder="0" autocomplete="off"></div>
+              <p class="hint">Interest, dividends, rent — taxed, but not self-employment taxed.</p>
+            </label>
+          </div>
+          <details>
+            <summary style="cursor:pointer; font-size:13.5px; font-weight:650; color:var(--teal)">Safe harbor &amp; payments already made</summary>
+            <div class="fields two" style="margin-top:14px">
+              <label class="field">
+                <span class="lbl">2025 total tax <span class="opt">optional</span></span>
+                <div class="input-money"><span class="cur">$</span><input class="input" id="priorTax" type="text" inputmode="decimal" value="" placeholder="0" autocomplete="off"></div>
+              </label>
+              <label class="field">
+                <span class="lbl">2026 estimated payments made <span class="opt">optional</span></span>
+                <div class="input-money"><span class="cur">$</span><input class="input" id="paid" type="text" inputmode="decimal" value="" placeholder="0" autocomplete="off"></div>
+              </label>
+            </div>
+            <p class="hint">2025 total tax (Form 1040 line 24) sets your safe harbor: pay 90% of this year&rsquo;s tax or 100% of last year&rsquo;s to avoid the underpayment penalty. If your 2025 AGI was over $150,000, enter 110% of your 2025 total tax as the prior-year figure.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- ---------- print summary ---------- -->
+    <div class="print-only" id="printAssumptions" style="margin-bottom:12px"></div>
+
+    <!-- ---------- results ---------- -->
+    <section class="card result" id="results" aria-live="polite">
+      <div class="card-h">
+        <span class="step">$</span>
+        <div>
+          <h2>Your 2026 federal estimate</h2>
+          <p id="resultSub">Single filer · standard deduction · mileage and home office applied from step 3</p>
+        </div>
+      </div>
+
+      <div class="big">
+        <div>
+          <div class="k">Total federal tax</div>
+          <div class="v" id="rTotal">$0</div>
+          <div class="s" id="rTotalSub">income tax + self-employment tax</div>
+        </div>
+        <div>
+          <div class="k">Each 1040-ES payment</div>
+          <div class="v accent" id="rQuarter">$0</div>
+          <div class="s" id="rQuarterSub">4 equal installments</div>
+        </div>
+        <div>
+          <div class="k">Effective rate</div>
+          <div class="v" id="rRate">0%</div>
+          <div class="s" id="rRateSub">of net profit</div>
+        </div>
+      </div>
+
+      <div class="lines">
+        <div class="row"><span class="l">Net profit (Schedule C)</span><span class="r" id="lProfit">$0</span></div>
+        <div class="row sub"><span class="l" id="lDedLbl">Less mileage &amp; home office deductions</span><span class="r" id="lDed">−$0</span></div>
+        <div class="row sub"><span class="l">Self-employment tax (Schedule SE)</span><span class="r" id="lSE">$0</span></div>
+        <div class="row sub"><span class="l">Deductible half of SE tax</span><span class="r" id="lHalf">−$0</span></div>
+        <div class="row"><span class="l">Adjusted gross income</span><span class="r" id="lAGI">$0</span></div>
+        <div class="row sub"><span class="l" id="lStdLbl">Standard deduction</span><span class="r" id="lStd">−$0</span></div>
+        <div class="row"><span class="l">Taxable income</span><span class="r" id="lTaxable">$0</span></div>
+        <div class="row sub"><span class="l">Federal income tax</span><span class="r" id="lFed">$0</span></div>
+        <div class="row sum"><span class="l">Total tax</span><span class="r" id="lTotal">$0</span></div>
+        <div class="row sub"><span class="l">Estimated payments already made</span><span class="r" id="lPaid">$0</span></div>
+        <div class="row"><span class="l">Still to pay across the year</span><span class="r" id="lRemain">$0</span></div>
+        <div class="row sub"><span class="l">Safe harbor target</span><span class="r" id="lSafe">—</span></div>
+      </div>
+
+      <div class="bracket">
+        <table id="bracketTable"></table>
+      </div>
+      <p class="note">Estimates only, on 2026 federal figures. No state tax, no credits, no itemized deductions beyond the home office piece in step 3. QBI and additional Medicare are handled separately — see the disclaimer at the bottom.</p>
+    </section>
+
+    <!-- ---------- deductions ---------- -->
+    <div class="grid" id="deductions">
+      <section class="card">
+        <div class="card-h">
+          <span class="step">3</span>
+          <div>
+            <h2>Standard mileage</h2>
+            <p>Two 2026 rates, because the IRS changed mid-year.</p>
+          </div>
+        </div>
+
+        <div class="fields two">
+          <label class="field">
+            <span class="lbl">Business miles · Jan 1 – Jun 30</span>
+            <input class="input" id="milesH1" type="text" inputmode="decimal" value="0" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="lbl">Rate per mile · H1</span>
+            <div class="input-money"><span class="cur">$</span><input class="input" id="rateH1" type="text" inputmode="decimal" value="0.725" autocomplete="off"></div>
+          </label>
+          <label class="field">
+            <span class="lbl">Business miles · Jul 1 – Dec 31</span>
+            <input class="input" id="milesH2" type="text" inputmode="decimal" value="0" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="lbl">Rate per mile · H2</span>
+            <div class="input-money"><span class="cur">$</span><input class="input" id="rateH2" type="text" inputmode="decimal" value="0.76" autocomplete="off"></div>
+          </label>
+        </div>
+
+        <div class="lines light" style="margin-top:16px">
+          <div class="row"><span class="l">Mileage deduction</span><span class="r" id="mDed">$0</span></div>
+          <div class="row sub"><span class="l">Estimated tax saved by the deduction</span><span class="r" id="mSaving">$0</span></div>
+        </div>
+        <p class="hint">2026 business rate is 72.5&cent; for January–June (IRS Notice 2026-10) and 76&cent; from July 1 (Announcement 2026-11). 2025 was 70&cent;. Both fields are editable for your own logs or other years.</p>
+        <ul class="checklist">
+          <li><span class="b y">✓</span><span><span class="k">Deductible</span>Client meetings, site visits, the bank, the post office, supply runs — and driving between two work locations</span></li>
+          <li><span class="b n">×</span><span><span class="k">Not deductible</span>Your regular commute to a fixed workplace, and personal errands, even on a business trip day</span></li>
+          <li><span class="b y">✓</span><span><span class="k">Keep for each trip</span>Date, destination, business purpose, and odometer start and end — a log written later is what auditors discount</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-h">
+          <span class="step">4</span>
+          <div>
+            <h2>Home office</h2>
+            <p>Simplified method vs. actual expenses, side by side.</p>
+          </div>
+        </div>
+
+        <div class="fields three">
+          <label class="field">
+            <span class="lbl">Office sq ft</span>
+            <input class="input" id="hoSqft" type="text" inputmode="decimal" value="0" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="lbl">Home sq ft</span>
+            <input class="input" id="hoTotal" type="text" inputmode="decimal" value="0" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="lbl">Rate / sq ft</span>
+            <div class="input-money"><span class="cur">$</span><input class="input" id="hoRate" type="text" inputmode="decimal" value="5" autocomplete="off"></div>
+          </label>
+        </div>
+
+        <div class="fields" style="margin-top:14px">
+          <label class="field">
+            <span class="lbl">Annual home costs for the actual method</span>
+          </label>
+          <div class="fields three">
+            <label class="field"><span class="lbl" style="font-weight:600;font-size:12px">Rent or mortgage interest</span><div class="input-money"><span class="cur">$</span><input class="input" id="hoRent" type="text" inputmode="decimal" value="0" autocomplete="off"></div></label>
+            <label class="field"><span class="lbl" style="font-weight:600;font-size:12px">Utilities</span><div class="input-money"><span class="cur">$</span><input class="input" id="hoUtil" type="text" inputmode="decimal" value="0" autocomplete="off"></div></label>
+            <label class="field"><span class="lbl" style="font-weight:600;font-size:12px">Internet</span><div class="input-money"><span class="cur">$</span><input class="input" id="hoNet" type="text" inputmode="decimal" value="0" autocomplete="off"></div></label>
+            <label class="field"><span class="lbl" style="font-weight:600;font-size:12px">Insurance</span><div class="input-money"><span class="cur">$</span><input class="input" id="hoIns" type="text" inputmode="decimal" value="0" autocomplete="off"></div></label>
+            <label class="field"><span class="lbl" style="font-weight:600;font-size:12px">Repairs</span><div class="input-money"><span class="cur">$</span><input class="input" id="hoRep" type="text" inputmode="decimal" value="0" autocomplete="off"></div></label>
+            <label class="field"><span class="lbl" style="font-weight:600;font-size:12px">Other (cleaning, etc.)</span><div class="input-money"><span class="cur">$</span><input class="input" id="hoOther" type="text" inputmode="decimal" value="0" autocomplete="off"></div></label>
+          </div>
+        </div>
+
+        <div class="scroll" style="margin-top:16px; max-height:none">
+          <table class="data" id="hoTable"></table>
+        </div>
+        <p class="hint">Simplified method: 300 sq ft maximum, no depreciation, no carryover. Actual method: business percentage of real home costs, needs Form 8829 and keeps depreciation (and recapture) in play. You use one or the other, never both for the same year.</p>
+      </section>
+    </div>
+
+    <!-- ---------- quarterly ---------- -->
+    <section class="card" id="quarterly">
+      <div class="card-h">
+        <span class="step">5</span>
+        <div>
+          <h2>1040-ES quarterly schedule</h2>
+          <p>Four equal installments unless you use the annualized income method.</p>
+        </div>
+      </div>
+
+      <div class="scroll" style="max-height:none">
+        <table class="data qsched" id="qTable"></table>
+      </div>
+      <p class="hint warn" id="qWarn" hidden></p>
+      <p class="hint">Pay by the due date with IRS Direct Pay, EFTPS, or a card through an IRS-approved processor. In 2026 the fourth payment for tax year 2026 is due January 15, 2027. Missing a date starts the underpayment penalty clock, even if you pay in full later — a safe harbor payment fixes that.</p>
+
+      <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px">
+        <button class="btn btn-primary" type="button" onclick="window.print()">Print summary</button>
+        <button class="btn btn-ghost" type="button" onclick="exportCsv()">Export results to CSV</button>
+        <button class="btn btn-ghost" type="button" onclick="loadExample()">Load example numbers</button>
+        <button class="btn btn-ghost" type="button" onclick="resetAll()">Reset</button>
+      </div>
+    </section>
+
+    <!-- ---------- CTA ---------- -->
+    <div class="cta-band no-print">
+      <div>
+        <h2>The calculator gives you the number. The toolkit keeps the evidence.</h2>
+        <p>Audit-proof logs are what carry a deduction through an IRS letter. The $24 MoaTools kit adds the Excel/Google Sheets tracker that does the math for you all year, the client-ready CPA handoff page, and the step-by-step guide.</p>
+        <div class="offer">
+          <span>Excel + Google Sheets tracker (blank &amp; sample)</span>
+          <span>Mileage &amp; home office logs</span>
+          <span>1040-ES summary</span>
+          <span>1-page CPA handoff</span>
+          <span>2026 PDF guide</span>
+        </div>
+      </div>
+      <div class="act">
+        <a class="btn btn-amber" href="https://blacklabel00.gumroad.com/l/quarterly-tax-kit" target="_blank" rel="noopener">Get the full toolkit <span class="price">$24</span></a>
+        <small>Instant download · Excel &amp; Sheets</small>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="disc">
+        <strong>Tax disclaimer.</strong> This calculator is an educational estimating tool, not tax, legal, or accounting advice. It applies 2026 federal parameters (Rev. Proc. 2025-32 brackets and standard deduction, $184,500 Social Security wage base, IRS Notice 2026-10 and Announcement 2026-11 mileage rates) to the numbers you enter and ignores state and local tax, credits, QBI, itemized deductions, depreciation, and the additional 0.9% Medicare tax above the filing-status threshold. Your return may differ. Confirm anything that matters with a licensed CPA or enrolled agent, or with the IRS instructions for the year.
+        <p style="margin-top:12px">© 2026 MoaTools. Free to use and share for your own tax planning.</p>
+      </div>
+      <div style="text-align:right; min-width:200px">
+        <strong style="color:var(--ink-2)">MoaTools</strong><br>
+        2026 Freelancer &amp; Solo LLC Tax Kit<br>
+        <a href="https://blacklabel00.gumroad.com/l/quarterly-tax-kit" target="_blank" rel="noopener">Full toolkit — $24</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- 2026 federal parameters ---------------- */
+  var YEAR = 2026;
+  var SS_WAGE_BASE = 184500;          // Schedule SE line 7, 2026
+  var SE_FACTOR = 0.9235;
+  var SS_RATE = 0.124;
+  var MEDI_RATE = 0.029;
+  var ADDL_MEDI_RATE = 0.009;
+  var STD_DEDUCTION = { single:16100, mfj:32200, hoh:24150 };
+  var ADDL_MEDI_THRESHOLD = { single:200000, mfj:250000, hoh:200000 };
+  var STATUS_LABEL = { single:"Single", mfj:"Married filing jointly", hoh:"Head of household" };
+  // [upper bound of bracket, rate]
+  var BRACKETS = {
+    single: [[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+    mfj:    [[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
+    hoh:    [[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]]
+  };
+  var QUARTERS = [
+    { q:"Q1", period:"Jan 1 – Mar 31, 2026", due:"April 15, 2026" },
+    { q:"Q2", period:"Apr 1 – May 31, 2026", due:"June 15, 2026" },
+    { q:"Q3", period:"Jun 1 – Aug 31, 2026", due:"September 15, 2026" },
+    { q:"Q4", period:"Sep 1 – Dec 31, 2026", due:"January 15, 2027" }
+  ];
+  var SIMPLIFIED_RATE = 5, SIMPLIFIED_MAX_SQFT = 300;
+
+  /* ---------------- helpers ---------------- */
+  var usd0 = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+  var usd2 = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2});
+  var pct1 = new Intl.NumberFormat("en-US",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1});
+  var num0 = new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){
+    var el = $(id);
+    if(!el) return 0;
+    var v = String(el.value).replace(/[^0-9.\-]/g,"");
+    var n = parseFloat(v);
+    return isFinite(n) ? n : 0;
+  }
+  function money(n){ return (n<0?"−":"") + usd0.format(Math.abs(Math.round(n))); }
+  function money2(n){ return (n<0?"−":"") + usd2.format(Math.abs(n)); }
+  function clamp0(n){ return n>0?n:0; }
+
+  /* ---------------- tax engine ---------------- */
+  function bracketTax(taxable, status){
+    var rows = BRACKETS[status], tax = 0, lower = 0, detail = [];
+    for(var i=0;i<rows.length;i++){
+      var upper = rows[i][0], rate = rows[i][1];
+      var inBracket = Math.max(0, Math.min(taxable, upper) - lower);
+      tax += inBracket * rate;
+      detail.push({ rate:rate, lower:lower, upper:upper, amount:inBracket, tax:inBracket*rate, active: inBracket>0 });
+      lower = upper;
+    }
+    return { tax:tax, detail:detail };
+  }
+
+  /**
+   * Full 2026 estimate.
+   * profit      net profit before mileage/home office
+   * deductions  mileage + home office deduction actually taken
+   */
+  function estimate(o){
+    var status = o.status || "single";
+    var profitBefore = clamp0(o.profit);
+    var deductions = clamp0(Math.min(o.deductions || 0, profitBefore));
+    var profit = clamp0(profitBefore - deductions);
+
+    var seEarnings = profit > 0 ? profit * SE_FACTOR : 0;
+    var ssRoom = clamp0(SS_WAGE_BASE - clamp0(o.w2 || 0));
+    var ssBase = Math.min(seEarnings, ssRoom);
+    var seSS = ssBase * SS_RATE;
+    var seMedi = seEarnings * MEDI_RATE;
+    var addlBase = clamp0((clamp0(o.w2||0) + seEarnings) - ADDL_MEDI_THRESHOLD[status]);
+    var addlMedi = addlBase * ADDL_MEDI_RATE;
+    var seTax = seSS + seMedi + addlMedi;
+    var halfSE = (seSS + seMedi) * 0.5;
+
+    var w2 = clamp0(o.w2 || 0), other = clamp0(o.other || 0);
+    var agi = profit - halfSE + w2 + other;
+    var std = STD_DEDUCTION[status];
+    var taxable = clamp0(agi - std);
+    var bt = bracketTax(taxable, status);
+    var fedTax = bt.tax;
+    var total = fedTax + seTax;
+
+    var marginal = 0;
+    for(var i=0;i<bt.detail.length;i++){ if(bt.detail[i].active) marginal = bt.detail[i].rate; }
+
+    return {
+      status:status, profitBefore:profitBefore, deductions:deductions, profit:profit,
+      seEarnings:seEarnings, seSS:seSS, seMedi:seMedi, addlMedi:addlMedi, seTax:seTax, halfSE:halfSE,
+      agi:agi, std:std, taxable:taxable, fedTax:fedTax, total:total,
+      marginal:marginal, brackets:bt.detail,
+      quarter: total/4,
+      effective: profitBefore > 0 ? total/profitBefore : 0
+    };
+  }
+
+  /* ---------------- deduction inputs ---------------- */
+  function mileageDeduction(){
+    var h1 = clamp0(num("milesH1")) * Math.max(0, num("rateH1"));
+    var h2 = clamp0(num("milesH2")) * Math.max(0, num("rateH2"));
+    return { h1:h1, h2:h2, total:h1+h2, miles: clamp0(num("milesH1")) + clamp0(num("milesH2")) };
+  }
+  function homeOffice(){
+    var sqft = clamp0(num("hoSqft")), totalSq = clamp0(num("hoTotal")), rate = clamp0(num("hoRate")) || SIMPLIFIED_RATE;
+    var simpSqft = Math.min(sqft, SIMPLIFIED_MAX_SQFT);
+    var simplified = simpSqft * rate;
+    var pct = totalSq > 0 ? Math.min(1, sqft/totalSq) : 0;
+    var costs = clamp0(num("hoRent")) + clamp0(num("hoUtil")) + clamp0(num("hoNet")) + clamp0(num("hoIns")) + clamp0(num("hoRep")) + clamp0(num("hoOther"));
+    var actual = costs * pct;
+    return { sqft:sqft, totalSq:totalSq, pct:pct, costs:costs, simplified:simplified, simpSqft:simpSqft, actual:actual, best: Math.max(simplified, actual) };
+  }
+
+  /* ---------------- render ---------------- */
+  var state = { csv:null, hoMethod:"best" };
+
+  function currentInputs(){
+    var statusEl = document.querySelector('input[name="status"]:checked');
+    return {
+      status: statusEl ? statusEl.value : "single",
+      profit: num("netProfit"),
+      w2: num("w2"),
+      other: num("otherIncome"),
+      prior: num("priorTax"),
+      paid: num("paid")
+    };
+  }
+
+  function render(){
+    var inp = currentInputs();
+    var mi = mileageDeduction();
+    var ho = homeOffice();
+
+    // choose home office method: the larger deduction (user can override)
+    var hoTaken = state.hoMethod === "simplified" ? ho.simplified : (state.hoMethod === "actual" ? ho.actual : ho.best);
+    var totalDed = mi.total + hoTaken;
+
+    var base = estimate({ status:inp.status, profit:inp.profit, deductions:0, w2:inp.w2, other:inp.other });
+    var res  = estimate({ status:inp.status, profit:inp.profit, deductions:totalDed, w2:inp.w2, other:inp.other });
+
+    var savedMileage = base.total - estimate({ status:inp.status, profit:inp.profit, deductions:mi.total, w2:inp.w2, other:inp.other }).total;
+    var savedHO = base.total - estimate({ status:inp.status, profit:inp.profit, deductions:hoTaken, w2:inp.w2, other:inp.other }).total;
+    var savedBoth = base.total - res.total;
+
+    /* headline */
+    $("rTotal").textContent = money(res.total);
+    $("rTotalSub").textContent = money(res.fedTax) + " income tax + " + money(res.seTax) + " SE tax";
+    $("rQuarter").textContent = money(res.quarter);
+    $("rQuarterSub").textContent = res.quarter > 0 ? "due Apr 15, Jun 15, Sep 15 2026 + Jan 15 2027" : "nothing due";
+    $("rRate").textContent = pct1.format(res.effective || 0);
+    $("rRateSub").textContent = "of " + money(res.profitBefore) + " net profit";
+    $("resultSub").textContent = STATUS_LABEL[inp.status] + " · standard deduction" + (totalDed > 0 ? " · " + money(totalDed) + " mileage & home office applied" : " · no mileage or home office yet");
+
+    /* lines */
+    $("lProfit").textContent = money(res.profitBefore);
+    $("lDedLbl").textContent = totalDed > 0 ? "Less mileage & home office deductions" : "Less mileage & home office deductions";
+    $("lDed").textContent = totalDed > 0 ? "−" + usd0.format(totalDed) : "—";
+    $("lSE").textContent = money(res.seTax);
+    $("lHalf").textContent = res.halfSE > 0 ? "−" + usd0.format(res.halfSE) : "—";
+    $("lAGI").textContent = money(res.agi);
+    $("lStd").textContent = "−" + usd0.format(res.std);
+    $("lTaxable").textContent = money(res.taxable);
+    $("lFed").textContent = money(res.fedTax);
+    $("lTotal").textContent = money(res.total);
+    $("lPaid").textContent = inp.paid > 0 ? "−" + usd0.format(inp.paid) : "—";
+    $("lRemain").textContent = money(Math.max(0, res.total - inp.paid));
+
+    if(inp.prior > 0){
+      var ninety = 0.9 * res.total;
+      var safe = Math.min(ninety, inp.prior);
+      $("lSafe").textContent = money(safe) + (ninety <= inp.prior ? " (90% of this year)" : " (last year's tax)");
+    } else {
+      $("lSafe").textContent = "90% of this year = " + money(0.9 * res.total);
+    }
+
+    /* brackets */
+    var html = "<thead><tr><th>Bracket</th><th class=r>Income in bracket</th><th class=r>Tax</th></tr></thead><tbody>";
+    for(var i=0;i<res.brackets.length;i++){
+      var b = res.brackets[i];
+      var range = b.upper === Infinity
+        ? usd0.format(b.lower) + "+"
+        : (b.lower === 0 ? "first " + usd0.format(b.upper) : usd0.format(b.lower) + " – " + usd0.format(b.upper));
+      html += "<tr class='" + (b.active ? "active" : "idle") + "'><td>" + (b.rate*100) + "% <span style='opacity:.7'>· " + range + "</span></td>" +
+              "<td class=r>" + (b.active ? usd0.format(b.amount) : "—") + "</td>" +
+              "<td class=r>" + (b.active ? usd0.format(b.tax) : "—") + "</td></tr>";
+    }
+    html += "</tbody>";
+    $("bracketTable").innerHTML = html;
+
+    /* mileage */
+    $("mDed").textContent = mi.total > 0 ? money2(mi.total) : "$0.00";
+    $("mSaving").textContent = savedMileage > 0 ? money(savedMileage) : "$0";
+
+    /* home office table */
+    var hoHtml = "<thead><tr><th>Method</th><th class=r>Deduction</th><th class=r>Tax saved</th><th class=r>Pick</th></tr></thead><tbody>" +
+      "<tr><td><strong>Simplified</strong><br><span style='color:var(--muted);font-size:12px'>" + num0.format(ho.simpSqft) + " sq ft × " + usd2.format(clamp0(num("hoRate"))||SIMPLIFIED_RATE) + " (cap 300 sq ft)</span></td>" +
+      "<td class=r>" + money2(ho.simplified) + "</td>" +
+      "<td class=r>" + money(base.total - estimate({status:inp.status, profit:inp.profit, deductions:ho.simplified, w2:inp.w2, other:inp.other}).total) + "</td>" +
+      "<td class=r>" + (hoTaken === ho.simplified && ho.simplified > 0 ? "<span class='chip'>using</span>" : "<button class='btn btn-ghost btn-sm' type='button' onclick=\"setHoMethod('simplified')\">use</button>") + "</td></tr>" +
+      "<tr><td><strong>Actual expenses</strong><br><span style='color:var(--muted);font-size:12px'>" + pct1.format(ho.pct) + " of " + money(ho.costs) + " in home costs</span></td>" +
+      "<td class=r>" + money2(ho.actual) + "</td>" +
+      "<td class=r>" + money(base.total - estimate({status:inp.status, profit:inp.profit, deductions:ho.actual, w2:inp.w2, other:inp.other}).total) + "</td>" +
+      "<td class=r>" + (hoTaken === ho.actual && ho.actual > 0 ? "<span class='chip'>using</span>" : "<button class='btn btn-ghost btn-sm' type='button' onclick=\"setHoMethod('actual')\">use</button>") + "</td></tr>" +
+      "<tr><td colspan=4 style='font-size:12.5px;color:var(--muted)'>Combined with mileage, the deductions above save <strong style='color:var(--ink)'>" + money(savedBoth) + "</strong> in federal tax this year. Business use of your home must be exclusive and regular; the simplified method never creates a loss and carries no depreciation.</td></tr>" +
+      "</tbody>";
+    $("hoTable").innerHTML = hoHtml;
+
+    /* quarterly */
+    var perQ = res.quarter;
+    var qHtml = "<thead><tr><th>Payment</th><th>Income period</th><th>Due date</th><th class=r>Amount</th><th class=r>Status</th></tr></thead><tbody>";
+    for(var q=0;q<QUARTERS.length;q++){
+      var qq = QUARTERS[q];
+      qHtml += "<tr><td><strong>" + qq.q + "</strong></td><td>" + qq.period + "</td><td class='badge'>" + qq.due + "</td>" +
+               "<td class=r><strong>" + money2(perQ) + "</strong></td>" +
+               "<td class=r><span class='chip'>" + (perQ>0 ? "pay by due date" : "—") + "</span></td></tr>";
+    }
+    qHtml += "<tfoot><tr><td colspan=3>Total for the year</td><td class=r>" + money2(res.total) + "</td><td></td></tr></tfoot></tbody>";
+    $("qTable").innerHTML = qHtml;
+
+    var warn = $("qWarn");
+    if(res.total > 0 && inp.prior > 0 && 0.9*res.total > inp.prior){
+      warn.hidden = false;
+      warn.textContent = "Heads up: 90% of this year's tax (" + money(0.9*res.total) + ") is more than last year's total tax (" + money(inp.prior) + "), so your safe harbor is last year's number — paying " + money(inp.prior/4) + " a quarter keeps you penalty-free even if this year's bill is bigger.";
+    } else { warn.hidden = true; }
+
+    var pa = $("printAssumptions");
+    if(pa){
+      pa.innerHTML = "<h2 style='font-size:13pt;margin-bottom:4px'>Inputs used</h2>" +
+        "<table><thead><tr><th>Item</th><th>Value</th><th>Item</th><th>Value</th></tr></thead><tbody>" +
+        "<tr><td>Filing status</td><td class='r'>" + STATUS_LABEL[inp.status] + "</td>" +
+        "<td>Net profit before deductions</td><td class='r'>" + money(res.profitBefore) + "</td></tr>" +
+        "<tr><td>W-2 wages</td><td class='r'>" + money(inp.w2) + "</td>" +
+        "<td>Other taxable income</td><td class='r'>" + money(inp.other) + "</td></tr>" +
+        "<tr><td>Business miles</td><td class='r'>" + num0.format(mi.miles) + "</td>" +
+        "<td>Mileage deduction</td><td class='r'>" + money2(mi.total) + "</td></tr>" +
+        "<tr><td>Home office method</td><td class='r'>" + (hoTaken === ho.actual ? "Actual expenses" : "Simplified") + "</td>" +
+        "<td>Home office deduction</td><td class='r'>" + money2(hoTaken) + "</td></tr>" +
+        "</tbody></table>";
+    }
+
+    state.last = { inp:inp, res:res, mi:mi, ho:ho, hoTaken:hoTaken, totalDed:totalDed, base:base };
+    if(state.csv) renderCsvReport(state.csv, inp.profit);
+  }
+
+  window.setHoMethod = function(m){ state.hoMethod = m; render(); };
+
+  /* ---------------- tabs ---------------- */
+  window.showPane = function(which){
+    var manual = which === "manual";
+    $("pane-manual").hidden = !manual;
+    $("pane-csv").hidden = manual;
+    $("tab-manual").setAttribute("aria-selected", manual ? "true" : "false");
+    $("tab-csv").setAttribute("aria-selected", manual ? "false" : "true");
+  };
+
+  /* ---------------- CSV import ---------------- */
+  function parseCsv(text){
+    var rows = [], row = [], cell = "", q = false;
+    text = text.replace(/^\uFEFF/, "");
+    for(var i=0;i<text.length;i++){
+      var c = text[i];
+      if(q){
+        if(c === '"'){
+          if(text[i+1] === '"'){ cell += '"'; i++; } else { q = false; }
+        } else { cell += c; }
+      } else if(c === '"'){ q = true; }
+      else if(c === ","){ row.push(cell); cell = ""; }
+      else if(c === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if(c === "\r"){ /* skip */ }
+      else { cell += c; }
+    }
+    if(cell.length || row.length){ row.push(cell); rows.push(row); }
+    return rows.filter(function(r){ return r.some(function(x){ return String(x).trim() !== ""; }); });
+  }
+
+  function normHeader(h){ return String(h||"").toLowerCase().replace(/[^a-z]/g,""); }
+
+  function importCsv(text, fileName){
+    var rows = parseCsv(text);
+    if(!rows.length){ alert("That file came back empty."); return; }
+    var head = rows[0].map(normHeader);
+    var idx = {};
+    for(var i=0;i<head.length;i++){
+      var h = head[i];
+      if(h.indexOf("date") === 0) idx.date = i;
+      else if(h.indexOf("type") === 0) idx.type = i;
+      else if(h.indexOf("category") === 0 || h.indexOf("cat") === 0) idx.cat = i;
+      else if(h.indexOf("desc") === 0 || h.indexOf("memo") === 0 || h.indexOf("note") === 0) idx.desc = i;
+      else if(h.indexOf("amount") === 0 || h.indexOf("total") === 0 || h.indexOf("value") === 0) idx.amount = i;
+    }
+    var hasHeader = idx.amount !== undefined;
+    var body = hasHeader ? rows.slice(1) : rows;
+    if(!hasHeader){ idx = { date:0, type:1, cat:2, desc:3, amount:4 }; }
+
+    var income = 0, expense = 0, skipped = [], kept = [];
+    for(var r=0;r<body.length;r++){
+      var row = body[r];
+      var rawAmt = row[idx.amount];
+      var amt = parseFloat(String(rawAmt||"").replace(/[^0-9.\-]/g,""));
+      if(!isFinite(amt)){ continue; }
+      var type = String(row[idx.type]||"").toLowerCase();
+      var cat = String(row[idx.cat]||"").toLowerCase();
+      if(type.indexOf("mile") === 0 || cat.indexOf("mile") === 0 || cat.indexOf("home office") === 0){
+        skipped.push(row);
+        continue;
+      }
+      var isIncome = type.indexOf("inc") === 0 || type.indexOf("revenue") === 0 || type === "in" || (type === "" && amt > 0);
+      if(isIncome){ income += Math.abs(amt); }
+      else { expense += Math.abs(amt); }
+      kept.push({ date: row[idx.date]||"", type: isIncome ? "Income" : "Expense", cat: row[idx.cat]||"", desc: row[idx.desc]||"", amt: Math.abs(amt) });
+    }
+
+    var net = Math.round((income - expense) * 100) / 100;
+    state.csv = { fileName: fileName, income:income, expense:expense, net:net, rows:kept, skipped:skipped.length };
+    $("netProfit").value = String(net);
+    showPane("manual");
+    $("csvReport").hidden = false;
+    $("csvNote").textContent = "Loaded " + kept.length + " rows from " + fileName + ". " + (skipped.length ? skipped.length + " mileage/home office rows skipped. " : "") + "Net profit is now filled in above — switch back to CSV to load another file.";
+    renderCsvReport(state.csv, net);
+    render();
+  }
+
+  function renderCsvReport(csv, net){
+    if(!csv) return;
+    var h = "<thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th class=r>Amount</th></tr></thead><tbody>";
+    var shown = csv.rows.slice(0, 60);
+    for(var i=0;i<shown.length;i++){
+      var r = shown[i];
+      h += "<tr><td>" + esc(r.date) + "</td><td><span class='thumb " + (r.type === "Income" ? "in" : "ex") + "'>" + r.type + "</span></td>" +
+           "<td>" + esc(r.cat) + "</td><td>" + esc(r.desc) + "</td><td class=r>" + usd2.format(r.amt) + "</td></tr>";
+    }
+    if(csv.rows.length > shown.length){
+      h += "<tr><td colspan=5 style='color:var(--muted)'>… " + (csv.rows.length - shown.length) + " more rows</td></tr>";
+    }
+    h += "</tbody><tfoot><tr><td colspan=4>Income " + money2(csv.income) + " · Expenses " + money2(csv.expense) + "</td><td class=r>Net " + money2(csv.net) + "</td></tr></tfoot>";
+    $("csvTable").innerHTML = h;
+  }
+  function esc(s){ return String(s||"").replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]; }); }
+
+  /* ---------------- sample + export ---------------- */
+  var SAMPLE = [
+    ["date","type","category","description","amount"],
+    ["2026-01-09","income","Client work","Northbeam — brand identity sprint","12000.00"],
+    ["2026-01-22","expense","Software","Adobe Creative Cloud","59.99"],
+    ["2026-02-03","income","Client work","Northbeam — retainer February","4500.00"],
+    ["2026-02-14","expense","Contractors","Illustration subcontract","1200.00"],
+    ["2026-03-01","income","Client work","Retail packaging project","8600.00"],
+    ["2026-03-18","expense","Software","Figma + Notion seats","78.00"],
+    ["2026-04-02","expense","Insurance","E&O insurance annual","540.00"],
+    ["2026-04-27","income","Client work","Strategy workshop","3200.00"],
+    ["2026-05-11","expense","Equipment","Laptop stand + monitor","410.50"],
+    ["2026-06-08","income","Client work","Website redesign","9600.00"],
+    ["2026-06-21","expense","Marketing","Google Ads","300.00"],
+    ["2026-07-15","income","Speaking","Design conference talk","2500.00"],
+    ["2026-07-30","expense","Travel","Client site visit — flights and hotel","980.00"],
+    ["2026-08-12","income","Client work","Retainer August","4500.00"],
+    ["2026-09-05","expense","Software","Adobe Creative Cloud","59.99"],
+    ["2026-09-19","income","Client work","Brand guidelines","5400.00"],
+    ["2026-10-06","expense","Marketing","Newsletter sponsorship","250.00"],
+    ["2026-10-28","income","Client work","Retainer October","4500.00"],
+    ["2026-11-16","expense","Equipment","Wacom tablet","349.00"],
+    ["2026-12-02","income","Client work","Year-end packaging audit","6100.00"],
+    ["2026-12-10","expense","Accounting","Bookkeeping + tax prep","1100.00"]
+  ];
+
+  window.downloadSampleCsv = function(){
+    var txt = SAMPLE.map(function(r){ return r.join(","); }).join("\r\n");
+    var blob = new Blob([txt], {type:"text/csv;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "moatools-2026-sample-income-expenses.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  };
+
+  window.exportCsv = function(){
+    var s = state.last;
+    if(!s) return;
+    var r = s.res, q = [
+      ["MoaTools", "2026 Freelancer & Solo LLC Tax Calculator"],
+      ["Estimated results", ""],
+      ["Filing status", STATUS_LABEL[r.status]],
+      ["Net profit before deductions", r.profitBefore.toFixed(2)],
+      ["Mileage deduction", s.mi.total.toFixed(2)],
+      ["Home office deduction (" + s.hoTaken.toFixed(0) + ")", s.hoTaken.toFixed(2)],
+      ["Net profit (Schedule C)", r.profit.toFixed(2)],
+      ["Self-employment tax", r.seTax.toFixed(2)],
+      ["Federal income tax", r.fedTax.toFixed(2)],
+      ["Total federal tax", r.total.toFixed(2)],
+      ["Quarterly 1040-ES payment", r.quarter.toFixed(2)],
+      ["Effective rate", (r.effective*100).toFixed(2) + "%"],
+      [""],
+      ["Quarter", "Income period", "Due date", "Amount"]
+    ];
+    QUARTERS.forEach(function(qq){ q.push([qq.q, qq.period, qq.due, r.quarter.toFixed(2)]); });
+    q.push([""]);
+    q.push(["Generated by the MoaTools free calculator — estimates only, not tax advice."]);
+    var txt = q.map(function(row){
+      return row.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(",");
+    }).join("\r\n");
+    var blob = new Blob([txt], {type:"text/csv;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "moatools-2026-tax-estimate.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  };
+
+  window.loadExample = function(){
+    $("netProfit").value = "96000";
+    $("w2").value = "";
+    $("otherIncome").value = "";
+    $("priorTax").value = "18000";
+    $("paid").value = "6000";
+    document.querySelector('input[name="status"][value="single"]').checked = true;
+    $("milesH1").value = "4200";
+    $("milesH2").value = "5100";
+    $("hoSqft").value = "180";
+    $("hoTotal").value = "1450";
+    $("hoRent").value = "24000";
+    $("hoUtil").value = "1800";
+    $("hoNet").value = "1080";
+    $("hoIns").value = "1200";
+    $("hoRep").value = "600";
+    $("hoOther").value = "0";
+    state.hoMethod = "best";
+    render();
+  };
+
+  window.resetAll = function(){
+    ["netProfit","w2","otherIncome","priorTax","paid","milesH1","milesH2","hoSqft","hoTotal","hoRent","hoUtil","hoNet","hoIns","hoRep","hoOther"].forEach(function(id){ $(id).value = ""; });
+    $("rateH1").value = "0.725"; $("rateH2").value = "0.76"; $("hoRate").value = "5";
+    document.querySelector('input[name="status"][value="single"]').checked = true;
+    state.csv = null; $("csvReport").hidden = true; state.hoMethod = "best";
+    render();
+  };
+
+  /* ---------------- events ---------------- */
+  var inputs = ["netProfit","w2","otherIncome","priorTax","paid","milesH1","rateH1","milesH2","rateH2",
+                "hoSqft","hoTotal","hoRate","hoRent","hoUtil","hoNet","hoIns","hoRep","hoOther"];
+  inputs.forEach(function(id){
+    var el = $(id);
+    if(el){ el.addEventListener("input", render); el.addEventListener("change", render); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="status"]'), function(el){
+    el.addEventListener("change", render);
+  });
+
+  var fileInput = $("csvFile");
+  if(fileInput){
+    fileInput.addEventListener("change", function(){
+      var f = fileInput.files && fileInput.files[0];
+      if(!f) return;
+      var reader = new FileReader();
+      reader.onload = function(){ importCsv(String(reader.result), f.name); };
+      reader.readAsText(f);
+    });
+  }
+  var drop = $("drop");
+  if(drop){
+    ["dragenter","dragover"].forEach(function(ev){
+      drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("hot"); });
+    });
+    ["dragleave","drop"].forEach(function(ev){
+      drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("hot"); });
+    });
+    drop.addEventListener("drop", function(e){
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if(!f) return;
+      var reader = new FileReader();
+      reader.onload = function(){ importCsv(String(reader.result), f.name); };
+      reader.readAsText(f);
+    });
+  }
+
+  /* money fields: keep digits tidy as people type */
+  ["netProfit","w2","otherIncome","priorTax","paid"].forEach(function(id){
+    var el = $(id); if(!el) return;
+    el.addEventListener("blur", function(){
+      var v = parseFloat(String(el.value).replace(/[^0-9.\-]/g,""));
+      if(isFinite(v) && v !== 0) el.value = String(Math.round(v*100)/100);
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
