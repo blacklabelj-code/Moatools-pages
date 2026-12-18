@@ -13,3 +13,4 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - 2026 Freelancer & Solo LLC Tax Calculator — `/quarterly-tax-2026/`
 - 2026 S-Corp vs LLC Tax Calculator — `/scorp-tax-2026/`
 - Capital Gains & Wash-Sale Calculator 2026 / 2027 — `/tax-loss-harvester/`
+- 2027 Paycheck-by-Paycheck Budget & Debt Snowball vs Avalanche Calculator — `/paycheck-debt-planner/`

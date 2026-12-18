@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Paycheck-by-Paycheck Budget + Debt Snowball vs Avalanche Calculator | MoaTools</title>
+<meta name="description" content="Free 2027 calculator: budget every payday, plan bills and sinking funds, and compare Debt Snowball vs Debt Avalanche — debt-free date, total interest and monthly balance chart. Runs 100% in your browser.">
+<meta name="author" content="MoaTools">
+<meta name="theme-color" content="#0B1220">
+<style>
+  :root{
+    --ink:#0B1220; --navy:#132135; --navy2:#1B2C45;
+    --teal:#0F766E; --teal2:#0D9488; --teal-soft:#E6F5F2; --teal-line:#BFE3DC;
+    --bg:#F6F8FB; --card:#FFFFFF; --line:#D8E0EA; --grey:#5B6B82; --grey2:#8794A7;
+    --amber:#B45309; --amber-soft:#FDF3E3; --amber-line:#F0C98A;
+    --red:#B42318; --red-soft:#FDECEA; --red-line:#F3B7B0;
+    --green:#0B7A53; --green-soft:#E9F7F1; --green-line:#A9DCC6;
+    --radius:14px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",FreeSans,sans-serif;
+    font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{margin:0; line-height:1.2; letter-spacing:-0.01em}
+  p{margin:0}
+  a{color:var(--teal); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:100%; max-width:1180px; margin:0 auto; padding:0 20px}
+  @media (max-width:520px){ .wrap{padding:0 12px} }
+  .num{font-variant-numeric:tabular-nums}
+
+  /* privacy bar */
+  .privacy{background:#0B3B36; color:#D5F5EE; font-size:13px; font-weight:600; text-align:center; padding:8px 12px; border-bottom:1px solid #0F5A52}
+  .privacy b{color:#7CF2DC}
+
+  /* header */
+  .top{background:var(--ink); color:#fff; border-bottom:1px solid #22314A}
+  .top .wrap{display:flex; align-items:center; gap:14px; min-height:58px; flex-wrap:wrap; padding-top:6px; padding-bottom:6px}
+  .brand{font-weight:800; letter-spacing:.14em; font-size:13px; text-transform:uppercase; color:#fff}
+  .brand span{color:#5EEAD4}
+  .top nav{margin-left:auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .top nav a{color:#C7D2E0; font-size:13.5px; font-weight:500}
+  .top nav a:hover{color:#fff; text-decoration:none}
+  @media (max-width:700px){ .top nav .hide-sm{display:none} }
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px; font-weight:700; font-size:14.5px; padding:12px 18px; border:1px solid transparent; cursor:pointer; text-decoration:none; white-space:nowrap; transition:transform .06s ease, background .15s ease, box-shadow .15s ease; font-family:inherit}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal2); color:#04231F; box-shadow:0 6px 18px rgba(13,148,136,.28)}
+  .btn-primary:hover{background:#14b3a5; text-decoration:none}
+  .btn-dark{background:#fff; color:var(--ink); border-color:#fff}
+  .btn-dark:hover{text-decoration:none; background:#EFF6FF}
+  .btn-ghost{background:transparent; color:var(--navy); border-color:var(--line)}
+  .btn-ghost:hover{background:#fff; text-decoration:none}
+  .btn-sm{padding:9px 13px; font-size:13px; border-radius:9px}
+  .btn-line{background:#fff; color:var(--teal); border:1px solid var(--teal-line); font-weight:700}
+  .btn-line:hover{background:var(--teal-soft); text-decoration:none}
+
+  /* hero */
+  .hero{background:radial-gradient(900px 340px at 12% -20%, rgba(13,148,136,.38), transparent 60%), radial-gradient(700px 300px at 92% 0%, rgba(56,189,248,.16), transparent 60%), var(--ink); color:#fff; padding:32px 0 28px}
+  .hero h1{font-size:clamp(25px,4.2vw,38px); font-weight:800; letter-spacing:-0.025em; max-width:24ch}
+  .hero p{margin-top:10px; color:#B9C6D8; font-size:clamp(14.5px,1.7vw,17px); max-width:64ch}
+  .pills{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .pill{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); color:#D6E2F0}
+  .dot{width:7px; height:7px; border-radius:50%; background:#34D399; box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  @media (max-width:420px){ .hero-cta .btn{flex:1 1 100%} }
+
+  /* layout */
+  main{padding:22px 0 50px}
+  .grid{display:grid; gap:16px; grid-template-columns:minmax(0,1fr)}
+  @media (min-width:1000px){ .grid{grid-template-columns:minmax(0,420px) minmax(0,1fr); align-items:start} }
+  .col{display:flex; flex-direction:column; gap:16px; min-width:0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 1px 2px rgba(16,24,40,.04); min-width:0}
+  .card-pad{padding:18px}
+  @media (max-width:520px){ .card-pad{padding:14px} }
+  .card h2{font-size:12.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--grey); font-weight:800; margin-bottom:2px}
+  .card h3{font-size:15.5px; color:var(--ink)}
+  .sub{font-size:13px; color:var(--grey); margin-top:4px}
+
+  /* inputs */
+  .field{margin-top:12px}
+  .lbl{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:13px; font-weight:600; color:var(--navy)}
+  .lbl .hint{font-weight:500; font-size:11.5px; color:var(--grey2)}
+  .inp{margin-top:5px; display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:9px; background:#fff; padding:0 10px; height:42px}
+  .inp:focus-within{border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .inp .cur{color:var(--grey); font-weight:700; font-size:14px}
+  .inp input{border:0; outline:0; width:100%; min-width:0; font:inherit; font-size:16px; font-weight:700; color:var(--navy); background:transparent; padding:0; text-align:right; font-variant-numeric:tabular-nums}
+  .inp input.txt{text-align:left; font-weight:600}
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .inp input[type=number]{-moz-appearance:textfield}
+  select{width:100%; margin-top:5px; height:42px; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--navy); font:inherit; font-size:14.5px; font-weight:600; padding:0 10px}
+  select:focus{outline:0; border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:400px){ .two{grid-template-columns:1fr} }
+
+  .rows{display:flex; flex-direction:column; gap:8px; margin-top:8px}
+  .row{display:grid; gap:6px; align-items:center; background:#FAFBFD; border:1px solid var(--line); border-radius:10px; padding:8px}
+  .rows.bills .row{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 58px 30px}
+  .rows.funds .row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 30px}
+  .rows.debts .row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 64px minmax(0,1fr) 30px}
+  .row input{width:100%; min-width:0; height:36px; border:1px solid var(--line); border-radius:8px; padding:0 8px; font:inherit; font-size:13.5px; color:var(--navy); font-weight:600; background:#fff}
+  .row input.m{text-align:right; font-variant-numeric:tabular-nums}
+  .row input[type=number]{-moz-appearance:textfield}
+  .row input::-webkit-outer-spin-button,.row input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .mhint{display:none}
+  .row input:focus{outline:0; border-color:var(--teal2); box-shadow:0 0 0 2px rgba(13,148,136,.15)}
+  .row .x{border:0; background:transparent; color:var(--grey2); font-size:18px; cursor:pointer; line-height:1; height:30px; border-radius:8px}
+  .row .x:hover{background:var(--red-soft); color:var(--red)}
+  .rowhead{display:grid; gap:6px; font-size:11px; font-weight:700; color:var(--grey2); text-transform:uppercase; letter-spacing:.04em; padding:0 8px}
+  .rows.bills .rowhead{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 58px 30px}
+  .rows.funds .rowhead{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 30px}
+  .rows.debts .rowhead{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 64px minmax(0,1fr) 30px}
+  .rowhead span:nth-child(2),.rowhead span:nth-child(3),.rowhead span:nth-child(4){text-align:right}
+  .add{margin-top:8px; font-size:13px; padding:8px 12px}
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+
+  /* kpis */
+  .kpis{display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (min-width:640px){ .kpis{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .kpi{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 14px 12px; min-width:0}
+  .kpi .k{font-size:11.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--grey2)}
+  .kpi .v{font-size:clamp(19px,2.4vw,24px); font-weight:800; color:var(--ink); margin-top:4px; letter-spacing:-.02em; overflow-wrap:anywhere}
+  .kpi .s{font-size:12.5px; color:var(--grey); margin-top:2px}
+  .kpi.teal{background:linear-gradient(180deg,#F2FBF9,#fff); border-color:var(--teal-line)}
+  .kpi.teal .v{color:var(--teal)}
+  .kpi.amber{background:linear-gradient(180deg,#FFF9F0,#fff); border-color:var(--amber-line)}
+  .kpi.amber .v{color:var(--amber)}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:10px; border:1px solid var(--line); border-radius:10px}
+  table{border-collapse:collapse; width:100%; font-size:13px; min-width:520px}
+  th{position:sticky; top:0; background:var(--bg); color:var(--grey); font-size:11px; text-transform:uppercase; letter-spacing:.05em; font-weight:800; text-align:right; padding:8px 8px; border-bottom:1px solid var(--teal); white-space:nowrap}
+  th:first-child, td:first-child{text-align:left; padding-left:10px}
+  td{padding:6px 8px; text-align:right; border-bottom:1px solid #EEF2F7; white-space:nowrap; font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  td.neg{color:var(--red); font-weight:700}
+  td.pos{color:var(--green); font-weight:700}
+  .ok{color:var(--green); font-weight:700; font-size:11.5px}
+  .short{color:var(--red); font-weight:800; font-size:11.5px}
+  .scrollbox{max-height:420px; overflow:auto}
+  .tbl-wrap.narrow table{min-width:470px}
+  .tot td{font-weight:800; background:#F8FAFC; border-top:1px solid var(--navy)}
+  .pill2{display:inline-block; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--teal-soft); color:var(--teal); border:1px solid var(--teal-line)}
+  .pill2.warn{background:var(--amber-soft); color:var(--amber); border-color:var(--amber-line)}
+
+  /* chart */
+  .chartbox{margin-top:10px; position:relative}
+  .chartbox svg{display:block; width:100%; height:auto}
+  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--grey); margin-top:6px}
+  .legend i{display:inline-block; width:16px; height:4px; border-radius:2px; margin-right:6px; vertical-align:middle}
+
+  /* verdict */
+  .verdict{margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--teal-soft); border:1px solid var(--teal-line); color:#0B3B36; font-weight:700; font-size:14.5px}
+  .verdict.warn{background:var(--amber-soft); border-color:var(--amber-line); color:#5C3208}
+
+  /* cta band */
+  .cta-band{margin-top:20px; background:radial-gradient(700px 260px at 8% 0%, rgba(13,148,136,.35), transparent 60%), var(--ink); color:#fff; border-radius:18px; padding:24px 22px; display:grid; gap:16px; grid-template-columns:minmax(0,1fr); align-items:center}
+  @media (min-width:820px){ .cta-band{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)} }
+  .cta-band h3{font-size:clamp(19px,2.4vw,25px); font-weight:800; letter-spacing:-.02em}
+  .cta-band p{color:#B9C6D8; margin-top:8px; font-size:14.5px}
+  .cta-band ul{margin:10px 0 0; padding-left:18px; color:#CBD6E5; font-size:13.5px}
+  .cta-band li{margin:3px 0}
+  .cta-actions{display:flex; flex-direction:column; gap:10px}
+  .cta-actions .btn{width:100%}
+  .price{font-size:13px; color:#9FB2C9; text-align:center}
+
+  footer{margin-top:26px; border-top:1px solid var(--line); padding:20px 0 40px; color:var(--grey); font-size:12.5px}
+  footer .wrap{display:flex; flex-direction:column; gap:8px}
+
+  /* ---- phones: keep every number readable at 360px ---- */
+  @media screen and (max-width:560px){
+    /* bill names get the room they need on a narrow screen */
+    .rows.bills .row{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) 52px 28px}
+    .rows.bills .row input,.rows.funds .row input{font-size:12.5px}
+    .rows.bills .rowhead{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) 52px 28px}
+
+    /* debt inputs: name on top, balance / APR / minimum on one line below */
+    .rows.debts .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto; row-gap:6px}
+    .rows.debts .row > .dn{grid-area:1/1/2/3}
+    .rows.debts .row > .x{grid-area:1/3/2/4; justify-self:end}
+    .rows.debts .row > .db{grid-area:2/1/3/2}
+    .rows.debts .row > .dr{grid-area:2/2/3/3}
+    .rows.debts .row > .dm{grid-area:2/3/3/4}
+    .rows.debts .rowhead{display:none}
+
+    /* head to head: fit the phone instead of scrolling sideways */
+    #scaleId .tbl-wrap{border:0}
+    #scaleId table{min-width:0}
+    #scaleId th,#scaleId td{white-space:normal; padding:6px 4px; font-size:11.5px}
+    #scaleId td:first-child{padding-left:6px}
+
+    /* wide data tables: smaller type so more columns land on screen */
+    #debtTbl,#budgetTbl,#yearTbl{font-size:10.5px; min-width:0}
+    #debtTbl th,#budgetTbl th,#yearTbl th{white-space:normal; line-height:1.15}
+    #yearTbl th,#yearTbl td{padding:5px 3px}
+    #yearTbl td:first-child{padding-left:6px}
+    #debtTbl th,#debtTbl td,#budgetTbl th,#budgetTbl td{padding:5px 3px}
+    #debtTbl th,#debtTbl td{padding:5px 3px}
+    #debtTbl td:first-child{white-space:normal}
+    /* order numbers are secondary on a phone — the payoff months matter */
+    #debtTbl th:nth-child(5),#debtTbl td:nth-child(5),
+    #debtTbl th:nth-child(7),#debtTbl td:nth-child(7){display:none}
+    /* income / sinking / debt repeat every payday; the summary above states them */
+    #budgetTbl th:nth-child(3),#budgetTbl td:nth-child(3),
+    #budgetTbl th:nth-child(5),#budgetTbl td:nth-child(5),
+    #budgetTbl th:nth-child(6),#budgetTbl td:nth-child(6),
+    #budgetTbl th:nth-child(9),#budgetTbl td:nth-child(9){display:none}
+    #budgetTbl td:first-child{padding-left:6px}
+    .mhint{display:block; font-size:11.5px; color:var(--grey2); margin-top:6px}
+  }
+
+  @media print{
+    .privacy,.hero-cta,.toolbar,.add,.btn,.x{display:none !important}
+    .top{display:none}
+    .grid{grid-template-columns:1fr}
+    .card,.kpi{box-shadow:none; break-inside:avoid}
+    .col-inputs{display:none}
+    .scrollbox{max-height:none; overflow:visible}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<div class="privacy">🔒 <b>100% local in your browser</b> — everything is calculated on this device and <b>0 bytes sent to any server</b>. No signup, no tracking, no account needed.</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">MOA<span>TOOLS</span></div>
+    <nav>
+      <a class="hide-sm" href="#budget">Paycheck budget</a>
+      <a class="hide-sm" href="#debt">Snowball vs Avalanche</a>
+      <a class="hide-sm" href="#get">Excel planner</a>
+      <a class="btn btn-sm btn-primary" href="https://blacklabel00.gumroad.com/l/paycheck-debt-planner" target="_blank" rel="noopener">Get the Excel Planner · $19</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>2027 Paycheck-by-Paycheck Budget &amp; Debt Snowball vs Avalanche</h1>
+    <p>Enter your take-home pay, your bills and up to 10 debts. See the surplus or shortfall of every single payday — and whether Snowball or Avalanche gets you debt-free sooner, and cheaper.</p>
+    <div class="pills">
+      <span class="pill"><i class="dot"></i>Biweekly · Weekly · Semi-monthly · Monthly</span>
+      <span class="pill">60 paydays</span>
+      <span class="pill">Up to 10 debts</span>
+      <span class="pill">1–2 incomes</span>
+      <span class="pill">Runs offline</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#calc">Open the free calculator</a>
+      <a class="btn btn-dark" href="https://blacklabel00.gumroad.com/l/paycheck-debt-planner" target="_blank" rel="noopener">Get the 5-sheet Excel planner — $19</a>
+    </div>
+  </div>
+</section>
+
+<main id="calc">
+  <div class="wrap">
+    <div class="grid">
+
+      <!-- ================= INPUTS ================= -->
+      <div class="col col-inputs">
+
+        <div class="card card-pad">
+          <h2>1 · Your pay &amp; take-home pay</h2>
+          <div class="field">
+            <div class="lbl"><span>Pay schedule</span><span class="hint">Semi-monthly = 1st &amp; 15th</span></div>
+            <select id="sched">
+              <option value="Biweekly">Biweekly — every 2 weeks (26/yr)</option>
+              <option value="Weekly">Weekly (52/yr)</option>
+              <option value="Semi-monthly">Semi-monthly — 1st &amp; 15th (24/yr)</option>
+              <option value="Monthly">Monthly (12/yr)</option>
+            </select>
+          </div>
+          <div class="two">
+            <div class="field">
+              <div class="lbl"><span>First payday</span></div>
+              <div class="inp"><input id="firstPay" type="date" class="txt" value="2027-01-01"></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>Starting cash buffer</span></div>
+              <div class="inp"><span class="cur">$</span><input id="buffer" type="number" min="0" step="50" value="1200"></div>
+            </div>
+          </div>
+          <div class="field">
+            <div class="lbl"><span>Person 1 — name</span></div>
+            <div class="inp"><input id="p1name" type="text" class="txt" value="Alex Rivera" placeholder="Person 1"></div>
+          </div>
+          <div class="field">
+            <div class="lbl"><span>Person 1 — net pay per paycheck</span></div>
+            <div class="inp"><span class="cur">$</span><input id="p1pay" type="number" min="0" step="10" value="2450"></div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <div class="lbl"><span>Person 2 (optional)</span></div>
+              <div class="inp"><input id="p2name" type="text" class="txt" value="" placeholder="Optional"></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>Net per paycheck</span></div>
+              <div class="inp"><span class="cur">$</span><input id="p2pay" type="number" min="0" step="10" value=""></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-pad" id="bills">
+          <h2>2 · Fixed bills — every month</h2>
+          <p class="sub">Each bill lands in the pay period that contains its due date. Due days past the end of a month (31 in February) are clamped to the last day.</p>
+          <div class="rows bills" id="billsList"></div>
+          <button class="btn btn-ghost btn-sm add" id="addBill" type="button">+ Add bill</button>
+        </div>
+
+        <div class="card card-pad">
+          <h2>3 · Sinking funds — irregular yearly costs</h2>
+          <p class="sub">Big bills that only come once or twice a year (car service, gifts, travel). Saved a little from every paycheck.</p>
+          <div class="rows funds" id="fundsList"></div>
+          <button class="btn btn-ghost btn-sm add" id="addFund" type="button">+ Add sinking fund</button>
+        </div>
+
+        <div class="card card-pad" id="debt">
+          <h2>4 · Debts — Snowball vs Avalanche</h2>
+          <p class="sub">Snowball pays the smallest balance first. Avalanche pays the highest APR first. Both pay the same monthly budget — every minimum plus your extra.</p>
+          <div class="rows debts" id="debtsList"></div>
+          <button class="btn btn-ghost btn-sm add" id="addDebt" type="button">+ Add debt</button>
+          <div class="field">
+            <div class="lbl"><span>Monthly extra payment</span><span class="hint">on top of every minimum</span></div>
+            <div class="inp"><span class="cur">$</span><input id="extra" type="number" min="0" step="10" value="260"></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-line btn-sm" id="resetDemo" type="button">Reset to Alex Rivera demo</button>
+            <button class="btn btn-line btn-sm" id="clearAll" type="button">Clear all</button>
+            <button class="btn btn-line btn-sm" id="exportCsv" type="button">Export paydays CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="col col-results">
+
+        <div class="kpis" id="kpis">
+          <div class="kpi teal"><div class="k">Avalanche — debt-free</div><div class="v num" id="kAvalDate">—</div><div class="s" id="kAvalSub">—</div></div>
+          <div class="kpi amber"><div class="k">Snowball — debt-free</div><div class="v num" id="kSnowDate">—</div><div class="s" id="kSnowSub">—</div></div>
+          <div class="kpi"><div class="k">Avalanche saves</div><div class="v num" id="kSaving">—</div><div class="s" id="kSavingSub">—</div></div>
+          <div class="kpi"><div class="k">Avg monthly surplus</div><div class="v num" id="kSurplus">—</div><div class="s">take-home − bills − sinking − debt</div></div>
+        </div>
+
+        <div class="card card-pad" id="scaleId">
+          <h2>Head to head</h2>
+          <div class="tbl-wrap narrow">
+            <table>
+              <thead><tr><th>Metric</th><th>Snowball <span style="font-weight:600;text-transform:none">(smallest first)</span></th><th>Avalanche <span style="font-weight:600;text-transform:none">(highest APR first)</span></th></tr></thead>
+              <tbody id="cmpBody"></tbody>
+            </table>
+          </div>
+          <div class="verdict" id="verdict">—</div>
+        </div>
+
+        <div class="card card-pad">
+          <h2>Balance over time</h2>
+          <h3 id="chartTitle">Total debt balance — Snowball vs Avalanche</h3>
+          <div class="chartbox" id="chartBox"></div>
+          <div class="legend"><span><i style="background:#0F766E"></i>Snowball</span><span><i style="background:#B45309"></i>Avalanche</span><span id="chartNote"></span></div>
+        </div>
+
+        <div class="card card-pad">
+          <h2>Payoff by debt</h2>
+          <div class="tbl-wrap narrow">
+            <table id="debtTbl">
+              <thead><tr><th>Debt</th><th>Balance</th><th>APR</th><th>Min</th><th>Snowball order</th><th>Payoff (mo.)</th><th>Avalanche order</th><th>Payoff (mo.)</th></tr></thead>
+              <tbody id="debtBody"></tbody>
+            </table>
+          </div>
+          <p class="mhint">Phone view: debt names, balances, APR, minimums and both payoff months — the two month columns are Snowball then Avalanche.</p>
+        </div>
+
+        <div class="card card-pad" id="budget">
+          <h2>Paycheck budget — 60 paydays</h2>
+          <h3 id="budgetHead">Surplus or shortfall on every payday</h3>
+          <p class="sub" id="budgetSummary">—</p>
+          <div class="tbl-wrap">
+            <div class="scrollbox">
+              <table id="budgetTbl">
+                <thead><tr><th>#</th><th>Pay date</th><th>Income</th><th>Bills due</th><th>Sinking</th><th>Debt</th><th>Surplus</th><th>Cash balance</th><th>Status</th></tr></thead>
+                <tbody id="budgetBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="mhint">Phone view: bills, surplus and cash for all 60 paydays — a short payday shows in red. Income, sinking and debt are the same on every row (see the summary above).</p>
+        </div>
+
+        <div class="card card-pad">
+          <h2>The year at a glance</h2>
+          <h3 id="yearTitle">2027 annual dashboard</h3>
+          <div class="tbl-wrap narrow">
+            <table id="yearTbl">
+              <thead><tr><th>Month</th><th>Paydays</th><th>Income</th><th>Bills</th><th>Surplus</th></tr></thead>
+              <tbody id="yearBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="cta-band" id="get">
+          <div>
+            <h3>Want the whole plan in one Excel workbook?</h3>
+            <p>The free calculator is the headline. The $19 planner keeps the working file: 5 sheets, 60 paydays, bills &amp; sinking funds, Snowball vs Avalanche, and a printable 2027 dashboard.</p>
+            <ul>
+              <li>Blank + filled-in sample workbook (Excel 2016+ &amp; Google Sheets)</li>
+              <li>Up to 10 debts with a 180-month payoff engine</li>
+              <li>2027 Annual Dashboard, print-ready</li>
+              <li>Quickstart PDF guide with a worked example</li>
+            </ul>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://blacklabel00.gumroad.com/l/paycheck-debt-planner" target="_blank" rel="noopener">Get the Excel Planner — $19</a>
+            <div class="price">Instant download · One-time purchase · No subscription</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--ink)">MoaTools</strong> · 2027 Paycheck &amp; Debt Planner — free calculator</div>
+    <div>This is an educational planning tool, not financial, legal, tax or investment advice. Every number is calculated from the inputs you type, on this device. Debt estimates assume a fixed APR, no fees, no new charges and on-time payments.</div>
+    <div>© 2027 MoaTools. <a href="https://blacklabel00.gumroad.com/l/paycheck-debt-planner" target="_blank" rel="noopener">Get the full Excel planner ($19)</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var GUMROAD = "https://blacklabel00.gumroad.com/l/paycheck-debt-planner";
+  var PER_YEAR = { "Biweekly": 26, "Weekly": 52, "Semi-monthly": 24, "Monthly": 12 };
+  var MAX_MONTHS = 180;
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  var DEMO = {
+    sched: "Biweekly", firstPay: "2027-01-01", buffer: 1200,
+    p1name: "Alex Rivera", p1pay: 2450, p2name: "", p2pay: "",
+    bills: [
+      ["Rent", 1450, 1], ["Gym", 35, 5], ["Utilities", 140, 8], ["Internet", 65, 12],
+      ["Groceries", 480, 15], ["Streaming", 28, 18], ["Car Insurance", 110, 20],
+      ["Phone", 60, 22], ["Renters Insurance", 24, 25]
+    ],
+    funds: [["Car Maintenance", 600], ["Holiday Gifts", 480], ["Travel", 900], ["Home & Tech", 360]],
+    debts: [["Credit Card A", 5400, 29.9, 110], ["Credit Card B", 1250, 18.5, 35], ["Store Card", 620, 3.9, 25], ["Auto Loan", 9400, 6.49, 285]],
+    extra: 260
+  };
+
+  /* ---------------- money & date helpers (same rules as the Excel model) ---------------- */
+  function toCents(x){
+    var v = Number(x);
+    if (!isFinite(v)) return 0;
+    return Math.round(v * 100 + (v >= 0 ? 1e-7 : -1e-7));
+  }
+  function divRound(num, den){ return Math.floor(num / den + 0.5 + 1e-9); }
+  function d2(n){ return Math.round(n) / 100; }
+  function fmtMoney(c){ // cents -> $1,234.56 (negative in parentheses style -$)
+    var neg = c < 0, a = Math.abs(c);
+    var s = "$" + Math.floor(a / 100).toLocaleString("en-US") + "." + String(a % 100).padStart(2, "0");
+    return neg ? "-" + s : s;
+  }
+  function fmtMoney0(c){ var neg = c < 0, a = Math.abs(c); var s = "$" + Math.round(a/100).toLocaleString("en-US"); return neg ? "-" + s : s; }
+  function fmtDate(dayNum){
+    var dt = new Date(dayNum * 86400000);
+    return MON[dt.getUTCMonth()] + " " + dt.getUTCDate() + ", " + dt.getUTCFullYear();
+  }
+  function fmtMonth(dayNum){
+    var dt = new Date(dayNum * 86400000);
+    return MON[dt.getUTCMonth()] + " " + dt.getUTCFullYear();
+  }
+  function parseYMD(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    if (!m) return null;
+    return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000);
+  }
+  function ymd(dayNum){
+    var dt = new Date(dayNum * 86400000);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+  function dayNum(y, m, d){ return Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
+  function dim(y, m){ return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function nextPayday(dn, sched){
+    if (sched === "Weekly") return dn + 7;
+    if (sched === "Biweekly") return dn + 14;
+    var t = ymd(dn);
+    if (sched === "Semi-monthly"){
+      if (t.d < 15) return dayNum(t.y, t.m, 15);
+      return t.m === 12 ? dayNum(t.y + 1, 1, 1) : dayNum(t.y, t.m + 1, 1);
+    }
+    // Monthly (EDATE: keep the day, clamp to month end)
+    var ny = t.m === 12 ? t.y + 1 : t.y, nm = t.m === 12 ? 1 : t.m + 1;
+    return dayNum(ny, nm, Math.min(t.d, dim(ny, nm)));
+  }
+  function addMonthsDay1(y, m, n){
+    var tot = (y * 12 + (m - 1)) + n;
+    var ny = Math.floor(tot / 12), nm = tot % 12 + 1;
+    return { y: ny, m: nm };
+  }
+  function monthLabelFromStart(startDayNum, monthsAfter){
+    var t = ymd(startDayNum);
+    var mm = addMonthsDay1(t.y, t.m, monthsAfter);
+    return MON[mm.m - 1] + " " + mm.y;
+  }
+  function billDueInWindow(dueDay, p, nxt){
+    var t = ymd(p);
+    var due = dayNum(t.y, t.m, Math.min(dueDay, dim(t.y, t.m)));
+    if (due < p){
+      var ny = t.m === 12 ? t.y + 1 : t.y, nm = t.m === 12 ? 1 : t.m + 1;
+      due = dayNum(ny, nm, Math.min(dueDay, dim(ny, nm)));
+    }
+    return due < nxt;
+  }
+
+  /* ---------------- debt engine (identical to the Python/Excel model) ---------------- */
+  function simulateDebt(debts, extraCents, strategy){
+    var n = debts.length;
+    var bal = [], apr = [], mn = [], active = [];
+    for (var i = 0; i < n; i++){
+      bal.push(toCents(debts[i].balance));
+      apr.push(Number(debts[i].apr) || 0);
+      mn.push(toCents(debts[i].minpay));
+      if (bal[i] > 0) active.push(i);
+    }
+    if (!active.length) return { months: null, totalInterest: 0, totalPaid: 0, schedule: [], interestByMonth: [], payoff: {}, order: [] };
+    var order = active.slice();
+    if (strategy === "snowball") order.sort(function(a, b){ return (bal[a] - bal[b]) || (a - b); });
+    else order.sort(function(a, b){ return (apr[b] - apr[a]) || (a - b); });
+    var T = 0;
+    for (var k = 0; k < active.length; k++) T += mn[active[k]];
+    T += extraCents;
+    var cur = {};
+    for (k = 0; k < active.length; k++) cur[active[k]] = bal[active[k]];
+    var totalInt = 0, schedule = [], intByMonth = [], payoff = {}, months = null;
+    for (var t = 1; t <= MAX_MONTHS; t++){
+      var e = {}, ic, interesting = 0;
+      for (k = 0; k < active.length; k++){
+        i = active[k];
+        ic = cur[i] > 0 ? Math.floor(cur[i] * apr[i] / 1200 + 0.5 + 1e-9) : 0;
+        e[i] = cur[i] + ic;
+        totalInt += ic; interesting += ic;
+      }
+      var mpSum = 0, q = {};
+      for (k = 0; k < active.length; k++){
+        i = active[k];
+        var p = e[i] > 0 ? Math.min(mn[i], e[i]) : 0;
+        mpSum += p;
+        q[i] = e[i] - p;
+      }
+      var pool = T - mpSum;
+      if (pool < 0) pool = 0;
+      var cumQ = 0;
+      for (k = 0; k < order.length; k++){
+        i = order[k];
+        if (cur[i] <= 0){ cur[i] = 0; continue; }
+        var ex = Math.min(q[i], Math.max(0, pool - cumQ));
+        cur[i] = q[i] - ex;
+        cumQ += q[i];
+      }
+      intByMonth.push(interesting);
+      var tot = 0;
+      for (k = 0; k < active.length; k++) tot += cur[active[k]];
+      schedule.push(tot);
+      for (k = 0; k < active.length; k++){
+        i = active[k];
+        if (payoff[i] === undefined && cur[i] === 0) payoff[i] = t;
+      }
+      var allZero = true;
+      for (k = 0; k < active.length; k++) if (cur[active[k]] > 0){ allZero = false; break; }
+      if (allZero){ months = t; break; }
+    }
+    var initTotal = 0;
+    for (k = 0; k < active.length; k++) initTotal += bal[active[k]];
+    return { months: months, totalInterest: totalInt, totalPaid: initTotal + totalInt,
+             schedule: schedule, interestByMonth: intByMonth, payoff: payoff, order: order, initialTotal: initTotal };
+  }
+
+  /* ---------------- full plan ---------------- */
+  function buildPlan(st){
+    var sched = st.sched;
+    var perYear = PER_YEAR[sched] || 26;
+    var first = parseYMD(st.firstPay);
+    var dates = [], nxts = [], d = first, i;
+    for (i = 0; i < 60 && d !== null; i++){ dates.push(d); var nx = nextPayday(d, sched); nxts.push(nx); d = nx; }
+    var bills = st.bills.filter(function(b){ return b.amount !== "" && b.amount !== null && b.day !== "" && b.day !== null && +b.day >= 1 && +b.day <= 31; });
+    var billsTotal = 0;
+    bills.forEach(function(b){ billsTotal += toCents(b.amount); });
+    var fundsAnnual = 0;
+    st.funds.forEach(function(f){ fundsAnnual += toCents(f.annual); });
+    var fundsMonthly = divRound(fundsAnnual, 12);
+    var sinkingPerCheck = divRound(fundsAnnual, perYear);
+    var minTotal = 0, extraC = toCents(st.extra), activeCount = 0;
+    st.debts.forEach(function(x){ if (toCents(x.balance) > 0){ activeCount++; minTotal += toCents(x.minpay); } });
+    var debtBudget = minTotal + extraC;
+    if (!activeCount) debtBudget = 0;
+    var debtPerCheck = divRound(debtBudget * 12, perYear);
+    var p1 = toCents(st.p1pay), p2 = toCents(st.p2pay), buffer = toCents(st.buffer);
+    var rows = [], cash = buffer;
+    for (i = 0; i < dates.length; i++){
+      var billC = 0;
+      for (var b = 0; b < bills.length; b++){
+        if (billDueInWindow(+bills[b].day, dates[i], nxts[i])) billC += toCents(bills[b].amount);
+      }
+      var income = p1 + p2;
+      var outflow = billC + sinkingPerCheck + debtPerCheck;
+      var surplus = income - outflow;
+      cash += surplus;
+      rows.push({ n: i + 1, date: dates[i], next: nxts[i], income: income, bills: billC,
+                  sinking: sinkingPerCheck, debt: debtPerCheck, outflow: outflow,
+                  surplus: surplus, cash: cash });
+    }
+    var snow = simulateDebt(st.debts, extraC, "snowball");
+    var aval = simulateDebt(st.debts, extraC, "avalanche");
+    var avgMonthlyIncome = divRound((p1 + p2) * perYear, 12);
+    var avgMonthlySurplus = avgMonthlyIncome - billsTotal - fundsMonthly - debtBudget;
+    return { perYear: perYear, first: first, dates: dates, rows: rows, billsTotal: billsTotal,
+             fundsAnnual: fundsAnnual, fundsMonthly: fundsMonthly, sinkingPerCheck: sinkingPerCheck,
+             minTotal: minTotal, debtBudget: debtBudget, debtPerCheck: debtPerCheck,
+             snow: snow, aval: aval, avgMonthlyIncome: avgMonthlyIncome, avgMonthlySurplus: avgMonthlySurplus,
+             activeCount: activeCount };
+  }
+
+  /* ---------------- read the form ---------------- */
+  function readState(){
+    var bills = [], funds = [], debts = [];
+    document.querySelectorAll("#billsList .row").forEach(function(r){
+      bills.push({ name: r.querySelector(".bn").value, amount: r.querySelector(".ba").value, day: r.querySelector(".bd").value });
+    });
+    document.querySelectorAll("#fundsList .row").forEach(function(r){
+      funds.push({ name: r.querySelector(".fn").value, annual: r.querySelector(".fa").value });
+    });
+    document.querySelectorAll("#debtsList .row").forEach(function(r){
+      debts.push({ name: r.querySelector(".dn").value, balance: r.querySelector(".db").value,
+                   apr: r.querySelector(".dr").value, minpay: r.querySelector(".dm").value });
+    });
+    return {
+      sched: document.getElementById("sched").value,
+      firstPay: document.getElementById("firstPay").value,
+      buffer: document.getElementById("buffer").value,
+      p1name: document.getElementById("p1name").value,
+      p1pay: document.getElementById("p1pay").value,
+      p2name: document.getElementById("p2name").value,
+      p2pay: document.getElementById("p2pay").value,
+      bills: bills, funds: funds, debts: debts,
+      extra: document.getElementById("extra").value
+    };
+  }
+
+  /* ---------------- row templates ---------------- */
+  function billRow(b){
+    b = b || ["", "", ""];
+    return '<div class="row"><input class="bn" type="text" placeholder="Bill name" value="' + esc(b[0]) + '">' +
+      '<input class="ba m" type="number" min="0" step="1" placeholder="0" value="' + esc(b[1]) + '">' +
+      '<input class="bd m" type="number" min="1" max="31" step="1" placeholder="day" value="' + esc(b[2]) + '">' +
+      '<button class="x" type="button" title="Remove" aria-label="Remove">×</button></div>';
+  }
+  function fundRow(f){
+    f = f || ["", ""];
+    return '<div class="row"><input class="fn" type="text" placeholder="Fund name" value="' + esc(f[0]) + '">' +
+      '<input class="fa m" type="number" min="0" step="1" placeholder="yearly $" value="' + esc(f[1]) + '">' +
+      '<button class="x" type="button" title="Remove" aria-label="Remove">×</button></div>';
+  }
+  function debtRow(x){
+    x = x || ["", "", "", ""];
+    return '<div class="row"><input class="dn" type="text" placeholder="Debt name" value="' + esc(x[0]) + '">' +
+      '<input class="db m" type="number" min="0" step="10" placeholder="balance" value="' + esc(x[1]) + '">' +
+      '<input class="dr m" type="number" min="0" step="0.1" placeholder="APR %" value="' + esc(x[2]) + '">' +
+      '<input class="dm m" type="number" min="0" step="1" placeholder="min $" value="' + esc(x[3]) + '">' +
+      '<button class="x" type="button" title="Remove" aria-label="Remove">×</button></div>';
+  }
+  function esc(s){ return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function head(kind){
+    if (kind === "bills") return '<div class="rowhead"><span>Bill</span><span>Amount</span><span>Due day</span><span></span></div>';
+    if (kind === "funds") return '<div class="rowhead"><span>Fund</span><span>Yearly cost</span><span></span></div>';
+    return '<div class="rowhead"><span>Debt</span><span>Balance</span><span>APR %</span><span>Min</span><span></span></div>';
+  }
+  function renderInputs(st){
+    document.getElementById("sched").value = st.sched;
+    document.getElementById("firstPay").value = st.firstPay;
+    document.getElementById("buffer").value = st.buffer;
+    document.getElementById("p1name").value = st.p1name;
+    document.getElementById("p1pay").value = st.p1pay;
+    document.getElementById("p2name").value = st.p2name || "";
+    document.getElementById("p2pay").value = st.p2pay === null || st.p2pay === undefined ? "" : st.p2pay;
+    document.getElementById("extra").value = st.extra;
+    document.getElementById("billsList").innerHTML = head("bills") + st.bills.map(billRow).join("");
+    document.getElementById("fundsList").innerHTML = head("funds") + st.funds.map(fundRow).join("");
+    document.getElementById("debtsList").innerHTML = head("debts") + st.debts.map(debtRow).join("");
+  }
+
+  /* ---------------- rendering results ---------------- */
+  function render(){
+    var st = readState();
+    var plan = buildPlan(st);
+    window.__moatools = { state: st, plan: plan };
+    var hasDates = plan.rows.length > 0;
+
+    // KPIs
+    var snow = plan.snow, aval = plan.aval;
+    var hasDebt = plan.activeCount > 0 && plan.debtBudget > 0;
+    function dateLabel(res){
+      if (!hasDebt) return "—";
+      if (res.months === null) return "15+ yrs";
+      return monthLabelFromStart(plan.first, res.months - 1);
+    }
+    document.getElementById("kAvalDate").textContent = dateLabel(aval);
+    document.getElementById("kAvalSub").textContent = hasDebt ? (aval.months === null ? "runs past 15 years" : aval.months + " months · interest " + fmtMoney(aval.totalInterest)) : "add a debt to compare";
+    document.getElementById("kSnowDate").textContent = dateLabel(snow);
+    document.getElementById("kSnowSub").textContent = hasDebt ? (snow.months === null ? "runs past 15 years" : snow.months + " months · interest " + fmtMoney(snow.totalInterest)) : "add a debt to compare";
+    var savingC = snow.totalInterest - aval.totalInterest;
+    document.getElementById("kSaving").textContent = hasDebt ? fmtMoney(Math.abs(savingC)) : "—";
+    var ssub = "add a debt to compare";
+    if (hasDebt){
+      if (savingC > 0) ssub = "less interest with Avalanche" + (snow.months !== null && aval.months !== null && snow.months > aval.months ? " · " + (snow.months - aval.months) + (snow.months - aval.months === 1 ? " month" : " months") + " sooner" : "");
+      else if (savingC < 0) ssub = "less interest with Snowball";
+      else ssub = "both strategies cost the same";
+    }
+    document.getElementById("kSavingSub").textContent = ssub;
+    document.getElementById("kSurplus").textContent = hasDates ? fmtMoney(plan.avgMonthlySurplus) : "—";
+
+    // comparison table
+    var cmp = "";
+    if (hasDebt){
+      var dA = dateLabel(aval), dS = dateLabel(snow);
+      cmp += '<tr><td>Debt-free date</td><td>' + dS + '</td><td>' + dA + '</td></tr>';
+      cmp += '<tr><td>Months to debt-free</td><td>' + (snow.months === null ? "15+ yrs" : snow.months) + '</td><td>' + (aval.months === null ? "15+ yrs" : aval.months) + '</td></tr>';
+      cmp += '<tr><td>Total interest paid</td><td>' + fmtMoney(snow.totalInterest) + '</td><td>' + fmtMoney(aval.totalInterest) + '</td></tr>';
+      cmp += '<tr><td>Total paid (balance + interest)</td><td>' + fmtMoney(snow.totalPaid) + '</td><td>' + fmtMoney(aval.totalPaid) + '</td></tr>';
+      var firstSnow = "", firstAval = "";
+      if (snow.order.length){ var fi = snow.order[0]; firstSnow = st.debts[fi] ? st.debts[fi].name : ""; }
+      if (aval.order.length){ var fj = aval.order[0]; firstAval = st.debts[fj] ? st.debts[fj].name : ""; }
+      cmp += '<tr><td>First debt cleared</td><td>' + esc(firstSnow || "—") + '</td><td>' + esc(firstAval || "—") + '</td></tr>';
+      cmp += '<tr><td>Monthly debt budget</td><td>' + fmtMoney(plan.debtBudget) + '</td><td>' + fmtMoney(plan.debtBudget) + '</td></tr>';
+    } else {
+      cmp += '<tr><td colspan="3" style="text-align:left;color:var(--grey)">Add at least one debt with a balance and a minimum payment to compare Snowball and Avalanche.</td></tr>';
+    }
+    document.getElementById("cmpBody").innerHTML = cmp;
+
+    // verdict
+    var vEl = document.getElementById("verdict");
+    if (!hasDebt){
+      vEl.textContent = "Add a debt above to see whether Snowball or Avalanche wins for your numbers.";
+      vEl.className = "verdict warn";
+    } else if (snow.months === null || aval.months === null){
+      vEl.textContent = "One strategy runs past 15 years — check every debt has an APR and a minimum payment that covers the interest.";
+      vEl.className = "verdict warn";
+    } else if (snow.totalInterest === aval.totalInterest && snow.months === aval.months){
+      vEl.textContent = "Both strategies land in the same month and cost the same — your debts are close enough that order does not matter.";
+      vEl.className = "verdict";
+    } else if (savingC > 0){
+      vEl.textContent = "Avalanche costs " + fmtMoney(savingC) + " less interest" +
+        (snow.months > aval.months ? " and finishes " + (snow.months - aval.months) + (snow.months - aval.months === 1 ? " month" : " months") + " sooner." : " in the same " + (aval.months === 1 ? "month" : "number of months") + " — same finish month, less interest.");
+      vEl.className = "verdict";
+    } else {
+      vEl.textContent = "With these numbers Snowball costs " + fmtMoney(-savingC) + " less interest" + (aval.months > snow.months ? " and finishes " + (aval.months - snow.months) + (aval.months - snow.months === 1 ? " month" : " months") + " sooner." : ".");
+      vEl.className = "verdict";
+    }
+
+    // chart
+    var chartBox = document.getElementById("chartBox");
+    if (hasDebt && snow.schedule.length){
+      var n = Math.min(36, Math.max(snow.schedule.length, aval.schedule.length));
+      chartBox.innerHTML = svgChart(snow.schedule, aval.schedule, n, plan.first, snow.months, aval.months);
+      document.getElementById("chartNote").textContent = "First " + n + " months · month 1 = " + monthLabelFromStart(plan.first, 0);
+    } else {
+      chartBox.innerHTML = '<div style="padding:30px 0;color:var(--grey);font-size:13px">No debts entered yet — the balance chart appears here.</div>';
+      document.getElementById("chartNote").textContent = "";
+    }
+
+    // per-debt table
+    var db = "";
+    if (hasDebt){
+      st.debts.forEach(function(x, i){
+        if (toCents(x.balance) <= 0) return;
+        var sOrd = snow.order.indexOf(i) + 1, aOrd = aval.order.indexOf(i) + 1;
+        db += '<tr><td>' + esc(x.name || ("Debt " + (i + 1))) + '</td><td>' + fmtMoney(toCents(x.balance)) + '</td><td>' + (Number(x.apr) || 0).toFixed(2) + '%</td><td>' + fmtMoney(toCents(x.minpay)) +
+          '</td><td>' + sOrd + '</td><td><b>' + (snow.payoff[i] || "15+") + '</b></td><td>' + aOrd + '</td><td><b>' + (aval.payoff[i] || "15+") + '</b></td></tr>';
+      });
+    }
+    document.getElementById("debtBody").innerHTML = db || '<tr><td colspan="8" style="text-align:left;color:var(--grey)">No debts yet.</td></tr>';
+
+    // budget table
+    var bb = "";
+    plan.rows.forEach(function(r){
+      bb += '<tr><td>' + r.n + '</td><td>' + fmtDate(r.date) + '</td><td>' + fmtMoney(r.income) + '</td><td>' + fmtMoney(r.bills) + '</td><td>' + fmtMoney(r.sinking) +
+        '</td><td>' + fmtMoney(r.debt) + '</td><td class="' + (r.surplus < 0 ? "neg" : "pos") + '">' + fmtMoney(r.surplus) + '</td><td class="' + (r.cash < 0 ? "neg" : "") + '">' + fmtMoney(r.cash) +
+        '</td><td>' + (r.cash < 0 ? '<span class="short">SHORTFALL</span>' : '<span class="ok">OK</span>') + '</td></tr>';
+    });
+    document.getElementById("budgetBody").innerHTML = bb || '<tr><td colspan="9" style="text-align:left;color:var(--grey)">Enter your first payday to build the 60-payday calendar.</td></tr>';
+
+    if (hasDates){
+      var minCash = Math.min.apply(null, plan.rows.map(function(r){ return r.cash; }));
+      var shorts = plan.rows.filter(function(r){ return r.cash < 0; }).length;
+      document.getElementById("budgetHead").textContent = "Surplus or shortfall on every payday — " + st.sched + ", " + (plan.perYear) + " paydays a year";
+      document.getElementById("budgetSummary").textContent =
+        "Avg monthly take-home " + fmtMoney(plan.avgMonthlyIncome) + " · bills " + fmtMoney(plan.billsTotal) + " · sinking " + fmtMoney(plan.fundsMonthly) +
+        " · debt " + fmtMoney(plan.debtBudget) + " · avg monthly surplus " + fmtMoney(plan.avgMonthlySurplus) +
+        ". Lowest cash balance " + fmtMoney(minCash) + (shorts ? " · " + shorts + " payday(s) below $0." : " · every payday stays above $0.");
+    } else {
+      document.getElementById("budgetHead").textContent = "Surplus or shortfall on every payday";
+      document.getElementById("budgetSummary").textContent = "Enter your first payday to build the calendar.";
+    }
+
+    // year at a glance
+    var yEl = document.getElementById("yearBody");
+    var yearTitle = document.getElementById("yearTitle");
+    if (hasDates){
+      var yr = ymd(plan.first).y;
+      yearTitle.textContent = yr + " annual dashboard — " + st.sched + " paydays that fall in the calendar year";
+      var rowsY = plan.rows.filter(function(r){ return ymd(r.date).y === yr; });
+      var html = "";
+      for (var m = 1; m <= 12; m++){
+        var rm = rowsY.filter(function(r){ return ymd(r.date).m === m; });
+        var inc = 0, bil = 0, sur = 0;
+        rm.forEach(function(r){ inc += r.income; bil += r.bills; sur += r.surplus; });
+        html += '<tr><td>' + MON[m - 1] + ' ' + yr + '</td><td>' + rm.length + '</td><td>' + fmtMoney(inc) + '</td><td>' + fmtMoney(bil) + '</td><td>' + fmtMoney(sur) + '</td></tr>';
+      }
+      var ti = 0, tb = 0, ts = 0;
+      rowsY.forEach(function(r){ ti += r.income; tb += r.bills; ts += r.surplus; });
+      html += '<tr class="tot"><td>' + yr + ' total</td><td>' + rowsY.length + '</td><td>' + fmtMoney(ti) + '</td><td>' + fmtMoney(tb) + '</td><td>' + fmtMoney(ts) + '</td></tr>';
+      yEl.innerHTML = html;
+    } else {
+      yearTitle.textContent = "Annual dashboard";
+      yEl.innerHTML = '<tr><td colspan="5" style="text-align:left;color:var(--grey)">Enter your first payday to see the year.</td></tr>';
+    }
+  }
+
+  function svgChart(snowS, avalS, n, first, sMonths, aMonths){
+    var W = 640, H = 260, L = 56, R = 14, T = 16, B = 34;
+    var pw = W - L - R, ph = H - T - B;
+    var maxc = 100;
+    for (var i = 0; i < n; i++){
+      maxc = Math.max(maxc, snowS[i] || 0, avalS[i] || 0);
+    }
+    var maxv = Math.ceil((maxc / 100) / 1000) * 1000 || 1000; // dollars
+    function X(i){ return L + (pw * i) / Math.max(1, n - 1); }
+    function Y(cents){ return T + ph - (ph * Math.min(cents / 100, maxv)) / maxv; }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Debt balance chart: Snowball versus Avalanche">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="#FFFFFF"/>';
+    for (var g = 0; g <= 4; g++){
+      var gv = maxv * g / 4, gy = Y(gv * 100);
+      s += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="#EDF1F6" stroke-width="1"/>';
+      s += '<text x="' + (L - 8) + '" y="' + (gy + 4).toFixed(1) + '" font-size="11" fill="#8794A7" text-anchor="end">' + "$" + Math.round(gv).toLocaleString("en-US") + '</text>';
+    }
+    function path(arr){
+      var pts = [];
+      for (var k = 0; k < n; k++){
+        var v = arr[k] === undefined ? 0 : arr[k];
+        pts.push(X(k).toFixed(1) + "," + Y(v).toFixed(1));
+      }
+      return pts.join(" ");
+    }
+    s += '<polyline fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="' + path(snowS) + '"/>';
+    s += '<polyline fill="none" stroke="#B45309" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="' + path(avalS) + '"/>';
+    function marker(arr, col){
+      var last = Math.min(n, arr.length) - 1;
+      if (last < 0) return "";
+      return '<circle cx="' + X(last).toFixed(1) + '" cy="' + Y(arr[last]).toFixed(1) + '" r="3.4" fill="#fff" stroke="' + col + '" stroke-width="2"/>';
+    }
+    s += marker(snowS, "#0F766E") + marker(avalS, "#B45309");
+    var step = n > 24 ? 6 : 4;
+    for (var k = 0; k < n; k += step){
+      s += '<text x="' + X(k).toFixed(1) + '" y="' + (H - 12) + '" font-size="10.5" fill="#8794A7" text-anchor="middle">' + (k + 1) + '</text>';
+    }
+    s += '<text x="' + (L + pw / 2) + '" y="' + (H - 1) + '" font-size="10" fill="#A3AEBD" text-anchor="middle">month</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  /* ---------------- events ---------------- */
+  function attachRowHandlers(container){
+    container.addEventListener("click", function(e){
+      if (e.target.classList.contains("x")){
+        var row = e.target.closest(".row");
+        if (row && container.querySelectorAll(".row").length > 1) row.remove();
+        else if (row) row.querySelectorAll("input").forEach(function(inp){ inp.value = ""; });
+        render();
+      }
+    });
+    container.addEventListener("input", render);
+  }
+
+  function init(){
+    renderInputs(DEMO);
+    ["sched","firstPay","buffer","p1name","p1pay","p2name","p2pay","extra"].forEach(function(id){
+      var el = document.getElementById(id);
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+    attachRowHandlers(document.getElementById("billsList"));
+    attachRowHandlers(document.getElementById("fundsList"));
+    attachRowHandlers(document.getElementById("debtsList"));
+    document.getElementById("addBill").addEventListener("click", function(){
+      var box = document.getElementById("billsList");
+      if (box.querySelectorAll(".row").length >= 15) return;
+      box.insertAdjacentHTML("beforeend", billRow(["", "", ""]));
+      render();
+    });
+    document.getElementById("addFund").addEventListener("click", function(){
+      var box = document.getElementById("fundsList");
+      if (box.querySelectorAll(".row").length >= 8) return;
+      box.insertAdjacentHTML("beforeend", fundRow(["", ""]));
+      render();
+    });
+    document.getElementById("addDebt").addEventListener("click", function(){
+      var box = document.getElementById("debtsList");
+      if (box.querySelectorAll(".row").length >= 10) return;
+      box.insertAdjacentHTML("beforeend", debtRow(["", "", "", ""]));
+      render();
+    });
+    document.getElementById("resetDemo").addEventListener("click", function(){
+      renderInputs(DEMO);
+      render();
+    });
+    document.getElementById("clearAll").addEventListener("click", function(){
+      renderInputs({ sched: "Biweekly", firstPay: "", buffer: "", p1name: "", p1pay: "", p2name: "", p2pay: "",
+                     bills: [["", "", ""]], funds: [["", ""]], debts: [["", "", "", ""]], extra: "" });
+      render();
+    });
+    document.getElementById("exportCsv").addEventListener("click", function(){
+      var plan = buildPlan(readState());
+      var lines = ["payday,pay_date,income,bills_due,sinking_set_aside,debt_payment,total_outflows,surplus_shortfall,cash_balance,status"];
+      plan.rows.forEach(function(r){
+        lines.push([r.n, fmtDate(r.date).replace(/,/g, ""), (r.income / 100).toFixed(2), (r.bills / 100).toFixed(2),
+          (r.sinking / 100).toFixed(2), (r.debt / 100).toFixed(2), (r.outflow / 100).toFixed(2),
+          (r.surplus / 100).toFixed(2), (r.cash / 100).toFixed(2), r.cash < 0 ? "SHORTFALL" : "OK"].join(","));
+      });
+      var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "moatools-paycheck-budget-60-paydays.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 500);
+    });
+    render();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  window.__moatoolsApi = { buildPlan: buildPlan, simulateDebt: simulateDebt, toCents: toCents, DEMO: DEMO };
+})();
+</script>
+</body>
+</html>
