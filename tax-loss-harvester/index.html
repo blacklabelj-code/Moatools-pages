@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital Gains &amp; Wash-Sale Calculator 2026 / 2027 — Tax-Loss Harvesting | MoaTools</title>
+<meta name="description" content="Free 2026 and 2027 US capital gains calculator: short vs long term, 0/15/20 rates, 3.8% NIIT, the $3,000 loss limit, carryforward and a 30-day wash-sale check. Runs entirely in your browser.">
+<meta name="author" content="MoaTools">
+<meta name="theme-color" content="#0B1220">
+<style>
+  :root{
+    --ink:#0B1220; --navy:#132135; --navy2:#1B2C45;
+    --teal:#0F766E; --teal2:#0D9488; --teal-soft:#E6F5F2; --teal-line:#BFE3DC;
+    --bg:#F6F8FB; --card:#FFFFFF; --line:#D8E0EA; --grey:#5B6B82; --grey2:#8794A7;
+    --amber:#B45309; --amber-soft:#FDF3E3; --amber-line:#EBCB9B;
+    --red:#B42318; --red-soft:#FDECEA; --red-line:#F3B7B0;
+    --green:#0B7A53; --green-soft:#E9F7F1; --green-line:#A9DCC6;
+    --radius:14px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",FreeSans,sans-serif;
+    font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0; line-height:1.2; letter-spacing:-0.01em}
+  p{margin:0}
+  a{color:var(--teal); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:100%; max-width:1140px; margin:0 auto; padding:0 20px}
+  @media (max-width:520px){ .wrap{padding:0 14px} }
+
+  /* header */
+  .top{background:var(--ink); color:#fff; border-bottom:1px solid #22314A}
+  .top .wrap{display:flex; align-items:center; gap:14px; height:58px}
+  .brand{font-weight:800; letter-spacing:.14em; font-size:13px; text-transform:uppercase; color:#fff; white-space:nowrap}
+  .brand span{color:#5EEAD4}
+  .top nav{margin-left:auto; display:flex; align-items:center; gap:16px}
+  .top nav a{color:#C7D2E0; font-size:13.5px; font-weight:500}
+  .top nav a:hover{color:#fff; text-decoration:none}
+  @media (max-width:700px){ .top nav .hide-sm{display:none} }
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px;
+    font-weight:700; font-size:14.5px; padding:12px 18px; border:1px solid transparent; cursor:pointer;
+    text-decoration:none; white-space:nowrap; font-family:inherit;
+    transition:transform .06s ease, background .15s ease;}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal2); color:#04231F}
+  .btn-primary:hover{background:#14b3a5; text-decoration:none}
+  .btn-dark{background:#fff; color:var(--ink); border-color:#fff}
+  .btn-dark:hover{text-decoration:none; background:#EFF6FF}
+  .btn-ghost{background:#fff; color:var(--navy); border:1px solid var(--line)}
+  .btn-ghost:hover{background:#F1F5F9; text-decoration:none}
+  .btn-sm{padding:8px 12px; font-size:13px; border-radius:9px}
+
+  /* hero */
+  .hero{background:
+      radial-gradient(900px 340px at 12% -20%, rgba(13,148,136,.38), transparent 60%),
+      radial-gradient(700px 300px at 92% 0%, rgba(56,189,248,.16), transparent 60%),
+      var(--ink);
+    color:#fff; padding:34px 0 30px}
+  .hero h1{font-size:clamp(26px,4.4vw,40px); font-weight:800; letter-spacing:-0.025em; max-width:22ch}
+  .hero p{margin-top:10px; color:#B9C6D8; font-size:clamp(14.5px,1.7vw,17px); max-width:64ch}
+  .pills{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .pill{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600;
+    padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.16); color:#D6E2F0}
+  .dot{width:7px; height:7px; border-radius:50%; background:#34D399; box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+
+  /* privacy strip */
+  .privacy{background:#0B3B36; color:#D7F5EE; font-size:13px; border-bottom:1px solid #0A322D}
+  .privacy .wrap{display:flex; align-items:center; gap:10px; padding:9px 20px; flex-wrap:wrap}
+  .privacy b{color:#8DF0DF}
+  .lock{width:16px; height:16px; flex:0 0 auto}
+
+  main{padding:26px 0 60px}
+  .grid{display:grid; gap:18px; grid-template-columns:minmax(0,1fr)}
+  @media (min-width:980px){ .grid{grid-template-columns:minmax(0,380px) minmax(0,1fr); align-items:start} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 1px 2px rgba(16,24,40,.04); min-width:0}
+  .card + .card{margin-top:18px}
+  .card-pad{padding:20px}
+  @media (max-width:520px){ .card-pad{padding:15px} }
+  .eyebrow{font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--grey); font-weight:800}
+  .card h2{font-size:15px; margin-bottom:2px}
+  .sub{color:var(--grey); font-size:13px; margin-top:4px}
+
+  /* inputs */
+  .field{margin-top:14px}
+  .field:first-of-type{margin-top:4px}
+  .lbl{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:13.5px; font-weight:600; color:var(--navy)}
+  .lbl .hint{font-weight:500; font-size:11.5px; color:var(--grey2); text-align:right}
+  .inp{margin-top:6px; display:flex; align-items:center; gap:8px; border:1px solid var(--line);
+    border-radius:10px; background:#fff; padding:0 12px; height:44px}
+  .inp:focus-within{border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .inp .cur{color:var(--grey); font-weight:700; font-size:15px}
+  .inp input{border:0; outline:0; width:100%; min-width:0; font:inherit; font-size:16.5px; font-weight:700;
+    color:var(--navy); background:transparent; padding:0; text-align:right; font-variant-numeric:tabular-nums}
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .inp input[type=number]{-moz-appearance:textfield}
+  select{width:100%; margin-top:6px; height:44px; border-radius:10px; border:1px solid var(--line);
+    background:#fff; color:var(--navy); font:inherit; font-size:15px; font-weight:600; padding:0 10px}
+  select:focus{outline:0; border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .note{font-size:11.5px; color:var(--grey2); margin-top:5px}
+
+  /* results */
+  .big{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap}
+  .big .num{font-size:clamp(30px,6vw,42px); font-weight:800; letter-spacing:-0.03em; color:var(--navy); font-variant-numeric:tabular-nums}
+  .big .cap{font-size:12px; text-transform:uppercase; letter-spacing:.09em; color:var(--grey); font-weight:800}
+  .badge{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700;
+    padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy)}
+  .badge.ok{background:var(--green-soft); border-color:var(--green-line); color:var(--green)}
+  .badge.warn{background:var(--red-soft); border-color:var(--red-line); color:var(--red)}
+  .kpis{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px}
+  @media (max-width:420px){ .kpis{grid-template-columns:1fr} }
+  .kpi{border:1px solid var(--line); border-radius:11px; padding:11px 12px; background:#fff}
+  .kpi .k{font-size:11.5px; color:var(--grey); font-weight:600}
+  .kpi .v{font-size:19px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; margin-top:3px}
+  .kpi.total{background:var(--ink); border-color:var(--ink)}
+  .kpi.total .k{color:#A9B8CC}
+  .kpi.total .v{color:#fff}
+
+  .split{display:flex; height:12px; border-radius:999px; overflow:hidden; margin-top:8px; background:#EDF1F6}
+  .split i{display:block; height:100%}
+  .split .st{background:#F59E0B}
+  .split .lt{background:var(--teal2)}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--grey); margin-top:8px}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+  .sw{width:9px; height:9px; border-radius:2px; display:inline-block}
+
+  .bands{margin-top:16px}
+  .bandbar{display:flex; border-radius:8px; overflow:hidden; height:22px; border:1px solid var(--line)}
+  .bandbar div{display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#fff}
+  .b0{background:#0B7A53} .b15{background:#0D9488} .b20{background:#B45309}
+  .bandnote{font-size:12px; color:var(--grey); margin-top:7px}
+
+  /* tables */
+  .tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:12px; border:1px solid var(--line); border-radius:12px}
+  table{border-collapse:collapse; width:100%; min-width:820px; font-size:13px}
+  th{background:#F6F8FB; color:var(--grey); font-weight:800; font-size:10.5px; text-transform:uppercase;
+    letter-spacing:.06em; text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); white-space:nowrap}
+  td{padding:8px; border-bottom:1px solid #EDF1F6; vertical-align:middle; white-space:nowrap; font-variant-numeric:tabular-nums}
+  th.r,td.r{text-align:right}
+  tr:last-child td{border-bottom:0}
+  td.sym{font-weight:800; color:var(--navy)}
+  .flag{display:inline-block; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px;
+    background:var(--red-soft); color:var(--red); border:1px solid var(--red-line)}
+  .clear{display:inline-block; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px;
+    background:var(--green-soft); color:var(--green); border:1px solid var(--green-line)}
+  .term-long{color:var(--green); font-weight:700}
+  .term-short{color:var(--amber); font-weight:700}
+  .del{border:0; background:transparent; color:var(--grey2); cursor:pointer; font-size:15px; line-height:1; padding:4px 6px; border-radius:6px}
+  .del:hover{background:var(--red-soft); color:var(--red)}
+  .empty{padding:22px; text-align:center; color:var(--grey2); font-size:13px}
+
+  .tools{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  textarea{width:100%; min-height:96px; border:1px solid var(--line); border-radius:10px; padding:10px 12px;
+    font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; color:var(--navy);
+    background:#FCFDFF; resize:vertical}
+  textarea:focus{outline:0; border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .mini{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  @media (max-width:520px){ .mini{grid-template-columns:1fr} }
+  .mini input,.mini select{height:38px; font-size:13.5px; margin-top:0}
+  .mini .inp{height:38px; margin-top:0}
+
+  .callout{border-left:3px solid var(--teal2); background:var(--teal-soft); padding:11px 14px; border-radius:0 10px 10px 0;
+    font-size:13px; color:#0B4F49; margin-top:12px}
+  .callout.warn{border-left-color:var(--red); background:var(--red-soft); color:#7A1A12}
+
+  .kit{display:grid; gap:10px; margin-top:12px}
+  .kit div{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:var(--navy)}
+  .tick{width:18px; height:18px; flex:0 0 auto; border-radius:50%; background:var(--teal-soft); color:var(--teal);
+    display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; margin-top:2px}
+
+  details{border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-top:10px; background:#fff}
+  details summary{cursor:pointer; font-weight:700; font-size:14px; color:var(--navy)}
+  details p{margin-top:8px; font-size:13.5px; color:var(--grey)}
+
+  .cta{background:var(--ink); color:#fff; border-radius:var(--radius); padding:26px 22px; margin-top:22px;
+    display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .cta h3{font-size:19px; font-weight:800}
+  .cta p{color:#B9C6D8; font-size:13.5px; margin-top:6px; max-width:56ch}
+  .price{font-size:26px; font-weight:800; color:#5EEAD4}
+  footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--grey); font-size:12.5px}
+  footer b{color:var(--navy)}
+  .footlinks{display:flex; gap:14px; flex-wrap:wrap; margin-top:10px}
+
+  @media print{
+    .top nav,.hero-cta,.privacy,.tools,.del,.cta{display:none !important}
+    body{background:#fff}
+    .hero{background:#fff; color:#000}
+    .hero h1,.hero p{color:#000}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">MOA<span>TOOLS</span></div>
+    <nav>
+      <a class="hide-sm" href="#calculator">Calculator</a>
+      <a class="hide-sm" href="#trades">Trades</a>
+      <a class="hide-sm" href="#harvest">Harvest</a>
+      <a class="btn btn-primary btn-sm" href="https://blacklabel00.gumroad.com/l/tax-loss-harvester-kit">Get the $29 kit</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Capital gains, wash sales and harvesting — worked out for 2026 and 2027</h1>
+    <p>Type in your sales and your ordinary income. This page splits short- from long-term, stacks the 0 / 15 / 20 rates,
+      adds the 3.8% net investment income tax, applies the $3,000 loss limit and flags any sale with a repurchase inside
+      the 30-day wash-sale window.</p>
+    <div class="pills">
+      <span class="pill"><i class="dot"></i> IRS Rev. Proc. 2025-32 &amp; 2026-35 numbers</span>
+      <span class="pill">Wash-sale check: ±30 days</span>
+      <span class="pill">Nothing uploaded, nothing stored</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://blacklabel00.gumroad.com/l/tax-loss-harvester-kit">Get the Excel toolkit — $29</a>
+      <a class="btn btn-dark" href="#calculator">Use the free calculator</a>
+    </div>
+  </div>
+</section>
+
+<div class="privacy">
+  <div class="wrap">
+    <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#8DF0DF" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <span><b>Private by design:</b> 0 bytes sent to any server. Every number is calculated 100% local in your browser — no account, no upload, no tracking pixels.</span>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+  <div class="grid" id="calculator">
+
+    <!-- ------------------------------------------------ inputs -->
+    <section class="card card-pad">
+      <div class="eyebrow">Your return</div>
+      <h2 style="margin-top:6px">Set the year and the income</h2>
+      <p class="sub">Five fields. Everything else fills in.</p>
+
+      <div class="field">
+        <label class="lbl" for="year">Tax year</label>
+        <select id="year">
+          <option value="2026">2026</option>
+          <option value="2027">2027</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="status">Filing status</label>
+        <select id="status">
+          <option value="Single">Single</option>
+          <option value="Married filing jointly">Married filing jointly</option>
+          <option value="Head of household">Head of household</option>
+          <option value="Married filing separately">Married filing separately</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="oi">Ordinary taxable income <span class="hint">after deductions</span></label>
+        <div class="inp"><span class="cur">$</span><input id="oi" type="number" min="0" step="1000" value="95000" inputmode="numeric"></div>
+        <p class="note">Wages, interest, business income — before dividends and capital gains.</p>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="qd">Qualified dividends</label>
+          <div class="inp"><span class="cur">$</span><input id="qd" type="number" min="0" step="100" value="1800" inputmode="numeric"></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="nqd">Other dividends</label>
+          <div class="inp"><span class="cur">$</span><input id="nqd" type="number" min="0" step="100" value="400" inputmode="numeric"></div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="stcf">Prior loss carryforward <span class="hint">short-term</span></label>
+          <div class="inp"><span class="cur">$</span><input id="stcf" type="number" min="0" step="100" value="0" inputmode="numeric"></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="ltcf">Prior loss carryforward <span class="hint">long-term</span></label>
+          <div class="inp"><span class="cur">$</span><input id="ltcf" type="number" min="0" step="100" value="0" inputmode="numeric"></div>
+        </div>
+      </div>
+
+      <div class="tools">
+        <button class="btn btn-ghost btn-sm" id="loadDemo" type="button">Load the worked example</button>
+        <button class="btn btn-ghost btn-sm" id="reset" type="button">Reset trades</button>
+      </div>
+      <p class="note">The worked example is Alex Rivera's 2026 return: eight sales, one of them a wash sale.</p>
+    </section>
+
+    <!-- ------------------------------------------------ results -->
+    <section class="card card-pad">
+      <div class="big">
+        <div>
+          <div class="cap">Net capital gain / (loss)</div>
+          <div class="num" id="netBig">$16,050</div>
+          <div class="sub" id="netSub">Long-term $13,250 · short-term $2,800</div>
+        </div>
+        <div id="flagBadge" class="badge ok">No wash-sale flags</div>
+      </div>
+
+      <div class="split" aria-hidden="true"><i class="st" id="barSt" style="width:17%"></i><i class="lt" id="barLt" style="width:83%"></i></div>
+      <div class="legend">
+        <span><i class="sw" style="background:#F59E0B"></i>Short-term <b id="stAmt">$2,800</b></span>
+        <span><i class="sw" style="background:#0D9488"></i>Long-term <b id="ltAmt">$13,250</b></span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="k">Tax on ordinary income</div><div class="v" id="kOrd">$16,316</div></div>
+        <div class="kpi"><div class="k">Tax on long-term gains &amp; qualified dividends</div><div class="v" id="kPref">$2,258</div></div>
+        <div class="kpi"><div class="k">Net investment income tax (3.8%)</div><div class="v" id="kNiit">$0</div></div>
+        <div class="kpi"><div class="k">Caused by gains &amp; dividends</div><div class="v" id="kCg">$2,604</div></div>
+        <div class="kpi total" style="grid-column:1/-1"><div class="k">Total federal tax on this worksheet</div><div class="v" id="kTotal">$18,574</div></div>
+      </div>
+
+      <div id="lossBox" class="callout" hidden></div>
+
+      <div class="bands">
+        <div class="lbl"><span>Where your long-term gain lands</span><span class="hint" id="bandLabel">15% band</span></div>
+        <div class="bandbar" id="bandBar">
+          <div class="b0" style="flex:1">0%</div><div class="b15" style="flex:1">15%</div><div class="b20" style="flex:1">20%</div>
+        </div>
+        <div class="bandnote" id="bandNote"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ------------------------------------------------ trades -->
+  <section class="card card-pad" id="trades" style="margin-top:18px">
+    <div class="eyebrow">Trade log</div>
+    <h2 style="margin-top:6px">Every sale in the year</h2>
+    <p class="sub">Add rows by hand, paste CSV, or load a file. Held 365 days or less is short-term; more than 365 is long-term.</p>
+
+    <div class="tblwrap">
+      <table id="tradeTable">
+        <thead>
+          <tr>
+            <th>Symbol</th><th>Acquired</th><th>Sold</th><th class="r">Proceeds</th><th class="r">Cost basis</th>
+            <th>Basis on 1099-B</th><th class="r">Wash adj</th><th class="r">Gain / (loss)</th>
+            <th class="r">Days</th><th>Term</th><th>Box</th><th>Wash sale</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="tradeBody"></tbody>
+      </table>
+    </div>
+
+    <div class="tools">
+      <button class="btn btn-ghost btn-sm" id="addTrade" type="button">+ Add a sale</button>
+    </div>
+
+    <div class="mini">
+      <div class="field">
+        <label class="lbl" for="csv">Paste CSV</label>
+        <textarea id="csv" placeholder="symbol,date_acquired,date_sold,proceeds,cost_basis,basis_reported
+AAPL,2023-03-15,2026-07-01,32500,18000,Yes
+MSFT,2024-06-10,2026-09-14,44000,51000,Yes"></textarea>
+      </div>
+      <div class="field">
+        <label class="lbl" for="csvFile">…or load a file</label>
+        <input id="csvFile" type="file" accept=".csv,text/csv,text/plain" style="font-size:13px">
+        <p class="note">Read in the browser. The file never leaves your device.</p>
+        <label class="lbl" for="repCsv" style="margin-top:12px">Repurchases (watch list)</label>
+        <textarea id="repCsv" style="min-height:64px" placeholder="symbol,date_purchased
+AMD,2026-03-25"></textarea>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="btn btn-primary btn-sm" id="importCsv" type="button">Add CSV rows</button>
+      <button class="btn btn-ghost btn-sm" id="importRep" type="button">Add repurchases</button>
+      <a class="btn btn-ghost btn-sm" href="https://blacklabel00.gumroad.com/l/tax-loss-harvester-kit">Get the Excel version</a>
+    </div>
+
+    <div id="washWarn" hidden></div>
+  </section>
+
+  <!-- ------------------------------------------------ harvest -->
+  <div class="grid" id="harvest" style="margin-top:18px">
+    <section class="card card-pad">
+      <div class="eyebrow">Harvest candidates</div>
+      <h2 style="margin-top:6px">What a loss would hand back</h2>
+      <p class="sub">Positions you still hold. Enter the unrealized gain or loss; a negative number is a candidate.</p>
+      <div class="tblwrap" style="border:0;margin-top:6px">
+        <table style="min-width:0" id="candTable">
+          <thead><tr><th>Symbol</th><th>Term</th><th class="r">Unrealized</th><th class="r">Loss</th><th class="r">Rate</th><th class="r">Tax saved</th><th></th></tr></thead>
+          <tbody id="candBody"></tbody>
+        </table>
+      </div>
+      <div class="tools"><button class="btn btn-ghost btn-sm" id="addCand" type="button">+ Add a position</button></div>
+      <div class="kpi total" style="margin-top:12px">
+        <div class="k">Harvest total — loss available and estimated tax saved</div>
+        <div class="v" id="harvestTotal">$5,550 · $896</div>
+      </div>
+      <p class="note" id="harvestNote"></p>
+    </section>
+
+    <section class="card card-pad">
+      <div class="eyebrow">The $29 Excel toolkit</div>
+      <h2 style="margin-top:6px">Same math, a workbook you can file from</h2>
+      <div class="kit">
+        <div><span class="tick">✓</span><span><b>5-sheet workbook</b> — Start Here, Trade Log &amp; Wash-Sale, Schedule D &amp; 8949 Summary, Dividends &amp; TLH Planner, 2026-2027 IRS Tax Tables</span></div>
+        <div><span class="tick">✓</span><span><b>Blank + worked-example files</b> — 30 trade rows, 20 repurchases, live wash-sale flags</span></div>
+        <div><span class="tick">✓</span><span><b>Excel and Google Sheets</b> — no macros, no add-ins, fits one page wide when printed</span></div>
+        <div><span class="tick">✓</span><span><b>14-page guide</b> — the netting order, the 61-day window, and a full worked return</span></div>
+        <div><span class="tick">✓</span><span><b>Both years</b> — 2026 and 2027 rates switch with one cell</span></div>
+      </div>
+      <a class="btn btn-primary" style="margin-top:16px;width:100%" href="https://blacklabel00.gumroad.com/l/tax-loss-harvester-kit">Get the toolkit — $29</a>
+      <p class="note" style="text-align:center">Instant download · Excel .xlsx + PDF</p>
+    </section>
+  </div>
+
+  <!-- ------------------------------------------------ faq -->
+  <section class="card card-pad" style="margin-top:18px">
+    <div class="eyebrow">Before you sell</div>
+    <h2 style="margin-top:6px">The four things that decide the number</h2>
+    <details open>
+      <summary>Why does a $20,000 gain cost nothing for one filer and $3,000 for another?</summary>
+      <p>The 0 / 15 / 20 rates are a second layer stacked on ordinary taxable income. The 0% band is whatever room is
+        left below the first threshold once your ordinary income is counted. With $40,000 of ordinary income and
+        $20,000 of gain, nearly half of that gain sits in the 0% band. At $300,000 of ordinary income, every dollar is 15% or
+        20%. Same gain, different tax.</p>
+    </details>
+    <details>
+      <summary>What exactly triggers a wash sale?</summary>
+      <p>Buying the same — or a substantially identical — security from 30 days before through 30 days after the loss
+        sale. That is a 61-day window. The disallowed loss is not gone: it is added to the cost basis of the replacement
+        shares. The exception is a repurchase inside an IRA, where the loss is permanently disallowed.</p>
+    </details>
+    <details>
+      <summary>I lost more than $3,000. What happens to the rest?</summary>
+      <p>It carries forward with no expiration date, keeping its short- or long-term character. Enter it as the prior-year
+        carryforward next January and it continues to offset gains until it is used up.</p>
+    </details>
+    <details>
+      <summary>Do I still owe the 3.8% if my gains are small?</summary>
+      <p>Only if your modified adjusted gross income is over $200,000 (single, head of household), $250,000 (married
+        filing jointly) or $125,000 (married filing separately). Then it applies to the lesser of your net investment
+        income and the excess over the threshold. The threshold is not indexed for inflation.</p>
+    </details>
+  </section>
+
+  <div class="cta">
+    <div>
+      <h3>Take the numbers off the screen</h3>
+      <p>The workbook keeps the trade log, the four Form 8949 boxes, the carryforward tracker and both years of IRS
+        tables in one file — and it prints clean.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <span class="price">$29</span>
+      <a class="btn btn-primary" href="https://blacklabel00.gumroad.com/l/tax-loss-harvester-kit">Get the toolkit</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>MoaTools</b> — educational tools for US taxpayers. This calculator models federal income tax on realized
+      capital gains and dividends for the year you pick. It does not cover state tax, AMT, credits, or the Medicare
+      surtax on wages, and it is not tax advice.</p>
+    <p style="margin-top:8px">Figures: IRS Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027); IRC §1, §1091,
+      §1211, §1212, §1411. Verify before filing. MoaTools is not a tax adviser, accountant or law firm.</p>
+    <div class="footlinks">
+      <a href="https://blacklabel00.gumroad.com/l/tax-loss-harvester-kit">The $29 Excel toolkit</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#harvest">Harvest planner</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ------------------------------------------------ tax tables (mirror of engine.py) */
+  var STATUSES = ["Single","Married filing jointly","Head of household","Married filing separately"];
+  var LTCG = {
+    2026:{"Single":[49450,545500],"Married filing jointly":[98900,613700],
+          "Head of household":[66200,579600],"Married filing separately":[49450,306850]},
+    2027:{"Single":[51050,563200],"Married filing jointly":[102100,633600],
+          "Head of household":[68350,598400],"Married filing separately":[51050,316800]}
+  };
+  var ORD = {
+    2026:{"Single":[12400,50400,105700,201775,256225,640600],
+          "Married filing jointly":[24800,100800,211400,403550,512450,768700],
+          "Head of household":[17700,67450,105700,201750,256200,640600],
+          "Married filing separately":[12400,50400,105700,201775,256225,384350]},
+    2027:{"Single":[12800,52025,109125,208325,264550,661375],
+          "Married filing jointly":[25600,104050,218250,416650,529100,793650],
+          "Head of household":[18250,69650,109100,208300,264550,661350],
+          "Married filing separately":[12800,52025,109125,208325,264550,396825]}
+  };
+  var RATES = [0.10,0.12,0.22,0.24,0.32,0.35,0.37];
+  var NIIT_TH = {"Single":200000,"Married filing jointly":250000,
+                 "Head of household":200000,"Married filing separately":125000};
+
+  function lossLimit(status){ return status === "Married filing separately" ? 1500 : 3000; }
+
+  function ordinaryTax(inc, year, status){
+    if(!(inc > 0)) return 0;
+    var thr = ORD[year][status], tax = 0, prev = 0;
+    for(var i=0;i<thr.length;i++){
+      var band = Math.min(inc, thr[i]) - prev;
+      if(band > 0) tax += band * RATES[i];
+      prev = thr[i];
+      if(inc <= thr[i]) return tax;
+    }
+    return tax + (inc - thr[thr.length-1]) * RATES[RATES.length-1];
+  }
+
+  function ltcgTax(base, pref, year, status){
+    if(!(pref > 0)) return 0;
+    var t = LTCG[year][status], t0 = t[0], t15 = t[1], top = base + pref;
+    var b15 = Math.max(0, Math.min(top, t15) - Math.max(base, t0));
+    var b20 = Math.max(0, top - Math.max(base, t15));
+    return 0.15 * b15 + 0.20 * b20;
+  }
+
+  function marginalOrd(inc, year, status){
+    if(!(inc > 0)) return RATES[0];
+    var thr = ORD[year][status];
+    for(var i=0;i<thr.length;i++){ if(inc <= thr[i]) return RATES[i]; }
+    return RATES[RATES.length-1];
+  }
+  function marginalLt(base, pref, year, status){
+    var t = LTCG[year][status], top = base + pref;
+    if(top <= t[0]) return 0;
+    if(top <= t[1]) return 0.15;
+    return 0.20;
+  }
+
+  function netting(st, lt, status){
+    var total = st + lt;
+    if(total >= 0){
+      var ltPref = Math.min(total, Math.max(0, lt));
+      return {total:total, stOrd:total-ltPref, ltPref:ltPref, deduction:0, carryforward:0, carrySt:0, carryLt:0};
+    }
+    var ded = Math.min(lossLimit(status), -total);
+    var carry = -total - ded;
+    var carrySt = Math.min(carry, Math.max(0, -st));
+    return {total:total, stOrd:-ded, ltPref:0, deduction:ded, carryforward:carry,
+            carrySt:carrySt, carryLt:carry-carrySt};
+  }
+
+  /* ------------------------------------------------ dates and rows */
+  function parseDate(s){
+    if(!s) return null;
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s).trim());
+    if(!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function daysBetween(a,b){
+    if(!a || !b) return null;
+    return Math.round((b - a) / 86400000);
+  }
+  function norm(sym){ return String(sym || "").trim().toUpperCase(); }
+
+  function washFlag(t, reps){
+    if(!t.symbol || !t.sold) return false;
+    var sold = parseDate(t.sold);
+    if(!sold) return false;
+    for(var i=0;i<reps.length;i++){
+      var r = reps[i];
+      if(norm(r.symbol) !== norm(t.symbol)) continue;
+      var d = parseDate(r.date);
+      if(!d) continue;
+      var gap = Math.round((d - sold) / 86400000);
+      if(gap >= -30 && gap <= 30) return true;
+    }
+    return false;
+  }
+
+  function tradeRows(state){
+    return state.trades.map(function(t){
+      var acq = parseDate(t.acq), sold = parseDate(t.sold);
+      var days = daysBetween(acq, sold);
+      var term = days === null ? "" : (days > 365 ? "Long" : "Short");
+      var p = num(t.proceeds), b = num(t.basis), adj = num(t.adj);
+      var gain = (t.proceeds === "" || t.basis === "") ? null : p - b + adj;
+      var raw = (t.proceeds === "" || t.basis === "") ? null : p - b;
+      var flag = washFlag(t, state.reps);
+      var reported = t.reported === "No" ? "No" : "Yes";
+      var box = term === "Short" ? (reported === "Yes" ? "A" : "B")
+              : term === "Long" ? (reported === "Yes" ? "D" : "E") : "";
+      return {symbol:t.symbol, desc:t.desc, acq:t.acq, sold:t.sold, proceeds:p, basis:b,
+              reported:reported, adj:adj, gain:gain, days:days, term:term, box:box, flag:flag,
+              lossAtRisk:(flag && raw !== null && raw < 0) ? -raw : 0};
+    });
+  }
+
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+
+  /* ------------------------------------------------ full model */
+  function compute(state){
+    var year = parseInt(state.year,10), status = state.status;
+    var rows = tradeRows(state);
+    var st = 0, lt = 0;
+    rows.forEach(function(r){
+      if(r.gain === null) return;
+      if(r.term === "Short") st += r.gain;
+      else if(r.term === "Long") lt += r.gain;
+    });
+    st += num(state.stcf); lt += num(state.ltcf);
+    var net = netting(st, lt, status);
+
+    var oi = num(state.oi), qd = num(state.qd), nqd = num(state.nqd);
+    var base = Math.max(0, oi + nqd + net.stOrd);
+    var pref = net.ltPref + qd;
+    var taxOrd = ordinaryTax(base, year, status);
+    var taxPref = ltcgTax(base, pref, year, status);
+    var nii = Math.max(0, net.stOrd) + net.ltPref + qd + nqd;
+    var magi = base + pref;
+    var niit = 0.038 * Math.max(0, Math.min(nii, magi - NIIT_TH[status]));
+    var total = taxOrd + taxPref + niit;
+
+    var base0 = Math.max(0, oi + nqd);
+    var tax0 = ordinaryTax(base0, year, status) + ltcgTax(base0, qd, year, status)
+             + 0.038 * Math.max(0, Math.min(qd + nqd, base0 + qd - NIIT_TH[status]));
+    var cg = total - tax0;
+
+    var mOrd = marginalOrd(base, year, status) + (magi > NIIT_TH[status] ? 0.038 : 0);
+    var mLt = marginalLt(base, pref, year, status) + (magi > NIIT_TH[status] ? 0.038 : 0);
+
+    var harvest = state.cands.map(function(c){
+      var g = num(c.gain);
+      var loss = Math.max(0, -g);
+      var rate = (loss > 0) ? (c.term === "Long" ? mLt : mOrd) : 0;
+      return {symbol:c.symbol, term:c.term, gain:g, loss:loss, rate:rate, saving:loss*rate};
+    });
+    var hTotal = harvest.reduce(function(a,h){ return a + h.saving; }, 0);
+
+    return {year:year, status:status, rows:rows, st:st, lt:lt, net:net, base:base, pref:pref,
+            taxOrd:taxOrd, taxPref:taxPref, niit:niit, total:total, cg:cg, magi:magi,
+            mOrd:mOrd, mLt:mLt, harvest:harvest, hTotal:hTotal,
+            flags:rows.filter(function(r){ return r.flag; }),
+            lossAtRisk:rows.reduce(function(a,r){ return a + r.lossAtRisk; }, 0),
+            t0:LTCG[year][status][0], t15:LTCG[year][status][1],
+            niitTh:NIIT_TH[status], limit:lossLimit(status)};
+  }
+
+  /* ------------------------------------------------ formatting */
+  function money(v){
+    var n = Math.round(v);
+    var s = "$" + Math.abs(n).toLocaleString("en-US");
+    return n < 0 ? "-" + s : s;
+  }
+  function pct(v){ return (v*100).toFixed(1) + "%"; }
+  function esc(s){
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  /* ------------------------------------------------ demo */
+  var DEMO_TRADES = [
+    {symbol:"KO",   desc:"Coca-Cola Co. (KO) - 120 shares", acq:"2026-02-10", sold:"2026-06-15", proceeds:"8400",  basis:"7250",  reported:"Yes", adj:"0"},
+    {symbol:"AMD",  desc:"Advanced Micro Devices (AMD) - 80 shares", acq:"2026-01-20", sold:"2026-03-10", proceeds:"12900", basis:"15400", reported:"Yes", adj:"2500"},
+    {symbol:"TSLA", desc:"Tesla Inc. (TSLA) - 40 shares", acq:"2026-04-02", sold:"2026-08-20", proceeds:"21000", basis:"18200", reported:"Yes", adj:"0"},
+    {symbol:"VTI",  desc:"Total Stock Market ETF (VTI) - 45 shares", acq:"2026-05-05", sold:"2026-11-30", proceeds:"9650", basis:"10800", reported:"No", adj:"0"},
+    {symbol:"AAPL", desc:"Apple Inc. (AAPL) - 150 shares", acq:"2023-03-15", sold:"2026-07-01", proceeds:"32500", basis:"18000", reported:"Yes", adj:"0"},
+    {symbol:"MSFT", desc:"Microsoft Corp. (MSFT) - 90 shares", acq:"2024-06-10", sold:"2026-09-14", proceeds:"44000", basis:"51000", reported:"Yes", adj:"0"},
+    {symbol:"NVDA", desc:"NVIDIA Corp. (NVDA) - 60 shares", acq:"2022-11-08", sold:"2026-02-20", proceeds:"28400", basis:"21900", reported:"Yes", adj:"0"},
+    {symbol:"SCHD", desc:"Dividend Equity ETF (SCHD) - 200 shares", acq:"2025-01-15", sold:"2026-12-01", proceeds:"15300", basis:"16050", reported:"No", adj:"0"}
+  ];
+  var DEMO_REPS = [{symbol:"AMD", date:"2026-03-25"}];
+  var DEMO_CANDS = [
+    {symbol:"AMZN", term:"Long",  gain:"-3200"},
+    {symbol:"VXUS", term:"Long",  gain:"-1450"},
+    {symbol:"PLTR", term:"Short", gain:"-900"},
+    {symbol:"KO",   term:"Long",  gain:"2100"},
+    {symbol:"QQQ",  term:"Long",  gain:"4800"}
+  ];
+
+  var state = {year:"2026", status:"Single", oi:"95000", qd:"1800", nqd:"400",
+               stcf:"0", ltcf:"0",
+               trades:DEMO_TRADES.map(function(t){ return Object.assign({}, t); }),
+               reps:DEMO_REPS.map(function(r){ return Object.assign({}, r); }),
+               cands:DEMO_CANDS.map(function(c){ return Object.assign({}, c); })};
+
+  var last = null;
+
+  /* ------------------------------------------------ render */
+  var $ = function(id){ return document.getElementById(id); };
+
+  function renderTrades(res){
+    var tb = $("tradeBody");
+    if(!state.trades.length){
+      tb.innerHTML = '<tr><td colspan="13" class="empty">No sales yet. Add a row or paste CSV above.</td></tr>';
+      return;
+    }
+    var html = state.trades.map(function(t, i){
+      var r = res.rows[i];
+      var box = r.box || "—";
+      var flag = r.flag ? '<span class="flag">Wash sale</span>' : '<span class="clear">Clear</span>';
+      var term = r.term ? '<span class="term-' + r.term.toLowerCase() + '">' + r.term + '</span>' : "—";
+      var gain = r.gain === null ? "—" : money(r.gain);
+      var gainStyle = r.gain !== null && r.gain < 0 ? ' style="color:#B42318"' : "";
+      return '<tr>' +
+        '<td class="sym"><input data-i="' + i + '" data-f="symbol" value="' + esc(t.symbol) + '" style="width:64px;border:1px solid #D8E0EA;border-radius:6px;padding:4px 6px;font:inherit;font-weight:700"></td>' +
+        '<td><input data-i="' + i + '" data-f="acq" type="date" value="' + esc(t.acq) + '" style="border:1px solid #D8E0EA;border-radius:6px;padding:3px 4px;font:inherit"></td>' +
+        '<td><input data-i="' + i + '" data-f="sold" type="date" value="' + esc(t.sold) + '" style="border:1px solid #D8E0EA;border-radius:6px;padding:3px 4px;font:inherit"></td>' +
+        '<td class="r"><input data-i="' + i + '" data-f="proceeds" type="number" step="0.01" value="' + esc(t.proceeds) + '" style="width:88px;text-align:right;border:1px solid #D8E0EA;border-radius:6px;padding:3px 6px;font:inherit"></td>' +
+        '<td class="r"><input data-i="' + i + '" data-f="basis" type="number" step="0.01" value="' + esc(t.basis) + '" style="width:88px;text-align:right;border:1px solid #D8E0EA;border-radius:6px;padding:3px 6px;font:inherit"></td>' +
+        '<td><select data-i="' + i + '" data-f="reported" style="height:30px;margin:0;font-size:12.5px;padding:0 4px"><option' + (t.reported !== "No" ? " selected" : "") + '>Yes</option><option' + (t.reported === "No" ? " selected" : "") + '>No</option></select></td>' +
+        '<td class="r"><input data-i="' + i + '" data-f="adj" type="number" step="1" value="' + esc(t.adj) + '" style="width:66px;text-align:right;border:1px solid #D8E0EA;border-radius:6px;padding:3px 6px;font:inherit"></td>' +
+        '<td class="r"' + gainStyle + '><b>' + gain + '</b></td>' +
+        '<td class="r">' + (r.days === null ? "—" : r.days) + '</td>' +
+        '<td>' + term + '</td>' +
+        '<td>' + box + '</td>' +
+        '<td>' + flag + '</td>' +
+        '<td><button class="del" data-del="' + i + '" title="Remove this row">×</button></td>' +
+      '</tr>';
+    }).join("");
+    tb.innerHTML = html;
+  }
+
+  function renderCands(res){
+    var tb = $("candBody");
+    if(!state.cands.length){
+      tb.innerHTML = '<tr><td colspan="7" class="empty">No positions entered.</td></tr>';
+      return;
+    }
+    tb.innerHTML = state.cands.map(function(c, i){
+      var h = res.harvest[i];
+      return '<tr>' +
+        '<td class="sym"><input data-ci="' + i + '" data-f="symbol" value="' + esc(c.symbol) + '" style="width:64px;border:1px solid #D8E0EA;border-radius:6px;padding:4px 6px;font:inherit;font-weight:700"></td>' +
+        '<td><select data-ci="' + i + '" data-f="term" style="height:30px;margin:0;font-size:12.5px;padding:0 4px"><option' + (c.term === "Long" ? " selected" : "") + '>Long</option><option' + (c.term !== "Long" ? " selected" : "") + '>Short</option></select></td>' +
+        '<td class="r"><input data-ci="' + i + '" data-f="gain" type="number" step="1" value="' + esc(c.gain) + '" style="width:84px;text-align:right;border:1px solid #D8E0EA;border-radius:6px;padding:3px 6px;font:inherit"></td>' +
+        '<td class="r">' + (h.loss ? money(h.loss) : "—") + '</td>' +
+        '<td class="r">' + (h.loss ? pct(h.rate) : "—") + '</td>' +
+        '<td class="r"><b>' + (h.loss ? money(h.saving) : "—") + '</b></td>' +
+        '<td><button class="del" data-delc="' + i + '" title="Remove">×</button></td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  function renderResults(res){
+    var net = res.net;
+    $("netBig").textContent = money(net.total);
+    $("netSub").textContent = "Long-term " + money(res.lt) + " · short-term " + money(res.st);
+    $("stAmt").textContent = money(res.st);
+    $("ltAmt").textContent = money(res.lt);
+
+    var tot = Math.abs(res.st) + Math.abs(res.lt);
+    var stPct = tot > 0 ? Math.round(Math.abs(res.st) / tot * 100) : 50;
+    $("barSt").style.width = stPct + "%";
+    $("barLt").style.width = (100 - stPct) + "%";
+
+    $("kOrd").textContent = money(res.taxOrd);
+    $("kPref").textContent = money(res.taxPref);
+    $("kNiit").textContent = money(res.niit);
+    $("kCg").textContent = money(res.cg);
+    $("kTotal").textContent = money(res.total);
+
+    var badge = $("flagBadge");
+    if(res.flags.length){
+      badge.className = "badge warn";
+      badge.textContent = res.flags.length + " wash-sale flag" + (res.flags.length > 1 ? "s" : "") +
+        " · " + money(res.lossAtRisk) + " at risk";
+    } else {
+      badge.className = "badge ok";
+      badge.textContent = "No wash-sale flags";
+    }
+
+    var box = $("lossBox");
+    if(net.total < 0){
+      box.hidden = false;
+      box.innerHTML = "<b>Net loss of " + money(-net.total) + ".</b> " + money(net.deduction) +
+        " comes off ordinary income this year (the cap is " + money(res.limit) + "). The remaining " +
+        money(net.carryforward) + " carries forward to next year with no expiration.";
+    } else if(res.flags.length){
+      box.hidden = false;
+      box.className = "callout warn";
+      box.innerHTML = "<b>" + res.flags.map(function(f){ return f.symbol; }).join(", ") +
+        "</b> was bought back inside the 61-day window. " + money(res.lossAtRisk) +
+        " of loss is at risk of being disallowed. Enter the disallowed amount your broker reports in the wash-adj column.";
+    } else {
+      box.hidden = true;
+      box.className = "callout";
+    }
+
+    var top = res.base + res.pref;
+    var label = top <= res.t0 ? "0% band" : (top <= res.t15 ? "15% band" : "20% band");
+    $("bandLabel").textContent = label;
+    $("bandNote").textContent = "Your ordinary income puts you at " + pct(res.mOrd) + " marginal; long-term gains and " +
+      "qualified dividends above " + money(res.base) + " land in the " + label + ". 0% runs to " + money(res.t0) +
+      ", 15% to " + money(res.t15) + ".";
+
+    $("harvestTotal").textContent = money(res.harvest.reduce(function(a,h){ return a + h.loss; }, 0)) +
+      " · " + money(res.hTotal);
+    $("harvestNote").textContent = "Priced at your marginal long-term rate (" + pct(res.mLt) + ") and ordinary rate (" +
+      pct(res.mOrd) + "), each including the 3.8% where it applies. Losses beyond your gains are worth less this year — " +
+      "the rest carries forward.";
+
+    var warn = $("washWarn");
+    if(res.flags.length){
+      warn.hidden = false;
+      warn.className = "callout warn";
+      warn.style.marginTop = "14px";
+      warn.innerHTML = "<b>Wash-sale check:</b> " + res.flags.map(function(f){
+        return f.symbol + " (sold " + esc(f.sold) + ")";
+      }).join(", ") + ". A repurchase of the same or a substantially identical security inside 30 days either side " +
+        "of the sale disallows the loss. Wait 31 days, or replace it with something that is not substantially identical.";
+    } else {
+      warn.hidden = true;
+    }
+  }
+
+  function render(){
+    var res = compute(state);
+    last = res;
+    window.__moatools = res;
+    renderTrades(res);
+    renderCands(res);
+    renderResults(res);
+  }
+
+  /* ------------------------------------------------ events */
+  function syncInputs(){
+    state.year = $("year").value;
+    state.status = $("status").value;
+    state.oi = $("oi").value;
+    state.qd = $("qd").value;
+    state.nqd = $("nqd").value;
+    state.stcf = $("stcf").value;
+    state.ltcf = $("ltcf").value;
+  }
+
+  ["year","status","oi","qd","nqd","stcf","ltcf"].forEach(function(id){
+    $(id).addEventListener("input", function(){ syncInputs(); render(); });
+    $(id).addEventListener("change", function(){ syncInputs(); render(); });
+  });
+
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if(t.dataset && t.dataset.f && t.dataset.i !== undefined && t.dataset.i !== ""){
+      var i = +t.dataset.i;
+      state.trades[i][t.dataset.f] = t.value;
+      var res = compute(state);
+      window.__moatools = res;
+      last = res;
+      renderResults(res);
+      renderTrades(res);
+      renderCands(res);
+    }
+    if(t.dataset && t.dataset.f && t.dataset.ci !== undefined && t.dataset.ci !== ""){
+      var j = +t.dataset.ci;
+      state.cands[j][t.dataset.f] = t.value;
+      var r2 = compute(state);
+      window.__moatools = r2;
+      last = r2;
+      renderResults(r2);
+      renderCands(r2);
+      renderTrades(r2);
+    }
+  });
+
+  document.addEventListener("change", function(e){
+    var t = e.target;
+    if(t.dataset && t.dataset.f && t.dataset.i !== undefined && t.dataset.i !== ""){
+      state.trades[+t.dataset.i][t.dataset.f] = t.value;
+      render();
+    }
+  });
+
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t.dataset && t.dataset.del !== undefined){
+      state.trades.splice(+t.dataset.del, 1);
+      render();
+    }
+    if(t.dataset && t.dataset.delc !== undefined){
+      state.cands.splice(+t.dataset.delc, 1);
+      render();
+    }
+  });
+
+  $("addTrade").addEventListener("click", function(){
+    state.trades.push({symbol:"", desc:"", acq:"", sold:"", proceeds:"", basis:"", reported:"Yes", adj:"0"});
+    render();
+  });
+
+  $("addCand").addEventListener("click", function(){
+    state.cands.push({symbol:"", term:"Long", gain:""});
+    render();
+  });
+
+  $("reset").addEventListener("click", function(){
+    state.trades = [];
+    state.reps = [];
+    render();
+  });
+
+  $("loadDemo").addEventListener("click", function(){
+    state.trades = DEMO_TRADES.map(function(t){ return Object.assign({}, t); });
+    state.reps = DEMO_REPS.map(function(r){ return Object.assign({}, r); });
+    state.cands = DEMO_CANDS.map(function(c){ return Object.assign({}, c); });
+    $("year").value = "2026"; $("status").value = "Single";
+    $("oi").value = "95000"; $("qd").value = "1800"; $("nqd").value = "400";
+    $("stcf").value = "0"; $("ltcf").value = "0";
+    syncInputs();
+    render();
+  });
+
+  /* ------------------------------------------------ CSV */
+  function parseCsv(text){
+    return text.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(function(l){ return l; })
+      .map(function(l){ return l.split(/\s*[,;\t]\s*/); });
+  }
+
+  $("importCsv").addEventListener("click", function(){
+    var rows = parseCsv($("csv").value);
+    var added = 0;
+    rows.forEach(function(cells, idx){
+      if(idx === 0 && /symbol|ticker/i.test(cells[0])) return;
+      if(cells.length < 4) return;
+      state.trades.push({
+        symbol:(cells[0] || "").toUpperCase(),
+        desc:"",
+        acq:cells[1] || "",
+        sold:cells[2] || "",
+        proceeds:cells[3] === undefined ? "" : cells[3],
+        basis:cells[4] === undefined ? "" : cells[4],
+        reported:(cells[5] && /^n/i.test(cells[5])) ? "No" : "Yes",
+        adj:cells[6] === undefined ? "0" : cells[6]
+      });
+      added++;
+    });
+    $("csv").value = "";
+    render();
+    if(!added){ alert("No rows found. Use symbol, date_acquired, date_sold, proceeds, cost_basis."); }
+  });
+
+  $("importRep").addEventListener("click", function(){
+    var rows = parseCsv($("repCsv").value);
+    rows.forEach(function(cells, idx){
+      if(idx === 0 && /symbol|ticker/i.test(cells[0])) return;
+      if(cells.length < 2) return;
+      state.reps.push({symbol:(cells[0] || "").toUpperCase(), date:cells[1] || ""});
+    });
+    $("repCsv").value = "";
+    render();
+  });
+
+  $("csvFile").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      $("csv").value = String(reader.result || "");
+      $("importCsv").click();
+    };
+    reader.readAsText(f);
+  });
+
+  /* ------------------------------------------------ boot */
+  syncInputs();
+  render();
+})();
+</script>
+</body>
+</html>

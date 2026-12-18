@@ -12,3 +12,4 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - 1099-NEC Checker — `/1099-checker/`
 - 2026 Freelancer & Solo LLC Tax Calculator — `/quarterly-tax-2026/`
 - 2026 S-Corp vs LLC Tax Calculator — `/scorp-tax-2026/`
+- Capital Gains & Wash-Sale Calculator 2026 / 2027 — `/tax-loss-harvester/`
