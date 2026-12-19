@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renovation Bid Comparison, Draw Schedule &amp; 15% Buffer Calculator | MoaTools</title>
+<meta name="description" content="Free home renovation calculator: compare three contractor bids line by line (material, labor, permits, contingency), build a milestone draw schedule, and hold a 15% contingency buffer. Runs entirely in your browser.">
+<meta name="author" content="MoaTools">
+<meta name="theme-color" content="#0B1220">
+<style>
+  :root{
+    --ink:#0B1220; --navy:#132135; --navy2:#1B2C45;
+    --teal:#0F766E; --teal2:#0D9488; --teal-soft:#E6F5F2; --teal-line:#BFE3DC;
+    --bg:#F6F8FB; --card:#FFFFFF; --line:#D8E0EA; --grey:#5B6B82; --grey2:#8794A7;
+    --amber:#B45309; --amber-soft:#FDF3E3; --amber-line:#EBCB9B;
+    --red:#B42318; --red-soft:#FDECEA; --red-line:#F3B7B0;
+    --green:#0B7A53; --green-soft:#E9F7F1; --green-line:#A9DCC6;
+    --radius:14px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",FreeSans,sans-serif;
+    font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0; line-height:1.2; letter-spacing:-0.01em}
+  p{margin:0}
+  a{color:var(--teal); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:100%; max-width:1180px; margin:0 auto; padding:0 20px}
+  @media (max-width:520px){ .wrap{padding:0 14px} }
+
+  /* header */
+  .top{background:var(--ink); color:#fff; border-bottom:1px solid #22314A}
+  .top .wrap{display:flex; align-items:center; gap:14px; height:58px}
+  .brand{font-weight:800; letter-spacing:.14em; font-size:13px; text-transform:uppercase; color:#fff; white-space:nowrap}
+  .brand span{color:#5EEAD4}
+  .top nav{margin-left:auto; display:flex; align-items:center; gap:16px}
+  .top nav a{color:#C7D2E0; font-size:13.5px; font-weight:500}
+  .top nav a:hover{color:#fff; text-decoration:none}
+  @media (max-width:760px){ .top nav .hide-sm{display:none} }
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px;
+    font-weight:700; font-size:14.5px; padding:12px 18px; border:1px solid transparent; cursor:pointer;
+    text-decoration:none; white-space:nowrap; font-family:inherit;
+    transition:transform .06s ease, background .15s ease;}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal2); color:#04231F}
+  .btn-primary:hover{background:#14b3a5; text-decoration:none}
+  .btn-dark{background:#fff; color:var(--ink); border-color:#fff}
+  .btn-dark:hover{text-decoration:none; background:#EFF6FF}
+  .btn-ghost{background:#fff; color:var(--navy); border:1px solid var(--line)}
+  .btn-ghost:hover{background:#F1F5F9; text-decoration:none}
+  .btn-sm{padding:8px 12px; font-size:13px; border-radius:9px}
+
+  /* hero */
+  .hero{background:
+      radial-gradient(900px 340px at 12% -20%, rgba(13,148,136,.38), transparent 60%),
+      radial-gradient(700px 300px at 92% 0%, rgba(56,189,248,.16), transparent 60%),
+      var(--ink);
+    color:#fff; padding:34px 0 30px}
+  .hero h1{font-size:clamp(26px,4.4vw,40px); font-weight:800; letter-spacing:-0.025em; max-width:24ch}
+  .hero p{margin-top:10px; color:#B9C6D8; font-size:clamp(14.5px,1.7vw,17px); max-width:68ch}
+  .pills{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .pill{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600;
+    padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.16); color:#D6E2F0}
+  .dot{width:7px; height:7px; border-radius:50%; background:#34D399; box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+
+  /* privacy strip */
+  .privacy{background:#0B3B36; color:#D7F5EE; font-size:13px; border-bottom:1px solid #0A322D}
+  .privacy .wrap{display:flex; align-items:center; gap:10px; padding:9px 20px; flex-wrap:wrap}
+  .privacy b{color:#8DF0DF}
+  .lock{width:16px; height:16px; flex:0 0 auto}
+
+  main{padding:26px 0 60px}
+  .grid{display:grid; gap:18px; grid-template-columns:minmax(0,1fr)}
+  @media (min-width:980px){ .grid{grid-template-columns:minmax(0,400px) minmax(0,1fr); align-items:start} }
+  .grid3{display:grid; gap:18px; grid-template-columns:minmax(0,1fr)}
+  @media (min-width:900px){ .grid3{grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 1px 2px rgba(16,24,40,.04); min-width:0}
+  .card + .card{margin-top:18px}
+  .card-pad{padding:20px}
+  @media (max-width:520px){ .card-pad{padding:15px} }
+  .eyebrow{font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--grey); font-weight:800}
+  .card h2{font-size:15px; margin-bottom:2px}
+  .sub{color:var(--grey); font-size:13px; margin-top:4px}
+  .note{font-size:12px; color:var(--grey); margin-top:6px}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:34px 0 12px; flex-wrap:wrap}
+  .sec-head .eyebrow{margin-bottom:2px}
+  .sec-head h2{font-size:21px; letter-spacing:-0.02em}
+  .sec-head .sub{margin-top:2px}
+  section{scroll-margin-top:70px}
+
+  /* inputs */
+  .field{margin-top:14px}
+  .field:first-of-type{margin-top:4px}
+  .lbl{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:13.5px; font-weight:600; color:var(--navy)}
+  .lbl .hint{font-weight:500; font-size:11.5px; color:var(--grey2); text-align:right}
+  .inp{margin-top:6px; display:flex; align-items:center; gap:8px; border:1px solid var(--line);
+    border-radius:10px; background:#fff; padding:0 12px; height:44px}
+  .inp:focus-within{border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .inp .cur{color:var(--grey); font-weight:700; font-size:15px}
+  .inp input{border:0; outline:0; width:100%; min-width:0; font:inherit; font-size:16.5px; font-weight:700;
+    color:var(--navy); background:transparent; padding:0; text-align:right; font-variant-numeric:tabular-nums}
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .inp input[type=number]{-moz-appearance:textfield}
+  .inp input[type=date]{text-align:left; font-size:14.5px}
+  select{width:100%; margin-top:6px; height:44px; border-radius:10px; border:1px solid var(--line); background:#fff;
+    padding:0 10px; font:inherit; font-size:15px; font-weight:700; color:var(--navy)}
+  select:focus{outline:0; border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .row2{display:grid; gap:12px; grid-template-columns:1fr 1fr}
+  @media (max-width:420px){ .row2{grid-template-columns:1fr} }
+  .tools{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+
+  /* verdict */
+  .big{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap}
+  .big .cap{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--grey); font-weight:800}
+  .big .num{font-size:clamp(30px,5vw,44px); font-weight:800; letter-spacing:-0.03em; color:var(--navy); font-variant-numeric:tabular-nums; line-height:1.08; margin-top:2px}
+  .big .who{font-size:14px; color:var(--grey); margin-top:2px; font-weight:600}
+  .badge{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; padding:6px 11px; border-radius:999px; white-space:nowrap}
+  .badge.ok{background:var(--green-soft); color:var(--green); border:1px solid var(--green-line)}
+  .badge.warn{background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-line)}
+  .badge.bad{background:var(--red-soft); color:var(--red); border:1px solid var(--red-line)}
+
+  .bidbars{margin-top:16px; display:grid; gap:9px}
+  .brow{display:grid; grid-template-columns:minmax(0,1fr) 92px 86px; align-items:center; gap:10px; font-size:12.5px}
+  .brow .nm{font-weight:700; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brow .track{height:10px; background:#EEF2F7; border-radius:999px; overflow:hidden; grid-column:1 / 2; margin-top:-8px; margin-bottom:-2px}
+  .brow .trk{grid-column:1/4; height:10px; background:#EEF2F7; border-radius:999px; overflow:hidden}
+  .brow .trk i{display:block; height:100%; border-radius:999px; background:var(--teal2)}
+  .brow.low .trk i{background:linear-gradient(90deg,#0D9488,#14B8A6)}
+  .brow .amt{text-align:right; font-weight:800; font-variant-numeric:tabular-nums; color:var(--navy)}
+  .brow .over{text-align:right; font-weight:700; color:var(--grey); font-variant-numeric:tabular-nums}
+
+  .kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px}
+  @media (min-width:620px){ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .kpi{background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:10px 12px; min-width:0}
+  .kpi .k{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--grey); font-weight:800}
+  .kpi .v{font-size:19px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .kpi .v.sm{font-size:15px}
+  .kpi.good{background:var(--green-soft); border-color:var(--green-line)}
+  .kpi.good .v{color:var(--green)}
+  .kpi.bad{background:var(--red-soft); border-color:var(--red-line)}
+  .kpi.bad .v{color:var(--red)}
+  .kpi.total{background:var(--navy); border-color:var(--navy)}
+  .kpi.total .k{color:#9FB3C8}
+  .kpi.total .v{color:#5EEAD4}
+  .kpi .u{font-size:11.5px; color:var(--grey); font-weight:600; margin-top:1px}
+
+  /* tables */
+  .tblwrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin-top:12px; background:#fff}
+  table{border-collapse:collapse; width:100%; min-width:980px}
+  th{font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--grey); font-weight:800; text-align:left;
+     padding:9px 9px; border-bottom:1px solid var(--teal); background:var(--bg); white-space:nowrap}
+  td{padding:5px 8px; border-bottom:1px solid var(--line); font-size:13.5px; vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  th.r, td.r{text-align:right}
+  th.c, td.c{text-align:center}
+  td.cat{font-weight:700; color:var(--ink); white-space:nowrap}
+  td.calc, th.calc{background:var(--bg)}
+  td.calc{font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+  td.lowcell{background:var(--teal-soft); font-weight:800; color:var(--teal); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.spreadcell{color:var(--grey); font-weight:700; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.winner{text-align:center; font-weight:800; font-size:12px; color:var(--teal)}
+  table.bids{min-width:1080px}
+  table.draws{min-width:1000px; table-layout:fixed}
+  table.draws th{white-space:normal}
+  table.draws input.cell{min-width:0}
+  table.draws input.cell.money{max-width:none}
+  table.draws input.cell.pct{max-width:none}
+  table.draws input.cell[type=date]{min-width:0; max-width:none; width:100%; font-size:12px; padding:5px 0}
+  textarea.cell{display:block; width:100%; min-width:0; border:0; outline:0; background:transparent; resize:none;
+    overflow:hidden; font:inherit; font-weight:700; line-height:1.28; color:var(--navy); padding:5px 4px; border-radius:6px; height:auto}
+  textarea.cell.trig{font-weight:500; font-size:12px; color:var(--grey); line-height:1.25}
+  textarea.cell:focus{background:#fff; box-shadow:0 0 0 2px rgba(13,148,136,.35)}
+  .drawhead{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .drawhead .cap{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--grey); font-weight:800}
+  .drawhead .num{font-size:32px; font-weight:800; letter-spacing:-0.02em; color:var(--navy); font-variant-numeric:tabular-nums; line-height:1.05; margin-top:2px}
+  .drawnum{text-align:right}
+  @media (max-width:560px){ .drawnum{text-align:left} }
+  input.cell{width:100%; min-width:62px; border:0; outline:0; background:transparent; font:inherit; font-weight:700;
+    text-align:right; color:var(--navy); font-variant-numeric:tabular-nums; padding:5px 4px; border-radius:6px}
+  input.cell:focus{background:#fff; box-shadow:0 0 0 2px rgba(13,148,136,.35)}
+  input.cell.txt{text-align:left; font-weight:600; min-width:150px}
+  input.cell.pct{max-width:70px}
+  input.cell.money{max-width:104px}
+  input.cell[type=number]::-webkit-outer-spin-button,input.cell[type=number]::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  input.cell[type=number]{-moz-appearance:textfield}
+  input.cell[type=date]{text-align:center; font-size:12.5px; max-width:122px; min-width:104px; font-weight:600}
+  tfoot td{font-weight:800; border-top:1px solid var(--navy); background:var(--bg)}
+  .rowdel{background:none; border:0; color:var(--grey2); cursor:pointer; font-size:16px; line-height:1; padding:4px 6px; border-radius:6px}
+  .rowdel:hover{background:var(--red-soft); color:var(--red)}
+  .bidhead{display:flex; align-items:center; gap:8px; margin-bottom:4px}
+  .letter{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:7px;
+    background:var(--teal-soft); color:var(--teal); font-weight:800; font-size:12.5px}
+  .bidcard .lbl{margin-top:10px}
+  .minirow{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:13px; padding:4px 0; border-bottom:1px solid var(--line)}
+  .minirow:last-of-type{border-bottom:0}
+  .minirow .k{color:var(--grey); font-weight:600}
+  .minirow .v{font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .bigtotal{display:flex; justify-content:space-between; align-items:baseline; margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--teal-soft)}
+  .bigtotal .k{font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; font-weight:800; color:var(--teal)}
+  .bigtotal .v{font-size:23px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums}
+  .bidcard.won{box-shadow:0 0 0 2px var(--teal2), 0 1px 2px rgba(16,24,40,.04)}
+  .rankchip{display:inline-flex; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--bg); color:var(--grey); border:1px solid var(--line)}
+  .rankchip.first{background:var(--green-soft); color:var(--green); border-color:var(--green-line)}
+
+  .progress{height:14px; border-radius:999px; background:#EEF2F7; overflow:hidden; margin-top:14px; display:flex}
+  .progress i{display:block; height:100%}
+  .progress .paid{background:linear-gradient(90deg,#0D9488,#14B8A6)}
+  .progress .due{background:#F59E0B}
+  .progress .rest{background:#DCE3EE}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; font-size:12px; color:var(--grey); font-weight:600}
+  .legend b{color:var(--navy)}
+  .sw{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:middle}
+
+  .chip-status{display:inline-flex; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:800; white-space:nowrap}
+  .st-paid{background:var(--green-soft); color:var(--green)}
+  .st-sched{background:#EEF2F7; color:var(--grey)}
+  .st-soon{background:var(--amber-soft); color:var(--amber)}
+  .st-over{background:var(--red-soft); color:var(--red)}
+  .st-part{background:#E0E7FF; color:#3730A3}
+  .callout{margin-top:14px; padding:11px 13px; border-radius:10px; font-size:13px; font-weight:600; border:1px solid var(--line); background:var(--bg); color:var(--navy)}
+  .callout.warn{background:var(--amber-soft); border-color:var(--amber-line); color:#7A3E06}
+  .callout.bad{background:var(--red-soft); border-color:var(--red-line); color:#7A1A12}
+  .callout.ok{background:var(--green-soft); border-color:var(--green-line); color:#0A4F37}
+
+  .scen td.b{font-weight:800; color:var(--navy)}
+  .scen tr.hl td{background:var(--teal-soft)}
+  .scen tr.over td{background:var(--red-soft)}
+
+  details{border-top:1px solid var(--line); padding:12px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer; font-weight:700; font-size:14.5px; color:var(--navy)}
+  details p{margin-top:8px; color:var(--grey); font-size:13.5px}
+  .kit{display:grid; gap:9px; margin-top:10px}
+  .kit div{display:flex; gap:9px; font-size:13.5px; color:var(--navy)}
+  .tick{color:var(--teal2); font-weight:800}
+  .cta{background:var(--ink); color:#fff; border-radius:var(--radius); padding:26px 22px; margin-top:22px;
+    display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .cta h3{font-size:19px; font-weight:800}
+  .cta p{color:#B9C6D8; font-size:13.5px; margin-top:6px; max-width:60ch}
+  .price{font-size:26px; font-weight:800; color:#5EEAD4}
+  footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--grey); font-size:12.5px}
+  footer b{color:var(--navy)}
+  .footlinks{display:flex; gap:14px; flex-wrap:wrap; margin-top:10px}
+
+  @media print{
+    .top nav,.hero-cta,.privacy,.tools,.cta,.noprint,footer .footlinks{display:none !important}
+    body{background:#fff}
+    .hero{background:#fff; color:#000}
+    .hero h1,.hero p{color:#000}
+    .card{box-shadow:none; break-inside:avoid}
+    .tblwrap{overflow:visible}
+    table{min-width:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">MOA<span>TOOLS</span></div>
+    <nav>
+      <a class="hide-sm" href="#bids">Bid comparison</a>
+      <a class="hide-sm" href="#draws">Draw schedule</a>
+      <a class="hide-sm" href="#buffer">15% buffer</a>
+      <a class="btn btn-primary btn-sm" href="https://blacklabel00.gumroad.com/l/renovation-bid-planner">Get the $24 kit</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Three bids, one draw schedule, and the 15% that keeps the budget honest</h1>
+    <p>Enter what each contractor quoted — material and labor, category by category, plus permits and their own contingency.
+      This page ranks the three bids, turns the one you pick into a milestone draw schedule, and shows how far a 15%
+      contingency buffer carries you before the budget breaks.</p>
+    <div class="pills">
+      <span class="pill"><i class="dot"></i> 3 bids × 7 categories × material / labor</span>
+      <span class="pill">5-milestone draw schedule</span>
+      <span class="pill">15% contingency buffer</span>
+      <span class="pill">Nothing uploaded, nothing stored</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://blacklabel00.gumroad.com/l/renovation-bid-planner">Get the Excel toolkit — $24</a>
+      <a class="btn btn-dark" href="#bids">Use the free calculator</a>
+    </div>
+  </div>
+</section>
+
+<div class="privacy">
+  <div class="wrap">
+    <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#8DF0DF" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <span><b>Private by design:</b> 0 bytes sent to any server. Every number is calculated 100% local in your browser — no account, no upload, no tracking pixels.</span>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+  <!-- ===================================================== 1. BID COMPARISON -->
+  <div class="sec-head" id="bids">
+    <div>
+      <div class="eyebrow">01 · Bid comparison</div>
+      <h2>Three contractors, line by line</h2>
+      <div class="sub">The numbers start as Alex Rivera's kitchen and guest bath remodel — three real-looking bids, five draws, one 15% buffer. Change anything.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card card-pad">
+      <div class="eyebrow">Project settings</div>
+      <h2 style="margin-top:6px">Budget, buffer, and the bid you pick</h2>
+      <p class="sub">Four fields. Every other sheet on this page follows them.</p>
+
+      <div class="field">
+        <label class="lbl" for="budget">Target budget <span class="hint">whole job, all-in</span></label>
+        <div class="inp"><span class="cur">$</span><input id="budget" data-f="budget" type="number" min="0" step="500" inputmode="numeric"></div>
+        <p class="note">The most you want to spend — including the buffer and what you pay outside the contract.</p>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="bufferRate">Buffer rate</label>
+          <div class="inp"><input id="bufferRate" data-f="rate" type="number" min="0" max="50" step="1" inputmode="numeric"><span class="cur">%</span></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="asOf">As-of date</label>
+          <div class="inp"><input id="asOf" data-f="asof" type="date"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="selected">Selected contractor <span class="hint">drives draws and buffer</span></label>
+        <select id="selected" data-f="selected">
+          <option value="1">Bid A</option>
+          <option value="2">Bid B</option>
+          <option value="3">Bid C</option>
+        </select>
+      </div>
+
+      <div class="tools">
+        <button class="btn btn-ghost btn-sm" id="loadDemo" type="button">Load the worked example</button>
+        <button class="btn btn-ghost btn-sm" id="clearAll" type="button">Start from blank</button>
+        <button class="btn btn-ghost btn-sm" id="printBtn" type="button">Print</button>
+      </div>
+      <p class="note">Worked example: Alex Rivera, Austin TX · bid date 2026-11-14 · 3 bids, 5 draws, 5 change orders.</p>
+    </section>
+
+    <section class="card card-pad">
+      <div class="big">
+        <div>
+          <div class="cap">Lowest total bid</div>
+          <div class="num" id="lowBig">$58,800</div>
+          <div class="who" id="lowName">Oakridge Remodeling · Bid A</div>
+        </div>
+        <div id="lowBadge" class="badge ok">Bid A is lowest</div>
+      </div>
+
+      <div class="bidbars" id="bidBars"></div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="k">Bid spread</div><div class="v" id="kpiSpread">$11,120</div><div class="u" id="kpiSpreadPct">18.9% above the low bid</div></div>
+        <div class="kpi"><div class="k">Selected contract</div><div class="v" id="kpiSelected">$58,800</div><div class="u" id="kpiSelectedName">Bid A · Oakridge Remodeling</div></div>
+        <div class="kpi"><div class="k">Contingency buffer</div><div class="v" id="kpiBuffer">$8,820</div><div class="u" id="kpiBufferRate">at 15.0% of contract</div></div>
+        <div class="kpi"><div class="k">Total cash to plan</div><div class="v" id="kpiCash">$71,220</div><div class="u">contract + buffer + owner costs</div></div>
+        <div class="kpi" id="kpiHeadBox"><div class="k">Headroom vs budget</div><div class="v" id="kpiHeadroom">$3,780</div><div class="u" id="kpiHeadStatus">Within budget</div></div>
+        <div class="kpi"><div class="k">Max overrun before it breaks</div><div class="v" id="kpiMaxOvr">21.4%</div><div class="u">on the selected contract</div></div>
+      </div>
+
+      <div class="callout" id="bidNote"></div>
+    </section>
+  </div>
+
+  <section class="card card-pad" style="margin-top:18px">
+    <div class="eyebrow">Line items</div>
+    <h2 style="margin-top:6px">Material and labor, same seven categories, three bidders</h2>
+    <p class="sub">Each cell is what that contractor quoted for that trade. Total = material + labor; the low bid is highlighted in each row.</p>
+    <div class="tblwrap">
+      <table class="bids" id="bidTable">
+        <thead>
+          <tr>
+            <th rowspan="2">Category</th>
+            <th colspan="3" class="c" id="thA">Bid A</th>
+            <th colspan="3" class="c" id="thB">Bid B</th>
+            <th colspan="3" class="c" id="thC">Bid C</th>
+            <th rowspan="2" class="r">Low</th>
+            <th rowspan="2" class="r">Spread</th>
+            <th rowspan="2" class="c">Low bidder</th>
+          </tr>
+          <tr>
+            <th class="r">Material</th><th class="r">Labor</th><th class="r calc">Total</th>
+            <th class="r">Material</th><th class="r">Labor</th><th class="r calc">Total</th>
+            <th class="r">Material</th><th class="r">Labor</th><th class="r calc">Total</th>
+          </tr>
+        </thead>
+        <tbody id="bidBody"></tbody>
+        <tfoot id="bidFoot"></tfoot>
+      </table>
+    </div>
+    <p class="note">Spread is the highest quote minus the lowest quote in the same row. “Low bidder” names the contractor who quoted the lowest total for that category.</p>
+  </section>
+
+  <div class="grid3" style="margin-top:18px" id="bidCards">
+    <section class="card card-pad bidcard" id="cardA"></section>
+    <section class="card card-pad bidcard" id="cardB"></section>
+    <section class="card card-pad bidcard" id="cardC"></section>
+  </div>
+
+  <!-- ===================================================== 2. DRAW SCHEDULE -->
+  <div class="sec-head" id="draws">
+    <div>
+      <div class="eyebrow">02 · Draw schedule</div>
+      <h2>Who gets paid, when, and for what</h2>
+      <div class="sub">Every payment is tied to a milestone you can see. Status is judged against the as-of date above.</div>
+    </div>
+  </div>
+
+  <section class="card card-pad">
+    <div class="drawhead">
+      <div>
+        <div class="eyebrow">Selected contract</div>
+        <h2 id="drawContractName" style="margin-top:4px">Oakridge Remodeling · Bid A</h2>
+      </div>
+      <div class="drawnum">
+        <div class="cap">Contract amount</div>
+        <div class="num" id="drawContract">$58,800</div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="draws" id="drawTable">
+        <colgroup>
+          <col style="width:26px"><col style="width:150px"><col style="width:280px"><col style="width:62px">
+          <col style="width:78px"><col style="width:104px"><col style="width:104px"><col style="width:84px">
+          <col style="width:78px"><col style="width:82px"><col style="width:24px">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="c">#</th><th>Milestone</th><th>Trigger — what must be true before this draw is paid</th>
+            <th class="r">% of contract</th><th class="r calc">Amount</th><th class="c">Due date</th>
+            <th class="c">Paid date</th><th class="r">Amount paid</th><th class="r calc">Balance</th>
+            <th class="c">Status</th><th class="noprint"></th>
+          </tr>
+        </thead>
+        <tbody id="drawBody"></tbody>
+      </table>
+    </div>
+
+    <div class="tools noprint">
+      <button class="btn btn-ghost btn-sm" id="addMilestone" type="button">+ Add a milestone</button>
+      <span class="note" id="drawCheck" style="margin:0;align-self:center"></span>
+    </div>
+
+    <div class="progress" aria-hidden="true"><i class="paid" id="barPaid" style="width:35%"></i><i class="due" id="barDue" style="width:0%"></i><i class="rest" id="barRest" style="width:65%"></i></div>
+    <div class="legend">
+      <span><i class="sw" style="background:#14B8A6"></i>Paid <b id="legPaid">$20,580</b></span>
+      <span><i class="sw" style="background:#F59E0B"></i>Overdue / due soon <b id="legDue">$0</b></span>
+      <span><i class="sw" style="background:#DCE3EE"></i>Scheduled <b id="legRest">$38,220</b></span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">Contract</div><div class="v" id="sContract">$58,800</div></div>
+      <div class="kpi"><div class="k">Scheduled draws</div><div class="v" id="sScheduled">$58,800</div><div class="u" id="sScheduledPct">100.0% of contract</div></div>
+      <div class="kpi good"><div class="k">Paid to date</div><div class="v" id="sPaid">$20,580</div><div class="u" id="sPaidPct">35.0% of contract</div></div>
+      <div class="kpi"><div class="k">Remaining on schedule</div><div class="v" id="sRemaining">$38,220</div></div>
+      <div class="kpi"><div class="k">Next draw</div><div class="v sm" id="sNextAmt">$14,700</div><div class="u" id="sNextName">#3 · Cabinetry and countertops set</div></div>
+      <div class="kpi"><div class="k">Next draw due</div><div class="v sm" id="sNextDue">2027-01-09</div><div class="u" id="sNextDays">in 21 days</div></div>
+      <div class="kpi"><div class="k">Approved change orders</div><div class="v" id="sApproved">$1,950</div><div class="u">added to contract value</div></div>
+      <div class="kpi"><div class="k">Adjusted contract value</div><div class="v" id="sAdjusted">$60,750</div><div class="u" id="sPaidAdj">33.9% paid</div></div>
+      <div class="kpi"><div class="k">Still to pay</div><div class="v" id="sStill">$40,170</div><div class="u">schedule + approved change orders</div></div>
+      <div class="kpi" id="sOverdueBox"><div class="k">Overdue draws</div><div class="v" id="sOverdueCount">0</div><div class="u" id="sOverdueAmt">$0 outstanding</div></div>
+      <div class="kpi"><div class="k">Draws paid</div><div class="v" id="sDrawsPaid">2 of 5</div></div>
+      <div class="kpi"><div class="k">Buffer remaining</div><div class="v" id="sBufferRem">$6,870</div><div class="u">after approved change orders</div></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== 3. 15% BUFFER -->
+  <div class="sec-head" id="buffer">
+    <div>
+      <div class="eyebrow">03 · Contingency buffer</div>
+      <h2>The 15% buffer — and where the budget breaks</h2>
+      <div class="sub">The buffer sits on top of the contract, not inside it. Owner costs and change orders are what eat it.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card card-pad">
+      <div class="eyebrow">Buffer inputs</div>
+      <h2 style="margin-top:6px">What sits outside the contract</h2>
+
+      <div class="field">
+        <label class="lbl" for="ownerCosts">Owner costs &amp; allowances <span class="hint">paid directly, not through the contractor</span></label>
+        <div class="inp"><span class="cur">$</span><input id="ownerCosts" data-f="owner" type="number" min="0" step="100" inputmode="numeric"></div>
+        <p class="note">Appliances, design fees, moving or storage, permits you pull yourself.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="approvedCo">Approved change orders <span class="hint">drawn from the buffer</span></label>
+        <div class="inp"><span class="cur">$</span><input id="approvedCo" data-f="appco" type="number" min="0" step="50" inputmode="numeric"></div>
+        <p class="note">Signed, priced in writing, before the work started.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="pendingCo">Pending change orders <span class="hint">not signed yet</span></label>
+        <div class="inp"><span class="cur">$</span><input id="pendingCo" data-f="pendco" type="number" min="0" step="50" inputmode="numeric"></div>
+        <p class="note">Shown separately so you can see the cost of saying yes.</p>
+      </div>
+
+      <div class="callout" id="bufCallout">Buffer healthy</div>
+    </section>
+
+    <section class="card card-pad">
+      <div class="eyebrow">The 15% check</div>
+      <h2 style="margin-top:6px">Contract, buffer, budget — three lines that decide it</h2>
+
+      <div class="kpis" style="margin-top:12px">
+        <div class="kpi"><div class="k">Contract</div><div class="v" id="bContract">$58,800</div></div>
+        <div class="kpi"><div class="k">Buffer <span id="bRateTxt">15.0%</span></div><div class="v" id="bBuffer">$8,820</div></div>
+        <div class="kpi"><div class="k">Total cash to plan</div><div class="v" id="bCash">$71,220</div><div class="u">contract + buffer + owner costs</div></div>
+        <div class="kpi"><div class="k">Target budget</div><div class="v" id="bBudget">$75,000</div></div>
+        <div class="kpi" id="bHeadBox"><div class="k">Headroom vs budget</div><div class="v" id="bHeadroom">$3,780</div><div class="u" id="bHeadPct">5.0% of budget</div></div>
+        <div class="kpi"><div class="k">Max overrun before the budget breaks</div><div class="v" id="bMaxOvr">21.4%</div><div class="u">contract + overrun + owner costs = budget</div></div>
+        <div class="kpi"><div class="k">Buffer used</div><div class="v" id="bUsed">22.1%</div><div class="u" id="bApprovedTxt">$1,950 approved</div></div>
+        <div class="kpi"><div class="k">Buffer remaining</div><div class="v" id="bRemaining">$6,870</div><div class="u">after approved change orders</div></div>
+        <div class="kpi"><div class="k">If pending are approved</div><div class="v" id="bRemainPending">$6,230</div><div class="u" id="bPendingTxt">$640 pending</div></div>
+      </div>
+
+      <h3 style="font-size:13px; margin-top:20px; color:var(--grey); text-transform:uppercase; letter-spacing:.08em">What an overrun does to the budget</h3>
+      <div class="tblwrap">
+        <table class="scen" style="min-width:640px">
+          <thead>
+            <tr><th>Contract overrun</th><th class="r">Overrun $</th><th class="r">Total cost</th><th class="r">Headroom vs budget</th><th class="c">Result</th></tr>
+          </thead>
+          <tbody id="scenBody"></tbody>
+        </table>
+      </div>
+      <p class="note">Total cost = contract + overrun + owner costs. Headroom = target budget − total cost. The 15% row is the default buffer.</p>
+    </section>
+  </div>
+
+  <!-- ===================================================== TOOLKIT CTA -->
+  <div class="grid" style="margin-top:22px">
+    <section class="card card-pad">
+      <div class="eyebrow">The $24 Excel toolkit</div>
+      <h2 style="margin-top:6px">Everything on this page, in a workbook you keep</h2>
+      <div class="kit">
+        <div><span class="tick">✓</span><span><b>5-sheet workbook</b> — Start Here, Bid Comparison, Draw Schedule, Contingency &amp; Budget, Change Order Log</span></div>
+        <div><span class="tick">✓</span><span><b>Blank + worked-example files</b> — 3 contractors × 7 categories, 5 draws, 10 change-order rows</span></div>
+        <div><span class="tick">✓</span><span><b>Excel and Google Sheets</b> — no macros, no add-ins, prints one page wide</span></div>
+        <div><span class="tick">✓</span><span><b>Checklist PDF</b> — what to ask before you sign, and before you release each draw</span></div>
+        <div><span class="tick">✓</span><span><b>Google Sheets guide</b> — step by step, including the formulas that would break in a rush conversion</span></div>
+      </div>
+      <a class="btn btn-primary" style="margin-top:16px;width:100%" href="https://blacklabel00.gumroad.com/l/renovation-bid-planner">Get the toolkit — $24</a>
+      <p class="note" style="text-align:center">Instant download · Excel .xlsx + PDF checklist</p>
+    </section>
+
+    <section class="card card-pad">
+      <div class="eyebrow">Before you sign</div>
+      <h2 style="margin-top:6px">Four things that decide the price</h2>
+      <details open>
+        <summary>Why is the lowest bid not always the cheapest?</summary>
+        <p>Because two quotes that look close are rarely the same job. One leaves out permits, another carries a 12% contingency
+          instead of 15%, a third prices cabinetry allowance at $8,000 and the next at $14,000. Putting all three into the same
+          seven categories — material and labor apart, permits and contingency in their own columns — is what makes them comparable.</p>
+      </details>
+      <details>
+        <summary>What should the draw schedule actually pay for?</summary>
+        <p>Work in place that you can see, tied to an inspection or a signed-off milestone. A common split for a mid-size remodel is
+          15% at signing, 20% at rough-in, 25% when cabinets and countertops are set, 25% when tile, flooring and paint are done,
+          and 15% at the final walkthrough and signed punch list. Never pay ahead of the work.</p>
+      </details>
+      <details>
+        <summary>Why hold a 15% contingency buffer?</summary>
+        <p>Hidden conditions (framing rot, old wiring, out-of-square walls), allowance overruns, code upgrades the inspector asks for
+          once walls are open, and schedule slippage. A 15% reserve keeps a surprise from turning into a second loan — and the
+          overrun table above shows the point at which the budget actually breaks.</p>
+      </details>
+      <details>
+        <summary>What does a change order need to be?</summary>
+        <p>Written, dated, priced, and signed before the work starts — with the area and the trade it applies to. Approved change
+          orders draw down the buffer; pending ones are shown separately so you can see what saying yes would cost.</p>
+      </details>
+    </section>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h3>Take the numbers off the screen</h3>
+      <p>The workbook keeps the bid comparison, the draw schedule with paid and balance columns, the change order log and the
+         overrun table in one file — and it prints clean.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <span class="price">$24</span>
+      <a class="btn btn-primary" href="https://blacklabel00.gumroad.com/l/renovation-bid-planner">Get the toolkit</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>MoaTools</b> — educational tools for US homeowners. This calculator compares contractor bids, builds a milestone draw
+      schedule and models a contingency buffer. It is a planning worksheet, not a contract, and it is not legal, tax or
+      financial advice.</p>
+    <p style="margin-top:8px">License, lien, permit and deposit rules are set by state and local law. Confirm the contractor's
+      license, insurance and written contract before you sign. Every name, address and number in the worked example is fictional.</p>
+    <div class="footlinks">
+      <a href="https://blacklabel00.gumroad.com/l/renovation-bid-planner">The $24 Excel toolkit</a>
+      <a href="#bids">Bid comparison</a>
+      <a href="#draws">Draw schedule</a>
+      <a href="#buffer">15% buffer</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var CATS = ["Demolition & Haul-Off","Framing & Drywall","Cabinetry & Countertops","Plumbing",
+              "Electrical & Lighting","Tile & Flooring","Paint & Trim"];
+  var LETTERS = ["A","B","C"];
+  var SCEN_RATES = [0, 0.05, 0.10, 0.15, 0.20, 0.25];
+  var EPS = 0.005;
+
+  function demoState(){
+    return {
+      targetBudget: 75000,
+      bufferRate: 0.15,
+      asOf: "2026-12-19",
+      selected: 1,
+      contractors: [
+        {name:"Oakridge Remodeling", contact:"hello@oakridgeremodeling.example"},
+        {name:"Northbeam Studio", contact:"bids@northbeamstudio.example"},
+        {name:"Copperline Builders", contact:"estimates@copperlinebuilders.example"}
+      ],
+      items: [
+        {category:CATS[0], material:[400,350,500], labor:[2600,2450,3000]},
+        {category:CATS[1], material:[1800,1950,2050], labor:[4200,4650,4600]},
+        {category:CATS[2], material:[12500,13800,14200], labor:[3500,3900,4000]},
+        {category:CATS[3], material:[2400,2100,2800], labor:[5600,5200,6600]},
+        {category:CATS[4], material:[1200,1350,1500], labor:[3800,4050,4400]},
+        {category:CATS[5], material:[4600,4950,5300], labor:[4400,4350,4900]},
+        {category:CATS[6], material:[1100,1250,1450], labor:[2900,3150,3550]}
+      ],
+      permits: [1500,1500,1950],
+      contingency: [0.12,0.12,0.15],
+      ownerCosts: 3600,
+      approvedCo: 1950,
+      pendingCo: 640,
+      milestones: [
+        {name:"Deposit at contract signing", trigger:"Signed contract and certificate of insurance on file",
+         pct:0.15, due:"2026-11-20", paidDate:"2026-11-20", paid:8820},
+        {name:"Rough-in complete", trigger:"Demolition, framing, plumbing and electrical rough-in passed city inspection",
+         pct:0.20, due:"2026-12-12", paidDate:"2026-12-12", paid:11760},
+        {name:"Cabinetry and countertops set", trigger:"Cabinets hung, countertop template approved, drywall finished",
+         pct:0.25, due:"2027-01-09", paidDate:null, paid:null},
+        {name:"Tile, flooring and paint complete", trigger:"Tile and flooring installed, walls painted, fixtures set",
+         pct:0.25, due:"2027-02-13", paidDate:null, paid:null},
+        {name:"Final walkthrough and punch list", trigger:"Final inspection passed, punch list signed, lien waiver received",
+         pct:0.15, due:"2027-03-06", paidDate:null, paid:null}
+      ]
+    };
+  }
+
+  function blankState(){
+    return {
+      targetBudget:null, bufferRate:null, asOf:null, selected:1,
+      contractors:[{name:"",contact:""},{name:"",contact:""},{name:"",contact:""}],
+      items: CATS.map(function(c){ return {category:c, material:[null,null,null], labor:[null,null,null]}; }),
+      permits:[null,null,null], contingency:[null,null,null],
+      ownerCosts:null, approvedCo:null, pendingCo:null,
+      milestones:[
+        {name:"", trigger:"", pct:null, due:null, paidDate:null, paid:null},
+        {name:"", trigger:"", pct:null, due:null, paidDate:null, paid:null},
+        {name:"", trigger:"", pct:null, due:null, paidDate:null, paid:null},
+        {name:"", trigger:"", pct:null, due:null, paidDate:null, paid:null},
+        {name:"", trigger:"", pct:null, due:null, paidDate:null, paid:null}
+      ]
+    };
+  }
+
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function r2(x){ return Math.round((x + Number.EPSILON) * 100) / 100; }
+  function r6(x){ return Math.round((x + Number.EPSILON) * 1000000) / 1000000; }
+  function money(v){
+    if(v === null || v === undefined || isNaN(v)) return "—";
+    var neg = v < 0;
+    var s = Math.abs(v).toLocaleString("en-US", {maximumFractionDigits: Math.abs(v) < 100 && Math.abs(v) % 1 !== 0 ? 2 : 0});
+    return (neg ? "-$" : "$") + s;
+  }
+  function money2(v){
+    if(v === null || v === undefined || isNaN(v)) return "—";
+    var neg = v < 0;
+    var s = Math.abs(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+    return (neg ? "-$" : "$") + s;
+  }
+  function pct1(v, d){ return (v * 100).toFixed(d === undefined ? 1 : d) + "%"; }
+  function dayNum(s){
+    if(!s) return null;
+    var t = Date.parse(s + "T00:00:00Z");
+    return isNaN(t) ? null : Math.round(t / 86400000);
+  }
+  function daysBetween(a, b){
+    var x = dayNum(a), y = dayNum(b);
+    if(x === null || y === null) return null;
+    return x - y;
+  }
+  function addDays(s, n){
+    var t = Date.parse(s + "T00:00:00Z");
+    if(isNaN(t)) return null;
+    var dt = new Date(t + n * 86400000);
+    return dt.toISOString().slice(0, 10);
+  }
+  function esc(s){
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  /* ------------------------------------------------------------ reference engine (mirrors engine.py) */
+  function compute(st){
+    var i, j, k;
+    var mats=[0,0,0], labs=[0,0,0], bases=[0,0,0];
+    for(i=0;i<3;i++){
+      var m=0, l=0;
+      for(j=0;j<st.items.length;j++){ m += num(st.items[j].material[i]); l += num(st.items[j].labor[i]); }
+      mats[i]=r2(m); labs[i]=r2(l); bases[i]=r2(m+l);
+    }
+    var permits=[r2(num(st.permits[0])), r2(num(st.permits[1])), r2(num(st.permits[2]))];
+    var contRates=[num(st.contingency[0]), num(st.contingency[1]), num(st.contingency[2])];
+    var pre=[0,0,0], cont=[0,0,0], totals=[0,0,0];
+    for(i=0;i<3;i++){ pre[i]=r2(bases[i]+permits[i]); cont[i]=r2(pre[i]*contRates[i]); totals[i]=r2(pre[i]+cont[i]); }
+
+    var low=Math.min(totals[0],totals[1],totals[2]);
+    var high=Math.max(totals[0],totals[1],totals[2]);
+    var lowIdx=totals.indexOf(low), highIdx=totals.indexOf(high);
+    var spread=r2(high-low);
+
+    var cats=[], won=[0,0,0], lowMix=0;
+    for(j=0;j<st.items.length;j++){
+      var t=[0,0,0];
+      for(i=0;i<3;i++) t[i]=r2(num(st.items[j].material[i])+num(st.items[j].labor[i]));
+      var cl=Math.min(t[0],t[1],t[2]), ch=Math.max(t[0],t[1],t[2]);
+      var lbi=t.indexOf(cl);
+      won[lbi]++;
+      lowMix+=cl;
+      cats.push({name:st.items[j].category, totals:t, low:cl, high:ch, spread:r2(ch-cl), low_bidder:LETTERS[lbi]});
+    }
+    lowMix=r2(lowMix);
+    var maxCat=null;
+    for(j=0;j<cats.length;j++){ if(!maxCat || cats[j].spread > maxCat.spread) maxCat = cats[j]; }
+    var lowestBase=Math.min(bases[0],bases[1],bases[2]);
+
+    var bidRows=[];
+    for(i=0;i<3;i++){
+      var rank=1;
+      for(j=0;j<3;j++){ if(j!==i && totals[j]<totals[i]) rank++; }
+      bidRows.push({idx:i+1, letter:LETTERS[i], name:st.contractors[i].name || "", contact:st.contractors[i].contact || "",
+        material:mats[i], labor:labs[i], base:bases[i], permits:permits[i], pretax:pre[i],
+        cont_rate:contRates[i], contingency:cont[i], total:totals[i],
+        diff:r2(totals[i]-low), pct_over: low ? r6(totals[i]/low - 1) : 0, rank:rank, cats_won:won[i]});
+    }
+
+    var sel = st.selected;
+    var selIdx = (sel===1||sel===2||sel===3) ? sel-1 : null;
+    var contract = selIdx===null ? 0 : totals[selIdx];
+    var selName = selIdx===null ? "" : (st.contractors[selIdx].name || "");
+
+    var bids = {
+      rows:bidRows, low:low, high:high, spread:spread,
+      spread_pct: low ? r6(spread/low) : 0,
+      low_idx: lowIdx+1, low_name: st.contractors[lowIdx].name || "",
+      high_idx: highIdx+1, high_name: st.contractors[highIdx].name || "",
+      low_mix: lowMix, lowest_base: r2(lowestBase), low_mix_gap: r2(lowestBase-lowMix),
+      categories: cats,
+      max_spread_category: maxCat ? maxCat.name : "",
+      max_spread_amount: maxCat ? maxCat.spread : 0,
+      selected_idx: selIdx===null ? 0 : selIdx+1,
+      selected_name: selName,
+      contract: r2(contract)
+    };
+
+    /* ------------------------------------------------ draws */
+    var rows=[], scheduled=0, paidTotal=0;
+    for(k=0;k<st.milestones.length;k++){
+      var ms=st.milestones[k];
+      var p=num(ms.pct);
+      var amount=r2(contract*p);
+      var paid = (ms.paid===null || ms.paid===undefined || ms.paid==="") ? 0 : r2(num(ms.paid));
+      var balance=0, status="";
+      if(!(amount<=0 && paid<=0)){
+        if(paid >= amount - EPS){ status="Paid"; balance=0; }
+        else if(paid > EPS){ status="Partial"; balance=r2(amount-paid); }
+        else if(ms.due && st.asOf && ms.due < st.asOf){ status="Overdue"; balance=r2(amount-paid); }
+        else if(ms.due && st.asOf && ms.due <= addDays(st.asOf, 7)){ status="Due soon"; balance=r2(amount-paid); }
+        else { status="Scheduled"; balance=r2(amount-paid); }
+      }
+      scheduled+=amount; paidTotal+=paid;
+      rows.push({no:k+1, name:ms.name||"", trigger:ms.trigger||"", pct:p, amount:amount, due:ms.due||null,
+        paid_date:ms.paidDate||null, paid:paid, balance:balance, status:status});
+    }
+    scheduled=r2(scheduled); paidTotal=r2(paidTotal);
+    var remaining=r2(scheduled-paidTotal);
+    var overdue=[];
+    for(k=0;k<rows.length;k++){ if(rows[k].status==="Overdue") overdue.push(rows[k]); }
+    var nextRow=null;
+    for(k=0;k<rows.length;k++){
+      if(rows[k].amount>0 && (rows[k].amount-rows[k].paid)>EPS){
+        nextRow={no:rows[k].no, name:rows[k].name, amount:r2(rows[k].amount), due:rows[k].due,
+                 days: daysBetween(rows[k].due, st.asOf)};
+        break;
+      }
+    }
+    var approved=r2(num(st.approvedCo)), pending=r2(num(st.pendingCo)), rejected=0;
+    var adjusted=r2(contract+approved);
+    var paidCount=0;
+    for(k=0;k<rows.length;k++){ if(rows[k].status==="Paid") paidCount++; }
+
+    var draws = {
+      contract:r2(contract), rows:rows, scheduled:scheduled, paid_total:paidTotal,
+      paid_pct: contract ? r6(paidTotal/contract) : 0,
+      remaining:remaining, paid_count:paidCount,
+      overdue_count:overdue.length,
+      overdue_amt:r2(overdue.reduce(function(a,x){ return a+x.balance; },0)),
+      next:nextRow, approved_co:approved, adjusted_contract:adjusted,
+      paid_pct_adjusted: adjusted ? r6(paidTotal/adjusted) : 0,
+      remaining_total:r2(adjusted-paidTotal),
+      scheduled_pct: contract ? r6(scheduled/contract) : 0
+    };
+
+    /* ------------------------------------------------ buffer */
+    var rate=num(st.bufferRate);
+    var bufferAmount=r2(contract*rate);
+    var ownerCosts=r2(num(st.ownerCosts));
+    var budget=r2(num(st.targetBudget));
+    var totalCash=r2(contract+bufferAmount+ownerCosts);
+    var headroom=r2(budget-totalCash);
+    var usedPct = bufferAmount ? r6(approved/bufferAmount) : 0;
+    var bufferRemaining=r2(bufferAmount-approved);
+    var remainingIfPending=r2(bufferAmount-approved-pending);
+    var bufferStatus;
+    if(bufferRemaining < 0) bufferStatus="Over the buffer — approved change orders exceed the reserve";
+    else if(remainingIfPending < 0) bufferStatus="Pending change orders would exceed the buffer";
+    else if(usedPct >= 0.75) bufferStatus="Watch: 75% or more of the buffer is used";
+    else bufferStatus="Buffer healthy";
+
+    var scenarios=[];
+    for(k=0;k<SCEN_RATES.length;k++){
+      var rr=SCEN_RATES[k];
+      var overrun=r2(contract*rr);
+      var tot=r2(contract+overrun+ownerCosts);
+      var hr=r2(budget-tot);
+      scenarios.push({rate:rr, overrun:overrun, total:tot, headroom:hr, status: hr>=0 ? "Within budget":"Over budget"});
+    }
+
+    var buffer = {
+      contract:r2(contract), rate:rate, amount:bufferAmount, owner_costs:ownerCosts, total_cash:totalCash,
+      budget:budget, headroom:headroom, headroom_pct: budget ? r6(headroom/budget) : 0,
+      status: headroom>=0 ? "Within budget":"Over budget",
+      max_overrun_pct: contract ? r6((headroom+bufferAmount)/contract) : 0,
+      approved:approved, pending:pending, rejected:rejected, logged:r2(approved+pending),
+      buffer_remaining:bufferRemaining, buffer_used_pct:usedPct,
+      remaining_if_pending:remainingIfPending, buffer_status:bufferStatus,
+      scenarios:scenarios
+    };
+
+    return {bids:bids, draws:draws, buffer:buffer};
+  }
+
+  /* ------------------------------------------------------------ state + input binding */
+  var state = demoState();
+
+  function setInputValue(el, v){
+    if(v === null || v === undefined) el.value = "";
+    else el.value = v;
+  }
+
+  /* Build all inputs from state (called on load, demo, blank, add/remove milestone) */
+  function buildInputs(){
+    // project settings
+    setInputValue(document.getElementById("budget"), state.targetBudget);
+    setInputValue(document.getElementById("bufferRate"), state.bufferRate===null||state.bufferRate===undefined ? "" : r2(state.bufferRate*100));
+    setInputValue(document.getElementById("asOf"), state.asOf);
+    document.getElementById("selected").value = String(state.selected || 1);
+
+    // bid table body
+    var html = "";
+    for(var c=0;c<state.items.length;c++){
+      var it = state.items[c];
+      html += '<tr>';
+      html += '<td class="cat">' + esc(it.category) + '</td>';
+      for(var b=0;b<3;b++){
+        html += '<td class="r"><input class="cell money" type="number" step="50" inputmode="numeric" data-f="mat" data-c="'+c+'" data-b="'+b+'" id="m'+c+'-'+b+'" value="'+valAttr(it.material[b])+'"></td>';
+        html += '<td class="r"><input class="cell money" type="number" step="50" inputmode="numeric" data-f="lab" data-c="'+c+'" data-b="'+b+'" id="l'+c+'-'+b+'" value="'+valAttr(it.labor[b])+'"></td>';
+        html += '<td class="calc" id="t'+c+'-'+b+'"></td>';
+      }
+      html += '<td class="lowcell" id="low'+c+'"></td>';
+      html += '<td class="spreadcell" id="spread'+c+'"></td>';
+      html += '<td class="winner" id="win'+c+'"></td>';
+      html += '</tr>';
+    }
+    document.getElementById("bidBody").innerHTML = html;
+
+    // bid cards
+    for(var i=0;i<3;i++){
+      var con = state.contractors[i];
+      var L = LETTERS[i];
+      var card = document.getElementById("card"+L);
+      card.innerHTML =
+        '<div class="bidhead"><span class="letter">'+L+'</span><span class="eyebrow" style="margin:0">Bid '+L+'</span>'+
+          '<span class="rankchip" id="rank'+i+'" style="margin-left:auto">rank —</span></div>'+
+        '<div class="field"><label class="lbl" for="cname-'+i+'">Contractor name</label>'+
+          '<div class="inp" style="height:40px"><input id="cname-'+i+'" data-f="cname" data-b="'+i+'" type="text" value="'+esc(con.name)+'" style="text-align:left;font-size:14px"></div></div>'+
+        '<div class="field"><label class="lbl" for="ccontact-'+i+'">Contact <span class="hint">optional</span></label>'+
+          '<div class="inp" style="height:40px"><input id="ccontact-'+i+'" data-f="ccontact" data-b="'+i+'" type="text" value="'+esc(con.contact)+'" style="text-align:left;font-size:13px;font-weight:500"></div></div>'+
+        '<div class="row2">'+
+          '<div class="field"><label class="lbl" for="cpermit-'+i+'">Permits &amp; fees</label>'+
+            '<div class="inp" style="height:40px"><span class="cur">$</span><input id="cpermit-'+i+'" data-f="permit" data-b="'+i+'" type="number" step="50" inputmode="numeric" value="'+valAttr(state.permits[i])+'" style="font-size:15px"></div></div>'+
+          '<div class="field"><label class="lbl" for="crate-'+i+'">Contingency</label>'+
+            '<div class="inp" style="height:40px"><input id="crate-'+i+'" data-f="crate" data-b="'+i+'" type="number" step="1" min="0" max="50" inputmode="numeric" value="'+valAttr(state.contingency[i]===null||state.contingency[i]===undefined ? null : r2(state.contingency[i]*100))+'" style="font-size:15px"><span class="cur">%</span></div></div>'+
+        '</div>'+
+        '<div style="margin-top:10px">'+
+          '<div class="minirow"><span class="k">Materials subtotal</span><span class="v" id="bmat'+i+'"></span></div>'+
+          '<div class="minirow"><span class="k">Labor subtotal</span><span class="v" id="blab'+i+'"></span></div>'+
+          '<div class="minirow"><span class="k">Subtotal before contingency</span><span class="v" id="bpre'+i+'"></span></div>'+
+          '<div class="minirow"><span class="k">Contingency amount</span><span class="v" id="bcont'+i+'"></span></div>'+
+        '</div>'+
+        '<div class="bigtotal"><span class="k">Total bid</span><span class="v" id="btot'+i+'"></span></div>'+
+        '<div class="minirow" style="margin-top:6px"><span class="k">Over the low bid</span><span class="v" id="bdiff'+i+'"></span></div>'+
+        '<div class="minirow"><span class="k">Categories won</span><span class="v" id="bwon'+i+'"></span></div>';
+    }
+
+    buildDrawRows();
+
+    setInputValue(document.getElementById("ownerCosts"), state.ownerCosts);
+    setInputValue(document.getElementById("approvedCo"), state.approvedCo);
+    setInputValue(document.getElementById("pendingCo"), state.pendingCo);
+
+    // scenario skeleton
+    var scen = "";
+    for(var s=0;s<SCEN_RATES.length;s++){
+      scen += '<tr id="scen'+s+'"><td class="b">'+Math.round(SCEN_RATES[s]*100)+'%</td>'+
+        '<td class="r" id="scOv'+s+'"></td><td class="r" id="scTotal'+s+'"></td>'+
+        '<td class="r" id="scHead'+s+'"></td><td class="c" id="scStatus'+s+'"></td></tr>';
+    }
+    document.getElementById("scenBody").innerHTML = scen;
+  }
+
+  function valAttr(v){
+    if(v === null || v === undefined || v === "") return "";
+    return esc(v);
+  }
+
+  function buildDrawRows(){
+    var html = "";
+    for(var i=0;i<state.milestones.length;i++){
+      var m = state.milestones[i];
+      html += '<tr>';
+      html += '<td class="c" style="color:var(--grey);font-weight:700">'+(i+1)+'</td>';
+      html += '<td><textarea class="cell txt" rows="1" data-f="msname" data-i="'+i+'" id="msName-'+i+'" spellcheck="false">'+esc(m.name||"")+'</textarea></td>';
+      html += '<td><textarea class="cell txt trig" rows="1" data-f="mstrig" data-i="'+i+'" id="msTrig-'+i+'" spellcheck="false">'+esc(m.trigger||"")+'</textarea></td>';
+      html += '<td class="r"><input class="cell pct" type="number" min="0" max="100" step="1" data-f="mspct" data-i="'+i+'" id="msPct-'+i+'" value="'+valAttr(m.pct===null||m.pct===undefined?null:r2(m.pct*100))+'"></td>';
+      html += '<td class="calc" id="dAmt-'+i+'"></td>';
+      html += '<td class="c"><input class="cell" type="date" data-f="msdue" data-i="'+i+'" id="msDue-'+i+'" value="'+esc(m.due||"")+'"></td>';
+      html += '<td class="c"><input class="cell" type="date" data-f="mspaiddate" data-i="'+i+'" id="msPaidDate-'+i+'" value="'+esc(m.paidDate||"")+'"></td>';
+      html += '<td class="r"><input class="cell money" type="number" step="50" data-f="mspaid" data-i="'+i+'" id="msPaid-'+i+'" value="'+valAttr(m.paid)+'"></td>';
+      html += '<td class="calc" id="dBal-'+i+'"></td>';
+      html += '<td class="c" id="dStatus-'+i+'"></td>';
+      html += '<td class="c noprint"><button class="rowdel" type="button" data-del="'+i+'" title="Remove this milestone" aria-label="Remove milestone">×</button></td>';
+      html += '</tr>';
+    }
+    document.getElementById("drawBody").innerHTML = html;
+  }
+
+  /* Read one input into state */
+  function applyInput(el){
+    var f = el.dataset.f;
+    if(!f) return;
+    var v = el.value;
+    var n = (v === "" ? null : parseFloat(v));
+    if(n !== null && !isFinite(n)) n = null;
+    var b = parseInt(el.dataset.b, 10);
+    var i = parseInt(el.dataset.i, 10);
+    switch(f){
+      case "budget": state.targetBudget = n; break;
+      case "rate": state.bufferRate = (n === null ? null : n/100); break;
+      case "asof": state.asOf = v || null; break;
+      case "selected": state.selected = parseInt(v, 10) || null; break;
+      case "mat": state.items[parseInt(el.dataset.c,10)].material[b] = n; break;
+      case "lab": state.items[parseInt(el.dataset.c,10)].labor[b] = n; break;
+      case "cname": state.contractors[b].name = v; break;
+      case "ccontact": state.contractors[b].contact = v; break;
+      case "permit": state.permits[b] = n; break;
+      case "crate": state.contingency[b] = (n === null ? null : n/100); break;
+      case "msname": state.milestones[i].name = v; break;
+      case "mstrig": state.milestones[i].trigger = v; break;
+      case "mspct": state.milestones[i].pct = (n === null ? null : n/100); break;
+      case "msdue": state.milestones[i].due = v || null; break;
+      case "mspaiddate": state.milestones[i].paidDate = v || null; break;
+      case "mspaid": state.milestones[i].paid = n; break;
+      case "owner": state.ownerCosts = n; break;
+      case "appco": state.approvedCo = n; break;
+      case "pendco": state.pendingCo = n; break;
+    }
+  }
+
+  function autoGrow(){
+    var els = document.querySelectorAll('#drawBody textarea');
+    for(var k=0;k<els.length;k++){
+      var el = els[k];
+      el.style.height = "auto";
+      el.style.height = Math.min(120, Math.max(24, el.scrollHeight)) + "px";
+    }
+  }
+
+  function setText(id, txt){ var el = document.getElementById(id); if(el) el.textContent = txt; }
+
+  /* Paint every computed output from the engine result */
+  function paint(){
+    var res = compute(state);
+    var b = res.bids, dr = res.draws, bf = res.buffer;
+    var i, c, bid;
+
+    // ---- verdict card
+    setText("lowBig", money(b.low));
+    setText("lowName", (b.low_name || "—") + " · Bid " + LETTERS[b.low_idx-1]);
+    var badge = document.getElementById("lowBadge");
+    var tie = (b.rows[0].total === b.rows[1].total) || (b.rows[1].total === b.rows[2].total) || (b.rows[0].total === b.rows[2].total);
+    badge.className = "badge " + (tie ? "warn" : "ok");
+    badge.textContent = tie ? "Tie for lowest" : ("Bid " + LETTERS[b.low_idx-1] + " is lowest");
+
+    // bars: width relative to the highest bid
+    var barsHtml = "";
+    for(i=0;i<3;i++){
+      bid = b.rows[i];
+      var w = b.high > 0 ? Math.max(4, Math.round(bid.total / b.high * 100)) : 0;
+      var cls = (i === b.low_idx-1) ? "brow low" : "brow";
+      barsHtml += '<div class="'+cls+'">'+
+        '<span class="nm">'+LETTERS[i]+' · '+esc(bid.name || "Contractor "+LETTERS[i])+'</span>'+
+        '<span class="amt">'+money(bid.total)+'</span>'+
+        '<span class="over">'+(i === b.low_idx-1 ? "lowest" : (b.low ? "+" + pct1(bid.total/b.low - 1) : "—"))+'</span>'+
+        '<span class="trk"><i style="width:'+w+'%"></i></span>'+
+        '</div>';
+    }
+    document.getElementById("bidBars").innerHTML = barsHtml;
+
+    setText("kpiSpread", money(b.spread));
+    setText("kpiSpreadPct", b.low ? pct1(b.spread_pct) + " above the low bid" : "—");
+    setText("kpiSelected", money(b.contract));
+    setText("kpiSelectedName", b.selected_idx ? ("Bid " + LETTERS[b.selected_idx-1] + " · " + (b.selected_name || "—")) : "Pick a bid");
+    setText("kpiBuffer", money(bf.amount));
+    setText("kpiBufferRate", bf.rate ? ("at " + pct1(bf.rate) + " of contract") : "set the buffer rate");
+    setText("kpiCash", money(bf.total_cash));
+    setText("kpiHeadroom", money(bf.headroom));
+    setText("kpiHeadStatus", bf.status);
+    setText("kpiMaxOvr", pct1(bf.max_overrun_pct));
+    var headBox = document.getElementById("kpiHeadBox");
+    headBox.className = "kpi " + (bf.headroom >= 0 ? "good" : "bad");
+
+    document.getElementById("bidNote").innerHTML =
+      "Best line-by-line mix — lowest quote in every category — is <b>" + money(b.low_mix) + "</b>, " +
+      money(b.low_mix_gap) + " under the lowest bidder's materials &amp; labor of " + money(b.lowest_base) + ". " +
+      "Largest single spread: <b>" + esc(b.max_spread_category) + "</b> at " + money(b.max_spread_amount) + ".";
+
+    // ---- line-item table
+    for(c=0;c<b.categories.length;c++){
+      var cat = b.categories[c];
+      for(i=0;i<3;i++) setText("t"+c+"-"+i, money(cat.totals[i]));
+      setText("low"+c, money(cat.low));
+      setText("spread"+c, money(cat.spread));
+      setText("win"+c, "Bid " + cat.low_bidder);
+    }
+    // subtotal foot
+    var foot = "";
+    foot += '<tr><td class="cat">Materials &amp; labor subtotal</td>';
+    for(i=0;i<3;i++) foot += '<td class="r calc">'+money(b.rows[i].material)+'</td><td class="r calc">'+money(b.rows[i].labor)+'</td><td class="calc">'+money(b.rows[i].base)+'</td>';
+    foot += '<td class="lowcell">'+money(b.lowest_base)+'</td><td class="spreadcell">'+money(b.rows[0].base>=0 ? (Math.max(b.rows[0].base,b.rows[1].base,b.rows[2].base)-b.lowest_base) : 0)+'</td><td class="winner">Bid '+LETTERS[b.rows.findIndex(function(x){return x.base===b.lowest_base;})]+'</td></tr>';
+    document.getElementById("bidFoot").innerHTML = foot;
+
+    // ---- bid cards
+    for(i=0;i<3;i++){
+      bid = b.rows[i];
+      var chip = document.getElementById("rank"+i);
+      chip.textContent = "rank " + bid.rank + " of 3";
+      chip.className = "rankchip" + (bid.rank === 1 ? " first" : "");
+      document.getElementById("card"+LETTERS[i]).className = "card card-pad bidcard" + (bid.rank === 1 && !tie ? " won" : "");
+      setText("bmat"+i, money(bid.material));
+      setText("blab"+i, money(bid.labor));
+      setText("bpre"+i, money(bid.pretax));
+      setText("bcont"+i, money(bid.contingency));
+      setText("btot"+i, money(bid.total));
+      setText("bdiff"+i, bid.diff > 0.005 ? (money(bid.diff) + " · " + pct1(bid.pct_over)) : "lowest");
+      setText("bwon"+i, bid.cats_won + " of " + b.categories.length);
+      document.getElementById("th"+LETTERS[i]).textContent = "Bid " + LETTERS[i] + (bid.name ? " · " + bid.name : "");
+    }
+
+    // ---- draw schedule
+    setText("drawContractName", dr.contract ? ("Bid " + LETTERS[b.selected_idx-1] + " · " + (b.selected_name || "Contractor")) : "No contractor selected");
+    setText("drawContract", money(dr.contract));
+
+    for(i=0;i<dr.rows.length;i++){
+      var row = dr.rows[i];
+      setText("dAmt-"+i, money(row.amount));
+      setText("dBal-"+i, money(row.balance));
+      var stEl = document.getElementById("dStatus-"+i);
+      if(stEl){
+        var clsMap = {"Paid":"st-paid","Scheduled":"st-sched","Due soon":"st-soon","Overdue":"st-over","Partial":"st-part"};
+        stEl.innerHTML = row.status ? '<span class="chip-status '+(clsMap[row.status]||"st-sched")+'">'+row.status+'</span>' : "";
+      }
+    }
+
+    // totals inside draw table are in the cards; set the check text
+    var checkEl = document.getElementById("drawCheck");
+    if(dr.scheduled > 0){
+      if(Math.abs(dr.scheduled_pct - 1) < 0.0005) checkEl.textContent = "Milestone percentages total 100% — the schedule pays the whole contract.";
+      else checkEl.textContent = "Check: the milestone percentages total " + pct1(dr.scheduled_pct) + " — they should add up to 100%.";
+    } else { checkEl.textContent = ""; }
+
+    // progress bar: paid / overdue+due soon / rest
+    var paidW = Math.min(100, Math.max(0, dr.paid_pct*100));
+    var dueAmt = 0;
+    for(i=0;i<dr.rows.length;i++){ if(dr.rows[i].status==="Overdue" || dr.rows[i].status==="Due soon") dueAmt += dr.rows[i].balance; }
+    var dueW = dr.contract > 0 ? Math.min(100 - paidW, Math.max(0, dueAmt/dr.contract*100)) : 0;
+    var restW = Math.max(0, 100 - paidW - dueW);
+    document.getElementById("barPaid").style.width = paidW + "%";
+    document.getElementById("barDue").style.width = dueW + "%";
+    document.getElementById("barRest").style.width = restW + "%";
+    setText("legPaid", money(dr.paid_total));
+    setText("legDue", money(dueAmt));
+    setText("legRest", money(Math.max(0, dr.remaining - dueAmt)));
+
+    setText("sContract", money(dr.contract));
+    setText("sScheduled", money(dr.scheduled));
+    setText("sScheduledPct", pct1(dr.scheduled_pct) + " of contract");
+    setText("sPaid", money(dr.paid_total));
+    setText("sPaidPct", pct1(dr.paid_pct) + " of contract");
+    setText("sRemaining", money(dr.remaining));
+    if(dr.next){
+      setText("sNextAmt", money(dr.next.amount));
+      setText("sNextName", "#" + dr.next.no + " · " + dr.next.name);
+      setText("sNextDue", dr.next.due || "—");
+      setText("sNextDays", dr.next.days === null ? "" : (dr.next.days > 0 ? ("in " + dr.next.days + " days") : (dr.next.days === 0 ? "due today" : (Math.abs(dr.next.days) + " days late"))));
+    } else {
+      setText("sNextAmt", "—");
+      setText("sNextName", "All draws paid");
+      setText("sNextDue", "—");
+      setText("sNextDays", "");
+    }
+    setText("sApproved", money(dr.approved_co));
+    setText("sAdjusted", money(dr.adjusted_contract));
+    setText("sPaidAdj", pct1(dr.paid_pct_adjusted) + " paid");
+    setText("sStill", money(dr.remaining_total));
+    setText("sOverdueCount", String(dr.overdue_count));
+    setText("sOverdueAmt", money(dr.overdue_amt) + " outstanding");
+    document.getElementById("sOverdueBox").className = "kpi" + (dr.overdue_count > 0 ? " bad" : "");
+    setText("sDrawsPaid", dr.paid_count + " of " + dr.rows.length);
+    setText("sBufferRem", money(bf.buffer_remaining));
+
+    // ---- buffer
+    setText("bContract", money(bf.contract));
+    setText("bRateTxt", pct1(bf.rate));
+    setText("bBuffer", money(bf.amount));
+    setText("bCash", money(bf.total_cash));
+    setText("bBudget", money(bf.budget));
+    setText("bHeadroom", money(bf.headroom));
+    setText("bHeadPct", pct1(bf.headroom_pct) + " of budget");
+    setText("bMaxOvr", pct1(bf.max_overrun_pct));
+    document.getElementById("bHeadBox").className = "kpi " + (bf.headroom >= 0 ? "good" : "bad");
+    setText("bUsed", pct1(bf.buffer_used_pct));
+    setText("bApprovedTxt", money(bf.approved) + " approved");
+    setText("bRemaining", money(bf.buffer_remaining));
+    setText("bRemainPending", money(bf.remaining_if_pending));
+    setText("bPendingTxt", money(bf.pending) + " pending");
+    var co = document.getElementById("bufCallout");
+    co.textContent = bf.buffer_status;
+    co.className = "callout " + (bf.buffer_remaining < 0 ? "bad" : (bf.remaining_if_pending < 0 || bf.buffer_used_pct >= 0.75 ? "warn" : "ok"));
+
+    for(i=0;i<bf.scenarios.length;i++){
+      var sc = bf.scenarios[i];
+      setText("scOv"+i, money(sc.overrun));
+      setText("scTotal"+i, money(sc.total));
+      setText("scHead"+i, money(sc.headroom));
+      var sEl = document.getElementById("scStatus"+i);
+      sEl.innerHTML = '<span class="chip-status '+(sc.headroom >= 0 ? "st-paid" : "st-over")+'">'+sc.status+'</span>';
+      var tr = document.getElementById("scen"+i);
+      tr.className = (Math.abs(sc.rate - 0.15) < 1e-9) ? "hl" : (sc.headroom < 0 ? "over" : "");
+    }
+
+    // expose latest result for tests / debugging
+    window.__moatools = res;
+    autoGrow();
+  }
+
+  /* ------------------------------------------------------------ events */
+  document.addEventListener("input", function(e){
+    var el = e.target;
+    if(el && el.dataset && el.dataset.f){
+      applyInput(el);
+      paint();
+    }
+  });
+  document.addEventListener("change", function(e){
+    var el = e.target;
+    if(el && el.id === "selected"){
+      applyInput(el);
+      paint();
+    }
+  });
+  document.addEventListener("click", function(e){
+    var el = e.target;
+    if(el && el.dataset && el.dataset.del !== undefined){
+      var idx = parseInt(el.dataset.del, 10);
+      state.milestones.splice(idx, 1);
+      buildDrawRows();
+      paint();
+    }
+  });
+  document.getElementById("loadDemo").addEventListener("click", function(){
+    state = demoState();
+    buildInputs();
+    paint();
+  });
+  document.getElementById("clearAll").addEventListener("click", function(){
+    state = blankState();
+    buildInputs();
+    paint();
+  });
+  document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+  document.getElementById("addMilestone").addEventListener("click", function(){
+    state.milestones.push({name:"", trigger:"", pct:null, due:null, paidDate:null, paid:null});
+    buildDrawRows();
+    paint();
+  });
+
+  /* ------------------------------------------------------------ boot */
+  buildInputs();
+  paint();
+})();
+</script>
+</body>
+</html>
