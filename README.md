@@ -17,3 +17,4 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - 2026/2027 Renovation Bid Comparison & Draw Schedule Calculator — `/renovation-bid-planner/`
 - Invoice & Estimate Studio (PWA) — `/invoice-studio/`
 - 2026/2027 W-4 Withholding & Tax Refund Optimizer — `/w4-optimizer/`
+- QR Menu, Tip & Google Review Card Studio (PWA) — `/qr-menu-studio/`

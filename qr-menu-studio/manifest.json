@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "MoaTools QR Menu, Tip & Google Review Card Studio",
+  "short_name": "QR Studio",
+  "description": "Design printable Google review & tip table tents, QR menu boards and Wi-Fi + Instagram counter stands. Real scannable QR codes generated on-device, Print/PDF and high-res PNG export, works offline. No account, no tracking.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F4F0",
+  "theme_color": "#0F172A",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "food"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

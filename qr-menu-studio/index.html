@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoaTools QR Menu, Tip &amp; Google Review Card Studio — Offline QR Poster Maker</title>
+<meta name="description" content="MoaTools QR Menu, Tip &amp; Google Review Card Studio: design printable Google review &amp; tip table tents, QR menu boards and Wi-Fi + Instagram counter stands in your browser. Real scannable QR codes generated on-device, Print/PDF + high-res PNG, works offline. Pro license $19 once.">
+<meta name="author" content="MoaTools">
+<meta name="theme-color" content="#0F172A">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QR Studio">
+<style>
+:root{
+  --ink:#111827; --ink2:#1F2937; --ink3:#334155;
+  --accent:#E4572E; --accent2:#F07A45; --accent-deep:#B83A16;
+  --accent-soft:#FDEDE6; --accent-line:#F6C3AF;
+  --gold:#F59E0B; --gold-deep:#B45309; --gold-soft:#FEF3C7; --gold-line:#FCD34D;
+  --bg:#F4F4F0; --card:#FFFFFF; --line:#DFE3E8; --line2:#ECEFF3;
+  --muted:#5B6472; --muted2:#8A93A1;
+  --green:#0B7A53; --green-soft:#E9F7F1; --green-line:#A9DCC6;
+  --red:#B42318; --red-soft:#FDECEA; --red-line:#F3B7B0;
+  --radius:16px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",FreeSans,sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body.modal-open{overflow:hidden}
+h1,h2,h3,h4{margin:0; line-height:1.2; letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--accent-deep)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent2); outline-offset:2px}
+code{font-family:var(--mono); font-size:.92em; background:#EEF1F5; padding:1px 5px; border-radius:5px; color:#1B2C45}
+[hidden]{display:none !important}
+.wrap{width:100%; max-width:1360px; margin:0 auto; padding:0 22px}
+@media screen and (max-width:520px){ .wrap{padding:0 12px} }
+
+/* ---------- header ---------- */
+.top{background:#0F172A; color:#fff; border-bottom:1px solid #22304A; position:sticky; top:0; z-index:40}
+.top-in{display:flex; align-items:center; gap:12px; min-height:60px; padding-top:9px; padding-bottom:9px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; flex-shrink:0}
+.brand-mark{width:34px; height:34px; border-radius:10px; background:linear-gradient(160deg,#FB923C,#E4572E); color:#fff; font-weight:800; font-size:18px; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px rgba(255,255,255,.14) inset}
+.brand-text{font-weight:800; letter-spacing:.1em; font-size:12.5px; text-transform:uppercase; color:#fff; white-space:nowrap}
+.brand-text em{font-style:normal; color:#FDBA74}
+.plan-badge{font-size:11px; font-weight:800; letter-spacing:.1em; padding:5px 10px; border-radius:999px; border:1px solid #3A4A63; color:#C7D2E0; white-space:nowrap}
+.plan-badge.plan-pro{background:linear-gradient(160deg,#FDE68A,#F59E0B); color:#3B2200; border-color:transparent}
+.top-right{margin-left:auto; display:flex; align-items:center; gap:8px}
+.lbl-short{display:none}
+@media screen and (max-width:760px){
+  .top-in{gap:8px 10px}
+  .brand-text{font-size:11.5px; letter-spacing:.08em}
+  .top-right{width:100%; margin-left:0; gap:6px}
+  .top-right .btn{flex:1 1 0; padding:9px 6px; font-size:12.5px; min-width:0}
+  .plan-badge{margin-left:auto}
+  .lbl-long{display:none}
+  .lbl-short{display:inline}
+}
+
+/* ---------- buttons / inputs ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border-radius:10px; font-weight:700; font-size:14px; padding:10px 15px; line-height:1.2;
+  border:1px solid transparent; cursor:pointer; text-decoration:none; white-space:nowrap;
+  transition:background .15s ease, box-shadow .15s ease, filter .15s ease, transform .06s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55; cursor:not-allowed}
+.btn-sm{padding:8px 12px; font-size:13px; border-radius:9px}
+.btn-primary{background:linear-gradient(160deg,var(--accent2),var(--accent)); color:#fff; box-shadow:0 1px 2px rgba(228,87,46,.35)}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-pro{background:linear-gradient(160deg,#FCD34D,#F59E0B); color:#3B2200; box-shadow:0 1px 2px rgba(180,83,9,.3)}
+.btn-pro:hover{filter:brightness(1.04)}
+.btn-ghost{background:#fff; border-color:#CBD5E1; color:var(--ink)}
+.btn-ghost:hover{background:#F3F5F8}
+.btn-ghost-dark{background:transparent; border-color:#3A4A63; color:#D7E0EC}
+.btn-ghost-dark:hover{background:#1B2A42; color:#fff}
+.btn-danger{background:var(--red-soft); border-color:var(--red-line); color:var(--red)}
+.btn-danger:hover{background:#FBD5D5}
+.btn-block{width:100%}
+.btn svg{flex-shrink:0}
+
+.field label, .flabel{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;
+  font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#4B5563;
+}
+.pro-tag{display:inline-flex; align-items:center; font-size:9.5px; font-weight:800; letter-spacing:.08em; padding:2px 6px; border-radius:999px; background:var(--gold-soft); color:#92400E; border:1px solid var(--gold-line); vertical-align:middle}
+.input, select.input, textarea.input{
+  width:100%; padding:10px 12px; border:1px solid #CBD5E1; border-radius:10px; background:#fff;
+  font-size:14px; color:var(--ink); font-family:inherit; line-height:1.35;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(228,87,46,.16)}
+.input::placeholder{color:#9AA4B2}
+textarea.input{resize:vertical; min-height:64px}
+.input:disabled, select.input:disabled{background:#F3F4F6; color:#8A93A1; cursor:not-allowed}
+.hint{font-size:12px; color:#6B7280; margin-top:5px; line-height:1.4}
+.hint code{font-size:11.5px}
+
+/* ---------- mode tabs ---------- */
+.modebar{padding-top:18px}
+.modes{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:8px; box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.mode-tab{display:flex; align-items:center; gap:11px; text-align:left; padding:11px 14px; border-radius:11px; border:1px solid transparent; background:transparent; cursor:pointer; color:var(--ink2); min-width:0; transition:background .15s ease, color .15s ease}
+.mode-tab:hover{background:#F4F5F7}
+.mode-tab.active{background:#0F172A; color:#fff; box-shadow:0 2px 8px rgba(15,23,42,.25)}
+.mode-tab.active .mode-sub{color:#A7B4C8}
+.mode-tab.active .mode-ico{background:linear-gradient(160deg,#FB923C,#E4572E); color:#fff; border-color:transparent}
+.mode-ico{width:34px; height:34px; border-radius:10px; background:#FDF0EB; border:1px solid #F6D3C5; color:var(--accent); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0}
+.mode-txt{display:flex; flex-direction:column; min-width:0}
+.mode-txt strong{font-size:14.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mode-sub{font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+@media screen and (max-width:760px){
+  .modebar{padding-top:12px}
+  .modes{gap:4px; padding:5px; border-radius:13px}
+  .mode-tab{padding:8px 6px; flex-direction:column; align-items:flex-start; gap:5px}
+  .mode-ico{width:28px; height:28px; border-radius:8px}
+  .mode-txt strong{font-size:12px}
+  .mode-sub{display:none}
+}
+
+/* ---------- layout ---------- */
+.layout{display:grid; grid-template-columns:minmax(0,1fr) 470px; gap:22px; align-items:start; padding-top:20px; padding-bottom:26px}
+@media screen and (max-width:1040px){
+  .layout{display:flex; flex-direction:column; gap:14px; padding-top:14px}
+  .col-preview{order:-1; width:100%}
+  .col-editor{width:100%}
+}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px 18px; box-shadow:0 1px 2px rgba(16,24,40,.04); margin-bottom:16px}
+.panel-head{display:flex; align-items:center; gap:12px; margin-bottom:14px}
+.panel-head .step{width:28px; height:28px; border-radius:999px; background:#0F172A; color:#fff; font-size:12.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0}
+.panel-head h2{font-size:16.5px; font-weight:800}
+.panel-head p{font-size:12.5px; color:var(--muted); margin-top:1px}
+.head-tools{margin-left:auto; display:flex; gap:8px; align-items:center}
+.fields{display:grid; grid-template-columns:1fr 1fr; gap:13px 16px}
+.field{min-width:0}
+.field.full{grid-column:1 / -1}
+.field.half{grid-column:span 1}
+@media screen and (max-width:640px){ .fields{grid-template-columns:1fr} .field.half{grid-column:auto} }
+
+/* ---------- theme picker ---------- */
+.theme-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.theme-card{position:relative; text-align:left; border:1.5px solid var(--line); border-radius:13px; background:#fff; padding:10px 11px 10px; cursor:pointer; transition:border-color .15s ease, box-shadow .15s ease; color:var(--ink)}
+.theme-card:hover{border-color:#B9C2CE}
+.theme-card.active{border-color:var(--accent); box-shadow:0 0 0 3px rgba(228,87,46,.14)}
+.theme-card.locked .theme-swatch{opacity:.55}
+.theme-swatch{height:44px; border-radius:8px; margin-bottom:8px; overflow:hidden; display:flex; position:relative; border:1px solid rgba(16,24,40,.10)}
+.sw-dot{width:34%; display:flex; align-items:center; justify-content:center}
+.sw-card{flex:1; display:flex; flex-direction:column; gap:4px; padding:7px 8px}
+.sw-line{height:4px; border-radius:2px}
+.theme-name{display:flex; align-items:center; gap:6px; font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.theme-tag{font-size:9.5px; font-weight:800; letter-spacing:.08em; padding:1px 6px; border-radius:999px; flex-shrink:0}
+.theme-tag.free{background:var(--green-soft); color:var(--green); border:1px solid var(--green-line)}
+.theme-tag.pro{background:var(--gold-soft); color:#92400E; border:1px solid var(--gold-line)}
+.theme-meta{font-size:11px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.theme-check{position:absolute; top:7px; right:7px; width:18px; height:18px; border-radius:999px; background:var(--accent); color:#fff; display:none; align-items:center; justify-content:center}
+.theme-card.active .theme-check{display:inline-flex}
+.theme-lock{position:absolute; top:7px; right:7px; background:rgba(15,23,42,.78); color:#FDE68A; font-size:9.5px; font-weight:800; letter-spacing:.06em; padding:2px 6px 2px 4px; border-radius:999px; display:inline-flex; align-items:center; gap:2px}
+.theme-card.active .theme-lock{display:none}
+.theme-card.active:not(.locked) .theme-check{display:inline-flex}
+@media screen and (max-width:640px){
+  .theme-grid{gap:8px}
+  .theme-card{padding:8px 8px 9px}
+  .theme-swatch{height:36px; margin-bottom:6px}
+  .sw-card{padding:5px 6px; gap:3px}
+  .theme-name{white-space:normal; flex-wrap:wrap; font-size:11.5px; gap:3px 4px}
+  .theme-meta{display:none}
+  .theme-tag{font-size:8.5px; padding:1px 4px}
+  .theme-lock{font-size:8.5px; padding:1px 4px; top:4px; right:4px}
+  .theme-check{top:4px; right:4px; width:16px; height:16px; font-size:11px}
+}
+
+.design-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:13px 16px; margin-top:16px; align-items:end}
+@media screen and (max-width:760px){ .design-row{grid-template-columns:1fr 1fr} .design-row .field:last-child{grid-column:1 / -1} }
+.accent-row{display:flex; align-items:center; gap:8px}
+.accent-row input[type=color]{width:46px; height:38px; padding:2px; border:1px solid #CBD5E1; border-radius:10px; background:#fff; cursor:pointer}
+.logo-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+#logo-thumb{width:38px; height:38px; border-radius:999px; border:1px solid var(--line); object-fit:cover; background:#fff}
+.lock-note{font-size:11.5px; color:var(--muted); margin-top:5px}
+.is-locked .accent-row, .is-locked .logo-row{opacity:.6}
+
+/* ---------- batch ---------- */
+.batch-box{margin-top:16px; border:1.5px dashed #C9D1DB; border-radius:13px; padding:13px 15px; background:#FAFAF8}
+.batch-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.batch-title{font-size:13.5px; font-weight:800; display:flex; align-items:center; gap:7px}
+.switch{position:relative; display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:700; color:var(--ink2)}
+.switch input{width:38px; height:22px; appearance:none; -webkit-appearance:none; background:#CBD5E1; border-radius:999px; position:relative; cursor:pointer; transition:background .15s ease; margin:0; flex-shrink:0}
+.switch input::after{content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:999px; background:#fff; box-shadow:0 1px 2px rgba(16,24,40,.3); transition:transform .15s ease}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(16px)}
+.switch input:disabled{opacity:.55; cursor:not-allowed}
+.batch-controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px}
+.batch-controls label{font-size:12px; font-weight:700; color:#4B5563; display:flex; align-items:center; gap:6px}
+.batch-controls input[type=number]{width:72px; padding:7px 8px; border:1px solid #CBD5E1; border-radius:9px; font-size:14px; font-family:inherit}
+.batch-sum{font-size:12.5px; color:var(--muted); margin-top:8px}
+.batch-sum strong{color:var(--accent-deep)}
+
+/* ---------- menu editor ---------- */
+.msec{border:1px solid var(--line); border-radius:13px; padding:13px 14px 12px; margin-bottom:12px; background:#FCFCFB}
+.msec.locked{position:relative; background:#F7F7F5}
+.msec.locked .msec-body{opacity:.42; pointer-events:none; filter:saturate(.4)}
+.msec-head{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+.msec-head .input{font-weight:800; font-size:14px}
+.msec-num{font-size:11px; font-weight:800; color:#fff; background:#94A3B8; border-radius:999px; padding:2px 8px; letter-spacing:.04em; flex-shrink:0}
+.msec.locked .msec-num{background:var(--gold)}
+.mrow{display:grid; grid-template-columns:1.25fr .62fr 1.2fr .72fr auto; gap:8px; align-items:start; margin-bottom:8px}
+.mrow .input{padding:8px 10px; font-size:13px}
+.mrow .price-in{text-align:right}
+.mrow .btn-x{width:32px; height:34px; border-radius:9px; border:1px solid var(--line); background:#fff; color:#7A8494; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:16px; line-height:1}
+.mrow .btn-x:hover{background:var(--red-soft); color:var(--red); border-color:var(--red-line)}
+.msec-actions{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:4px}
+.msec-additem{font-size:12.5px}
+.msec-lockveil{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; background:rgba(255,255,255,.45); border-radius:12px; text-align:center; padding:10px}
+.msec-lockveil p{font-size:12.5px; font-weight:700; color:#3F3A2E; background:var(--gold-soft); border:1px solid var(--gold-line); padding:5px 11px; border-radius:999px}
+.mhead-row{display:grid; grid-template-columns:repeat(5,1fr) repeat(5,1fr); gap:0; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:#8A93A1; font-weight:700; margin:0 0 5px 2px}
+.mrow-head{display:grid; grid-template-columns:1.25fr .62fr 1.2fr .72fr auto; gap:8px; margin-bottom:4px; padding:0 1px}
+.mrow-head span{font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:#8A93A1; font-weight:700}
+.mrow-head span:nth-child(2){text-align:right; padding-right:8px}
+@media screen and (max-width:640px){
+  .mrow{grid-template-columns:1fr 1fr; gap:6px; padding-bottom:10px; border-bottom:1px dashed #D8DEE6}
+  .mrow-head{display:none}
+  .mrow .btn-x{grid-column:1 / -1; width:100%; height:30px}
+  .mrow > .item-name{grid-column:1 / -1}
+  .mrow > .item-desc{grid-column:1 / -1}
+}
+.menu-foot-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
+.menu-foot-row .btn{flex:1 1 200px}
+
+/* ---------- QR inspector ---------- */
+.qr-inspect{display:flex; gap:16px; align-items:center}
+.qr-thumb{width:126px; height:126px; flex-shrink:0; border-radius:12px; border:1px solid var(--line); background:#fff; padding:6px; display:flex; align-items:center; justify-content:center}
+.qr-thumb svg{width:100%; height:100%; display:block; border-radius:4px}
+.qr-meta{min-width:0; flex:1}
+.qr-payload-label{font-size:10.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:#8A93A1; margin-bottom:4px}
+.qr-payload{display:block; font-family:var(--mono); font-size:12px; line-height:1.45; background:#F3F5F8; border:1px solid var(--line2); border-radius:9px; padding:8px 10px; color:#1F2937; word-break:break-all; max-height:74px; overflow:auto}
+.qr-stats{font-size:12px; color:var(--muted); margin-top:7px}
+@media screen and (max-width:520px){
+  .qr-inspect{flex-direction:column; align-items:flex-start}
+  .qr-thumb{width:108px; height:108px}
+  .qr-meta{width:100%}
+}
+
+/* ---------- preview column ---------- */
+.col-preview{min-width:0; align-self:stretch}
+.preview-card{background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px 14px 14px; box-shadow:0 1px 2px rgba(16,24,40,.05), 0 10px 30px -18px rgba(16,24,40,.18); position:sticky; top:76px}
+@media screen and (max-width:1040px){ .preview-card{position:static} }
+.preview-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:10px; padding:0 2px}
+.live-dot{width:8px; height:8px; border-radius:999px; background:#22C55E; box-shadow:0 0 0 3px rgba(34,197,94,.18); flex-shrink:0}
+.preview-title{font-size:11.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#4B5563; margin-right:auto}
+.chip{font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:#F1F5F9; color:#475569; border:1px solid #E2E8F0; white-space:nowrap}
+.chip.pro{background:var(--gold-soft); color:#92400E; border-color:var(--gold-line)}
+.stage{
+  background-color:#EBE8E1;
+  background-image:radial-gradient(rgba(17,24,39,.09) 1px, transparent 1.2px);
+  background-size:14px 14px;
+  border-radius:13px; padding:16px; display:flex; justify-content:center; align-items:flex-start;
+  max-height:calc(100vh - 300px); min-height:240px; overflow:auto;
+}
+@media screen and (max-width:1040px){ .stage{max-height:none; padding:14px} }
+#poster{width:100%; max-width:392px; height:auto; display:block; border-radius:6px; background:#fff; box-shadow:0 12px 32px rgba(16,24,40,.22), 0 2px 6px rgba(16,24,40,.14)}
+@media screen and (max-width:1040px){ #poster{max-width:330px} }
+@media screen and (max-width:400px){ #poster{max-width:100%} }
+.preview-actions{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+.preview-actions .btn{padding:11px 10px; font-size:13.5px}
+.preview-note{font-size:11.5px; color:#7A8494; margin-top:9px; text-align:center; line-height:1.45}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line); padding:16px 0 30px; background:#FAFAF7}
+.foot-in{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.foot p{font-size:12px; color:#6B7280}
+.foot .brandline{font-weight:800; color:#374151; letter-spacing:.04em}
+.foot-dots{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:#6B7280}
+.foot-dots span{display:inline-flex; align-items:center; gap:5px}
+.tick{color:var(--green); font-weight:800}
+
+/* ---------- modal ---------- */
+.modal{position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:18px}
+.modal-backdrop{position:absolute; inset:0; background:rgba(9,14,24,.62); backdrop-filter:blur(3px)}
+.modal-card{position:relative; width:100%; max-width:600px; max-height:92vh; overflow:auto; background:#fff; border-radius:20px; padding:24px 24px 22px; box-shadow:0 30px 80px rgba(0,0,0,.35); animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0; transform:translateY(8px) scale(.985)} to{opacity:1; transform:none}}
+.modal-close{position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:999px; border:1px solid var(--line); background:#fff; color:#475569; font-size:18px; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center}
+.modal-close:hover{background:#F3F5F8}
+.pro-kicker{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#92400E; background:var(--gold-soft); border:1px solid var(--gold-line); padding:4px 10px; border-radius:999px}
+.modal-card h2{font-size:23px; font-weight:800; margin-top:10px; letter-spacing:-.02em}
+.modal-lead{font-size:13.5px; color:var(--muted); margin-top:6px; line-height:1.5}
+.pro-price{display:flex; align-items:baseline; gap:8px; margin:14px 0 12px}
+.pro-price strong{font-size:34px; font-weight:800; letter-spacing:-.02em}
+.pro-price span{font-size:13px; color:var(--muted)}
+.vs-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px}
+@media screen and (max-width:520px){ .vs-grid{grid-template-columns:1fr} }
+.vs-col{border:1px solid var(--line); border-radius:13px; padding:12px 13px}
+.vs-col.pro{border-color:var(--gold-line); background:#FFFBF0}
+.vs-col h3{font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#6B7280; margin-bottom:8px}
+.vs-col.pro h3{color:#92400E}
+.vs-col ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:5px}
+.vs-col li{font-size:12.5px; line-height:1.4; padding-left:18px; position:relative; color:#374151}
+.vs-col li::before{content:"✓"; position:absolute; left:0; top:0; font-weight:800; color:var(--green); font-size:11.5px}
+.vs-col.pro li::before{content:"★"; color:var(--gold-deep); font-size:11px}
+.lic-box{margin-top:16px; border-top:1px solid var(--line2); padding-top:14px}
+.lic-box label{display:block; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#4B5563; margin-bottom:6px}
+.lic-row{display:flex; gap:8px}
+.lic-row .input{flex:1; font-family:var(--mono); letter-spacing:.04em}
+.lic-status{font-size:12.5px; margin-top:8px; min-height:18px}
+.lic-status.ok{color:var(--green); font-weight:700}
+.lic-status.err{color:var(--red); font-weight:700}
+.lic-hint{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.5}
+.lic-hint code{font-size:11.5px}
+.pro-active{margin-top:14px; border:1px solid var(--gold-line); background:#FFFBF0; border-radius:13px; padding:13px 14px}
+.pro-active-head{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800}
+.pro-active-head .dot{width:9px; height:9px; border-radius:999px; background:#22C55E; box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.pro-active dl{margin:9px 0 0; display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:12.5px}
+.pro-active dt{color:var(--muted)}
+.pro-active dd{margin:0; font-family:var(--mono); word-break:break-all}
+.modal-actions{display:flex; gap:9px; flex-wrap:wrap; margin-top:14px}
+.modal-actions .btn{flex:1 1 200px}
+.modal-foot{font-size:11.5px; color:#7A8494; margin-top:12px; text-align:center}
+.modal-foot a{color:var(--accent-deep); font-weight:700}
+
+/* ---------- toast ---------- */
+.toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 16px); background:#0F172A; color:#fff; padding:11px 18px; border-radius:999px; font-size:13px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.3); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; z-index:120; max-width:calc(100vw - 28px); text-align:center}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+.toast.warn{background:#7C2D12}
+
+/* ---------- print root (hidden on screen) ---------- */
+#print-root{display:none}
+
+/* ---------- print ---------- */
+@page{ margin: 0.4in; }
+@media print{
+  html, body{background:#fff !important; margin:0 !important; padding:0 !important; overflow:visible !important}
+  body > *:not(#print-root){display:none !important}
+  #print-root{display:block !important}
+  #print-root .print-doc.single{display:block}
+  #print-root .print-doc.single .print-card{margin:0 auto}
+  #print-root .print-doc.batch{display:flex; flex-wrap:wrap; gap:0.2in; align-items:flex-start; justify-content:flex-start}
+  #print-root .print-card{display:block; width:3.6in; height:auto; break-inside:avoid; page-break-inside:avoid}
+  #print-root .print-card.menu{width:7.15in}
+  #print-root .print-card.handheld{width:3.6in}
+  #print-root img{max-width:100%}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./index.html" aria-label="MoaTools QR Studio">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">MoaTools <em>QR Studio</em></span>
+    </a>
+    <span class="plan-badge" id="plan-badge" title="Current plan">FREE</span>
+    <div class="top-right">
+      <button class="btn btn-pro btn-sm" id="btn-upgrade" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z" fill="currentColor"/></svg>
+        <span class="lbl-long" id="btn-upgrade-label">Unlock Pro — $19</span><span class="lbl-short" id="btn-upgrade-short">Pro · $19</span>
+      </button>
+      <button class="btn btn-ghost-dark btn-sm" id="btn-print" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4a1 1 0 01-1-1v-6a1 1 0 011-1h16a1 1 0 011 1v6a1 1 0 01-1 1h-3M7 14h10v7H7v-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span class="lbl-long">Print / PDF</span><span class="lbl-short">Print</span>
+      </button>
+      <button class="btn btn-primary btn-sm" id="btn-png" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="lbl-long">Download PNG</span><span class="lbl-short">PNG</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="modebar">
+  <div class="wrap">
+    <nav class="modes" role="tablist" aria-label="Studio mode">
+      <button class="mode-tab active" id="tab-review" data-mode="review" role="tab" aria-selected="true" type="button">
+        <span class="mode-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8 2.9-6z" fill="currentColor"/></svg></span>
+        <span class="mode-txt"><strong>Review &amp; Tip</strong><span class="mode-sub">Google review + tip table tent</span></span>
+      </button>
+      <button class="mode-tab" id="tab-menu" data-mode="menu" role="tab" aria-selected="false" type="button">
+        <span class="mode-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="2.8" width="16" height="18.4" rx="2.4" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="mode-txt"><strong>QR Menu</strong><span class="mode-sub">Menu board + printable menu card</span></span>
+      </button>
+      <button class="mode-tab" id="tab-wifi" data-mode="wifi" role="tab" aria-selected="false" type="button">
+        <span class="mode-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2.5 9a14 14 0 0119 0M5.6 12.5a9.4 9.4 0 0112.8 0M8.8 16a4.8 4.8 0 016.4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.3" r="1.5" fill="currentColor"/></svg></span>
+        <span class="mode-txt"><strong>Wi-Fi + Instagram</strong><span class="mode-sub">Counter stand with two QR codes</span></span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap layout">
+  <div class="col-editor">
+
+    <!-- ============ REVIEW & TIP ============ -->
+    <section class="panel" id="panel-review" data-panel="review" aria-labelledby="h-review">
+      <div class="panel-head">
+        <span class="step">1</span>
+        <div><h2 id="h-review">Table tent content</h2><p>Google review &amp; tip card — one QR or two</p></div>
+      </div>
+      <div class="fields">
+        <div class="field">
+          <label for="rv-name">Business name</label>
+          <input class="input" id="rv-name" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="Northbeam Coffee">
+        </div>
+        <div class="field">
+          <label for="rv-table">Table number <span class="hint-inline"></span></label>
+          <input class="input" id="rv-table" type="text" maxlength="6" autocomplete="off" spellcheck="false" value="12" placeholder="e.g. 12 or Patio 3">
+          <p class="hint">Leave blank for a card without a table badge.</p>
+        </div>
+        <div class="field full">
+          <label for="rv-headline">Headline</label>
+          <input class="input" id="rv-headline" type="text" maxlength="70" autocomplete="off" value="How was your visit?">
+        </div>
+        <div class="field full">
+          <label for="rv-subline">Review prompt (under the stars)</label>
+          <textarea class="input" id="rv-subline" rows="2" maxlength="160">Scan the QR code to leave us a Google review — it only takes 10 seconds.</textarea>
+        </div>
+        <div class="field full">
+          <label for="rv-url">Google review URL</label>
+          <input class="input" id="rv-url" type="url" maxlength="600" autocomplete="off" spellcheck="false" value="https://g.page/r/northbeam-coffee/review">
+          <p class="hint">Paste the link from your Google Business Profile “Ask for reviews” button. It is encoded into the QR on this device.</p>
+        </div>
+        <div class="field full">
+          <label for="rv-tipnote">Tip &amp; payment note</label>
+          <textarea class="input" id="rv-tipnote" rows="2" maxlength="160">Enjoyed your coffee? Tips are welcome — scan the tip QR or ask at the counter.</textarea>
+        </div>
+        <div class="field full">
+          <label for="rv-tipurl">Tip link QR — optional</label>
+          <input class="input" id="rv-tipurl" type="url" maxlength="600" autocomplete="off" spellcheck="false" placeholder="https://… (adds a second QR code for tipping)">
+          <p class="hint">Leave empty for one large review QR. Add a payment link to print two QR codes side by side.</p>
+        </div>
+        <div class="field full">
+          <label for="rv-footer">Footer note</label>
+          <input class="input" id="rv-footer" type="text" maxlength="100" autocomplete="off" value="Thank you for supporting a small business!">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QR MENU ============ -->
+    <section class="panel" id="panel-menu" data-panel="menu" aria-labelledby="h-menu" hidden>
+      <div class="panel-head">
+        <span class="step">1</span>
+        <div><h2 id="h-menu">Menu content</h2><p>Categories, items, prices &amp; dietary tags</p></div>
+      </div>
+      <div class="fields">
+        <div class="field">
+          <label for="mn-name">Business name</label>
+          <input class="input" id="mn-name" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="Northbeam Coffee">
+        </div>
+        <div class="field">
+          <label for="mn-currency">Currency symbol</label>
+          <select class="input" id="mn-currency">
+            <option value="$" selected>$ — Dollar</option>
+            <option value="€">€ — Euro</option>
+            <option value="£">£ — Pound</option>
+            <option value="¥">¥ — Yen / Yuan</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="mn-tagline">Tagline</label>
+          <input class="input" id="mn-tagline" type="text" maxlength="90" autocomplete="off" value="Small-batch roasts &amp; fresh-baked mornings">
+        </div>
+        <div class="field">
+          <label for="mn-url">Menu link (QR target)</label>
+          <input class="input" id="mn-url" type="url" maxlength="600" autocomplete="off" spellcheck="false" value="https://northbeamcoffee.example/menu">
+        </div>
+        <div class="field">
+          <label for="mn-qrcaption">QR caption</label>
+          <input class="input" id="mn-qrcaption" type="text" maxlength="48" autocomplete="off" value="Scan for our full menu">
+        </div>
+        <div class="field full">
+          <label for="mn-footer">Footer note</label>
+          <input class="input" id="mn-footer" type="text" maxlength="100" autocomplete="off" value="Prices include tax · Please tell us about any allergies">
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="flabel" style="margin-bottom:8px"><span>Menu sections</span><span class="pro-tag" id="mn-section-tag" hidden>UNLIMITED · PRO</span></div>
+        <div id="mn-sections"></div>
+        <button class="btn btn-ghost btn-sm" id="btn-add-section" type="button">+ Add section</button>
+        <p class="hint">Dietary tags are typed per item (comma separated): <code>V</code> Vegetarian · <code>VG</code> Vegan · <code>GF</code> Gluten-Free · <code>DF</code> Dairy-Free · <code>N</code> Contains nuts · <code>S</code> Spicy. Recognised tags are printed as pill badges and a legend is added automatically.</p>
+      </div>
+    </section>
+
+    <!-- ============ WI-FI + INSTAGRAM ============ -->
+    <section class="panel" id="panel-wifi" data-panel="wifi" aria-labelledby="h-wifi" hidden>
+      <div class="panel-head">
+        <span class="step">1</span>
+        <div><h2 id="h-wifi">Counter stand content</h2><p>Wi-Fi access QR + Instagram / social QR</p></div>
+      </div>
+      <div class="fields">
+        <div class="field">
+          <label for="wf-name">Business name</label>
+          <input class="input" id="wf-name" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="Northbeam Coffee">
+        </div>
+        <div class="field">
+          <label for="wf-heading">Headline</label>
+          <input class="input" id="wf-heading" type="text" maxlength="60" autocomplete="off" value="Scan to join our Wi-Fi">
+        </div>
+        <div class="field">
+          <label for="wf-ssid">Network name (SSID)</label>
+          <input class="input" id="wf-ssid" type="text" maxlength="32" autocomplete="off" spellcheck="false" value="Northbeam Guest">
+        </div>
+        <div class="field">
+          <label for="wf-pass">Password</label>
+          <input class="input" id="wf-pass" type="text" maxlength="63" autocomplete="off" spellcheck="false" value="northbeam2026">
+        </div>
+        <div class="field">
+          <label for="wf-sec">Security</label>
+          <select class="input" id="wf-sec">
+            <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">Open — no password</option>
+          </select>
+        </div>
+        <div class="field" style="display:flex; align-items:flex-end; padding-bottom:6px">
+          <label class="switch" for="wf-hidden"><input type="checkbox" id="wf-hidden"><span>Hidden network</span></label>
+        </div>
+        <div class="field">
+          <label for="wf-social-label">Social label</label>
+          <input class="input" id="wf-social-label" type="text" maxlength="24" autocomplete="off" value="Instagram">
+        </div>
+        <div class="field">
+          <label for="wf-social-handle">Handle text</label>
+          <input class="input" id="wf-social-handle" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="@northbeamcoffee">
+        </div>
+        <div class="field full">
+          <label for="wf-social-url">Social profile URL (second QR)</label>
+          <input class="input" id="wf-social-url" type="url" maxlength="600" autocomplete="off" spellcheck="false" value="https://instagram.com/northbeamcoffee">
+        </div>
+        <div class="field full">
+          <label for="wf-footer">Footer note</label>
+          <input class="input" id="wf-footer" type="text" maxlength="100" autocomplete="off" value="Need a hand? Just ask our team at the counter.">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESIGN ============ -->
+    <section class="panel" id="panel-design" aria-labelledby="h-design">
+      <div class="panel-head">
+        <span class="step">2</span>
+        <div><h2 id="h-design">Design &amp; output</h2><p>Theme, brand color, logo, QR robustness and batch printing</p></div>
+        <div class="head-tools"><button class="btn btn-ghost btn-sm" id="btn-reset" type="button" title="Restore the Northbeam Coffee sample for this studio">Reset sample</button></div>
+      </div>
+
+      <div class="flabel" style="margin-bottom:8px"><span>Template theme</span><span class="hint" style="margin:0; text-transform:none; letter-spacing:0; font-weight:500">Free: Classic Café · Pro: all three themes</span></div>
+      <div class="theme-grid" id="theme-grid" role="radiogroup" aria-label="Template theme">
+        <button class="theme-card" type="button" data-theme="cafe" role="radio" aria-checked="false">
+          <span class="theme-swatch" aria-hidden="true" style="background:#FBF6EC">
+            <span class="sw-dot" style="background:#B45309"></span>
+            <span class="sw-card">
+              <span class="sw-line" style="width:64%; background:#2B1B12; height:5px"></span>
+              <span class="sw-line" style="width:88%; background:#D8BFA3"></span>
+              <span class="sw-line" style="width:76%; background:#D8BFA3"></span>
+              <span class="sw-line" style="width:46%; background:#B45309; margin-top:3px"></span>
+            </span>
+          </span>
+          <span class="theme-name">Classic Café <span class="theme-tag free">FREE</span></span>
+          <span class="theme-meta">Cream paper · espresso ink</span>
+          <span class="theme-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-card" type="button" data-theme="minimal" role="radio" aria-checked="false">
+          <span class="theme-swatch" aria-hidden="true" style="background:#FFFFFF">
+            <span class="sw-dot" style="background:#0F766E; width:16%"></span>
+            <span class="sw-card">
+              <span class="sw-line" style="width:70%; background:#0E1116; height:5px"></span>
+              <span class="sw-line" style="width:86%; background:#D9DEE4"></span>
+              <span class="sw-line" style="width:62%; background:#D9DEE4"></span>
+              <span class="sw-line" style="width:40%; background:#0F766E; margin-top:3px"></span>
+            </span>
+            <span class="theme-lock" aria-hidden="true">🔒 PRO</span>
+          </span>
+          <span class="theme-name">Modern Minimal <span class="theme-tag pro">PRO</span></span>
+          <span class="theme-meta">White space · bold type</span>
+          <span class="theme-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="theme-card" type="button" data-theme="bistro" role="radio" aria-checked="false">
+          <span class="theme-swatch" aria-hidden="true" style="background:#F6ECDD">
+            <span class="sw-dot" style="background:#9C2F1C"></span>
+            <span class="sw-card" style="border:1.5px solid #C9A78B; border-radius:4px; margin:1px; padding:5px 6px">
+              <span class="sw-line" style="width:62%; background:#3A2318; height:5px"></span>
+              <span class="sw-line" style="width:84%; background:#C9A78B"></span>
+              <span class="sw-line" style="width:48%; background:#9C2F1C; margin-top:3px"></span>
+            </span>
+            <span class="theme-lock" aria-hidden="true">🔒 PRO</span>
+          </span>
+          <span class="theme-name">Warm Bistro <span class="theme-tag pro">PRO</span></span>
+          <span class="theme-meta">Terracotta frame · tavern</span>
+          <span class="theme-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+
+      <div class="design-row">
+        <div class="field" id="accent-field">
+          <label for="accent">Brand accent <span class="pro-tag">PRO</span></label>
+          <div class="accent-row">
+            <input type="color" id="accent" value="#b45309" aria-label="Brand accent color">
+            <button class="btn btn-ghost btn-sm" id="btn-accent-reset" type="button">Theme default</button>
+          </div>
+          <p class="lock-note" id="accent-lock" hidden>Pro unlocks custom brand colors.</p>
+        </div>
+        <div class="field" id="logo-field">
+          <label>Logo <span class="pro-tag">PRO</span></label>
+          <div class="logo-row">
+            <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+            <button class="btn btn-ghost btn-sm" id="btn-logo" type="button">Upload logo</button>
+            <img id="logo-thumb" alt="Logo preview" hidden>
+            <button class="btn btn-ghost btn-sm" id="btn-logo-remove" type="button" hidden>Remove</button>
+          </div>
+          <p class="lock-note" id="logo-lock" hidden>Pro unlocks your own logo (stored on-device only).</p>
+        </div>
+        <div class="field">
+          <label for="ecc">QR error correction</label>
+          <select class="input" id="ecc">
+            <option value="M" selected>M — Balanced (15%)</option>
+            <option value="Q">Q — Strong (25%)</option>
+            <option value="H">H — Maximum (30%)</option>
+            <option value="L">L — Compact (7%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="batch-box" id="batch-box" hidden>
+        <div class="batch-top">
+          <span class="batch-title">Batch table cards <span class="pro-tag">PRO</span></span>
+          <label class="switch" for="batch-on"><input type="checkbox" id="batch-on" disabled><span>Print a numbered set</span></label>
+        </div>
+        <div class="batch-controls" id="batch-controls">
+          <label>Table from <input type="number" id="batch-from" min="1" max="30" value="1" disabled></label>
+          <label>to <input type="number" id="batch-to" min="1" max="30" value="12" disabled></label>
+        </div>
+        <p class="batch-sum" id="batch-sum">Print tables <strong>1–12</strong> as a 12-card set (two cards per Letter page). Batch numbering applies to Print / PDF.</p>
+        <p class="lock-note" id="batch-lock" hidden>Pro unlocks batch table cards — one click prints Table 1 through Table 12 (or any range up to 30).</p>
+      </div>
+    </section>
+
+    <!-- ============ QR INSPECTOR ============ -->
+    <section class="panel" id="panel-qr" aria-labelledby="h-qr">
+      <div class="panel-head">
+        <span class="step">3</span>
+        <div><h2 id="h-qr">Live QR inspector</h2><p>Generated on this device — SVG + Canvas, zero external requests</p></div>
+      </div>
+      <div class="qr-inspect">
+        <div class="qr-thumb" id="qr-svg" aria-label="Primary QR code (SVG)"></div>
+        <div class="qr-meta">
+          <div class="qr-payload-label">Encoded payload</div>
+          <code class="qr-payload" id="qr-payload"></code>
+          <div class="qr-stats" id="qr-meta"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="col-preview" aria-label="Live preview">
+    <div class="preview-card">
+      <div class="preview-head">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="preview-title">Live preview</span>
+        <span class="chip" id="chip-theme">Classic Café</span>
+        <span class="chip" id="chip-mode">Table tent</span>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="poster" aria-label="Poster preview"></canvas>
+      </div>
+      <div class="preview-actions">
+        <button class="btn btn-ghost" id="btn-print-2" type="button">Print / Save PDF</button>
+        <button class="btn btn-primary" id="btn-png-2" type="button">Download PNG</button>
+      </div>
+      <p class="preview-note" id="export-note">PNG exports at 3× resolution (1800 × 2700 px). Print opens your browser’s print dialog — only the card is printed.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="brandline">MoaTools QR Studio</p>
+      <p>QR menus · Google review &amp; tip cards · Wi-Fi stands — for independent cafés, bars &amp; restaurants.</p>
+    </div>
+    <div class="foot-dots">
+      <span><span class="tick">✓</span> 100% offline &amp; private</span>
+      <span><span class="tick">✓</span> Real scannable QR codes on-device</span>
+      <span><span class="tick">✓</span> Free core · $19 Pro, one-time</span>
+    </div>
+  </div>
+</footer>
+
+<div id="print-root" aria-hidden="true"></div>
+
+<!-- ============ PRO MODAL ============ -->
+<div class="modal" id="modal-pro" hidden role="dialog" aria-modal="true" aria-labelledby="pro-title">
+  <div class="modal-backdrop" id="pro-backdrop"></div>
+  <div class="modal-card">
+    <button class="modal-close" id="btn-pro-close" type="button" aria-label="Close">×</button>
+    <span class="pro-kicker">★ MoaTools QR Studio Pro</span>
+    <h2 id="pro-title">Unlock every template and print a full table set</h2>
+    <p class="modal-lead">One license key, checked right here on your device. No account, no subscription — it keeps working offline.</p>
+    <div class="pro-price"><strong>$19</strong><span>one-time · lifetime license for the 1.x app</span></div>
+
+    <div class="vs-grid">
+      <div class="vs-col">
+        <h3>Free — always</h3>
+        <ul>
+          <li>All 3 studio modes: Review &amp; Tip, QR Menu, Wi-Fi + Instagram</li>
+          <li>Classic Café theme</li>
+          <li>1 menu section</li>
+          <li>Single card export — Print / PDF + high-res PNG</li>
+          <li>Real scannable QR codes (ECC L / M / Q / H)</li>
+          <li>Small “Made with MoaTools QR Studio” footer credit</li>
+        </ul>
+      </div>
+      <div class="vs-col pro">
+        <h3>Pro — $19 once</h3>
+        <ul>
+          <li>All 3 themes: Classic Café, Modern Minimal, Warm Bistro</li>
+          <li>Your logo + custom brand accent color</li>
+          <li>Unlimited menu sections</li>
+          <li>Batch table cards — print Table 1–12 (or any range up to 30) in one click</li>
+          <li>Footer credit removed</li>
+          <li>License verified on-device · free 1.x updates</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pro-active" id="pro-active" hidden>
+      <div class="pro-active-head"><span class="dot" aria-hidden="true"></span><span id="pro-active-plan">Pro Lifetime License</span></div>
+      <dl>
+        <dt>License key</dt><dd id="pro-active-key">—</dd>
+        <dt>Activated</dt><dd id="pro-active-date">—</dd>
+        <dt>Validity</dt><dd>Verified on this device · works offline</dd>
+      </dl>
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-pro-done" type="button">Back to the studio</button>
+        <button class="btn btn-danger btn-sm" id="btn-deactivate" type="button">Deactivate license</button>
+      </div>
+    </div>
+
+    <div class="lic-box" id="lic-box">
+      <label for="license-input">Already have a license key?</label>
+      <div class="lic-row">
+        <input class="input" id="license-input" type="text" placeholder="MOAT-QR-PRO-DEMO" autocomplete="off" spellcheck="false" autocapitalize="characters">
+        <button class="btn btn-primary" id="btn-activate" type="button">Activate</button>
+      </div>
+      <p class="lic-status" id="license-status" role="status"></p>
+      <p class="lic-hint" id="license-demo-hint">Keys are checked offline with no network request. Demo key: <code>MOAT-QR-PRO-DEMO</code>. Offline keys use the format <code>MOAT-QR-PRO-XXXX-XXXX</code> (see README.txt).</p>
+    </div>
+
+    <div class="modal-actions">
+      <a class="btn btn-pro" id="btn-gumroad" href="https://blacklabel00.gumroad.com/l/qr-menu-studio" target="_blank" rel="noopener noreferrer">Buy Pro — $19 on Gumroad <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="modal-foot">Product page · <a href="https://blacklabel00.gumroad.com/l/qr-menu-studio" target="_blank" rel="noopener noreferrer">blacklabel00.gumroad.com/l/qr-menu-studio</a></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+ * MoaTools QR Studio — built-in QR Code encoder (pure JavaScript)
+ * ---------------------------------------------------------------------
+ * No external libraries, no CDN, no network calls. Implements ISO/IEC 18004
+ * QR Code Model 2:
+ *   - Byte mode (UTF-8) with automatic version selection (1–40)
+ *   - Error correction levels L / M / Q / H (Reed-Solomon over GF(256))
+ *   - Block interleaving, function patterns, alignment & version patterns
+ *   - All 8 data masks with the standard penalty scoring (auto or forced)
+ *   - Output as a boolean module matrix, vector SVG, or Canvas drawing
+ * ===================================================================== */
+(function (global) {
+  'use strict';
+
+  var ECC_LEVELS = { L: 0, M: 1, Q: 2, H: 3 };
+  var FORMAT_BITS = [1, 0, 3, 2]; // format info value for L, M, Q, H
+
+  // Error correction codewords per block, indexed [eccLevel][version]
+  var ECC_PER_BLOCK = [
+    [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+    [-1, 13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30, 28, 30, 30, 30, 30, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28, 30, 24, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+  ];
+
+  // Number of error correction blocks, indexed [eccLevel][version]
+  var NUM_BLOCKS = [
+    [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25],
+    [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49],
+    [-1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20, 23, 23, 25, 27, 29, 34, 34, 35, 38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68],
+    [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81]
+  ];
+
+  /* ---------------- Reed-Solomon over GF(256), poly 0x11D ---------------- */
+  var GF_EXP = new Uint8Array(512);
+  var GF_LOG = new Uint8Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) GF_EXP[j] = GF_EXP[j - 255];
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGenerator(degree) {
+    var poly = [1];
+    for (var i = 0; i < degree; i++) {
+      var next = new Array(poly.length + 1);
+      for (var k = 0; k < next.length; k++) next[k] = 0;
+      var root = GF_EXP[i];
+      for (var j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], root);
+      }
+      poly = next;
+    }
+    return poly; // length degree+1, poly[0] === 1
+  }
+
+  function rsRemainder(data, degree) {
+    var gen = rsGenerator(degree);
+    var rem = new Array(degree);
+    for (var i = 0; i < degree; i++) rem[i] = 0;
+    for (var d = 0; d < data.length; d++) {
+      var factor = data[d] ^ rem[0];
+      rem.shift();
+      rem.push(0);
+      if (factor !== 0) {
+        for (var j = 0; j < degree; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return rem;
+  }
+
+  /* ---------------- Capacity helpers ---------------- */
+  function rawDataModules(ver) {
+    var result = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      var numAlign = Math.floor(ver / 7) + 2;
+      result -= (25 * numAlign - 10) * numAlign - 55;
+      if (ver >= 7) result -= 36;
+    }
+    return result;
+  }
+
+  function totalCodewords(ver) {
+    return Math.floor(rawDataModules(ver) / 8);
+  }
+
+  function dataCodewords(ver, eccIdx) {
+    return totalCodewords(ver) - ECC_PER_BLOCK[eccIdx][ver] * NUM_BLOCKS[eccIdx][ver];
+  }
+
+  function byteCapacity(ver, eccName) {
+    var eccIdx = ECC_LEVELS[String(eccName || 'M').toUpperCase()];
+    if (eccIdx === undefined) eccIdx = 1;
+    var bits = dataCodewords(ver, eccIdx) * 8;
+    return Math.floor((bits - 4 - (ver <= 9 ? 8 : 16)) / 8);
+  }
+
+  function alignmentPositions(ver) {
+    if (ver === 1) return [];
+    var numAlign = Math.floor(ver / 7) + 2;
+    var step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (numAlign * 2 - 2)) * 2;
+    var result = [6];
+    for (var pos = ver * 4 + 10; result.length < numAlign; pos -= step) result.splice(1, 0, pos);
+    return result;
+  }
+
+  function getBit(x, i) {
+    return ((x >>> i) & 1) !== 0;
+  }
+
+  function utf8Bytes(text) {
+    if (typeof TextEncoder !== 'undefined') return Array.prototype.slice.call(new TextEncoder().encode(text));
+    var out = [];
+    var s = unescape(encodeURIComponent(text));
+    for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i) & 0xff);
+    return out;
+  }
+
+  /* ---------------- Encoding ---------------- */
+  function encode(text, eccName, maskChoice) {
+    text = String(text == null ? '' : text);
+    var eccKey = String(eccName || 'M').toUpperCase();
+    var eccIdx = ECC_LEVELS[eccKey];
+    if (eccIdx === undefined) { eccKey = 'M'; eccIdx = 1; }
+    var bytes = utf8Bytes(text);
+
+    // 1. Pick the smallest version that fits (byte mode, 4-bit mode + count + data)
+    var version = 0;
+    for (var v = 1; v <= 40; v++) {
+      var cap = dataCodewords(v, eccIdx) * 8;
+      var countBits = v <= 9 ? 8 : 16;
+      if (4 + countBits + bytes.length * 8 <= cap) { version = v; break; }
+    }
+    if (!version) throw new Error('QR payload is too long (max ' + byteCapacity(40, eccKey) + ' bytes at level ' + eccKey + ')');
+
+    // 2. Build the data bit stream
+    var bits = [];
+    function push(val, len) {
+      for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    }
+    push(4, 4); // byte mode indicator 0100
+    push(bytes.length, version <= 9 ? 8 : 16);
+    for (var b = 0; b < bytes.length; b++) push(bytes[b], 8);
+
+    var capBits = dataCodewords(version, eccIdx) * 8;
+    for (var t = 0; t < 4 && bits.length < capBits; t++) bits.push(0); // terminator
+    while (bits.length % 8 !== 0) bits.push(0);
+    var pad = [0xec, 0x11];
+    var pi = 0;
+    while (bits.length < capBits) { push(pad[pi & 1], 8); pi++; }
+
+    var dataBytes = [];
+    for (var i = 0; i < bits.length; i += 8) {
+      var w = 0;
+      for (var j = 0; j < 8; j++) w = (w << 1) | bits[i + j];
+      dataBytes.push(w);
+    }
+
+    // 3. Split into blocks, compute Reed-Solomon ECC, interleave
+    var numBlocks = NUM_BLOCKS[eccIdx][version];
+    var eccLen = ECC_PER_BLOCK[eccIdx][version];
+    var rawCw = totalCodewords(version);
+    var numShort = numBlocks - (rawCw % numBlocks);
+    var shortBlockLen = Math.floor(rawCw / numBlocks);
+    var shortDataLen = shortBlockLen - eccLen;
+    var dataBlocks = [];
+    var eccBlocks = [];
+    var off = 0;
+    for (var blk = 0; blk < numBlocks; blk++) {
+      var len = shortDataLen + (blk < numShort ? 0 : 1);
+      var d = dataBytes.slice(off, off + len);
+      off += len;
+      dataBlocks.push(d);
+      eccBlocks.push(rsRemainder(d, eccLen));
+    }
+    var codewords = [];
+    for (var ci = 0; ci <= shortDataLen; ci++) {
+      for (var cj = 0; cj < numBlocks; cj++) {
+        if (ci < dataBlocks[cj].length) codewords.push(dataBlocks[cj][ci]);
+      }
+    }
+    for (var ei = 0; ei < eccLen; ei++) {
+      for (var ej = 0; ej < numBlocks; ej++) codewords.push(eccBlocks[ej][ei]);
+    }
+
+    // 4. Build the module matrix
+    var size = version * 4 + 17;
+    var modules = [];
+    var isFunc = [];
+    for (var y = 0; y < size; y++) {
+      modules.push(new Array(size).fill(false));
+      isFunc.push(new Array(size).fill(false));
+    }
+
+    function setFunc(x, yy, dark) {
+      if (x < 0 || yy < 0 || x >= size || yy >= size) return;
+      modules[yy][x] = dark;
+      isFunc[yy][x] = true;
+    }
+
+    // Finder patterns + separators
+    function drawFinder(cx, cy) {
+      for (var dy = -1; dy <= 7; dy++) {
+        for (var dx = -1; dx <= 7; dx++) {
+          var dist = Math.max(Math.abs(dx - 3), Math.abs(dy - 3));
+          setFunc(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+        }
+      }
+    }
+    drawFinder(0, 0);
+    drawFinder(size - 7, 0);
+    drawFinder(0, size - 7);
+
+    // Timing patterns
+    for (var ti = 8; ti < size - 8; ti++) {
+      var dark = ti % 2 === 0;
+      setFunc(ti, 6, dark);
+      setFunc(6, ti, dark);
+    }
+
+    // Alignment patterns
+    var apos = alignmentPositions(version);
+    for (var ai = 0; ai < apos.length; ai++) {
+      for (var aj = 0; aj < apos.length; aj++) {
+        var last = apos.length - 1;
+        if ((ai === 0 && aj === 0) || (ai === 0 && aj === last) || (ai === last && aj === 0)) continue;
+        var ax = apos[ai];
+        var ay = apos[aj];
+        for (var ady = -2; ady <= 2; ady++) {
+          for (var adx = -2; adx <= 2; adx++) {
+            setFunc(ax + adx, ay + ady, Math.max(Math.abs(adx), Math.abs(ady)) !== 1);
+          }
+        }
+      }
+    }
+
+    // Format info (reserved with a dummy mask first, written for real later)
+    var formatBitsFor = function (mask) {
+      var data = (FORMAT_BITS[eccIdx] << 3) | mask;
+      var rem = data;
+      for (var r = 0; r < 10; r++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      return ((data << 10) | rem) ^ 0x5412; // 15 bits
+    };
+    function placeFormat(target, mask) {
+      var fbits = formatBitsFor(mask);
+      var i;
+      for (i = 0; i <= 5; i++) target[i][8] = getBit(fbits, i);
+      target[7][8] = getBit(fbits, 6);
+      target[8][8] = getBit(fbits, 7);
+      target[8][7] = getBit(fbits, 8);
+      for (i = 9; i < 15; i++) target[8][14 - i] = getBit(fbits, i);
+      for (i = 0; i < 8; i++) target[8][size - 1 - i] = getBit(fbits, i);
+      for (i = 8; i < 15; i++) target[size - 15 + i][8] = getBit(fbits, i);
+      target[size - 8][8] = true; // fixed dark module
+    }
+    // Reserve format cells as function modules
+    (function reserveFormat() {
+      var fbits = formatBitsFor(0);
+      function mark(x, y, dark) { modules[y][x] = dark; isFunc[y][x] = true; }
+      var i;
+      for (i = 0; i <= 5; i++) mark(8, i, getBit(fbits, i));
+      mark(8, 7, getBit(fbits, 6));
+      mark(8, 8, getBit(fbits, 7));
+      mark(7, 8, getBit(fbits, 8));
+      for (i = 9; i < 15; i++) mark(14 - i, 8, getBit(fbits, i));
+      for (i = 0; i < 8; i++) mark(size - 1 - i, 8, getBit(fbits, i));
+      for (i = 8; i < 15; i++) mark(8, size - 15 + i, getBit(fbits, i));
+      mark(8, size - 8, true);
+    })();
+
+    // Version info (version >= 7)
+    if (version >= 7) {
+      var vrem = version;
+      for (var vi = 0; vi < 12; vi++) vrem = (vrem << 1) ^ ((vrem >>> 11) * 0x1f25);
+      var vbits = (version << 12) | vrem;
+      for (var vb = 0; vb < 18; vb++) {
+        var bit = getBit(vbits, vb);
+        var a = size - 11 + (vb % 3);
+        var bb = Math.floor(vb / 3);
+        modules[bb][a] = bit; isFunc[bb][a] = true;
+        modules[a][bb] = bit; isFunc[a][bb] = true;
+      }
+    }
+
+    // 5. Place data bits in the zigzag pattern
+    var bitIndex = 0;
+    var totalDataBits = codewords.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var jj = 0; jj < 2; jj++) {
+          var xx = right - jj;
+          var upward = ((right + 1) & 2) === 0;
+          var yy = upward ? size - 1 - vert : vert;
+          if (!isFunc[yy][xx] && bitIndex < totalDataBits) {
+            var cw = codewords[bitIndex >>> 3];
+            modules[yy][xx] = ((cw >>> (7 - (bitIndex & 7))) & 1) !== 0;
+            bitIndex++;
+          }
+        }
+      }
+    }
+
+    // 6. Mask selection
+    function maskApplies(mask, x, yy) {
+      switch (mask) {
+        case 0: return (x + yy) % 2 === 0;
+        case 1: return yy % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + yy) % 3 === 0;
+        case 4: return (Math.floor(yy / 2) + Math.floor(x / 3)) % 2 === 0;
+        case 5: return (x * yy) % 2 + (x * yy) % 3 === 0;
+        case 6: return ((x * yy) % 2 + (x * yy) % 3) % 2 === 0;
+        case 7: return ((x + yy) % 2 + (x * yy) % 3) % 2 === 0;
+      }
+      return false;
+    }
+
+    function maskedCopy(mask) {
+      var out = [];
+      for (var my = 0; my < size; my++) {
+        var row = new Array(size);
+        for (var mx = 0; mx < size; mx++) {
+          var val = modules[my][mx];
+          if (!isFunc[my][mx] && maskApplies(mask, mx, my)) val = !val;
+          row[mx] = val;
+        }
+        out.push(row);
+      }
+      placeFormat(out, mask);
+      return out;
+    }
+
+    function penalty(mat) {
+      var score = 0;
+      var n = size;
+      var x, yy, run, color, runLen;
+      // N1: runs of 5+ in rows and columns
+      for (yy = 0; yy < n; yy++) {
+        runLen = 1;
+        for (x = 1; x <= n; x++) {
+          if (x < n && mat[yy][x] === mat[yy][x - 1]) {
+            runLen++;
+          } else {
+            if (runLen >= 5) score += 3 + (runLen - 5);
+            runLen = 1;
+          }
+        }
+      }
+      for (x = 0; x < n; x++) {
+        runLen = 1;
+        for (yy = 1; yy <= n; yy++) {
+          if (yy < n && mat[yy][x] === mat[yy - 1][x]) {
+            runLen++;
+          } else {
+            if (runLen >= 5) score += 3 + (runLen - 5);
+            runLen = 1;
+          }
+        }
+      }
+      // N2: 2x2 blocks of the same color
+      for (yy = 0; yy < n - 1; yy++) {
+        for (x = 0; x < n - 1; x++) {
+          var c = mat[yy][x];
+          if (c === mat[yy][x + 1] && c === mat[yy + 1][x] && c === mat[yy + 1][x + 1]) score += 3;
+        }
+      }
+      // N3: finder-like 1:1:3:1:1 patterns with 4 light modules on either side
+      var P1 = [true, false, true, true, true, false, true, false, false, false, false];
+      var P2 = [false, false, false, false, true, false, true, true, true, false, true];
+      function matches(get, start) {
+        var ok1 = true, ok2 = true;
+        for (var k = 0; k < 11; k++) {
+          var vv = get(start + k);
+          if (vv !== P1[k]) ok1 = false;
+          if (vv !== P2[k]) ok2 = false;
+        }
+        return ok1 || ok2;
+      }
+      for (yy = 0; yy < n; yy++) {
+        (function (row) {
+          for (var s = 0; s <= n - 11; s++) if (matches(function (i) { return row[i]; }, s)) score += 40;
+        })(mat[yy]);
+      }
+      for (x = 0; x < n; x++) {
+        (function (col) {
+          for (var s = 0; s <= n - 11; s++) if (matches(function (i) { return col[i]; }, s)) score += 40;
+        })(function (i) { return mat[i][x]; });
+      }
+      // N4: balance of dark and light
+      var darkCount = 0;
+      for (yy = 0; yy < n; yy++) for (x = 0; x < n; x++) if (mat[yy][x]) darkCount++;
+      var total = n * n;
+      var k = Math.floor(Math.abs(darkCount * 100 / total - 50) / 5);
+      score += k * 10;
+      return score;
+    }
+
+    var bestMask = -1;
+    var bestScore = Infinity;
+    var bestMatrix = null;
+    if (maskChoice !== undefined && maskChoice !== null && maskChoice >= 0 && maskChoice <= 7) {
+      bestMask = maskChoice | 0;
+      bestMatrix = maskedCopy(bestMask);
+    } else {
+      for (var m = 0; m < 8; m++) {
+        var cand = maskedCopy(m);
+        var sc = penalty(cand);
+        if (sc < bestScore) { bestScore = sc; bestMatrix = cand; bestMask = m; }
+      }
+    }
+
+    return {
+      text: text,
+      ecc: eccKey,
+      version: version,
+      size: size,
+      mask: bestMask,
+      maskScore: bestScore === Infinity ? null : bestScore,
+      bytes: bytes.length,
+      capacityBytes: byteCapacity(version, eccKey),
+      dataCodewords: dataCodewords(version, eccIdx),
+      eccCodewords: eccLen * numBlocks,
+      blocks: numBlocks,
+      modules: bestMatrix
+    };
+  }
+
+  /* ---------------- SVG output ---------------- */
+  function xmlEscape(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function toSVG(qr, opts) {
+    opts = opts || {};
+    var border = opts.border == null ? 4 : opts.border;
+    var dark = opts.dark || '#0b0b0b';
+    var light = opts.light || '#ffffff';
+    var n = qr.size;
+    var total = n + border * 2;
+    var d = '';
+    for (var y = 0; y < n; y++) {
+      var x = 0;
+      while (x < n) {
+        if (qr.modules[y][x]) {
+          var run = 1;
+          while (x + run < n && qr.modules[y][x + run]) run++;
+          d += 'M' + (x + border) + ' ' + (y + border) + 'h' + run + 'v1h-' + run + 'z';
+          x += run;
+        } else {
+          x++;
+        }
+      }
+    }
+    var label = opts.title ? '<title>' + xmlEscape(opts.title) + '</title>' : '';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" role="img"' +
+      (opts.title ? ' aria-label="' + xmlEscape(opts.title) + '"' : '') +
+      ' shape-rendering="crispEdges" data-qr-version="' + qr.version + '" data-qr-size="' + n + '" data-qr-mask="' + qr.mask + '">' +
+      label +
+      '<rect width="' + total + '" height="' + total + '" fill="' + light + '"/>' +
+      '<path d="' + d + '" fill="' + dark + '"/>' +
+      '</svg>';
+  }
+
+  /* ---------------- Canvas drawing ---------------- */
+  function drawToCanvas(ctx, qr, x, y, size, opts) {
+    opts = opts || {};
+    var border = opts.border == null ? 0 : opts.border;
+    var dark = opts.dark || '#0b0b0b';
+    var light = opts.light || '#ffffff';
+    var n = qr.size;
+    var total = n + border * 2;
+    var cell = size / total;
+    if (light) {
+      ctx.fillStyle = light;
+      ctx.fillRect(x, y, size, size);
+    }
+    ctx.fillStyle = dark;
+    var ox = x + border * cell;
+    var oy = y + border * cell;
+    for (var row = 0; row < n; row++) {
+      var col = 0;
+      while (col < n) {
+        if (qr.modules[row][col]) {
+          var run = 1;
+          while (col + run < n && qr.modules[row][col + run]) run++;
+          ctx.fillRect(ox + col * cell, oy + row * cell, run * cell + 0.02, cell + 0.02);
+          col += run;
+        } else {
+          col++;
+        }
+      }
+    }
+  }
+
+  global.QR = {
+    encode: encode,
+    toSVG: toSVG,
+    drawToCanvas: drawToCanvas,
+    byteCapacity: byteCapacity,
+    dataCodewords: dataCodewords,
+    totalCodewords: totalCodewords,
+    alignmentPositions: alignmentPositions,
+    ECC_LEVELS: ['L', 'M', 'Q', 'H']
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* =====================================================================
+ * MoaTools QR Studio — Canvas poster renderer
+ * ---------------------------------------------------------------------
+ * Draws the three printable poster types on a single HTML canvas so the
+ * live preview, the high-resolution PNG export and the printed card all
+ * share the exact same artwork:
+ *   - review : Google review & tip table tent  (600 × 900 logical px)
+ *   - menu   : QR menu board / menu card       (720 × dynamic, A4 ratio min)
+ *   - wifi   : Wi-Fi + social counter stand    (600 × 900 logical px)
+ * ===================================================================== */
+(function (global) {
+  'use strict';
+
+  var QR = global.QR;
+  var FONT_BODY = "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif";
+  var FONT_SERIF = "Georgia, 'Times New Roman', 'Liberation Serif', serif";
+
+  var THEMES = {
+    cafe: {
+      key: 'cafe', name: 'Classic Café', pro: false, style: 'cafe', slug: 'ClassicCafe',
+      bg: '#FBF6EC', ink: '#2B1B12', muted: '#6F5A4A', accent: '#B45309', line: '#D8BFA3',
+      tile: '#FFFFFF', qrInk: '#111111', fontHead: FONT_SERIF, fontBody: FONT_BODY, headItalic: false
+    },
+    minimal: {
+      key: 'minimal', name: 'Modern Minimal', pro: true, style: 'minimal', slug: 'ModernMinimal',
+      bg: '#FFFFFF', ink: '#0E1116', muted: '#5B6470', accent: '#0F766E', line: '#D9DEE4',
+      tile: '#FFFFFF', qrInk: '#0E1116', fontHead: FONT_BODY, fontBody: FONT_BODY, headItalic: false
+    },
+    bistro: {
+      key: 'bistro', name: 'Warm Bistro', pro: true, style: 'bistro', slug: 'WarmBistro',
+      bg: '#F6ECDD', ink: '#3A2318', muted: '#7A5B49', accent: '#9C2F1C', line: '#C9A78B',
+      tile: '#FFFDF8', qrInk: '#231710', fontHead: FONT_SERIF, fontBody: FONT_BODY, headItalic: false
+    }
+  };
+
+  var TAG_LEGEND = {
+    V: 'Vegetarian', VG: 'Vegan', GF: 'Gluten-Free', DF: 'Dairy-Free', N: 'Contains nuts', S: 'Spicy'
+  };
+
+  var SIZES = { handheld: { w: 600, h: 900 }, menu: { w: 720, minH: 1018 } };
+
+  /* ---------------- colour helpers ---------------- */
+  function hexToRgb(hex) {
+    var h = String(hex || '').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return { r: 0, g: 0, b: 0 };
+    return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+  }
+  function rgba(hex, a) {
+    var c = hexToRgb(hex);
+    return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')';
+  }
+  function mix(hexA, hexB, t) {
+    var a = hexToRgb(hexA), b = hexToRgb(hexB);
+    var r = Math.round(a.r + (b.r - a.r) * t), g = Math.round(a.g + (b.g - a.g) * t), bl = Math.round(a.b + (b.b - a.b) * t);
+    function h2(n) { return ('0' + Math.max(0, Math.min(255, n)).toString(16)).slice(-2); }
+    return '#' + h2(r) + h2(g) + h2(bl);
+  }
+  function luminance(hex) {
+    var c = hexToRgb(hex);
+    return (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255;
+  }
+  function isLightColor(hex) { return luminance(hex) > 0.62; }
+  function isHexColor(s) { return /^#[0-9a-fA-F]{6}$/.test(String(s || '')); }
+
+  function resolveTheme(themeKey, accentOverride) {
+    var base = THEMES[themeKey] || THEMES.cafe;
+    var accent = isHexColor(accentOverride) ? accentOverride : base.accent;
+    var theme = Object.assign({}, base, { accent: accent });
+    theme.onAccent = isLightColor(accent) ? base.ink : '#FFFFFF';
+    return theme;
+  }
+
+  function marginsFor(theme) {
+    if (theme.style === 'cafe') return { left: 46, right: 46, top: 36, bottom: 34 };
+    if (theme.style === 'minimal') return { left: 58, right: 46, top: 40, bottom: 36 };
+    return { left: 54, right: 54, top: 42, bottom: 44 }; // bistro frame
+  }
+
+  /* ---------------- payload helpers ---------------- */
+  function wifiEscape(s) {
+    return String(s == null ? '' : s).replace(/([\\;,:""])/g, '\\$1');
+  }
+  function wifiPayload(w) {
+    w = w || {};
+    var type = w.sec === 'nopass' ? 'nopass' : (w.sec === 'WEP' ? 'WEP' : 'WPA');
+    var out = 'WIFI:T:' + type + ';S:' + wifiEscape(w.ssid || '');
+    if (type !== 'nopass') out += ';P:' + wifiEscape(w.pass || '');
+    if (w.hidden) out += ';H:true';
+    out += ';;';
+    return out;
+  }
+  function parseTags(raw) {
+    return String(raw == null ? '' : raw)
+      .split(/[,\/|]+/)
+      .map(function (t) { return t.trim().toUpperCase().replace(/\s+/g, ' '); })
+      .filter(function (t, i, arr) { return t && arr.indexOf(t) === i; })
+      .slice(0, 6);
+  }
+  function formatPrice(raw, currency) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return '';
+    var sym = currency || '$';
+    if (/^\d+(?:[.,]\d{1,2})?$/.test(s)) {
+      var n = parseFloat(s.replace(',', '.'));
+      if (!isNaN(n)) return sym + n.toFixed(2);
+    }
+    return s.charAt(0) === sym ? s : sym + s;
+  }
+  function cleanText(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  function cleanUrl(v) { return String(v == null ? '' : v).trim(); }
+
+  function makeQR(text, ecc) {
+    if (!text) return { qr: null, error: 'empty' };
+    try { return { qr: QR.encode(text, ecc || 'M') }; }
+    catch (e) { return { qr: null, error: String((e && e.message) || e) }; }
+  }
+
+  /* ---------------- model builder ---------------- */
+  function buildModel(state, pro) {
+    var themeKey = pro ? (THEMES[state.theme] ? state.theme : 'cafe') : 'cafe';
+    var theme = resolveTheme(themeKey, pro ? state.accent : '');
+    var ecc = state.ecc || 'M';
+    var base = {
+      mode: state.mode, pro: !!pro, themeKey: themeKey, theme: theme, themeName: theme.name,
+      watermark: !pro, ecc: ecc
+    };
+
+    if (state.mode === 'review') {
+      var r = state.review || {};
+      var url = cleanUrl(r.url);
+      var tipUrl = cleanUrl(r.tipurl);
+      var qrR = makeQR(url, ecc);
+      var qrT = tipUrl ? makeQR(tipUrl, ecc) : null;
+      return Object.assign(base, {
+        name: cleanText(r.name), headline: cleanText(r.headline) || 'How was your visit?',
+        subline: cleanText(r.subline), tipnote: cleanText(r.tipnote), footer: cleanText(r.footer),
+        table: cleanText(r.table), url: url, tipurl: tipUrl,
+        qrReview: qrR.qr, qrTip: qrT ? qrT.qr : null,
+        primaryPayload: url, primaryQR: qrR.qr,
+        primaryError: qrR.error && qrR.error !== 'empty' ? qrR.error : (qrT && qrT.error !== 'empty' ? qrT.error : null)
+      });
+    }
+
+    if (state.mode === 'menu') {
+      var mnu = state.menu || {};
+      var all = mnu.sections || [];
+      var included = pro ? all : all.slice(0, 1);
+      var menuUrl = cleanUrl(mnu.url);
+      var qrM = makeQR(menuUrl, ecc);
+      var sections = included.map(function (s) {
+        return {
+          name: cleanText(s.name),
+          items: (s.items || []).map(function (it) {
+            return { name: cleanText(it.name), price: String(it.price == null ? '' : it.price).trim(), desc: cleanText(it.desc), tags: it.tags || '' };
+          }).filter(function (it) { return it.name || it.price || it.desc; })
+        };
+      });
+      var itemCount = sections.reduce(function (n, s) { return n + s.items.length; }, 0);
+      return Object.assign(base, {
+        name: cleanText(mnu.name) || 'Your Café', tagline: cleanText(mnu.tagline),
+        currency: mnu.currency || '$', qrcaption: cleanText(mnu.qrcaption) || 'Scan for our full menu',
+        footer: cleanText(mnu.footer), sections: sections, itemCount: itemCount,
+        lockedSections: pro ? 0 : Math.max(0, all.length - 1),
+        url: menuUrl, qr: qrM.qr, primaryPayload: menuUrl, primaryQR: qrM.qr,
+        primaryError: qrM.error && qrM.error !== 'empty' ? qrM.error : null
+      });
+    }
+
+    var w = state.wifi || {};
+    var payload = wifiPayload(w);
+    var qrW = makeQR(payload, ecc);
+    var social = cleanUrl(w.socialUrl);
+    var qrS = social ? makeQR(social, ecc) : null;
+    return Object.assign(base, {
+      name: cleanText(w.name), heading: cleanText(w.heading) || 'Scan to join our Wi-Fi',
+      ssid: cleanText(w.ssid), pass: String(w.pass == null ? '' : w.pass), sec: w.sec || 'WPA', hidden: !!w.hidden,
+      socialLabel: cleanText(w.socialLabel), socialHandle: cleanText(w.socialHandle), socialUrl: social,
+      footer: cleanText(w.footer),
+      qrWifi: qrW.qr, qrSocial: qrS ? qrS.qr : null,
+      primaryPayload: payload, primaryQR: qrW.qr,
+      primaryError: qrW.error && qrW.error !== 'empty' ? qrW.error : (qrS && qrS.error !== 'empty' ? qrS.error : null)
+    });
+  }
+
+  /* ---------------- canvas primitives ---------------- */
+  function setFont(ctx, weight, size, family, italic) {
+    ctx.font = (italic ? 'italic ' : '') + weight + ' ' + size + 'px ' + family;
+  }
+  function rrPath(ctx, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function fillRound(ctx, x, y, w, h, r, fill, stroke, lw) {
+    rrPath(ctx, x, y, w, h, r);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); }
+  }
+  function strokeRound(ctx, x, y, w, h, r, stroke, lw) {
+    rrPath(ctx, x, y, w, h, r);
+    ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke();
+  }
+  function spacedWidth(ctx, text, spacing) {
+    var w = 0;
+    for (var i = 0; i < text.length; i++) w += ctx.measureText(text[i]).width + spacing;
+    return Math.max(0, w - spacing);
+  }
+  function drawSpaced(ctx, text, x, y, spacing, align, color, baseline) {
+    var w = spacedWidth(ctx, text, spacing);
+    var sx = align === 'center' ? x - w / 2 : (align === 'right' ? x - w : x);
+    ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = baseline || 'alphabetic';
+    var cur = sx;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      ctx.fillText(ch, cur, y);
+      cur += ctx.measureText(ch).width + spacing;
+    }
+    return w;
+  }
+  function wrapText(ctx, text, maxW) {
+    var out = [];
+    var paras = String(text == null ? '' : text).split(/\r?\n/);
+    for (var p = 0; p < paras.length; p++) {
+      var words = paras[p].trim().split(/\s+/).filter(function (w) { return w.length > 0; });
+      if (!words.length) { if (paras.length > 1) out.push(''); continue; }
+      var line = '';
+      for (var i = 0; i < words.length; i++) {
+        var word = words[i];
+        var cand = line ? line + ' ' + word : word;
+        if (ctx.measureText(cand).width <= maxW) { line = cand; continue; }
+        if (line) out.push(line);
+        if (ctx.measureText(word).width <= maxW) { line = word; continue; }
+        // break a single word that is wider than the line
+        var chunk = '';
+        var chars = Array.from(word);
+        for (var c = 0; c < chars.length; c++) {
+          if (chunk && ctx.measureText(chunk + chars[c]).width > maxW) { out.push(chunk); chunk = chars[c]; }
+          else chunk += chars[c];
+        }
+        line = chunk;
+      }
+      if (line) out.push(line);
+    }
+    return out.length ? out : [''];
+  }
+  function fitWrapped(ctx, text, maxW, maxLines, startSize, minSize, weight, family, italic) {
+    var size = startSize;
+    var lines;
+    for (;;) {
+      setFont(ctx, weight, size, family, italic);
+      lines = wrapText(ctx, text, maxW);
+      if (lines.length <= maxLines || size <= minSize) break;
+      size -= 2;
+    }
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last.replace(/[\s,.;:!?\-–—]+$/, '') + '…';
+    }
+    return { size: size, lines: lines, lineH: size * 1.16 };
+  }
+  function ellipsize(ctx, text, maxW) {
+    var t = String(text == null ? '' : text);
+    if (ctx.measureText(t).width <= maxW) return t;
+    while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+    return t.replace(/[\s,.;:!?\-]+$/, '') + '…';
+  }
+  function drawEllipsized(ctx, text, x, y, maxW, weight, size, family, color, italic) {
+    setFont(ctx, weight, size, family, italic);
+    ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(ellipsize(ctx, text, maxW), x, y);
+  }
+
+  function starPath(ctx, cx, cy, R, r) {
+    ctx.beginPath();
+    for (var i = 0; i < 10; i++) {
+      var ang = -Math.PI / 2 + i * Math.PI / 5;
+      var rad = (i % 2 === 0) ? R : r;
+      var px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+  function drawStars(ctx, cx, cy, theme) {
+    var R = 14, r = 5.9, gap = 8, n = 5;
+    var total = n * R * 2 + (n - 1) * gap;
+    var x0 = cx - total / 2 + R;
+    for (var i = 0; i < n; i++) {
+      var sx = x0 + i * (R * 2 + gap);
+      starPath(ctx, sx, cy, R, r);
+      ctx.fillStyle = '#F4B23A'; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(122,74,4,.35)'; ctx.stroke();
+    }
+  }
+  function drawDiamond(ctx, cx, cy, r, color) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r); ctx.lineTo(cx - r, cy); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+  }
+  function drawOrnament(ctx, cx, y, width, theme) {
+    var w = width / 2;
+    var ly = y + 8;
+    ctx.strokeStyle = rgba(theme.ink, 0.26); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx - w, ly); ctx.lineTo(cx - 15, ly); ctx.moveTo(cx + 15, ly); ctx.lineTo(cx + w, ly); ctx.stroke();
+    drawDiamond(ctx, cx, ly, 5, theme.accent);
+    ctx.fillStyle = rgba(theme.accent, 0.75);
+    ctx.beginPath(); ctx.arc(cx - 11, ly, 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 11, ly, 1.6, 0, Math.PI * 2); ctx.fill();
+    return y + 18;
+  }
+
+  function drawLogo(ctx, img, cx, topY, size, theme) {
+    if (!img || !img.width || !img.height) return;
+    var r = size / 2, cy = topY + r;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath();
+    ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.save(); ctx.clip();
+    var sc = Math.max(size / img.width, size / img.height);
+    var dw = img.width * sc, dh = img.height * sc;
+    ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+    ctx.restore();
+    ctx.lineWidth = 2; ctx.strokeStyle = rgba(theme.accent, 0.7); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawWatermark(ctx, W, H, m, theme) {
+    setFont(ctx, 700, 10, FONT_BODY);
+    drawSpaced(ctx, 'MADE WITH MOATOOLS QR STUDIO', W / 2, H - m.bottom + 8, 1.4, 'center', rgba(theme.ink, 0.42), 'alphabetic');
+  }
+
+  function paintBackdrop(ctx, W, H, theme) {
+    ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, W, H);
+    if (theme.style === 'cafe') {
+      ctx.fillStyle = theme.accent;
+      ctx.fillRect(0, 0, W, 10); ctx.fillRect(0, H - 10, W, 10);
+      ctx.fillStyle = rgba(theme.ink, 0.10);
+      ctx.fillRect(0, 15, W, 1); ctx.fillRect(0, H - 16, W, 1);
+    } else if (theme.style === 'minimal') {
+      ctx.fillStyle = theme.accent; ctx.fillRect(0, 0, 12, H);
+      ctx.fillStyle = rgba(theme.ink, 0.07); ctx.fillRect(12, 0, 1, H);
+    } else if (theme.style === 'bistro') {
+      strokeRound(ctx, 14, 14, W - 28, H - 28, 10, theme.accent, 2.5);
+      strokeRound(ctx, 23, 23, W - 46, H - 46, 5, rgba(theme.accent, 0.55), 1);
+      var pts = [[37, 37], [W - 37, 37], [37, H - 37], [W - 37, H - 37]];
+      for (var i = 0; i < pts.length; i++) drawDiamond(ctx, pts[i][0], pts[i][1], 4.5, theme.accent);
+    }
+  }
+
+  function drawQRTile(ctx, qr, x, y, tile, theme) {
+    var r = Math.max(12, tile * 0.055);
+    ctx.save();
+    ctx.shadowColor = 'rgba(15,23,42,.20)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+    fillRound(ctx, x, y, tile, tile, r, theme.tile || '#FFFFFF', null, 0);
+    ctx.restore();
+    strokeRound(ctx, x + 0.5, y + 0.5, tile - 1, tile - 1, r, rgba(theme.ink, 0.12), 1);
+    var pad = Math.max(4, tile * 0.026);
+    var qrSize = tile - pad * 2;
+    if (qr) {
+      QR.drawToCanvas(ctx, qr, x + pad, y + pad, qrSize, { border: 4, dark: theme.qrInk || '#111111', light: theme.tile || '#FFFFFF' });
+    } else {
+      ctx.save();
+      ctx.strokeStyle = rgba(theme.ink, 0.25); ctx.setLineDash([6, 5]); ctx.lineWidth = 1.5;
+      rrPath(ctx, x + pad + 8, y + pad + 8, qrSize - 16, qrSize - 16, 8); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = rgba(theme.ink, 0.5); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      setFont(ctx, 600, Math.max(11, tile * 0.055), FONT_BODY);
+      ctx.fillText('Add a link', x + tile / 2, y + tile / 2);
+    }
+  }
+
+  function drawTagPill(ctx, tag, x, centerY, theme) {
+    setFont(ctx, 800, 9.5, FONT_BODY);
+    var tw = ctx.measureText(tag).width;
+    var w = tw + 12, h = 16;
+    fillRound(ctx, x, centerY - h / 2, w, h, 8, rgba(theme.accent, 0.10), rgba(theme.accent, 0.55), 1);
+    ctx.fillStyle = theme.accent; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = "800 9.5px " + FONT_BODY;
+    ctx.fillText(tag, x + w / 2, centerY + 0.5);
+    return w;
+  }
+  function measurePills(ctx, tags) {
+    var widths = [];
+    setFont(ctx, 800, 9.5, FONT_BODY);
+    for (var i = 0; i < tags.length; i++) widths.push(ctx.measureText(tags[i]).width + 12);
+    var total = widths.reduce(function (a, b) { return a + b; }, 0) + Math.max(0, tags.length - 1) * 5;
+    return { widths: widths, total: total };
+  }
+
+  /* ---------------- REVIEW & TIP CARD ---------------- */
+  function drawReview(ctx, W, H, m, theme, opts) {
+    var cx = W / 2;
+    var innerW = W - m.left - m.right;
+    var y = m.top;
+    var lowerBound = m.top;
+
+    if (opts.table) {
+      setFont(ctx, 800, 13.5, FONT_BODY);
+      var label = 'TABLE ' + opts.table.toUpperCase();
+      var tw = spacedWidth(ctx, label, 1.8);
+      var pw = Math.min(innerW, tw + 38), ph = 30;
+      fillRound(ctx, cx - pw / 2, y, pw, ph, 15, theme.accent, null, 0);
+      drawSpaced(ctx, ellipsize(ctx, label, pw - 24), cx, y + ph / 2 + 0.5, 1.8, 'center', theme.onAccent, 'middle');
+      y += ph + 16;
+    }
+    if (opts.logoImg) { drawLogo(ctx, opts.logoImg, cx, y, 60, theme); y += 60 + 12; }
+
+    var name = String(opts.name || '').trim().toUpperCase();
+    if (name) {
+      setFont(ctx, 800, 15, FONT_BODY);
+      var sp = 2.4, maxNameW = innerW - 16;
+      while (spacedWidth(ctx, name, sp) > maxNameW && sp > 0.2) sp -= 0.2;
+      if (spacedWidth(ctx, name, sp) > maxNameW) name = ellipsize(ctx, name, maxNameW - name.length * sp);
+      drawSpaced(ctx, name, cx, y + 12, sp, 'center', theme.accent, 'alphabetic');
+      y += 22;
+    }
+    y = drawOrnament(ctx, cx, y + 2, 140, theme);
+
+    // headline
+    var hf = fitWrapped(ctx, opts.headline, innerW - 16, 3, 44, 28, 700, theme.fontHead, theme.headItalic);
+    var hlh = hf.size * 1.14;
+    ctx.fillStyle = theme.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (var i = 0; i < hf.lines.length; i++) ctx.fillText(hf.lines[i], cx, y + i * hlh);
+    y += hf.lines.length * hlh + 2;
+
+    drawStars(ctx, cx, y + 16, theme);
+    y += 32 + 12;
+
+    if (opts.subline) {
+      var sf = fitWrapped(ctx, opts.subline, innerW - 44, 3, 18.5, 14.5, 500, FONT_BODY);
+      var slh = sf.size * 1.4;
+      ctx.fillStyle = theme.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      for (var s = 0; s < sf.lines.length; s++) ctx.fillText(sf.lines[s], cx, y + s * slh);
+      y += sf.lines.length * slh + 4;
+    }
+    lowerBound = y;
+
+    // ---- bottom-anchored ----
+    var bottom = H - m.bottom - (opts.watermark ? 20 : 0);
+
+    if (opts.footer) {
+      var ff = fitWrapped(ctx, opts.footer, innerW - 40, 2, 16.5, 13, 500, theme.fontHead, true);
+      var flh = ff.size * 1.3;
+      bottom -= ff.lines.length * flh;
+      ctx.fillStyle = theme.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      for (var f = 0; f < ff.lines.length; f++) ctx.fillText(ff.lines[f], cx, bottom + f * flh);
+      bottom -= 14;
+    }
+
+    if (opts.tipnote) {
+      var tf = fitWrapped(ctx, opts.tipnote, innerW - 44, 2, 14.5, 12, 500, FONT_BODY);
+      var tlh = 20;
+      var boxH = 12 + 11 + 5 + tf.lines.length * tlh + 12;
+      var boxY = bottom - boxH;
+      fillRound(ctx, m.left, boxY, innerW, boxH, 14, rgba(theme.accent, 0.10), rgba(theme.accent, 0.30), 1);
+      setFont(ctx, 800, 10.5, FONT_BODY);
+      drawSpaced(ctx, 'TIP & PAYMENT', m.left + 22, boxY + 12, 1.8, 'left', theme.accent, 'top');
+      ctx.fillStyle = theme.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      setFont(ctx, 500, 14.5, FONT_BODY);
+      for (var t = 0; t < tf.lines.length; t++) ctx.fillText(tf.lines[t], m.left + 22, boxY + 12 + 11 + 5 + t * tlh);
+      bottom = boxY - 14;
+    }
+
+    // ---- QR zone ----
+    var areaTop = lowerBound + 10;
+    var areaBottom = bottom;
+    var areaH = areaBottom - areaTop;
+    var captH = 24;
+    var overflow = false;
+
+    if (opts.qrTip) {
+      var gap = 22;
+      var maxTile = Math.min(226, (innerW - gap) / 2);
+      var avail = areaH - captH;
+      var tile2 = Math.max(150, Math.min(maxTile, avail));
+      if (avail < 150) overflow = true;
+      var totalW = tile2 * 2 + gap;
+      var topY2 = areaTop + Math.max(0, (areaH - (tile2 + captH)) / 2);
+      var x1 = cx - totalW / 2;
+      var x2 = x1 + tile2 + gap;
+      drawQRTile(ctx, opts.qrReview, x1, topY2, tile2, theme);
+      drawQRTile(ctx, opts.qrTip, x2, topY2, tile2, theme);
+      setFont(ctx, 800, 11, FONT_BODY);
+      drawSpaced(ctx, 'GOOGLE REVIEW', x1 + tile2 / 2, topY2 + tile2 + 15, 1.7, 'center', theme.accent, 'alphabetic');
+      drawSpaced(ctx, 'TIP', x2 + tile2 / 2, topY2 + tile2 + 15, 1.7, 'center', theme.accent, 'alphabetic');
+      if (topY2 + tile2 + captH > areaBottom + 1) overflow = true;
+    } else {
+      var avail1 = areaH - captH;
+      var tile1 = Math.max(150, Math.min(300, avail1));
+      if (avail1 < 150) overflow = true;
+      var topY1 = areaTop + Math.max(0, (areaH - (tile1 + captH)) / 2);
+      drawQRTile(ctx, opts.qrReview, cx - tile1 / 2, topY1, tile1, theme);
+      setFont(ctx, 800, 11, FONT_BODY);
+      drawSpaced(ctx, 'SCAN TO LEAVE A GOOGLE REVIEW', cx, topY1 + tile1 + 15, 1.8, 'center', theme.accent, 'alphabetic');
+      if (topY1 + tile1 + captH > areaBottom + 1) overflow = true;
+    }
+    return { overflow: overflow };
+  }
+
+  /* ---------------- WI-FI + INSTAGRAM COUNTER STAND ---------------- */
+  function drawWifi(ctx, W, H, m, theme, opts) {
+    var cx = W / 2;
+    var innerW = W - m.left - m.right;
+    var y = m.top;
+    var lowerBound = m.top;
+
+    if (opts.logoImg) { drawLogo(ctx, opts.logoImg, cx, y, 54, theme); y += 54 + 10; }
+    var name = String(opts.name || '').trim().toUpperCase();
+    if (name) {
+      setFont(ctx, 800, 14, FONT_BODY);
+      var sp = 2.2, maxNameW = innerW - 16;
+      while (spacedWidth(ctx, name, sp) > maxNameW && sp > 0.2) sp -= 0.2;
+      if (spacedWidth(ctx, name, sp) > maxNameW) name = ellipsize(ctx, name, maxNameW - name.length * sp);
+      drawSpaced(ctx, name, cx, y + 11, sp, 'center', theme.accent, 'alphabetic');
+      y += 20;
+    }
+    var hf = fitWrapped(ctx, opts.heading, innerW - 30, 2, 38, 26, 700, theme.fontHead, theme.headItalic);
+    var hlh = hf.size * 1.14;
+    ctx.fillStyle = theme.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (var i = 0; i < hf.lines.length; i++) ctx.fillText(hf.lines[i], cx, y + i * hlh);
+    y += hf.lines.length * hlh + 2;
+    y = drawOrnament(ctx, cx, y, 120, theme);
+    lowerBound = y;
+
+    // ---- bottom-anchored ----
+    var bottom = H - m.bottom - (opts.watermark ? 20 : 0);
+
+    if (opts.footer) {
+      var ff = fitWrapped(ctx, opts.footer, innerW - 30, 2, 14.5, 12, 500, FONT_BODY);
+      var flh = ff.size * 1.38;
+      bottom -= ff.lines.length * flh;
+      ctx.fillStyle = theme.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      for (var f = 0; f < ff.lines.length; f++) ctx.fillText(ff.lines[f], cx, bottom + f * flh);
+      bottom -= 16;
+    }
+
+    // social block
+    if (opts.qrSocial || opts.socialHandle || opts.socialLabel) {
+      var tileS = 152;
+      setFont(ctx, 800, 11.5, FONT_BODY);
+      var labelW = opts.socialLabel ? spacedWidth(ctx, opts.socialLabel.toUpperCase(), 1.8) : 0;
+      setFont(ctx, 700, 23, theme.fontHead);
+      var handleW = opts.socialHandle ? ctx.measureText(opts.socialHandle).width : 0;
+      setFont(ctx, 500, 13, FONT_BODY);
+      var capW = ctx.measureText('Scan to follow us').width;
+      var textW = Math.max(130, Math.min(Math.min(280, innerW - tileS - 22), Math.ceil(Math.max(labelW, handleW, capW)) + 4));
+      var blockW = tileS + 22 + textW;
+      var bx = cx - blockW / 2;
+      var by = bottom - tileS;
+      drawQRTile(ctx, opts.qrSocial, bx, by, tileS, theme);
+      var tx = bx + tileS + 22;
+      var cyMid = by + tileS / 2;
+      if (opts.socialLabel) {
+        var sl = opts.socialLabel.toUpperCase();
+        setFont(ctx, 800, 11.5, FONT_BODY);
+        var sp2 = 1.8;
+        while (spacedWidth(ctx, sl, sp2) > textW && sp2 > 0.2) sp2 -= 0.2;
+        drawSpaced(ctx, ellipsize(ctx, sl, textW), tx, cyMid - 30, sp2, 'left', theme.accent, 'middle');
+      }
+      if (opts.socialHandle) {
+        var hs = 23;
+        setFont(ctx, 700, hs, theme.fontHead);
+        while (ctx.measureText(opts.socialHandle).width > textW && hs > 13) { hs -= 1; setFont(ctx, 700, hs, theme.fontHead); }
+        ctx.fillStyle = theme.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(ellipsize(ctx, opts.socialHandle, textW), tx, cyMid - 2);
+      }
+      setFont(ctx, 500, 13, FONT_BODY);
+      ctx.fillStyle = theme.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('Scan to follow us', tx, cyMid + 26);
+      bottom = by - 16;
+    }
+
+    // credentials box
+    var credH = 12 + 11 + 4 + 22 + 9 + 1 + 9 + 11 + 4 + 22 + 12;
+    var boxY = bottom - credH;
+    fillRound(ctx, m.left, boxY, innerW, credH, 14, rgba(theme.accent, 0.09), rgba(theme.accent, 0.26), 1);
+    var px = m.left + 22;
+    var r1 = boxY + 12;
+    setFont(ctx, 800, 10.5, FONT_BODY);
+    drawSpaced(ctx, 'NETWORK', px, r1 + 5.5, 1.6, 'left', theme.accent, 'middle');
+    drawEllipsized(ctx, opts.ssid || '—', px, r1 + 15, innerW - 44, 700, 17, FONT_BODY, theme.ink);
+    var divY = r1 + 15 + 22 + 8;
+    ctx.strokeStyle = rgba(theme.accent, 0.25); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(px, divY + 0.5); ctx.lineTo(W - m.right - 22, divY + 0.5); ctx.stroke();
+    var r2 = divY + 9;
+    setFont(ctx, 800, 10.5, FONT_BODY);
+    drawSpaced(ctx, 'PASSWORD', px, r2 + 5.5, 1.6, 'left', theme.accent, 'middle');
+    var passText = opts.sec === 'nopass' ? 'No password — open network' : (opts.pass || '—');
+    drawEllipsized(ctx, passText, px, r2 + 15, innerW - 44, 700, 17, FONT_BODY, theme.ink);
+    bottom = boxY - 14;
+
+    // Wi-Fi QR in the remaining area
+    var areaTop = lowerBound + 8;
+    var areaH = bottom - areaTop;
+    var captH = 24;
+    var tileW = Math.max(150, Math.min(296, areaH - captH));
+    var topYW = areaTop + Math.max(0, (areaH - (tileW + captH)) / 2);
+    drawQRTile(ctx, opts.qrWifi, cx - tileW / 2, topYW, tileW, theme);
+    setFont(ctx, 800, 11, FONT_BODY);
+    drawSpaced(ctx, 'SCAN TO JOIN WI-FI', cx, topYW + tileW + 15, 1.8, 'center', theme.accent, 'alphabetic');
+    var overflow = (areaH - captH < 150) || (topYW + tileW + captH > bottom + 1);
+    return { overflow: overflow };
+  }
+
+  /* ---------------- QR MENU BOARD / MENU CARD ---------------- */
+  function menuFlow(ctx, W, m, theme, opts, paint) {
+    var cx = W / 2;
+    var innerW = W - m.left - m.right;
+    var y = m.top;
+    var usedTags = {};
+
+    if (opts.logoImg) { if (paint) drawLogo(ctx, opts.logoImg, cx, y, 56, theme); y += 56 + 10; }
+
+    var nf = fitWrapped(ctx, opts.name || 'Your Café', innerW - 20, 2, 36, 24, 700, theme.fontHead, theme.headItalic);
+    var nlh = nf.size * 1.14;
+    if (paint) {
+      ctx.fillStyle = theme.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      for (var i = 0; i < nf.lines.length; i++) ctx.fillText(nf.lines[i], cx, y + i * nlh);
+    }
+    y += nf.lines.length * nlh + 2;
+
+    if (opts.tagline) {
+      var tg = fitWrapped(ctx, opts.tagline, innerW - 30, 2, 15.5, 12, 500, FONT_BODY, true);
+      var tlh2 = tg.size * 1.38;
+      if (paint) {
+        ctx.fillStyle = theme.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        for (var t = 0; t < tg.lines.length; t++) ctx.fillText(tg.lines[t], cx, y + t * tlh2);
+      }
+      y += tg.lines.length * tlh2 + 2;
+    }
+    if (paint) y = drawOrnament(ctx, cx, y + 2, 130, theme); else y += 20;
+
+    for (var si = 0; si < opts.sections.length; si++) {
+      var sec = opts.sections[si];
+      y += 6;
+      var title = String(sec.name || '').trim().toUpperCase() || 'MENU';
+      setFont(ctx, 800, 14.5, FONT_BODY);
+      var sp = 2.0;
+      while (spacedWidth(ctx, title, sp) > innerW - 40 && sp > 0.2) sp -= 0.2;
+      var tw = spacedWidth(ctx, title, sp);
+      if (paint) {
+        drawSpaced(ctx, ellipsize(ctx, title, innerW - 40), m.left, y + 8, sp, 'left', theme.accent, 'middle');
+        ctx.strokeStyle = rgba(theme.ink, 0.22); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(m.left + Math.min(tw, innerW - 40) + 12, y + 8.5); ctx.lineTo(W - m.right, y + 8.5); ctx.stroke();
+        drawDiamond(ctx, W - m.right, y + 8.5, 3.5, theme.accent);
+      }
+      y += 18 + 9;
+
+      for (var ii = 0; ii < sec.items.length; ii++) {
+        var item = sec.items[ii];
+        var price = formatPrice(item.price, opts.currency);
+        var tags = parseTags(item.tags);
+        for (var tg2 = 0; tg2 < tags.length; tg2++) if (TAG_LEGEND[tags[tg2]]) usedTags[tags[tg2]] = true;
+
+        setFont(ctx, 700, 18.5, theme.fontHead);
+        var priceW = price ? ctx.measureText(price).width : 0;
+        var baseMaxW = innerW - (priceW ? priceW + 26 : 0);
+        var pm = measurePills(ctx, tags);
+        var inlinePills = tags.length > 0 && (baseMaxW - pm.total - 10) >= 170;
+        var nameMaxW = baseMaxW - (inlinePills ? pm.total + 10 : 0);
+
+        setFont(ctx, 700, 18.5, theme.fontHead);
+        var nameLines = wrapText(ctx, item.name || '', nameMaxW);
+        if (nameLines.length > 2) {
+          nameLines = nameLines.slice(0, 2);
+          nameLines[1] = ellipsize(ctx, nameLines[1], nameMaxW);
+        }
+        var lh = 23;
+        var lastBase = y + 17 + (nameLines.length - 1) * lh;
+        if (paint) {
+          ctx.fillStyle = theme.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+          for (var n = 0; n < nameLines.length; n++) ctx.fillText(nameLines[n], m.left, y + 17 + n * lh);
+        }
+        var lastLineW = ctx.measureText(nameLines[nameLines.length - 1] || '').width;
+        if (inlinePills && paint) {
+          var pxx = m.left + lastLineW + 9;
+          for (var p = 0; p < tags.length; p++) pxx += drawTagPill(ctx, tags[p], pxx, lastBase - 6, theme) + 5;
+        }
+        if (price && paint) {
+          ctx.fillStyle = theme.accent; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+          setFont(ctx, 700, 18.5, theme.fontHead);
+          ctx.fillText(price, W - m.right, lastBase);
+          var startX = m.left + lastLineW + (inlinePills ? pm.total + 17 : 10);
+          var endX = W - m.right - priceW - 10;
+          ctx.fillStyle = rgba(theme.ink, 0.32);
+          for (var dx = startX; dx < endX - 2; dx += 5.5) {
+            ctx.beginPath(); ctx.arc(dx, lastBase - 5, 1.25, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        y += nameLines.length * lh;
+
+        if (tags.length && !inlinePills) {
+          if (paint) {
+            var qx = m.left;
+            for (var q = 0; q < tags.length; q++) qx += drawTagPill(ctx, tags[q], qx, y + 8, theme) + 5;
+          }
+          y += 19;
+        }
+
+        if (item.desc) {
+          var df = fitWrapped(ctx, item.desc, innerW - 20, 2, 13.5, 11.5, 500, FONT_BODY);
+          var dlh = 17.5;
+          if (paint) {
+            ctx.fillStyle = theme.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+            for (var d = 0; d < df.lines.length; d++) ctx.fillText(df.lines[d], m.left, y + 2 + d * dlh);
+          }
+          y += df.lines.length * dlh + 2;
+        }
+        y += 9;
+      }
+      y += 8;
+    }
+
+    // dietary legend
+    var keys = Object.keys(TAG_LEGEND).filter(function (k) { return usedTags[k]; });
+    if (keys.length) {
+      var legend = keys.map(function (k) { return k + ' ' + TAG_LEGEND[k]; }).join('   ·   ');
+      var lf = fitWrapped(ctx, legend, innerW - 20, 2, 11.5, 10, 600, FONT_BODY);
+      var llh = 15.5;
+      if (paint) {
+        ctx.fillStyle = theme.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        for (var l = 0; l < lf.lines.length; l++) ctx.fillText(lf.lines[l], cx, y + l * llh);
+      }
+      y += lf.lines.length * llh + 8;
+    }
+    y += 4;
+
+    // QR band
+    var bandH = 134;
+    if (paint) {
+      fillRound(ctx, m.left, y, innerW, bandH, 16, rgba(theme.accent, 0.09), rgba(theme.accent, 0.26), 1);
+      var tile = 110;
+      drawQRTile(ctx, opts.qr, m.left + 13, y + (bandH - tile) / 2, tile, theme);
+      var bx = m.left + 13 + tile + 20;
+      var bw = W - m.right - 18 - bx;
+      var cf = fitWrapped(ctx, opts.qrcaption || 'Scan for our full menu', bw, 2, 21, 14, 700, theme.fontHead, theme.headItalic);
+      var clh = cf.size * 1.18;
+      var sub = 'Point your phone camera at the code';
+      var blockH = cf.lines.length * clh + 4 + 16;
+      var ty = y + (bandH - blockH) / 2;
+      ctx.fillStyle = theme.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      for (var c = 0; c < cf.lines.length; c++) ctx.fillText(cf.lines[c], bx, ty + c * clh);
+      setFont(ctx, 500, 12.5, FONT_BODY);
+      ctx.fillStyle = theme.muted;
+      ctx.fillText(ellipsize(ctx, sub, bw), bx, ty + cf.lines.length * clh + 4);
+    }
+    y += bandH + 14;
+
+    if (opts.footer) {
+      var ff = fitWrapped(ctx, opts.footer, innerW - 30, 2, 13.5, 11.5, 500, FONT_BODY);
+      var flh = ff.size * 1.38;
+      if (paint) {
+        ctx.fillStyle = theme.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        for (var f = 0; f < ff.lines.length; f++) ctx.fillText(ff.lines[f], cx, y + f * flh);
+      }
+      y += ff.lines.length * flh + 4;
+    }
+    return y;
+  }
+
+  /* ---------------- top-level render ---------------- */
+  function prepareCanvas(canvas, W, H, scale) {
+    canvas.width = Math.round(W * scale);
+    canvas.height = Math.round(H * scale);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    return ctx;
+  }
+
+  function qrMeta(qr) {
+    if (!qr) return null;
+    return { version: qr.version, size: qr.size, mask: qr.mask, ecc: qr.ecc, bytes: qr.bytes, capacityBytes: qr.capacityBytes };
+  }
+
+  function renderState(canvas, state, opts) {
+    opts = opts || {};
+    var pro = !!opts.pro;
+    var scale = opts.scale || 2;
+    var model = buildModel(state, pro);
+    var theme = model.theme;
+    var m = marginsFor(theme);
+    var logoImg = pro ? (opts.logoImg || null) : null;
+    var full = Object.assign({}, model, { logoImg: logoImg, table: opts.table != null ? String(opts.table) : model.table });
+    var W, H, overflow = false;
+
+    if (model.mode === 'menu') {
+      W = SIZES.menu.w;
+      var scratch = document.createElement('canvas');
+      var sctx = scratch.getContext('2d');
+      var endY = menuFlow(sctx, W, m, theme, full, false);
+      var minH = Math.max(760, Math.min(SIZES.menu.minH, 600 + 130 * model.sections.length));
+      H = Math.max(minH, Math.ceil((endY + (model.watermark ? 20 : 0) + m.bottom) / 2) * 2);
+      var mctx = prepareCanvas(canvas, W, H, scale);
+      paintBackdrop(mctx, W, H, theme);
+      menuFlow(mctx, W, m, theme, full, true);
+      if (model.watermark) drawWatermark(mctx, W, H, m, theme);
+    } else {
+      W = SIZES.handheld.w; H = SIZES.handheld.h;
+      var ctx = prepareCanvas(canvas, W, H, scale);
+      paintBackdrop(ctx, W, H, theme);
+      var res = model.mode === 'review' ? drawReview(ctx, W, H, m, theme, full) : drawWifi(ctx, W, H, m, theme, full);
+      if (model.watermark) drawWatermark(ctx, W, H, m, theme);
+      overflow = !!(res && res.overflow);
+    }
+
+    var qrList = [];
+    if (model.mode === 'review') {
+      if (model.url) qrList.push({ role: 'review', payload: model.url, qr: model.qrReview });
+      if (model.tipurl) qrList.push({ role: 'tip', payload: model.tipurl, qr: model.qrTip });
+    } else if (model.mode === 'menu') {
+      if (model.url) qrList.push({ role: 'menu', payload: model.url, qr: model.qr });
+    } else {
+      qrList.push({ role: 'wifi', payload: model.primaryPayload, qr: model.qrWifi });
+      if (model.socialUrl) qrList.push({ role: 'social', payload: model.socialUrl, qr: model.qrSocial });
+    }
+
+    var info = {
+      mode: model.mode,
+      theme: model.themeKey,
+      themeName: model.themeName,
+      pro: pro,
+      watermark: model.watermark,
+      accent: theme.accent,
+      ecc: model.ecc,
+      width: W, height: H,
+      pixelWidth: Math.round(W * scale), pixelHeight: Math.round(H * scale),
+      primaryPayload: model.primaryPayload,
+      primaryQR: qrMeta(model.primaryQR),
+      primaryError: model.primaryError || null,
+      payloads: qrList.map(function (q) { return { role: q.role, payload: q.payload, version: q.qr ? q.qr.version : null, size: q.qr ? q.qr.size : null, mask: q.qr ? q.qr.mask : null }; }),
+      qrCount: qrList.filter(function (q) { return !!q.qr; }).length,
+      table: model.mode === 'review' ? (opts.table != null ? String(opts.table) : model.table) : null,
+      logo: !!(logoImg && pro),
+      menuSections: model.mode === 'menu' ? model.sections.length : null,
+      menuItems: model.mode === 'menu' ? model.itemCount : null,
+      lockedSections: model.mode === 'menu' ? model.lockedSections : 0,
+      overflow: overflow
+    };
+    return info;
+  }
+
+  function exportCanvas(state, opts) {
+    opts = opts || {};
+    var c = document.createElement('canvas');
+    renderState(c, state, { pro: !!opts.pro, logoImg: opts.logoImg || null, scale: opts.scale || 2.5, table: opts.table });
+    return c;
+  }
+
+  function fileName(state, opts) {
+    opts = opts || {};
+    var pro = !!opts.pro;
+    var themeKey = pro ? (THEMES[state.theme] ? state.theme : 'cafe') : 'cafe';
+    var themePart = THEMES[themeKey].slug;
+    var modePart = state.mode === 'review' ? 'Review' : (state.mode === 'menu' ? 'Menu' : 'WiFi');
+    if (state.mode === 'review' && opts.table != null) modePart += '_Table' + opts.table;
+    return 'MoaTools_QR_Studio_' + modePart + '_' + themePart + '.png';
+  }
+
+  global.Render = {
+    THEMES: THEMES,
+    TAG_LEGEND: TAG_LEGEND,
+    SIZES: SIZES,
+    resolveTheme: resolveTheme,
+    wifiEscape: wifiEscape,
+    wifiPayload: wifiPayload,
+    parseTags: parseTags,
+    formatPrice: formatPrice,
+    buildModel: buildModel,
+    renderState: renderState,
+    exportCanvas: exportCanvas,
+    fileName: fileName,
+    qrMeta: qrMeta
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* =====================================================================
+ * MoaTools QR Studio — application logic
+ * ---------------------------------------------------------------------
+ * State, UI wiring, Free/Pro license gate, PNG export, print pipeline.
+ * Everything runs locally: no network requests, no analytics, no account.
+ * ===================================================================== */
+(function () {
+  'use strict';
+
+  var QR = window.QR;
+  var Render = window.Render;
+  var THEMES = Render.THEMES;
+
+  var STORAGE_KEY = 'moatools-qr-studio-v1';
+  var STATE_VERSION = 1;
+
+  /* ---------------- license configuration & adapters ----------------
+   * mode: 'demo'  -> license keys are verified offline on this device:
+   *                  the built-in demo keys plus checksummed offline keys
+   *                  in the format MOAT-QR-PRO-XXXX-XXXX.
+   *       'proxy' -> POSTs { license_key, product_permalink } to proxyEndpoint
+   *                  (your own serverless proxy that calls Gumroad's
+   *                  POST https://api.gumroad.com/v2/licenses/verify).
+   */
+  var LICENSE_CONFIG = {
+    mode: 'demo',
+    productPermalink: 'qr-menu-studio',
+    gumroadUrl: 'https://blacklabel00.gumroad.com/l/qr-menu-studio',
+    proxyEndpoint: '',
+    planLabel: 'Pro Lifetime License',
+    demoKeys: {
+      'MOAT-QR-PRO-DEMO': { plan: 'pro', planLabel: 'Pro Lifetime License' }
+    }
+  };
+
+  var KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+  function offlineKeyChecksum(part) {
+    var s = 'MOAT-QR-PRO-' + part;
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    var out = '';
+    for (var k = 0; k < 4; k++) out += KEY_ALPHABET[(h >>> (k * 5)) & 31];
+    return out;
+  }
+  function isOfflineKey(key) {
+    var m = /^MOAT-QR-PRO-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(key);
+    if (!m) return false;
+    var both = m[1] + m[2];
+    for (var i = 0; i < both.length; i++) if (KEY_ALPHABET.indexOf(both.charAt(i)) < 0) return false;
+    return offlineKeyChecksum(m[1]) === m[2];
+  }
+
+  var DemoLicenseAdapter = {
+    verify: function (licenseKey) {
+      var key = String(licenseKey || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (!key) return Promise.resolve({ valid: false, message: 'Enter a license key first.' });
+      if (LICENSE_CONFIG.demoKeys[key]) {
+        var d = LICENSE_CONFIG.demoKeys[key];
+        return Promise.resolve({ valid: true, plan: d.plan, planLabel: d.planLabel, message: 'License verified on this device — Pro unlocked.' });
+      }
+      if (isOfflineKey(key)) {
+        return Promise.resolve({ valid: true, plan: 'pro', planLabel: LICENSE_CONFIG.planLabel, message: 'Offline license verified on this device — Pro unlocked.' });
+      }
+      return Promise.resolve({ valid: false, message: 'That license key is not valid. Check for typos, or try the demo key MOAT-QR-PRO-DEMO.' });
+    }
+  };
+
+  var GumroadProxyAdapter = {
+    verify: function (licenseKey) {
+      var endpoint = LICENSE_CONFIG.proxyEndpoint;
+      if (!endpoint) return Promise.resolve({ valid: false, message: 'License server endpoint is not configured.' });
+      if (typeof fetch !== 'function') return Promise.resolve({ valid: false, message: 'This browser cannot reach the license server.' });
+      return fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ license_key: String(licenseKey || '').trim(), product_permalink: LICENSE_CONFIG.productPermalink })
+      }).then(function (res) {
+        if (!res.ok) throw new Error('bad status');
+        return res.json();
+      }).then(function (data) {
+        return {
+          valid: !!(data && data.valid),
+          plan: 'pro',
+          planLabel: (data && data.planLabel) || LICENSE_CONFIG.planLabel,
+          message: (data && data.message) || (data && data.valid ? 'License verified.' : 'That license key could not be verified.')
+        };
+      }).catch(function () {
+        return { valid: false, message: 'Could not reach the license server. Check your connection and try again.' };
+      });
+    }
+  };
+
+  function getLicenseAdapter() { return LICENSE_CONFIG.mode === 'proxy' ? GumroadProxyAdapter : DemoLicenseAdapter; }
+
+  /* ---------------- default sample data ---------------- */
+  function defaultState() {
+    return {
+      mode: 'review',
+      theme: 'cafe',
+      accent: '',
+      logo: '',
+      ecc: 'M',
+      review: {
+        name: 'Northbeam Coffee',
+        headline: 'How was your visit?',
+        subline: 'Scan the QR code to leave us a Google review — it only takes 10 seconds.',
+        url: 'https://g.page/r/northbeam-coffee/review',
+        tipnote: 'Enjoyed your coffee? Tips are welcome — scan the tip QR or ask at the counter.',
+        tipurl: '',
+        table: '12',
+        footer: 'Thank you for supporting a small business!',
+        batch: false,
+        batchFrom: 1,
+        batchTo: 12
+      },
+      menu: {
+        name: 'Northbeam Coffee',
+        tagline: 'Small-batch roasts & fresh-baked mornings',
+        url: 'https://northbeamcoffee.example/menu',
+        qrcaption: 'Scan for our full menu',
+        footer: 'Prices include tax · Please tell us about any allergies',
+        currency: '$',
+        sections: [
+          {
+            name: 'Espresso Bar', items: [
+              { name: 'Espresso', price: '3.25', desc: 'Double shot, house blend', tags: '' },
+              { name: 'Americano', price: '3.75', desc: 'Espresso with hot water', tags: 'VG' },
+              { name: 'Flat White', price: '4.75', desc: 'Velvety microfoam, double shot', tags: 'V' },
+              { name: 'Cold Brew', price: '4.50', desc: '16-hour slow steeped over ice', tags: 'VG, GF' }
+            ]
+          },
+          {
+            name: 'Not Coffee', items: [
+              { name: 'Matcha Latte', price: '5.25', desc: 'Ceremonial grade matcha with oat milk', tags: 'V, GF' },
+              { name: 'Spiced Chai', price: '4.75', desc: 'House chai blend, steamed milk', tags: 'V' },
+              { name: 'Fresh Orange Juice', price: '4.25', desc: 'Squeezed to order', tags: 'VG, GF' }
+            ]
+          },
+          {
+            name: 'Bakery', items: [
+              { name: 'Butter Croissant', price: '3.75', desc: 'Baked fresh every morning', tags: 'V' },
+              { name: 'Blueberry Muffin', price: '3.50', desc: 'With lemon glaze', tags: 'V' },
+              { name: 'Avocado Toast', price: '8.50', desc: 'Sourdough, smashed avocado, chili flakes', tags: 'VG' }
+            ]
+          }
+        ]
+      },
+      wifi: {
+        name: 'Northbeam Coffee',
+        heading: 'Scan to join our Wi-Fi',
+        ssid: 'Northbeam Guest',
+        pass: 'northbeam2026',
+        sec: 'WPA',
+        hidden: false,
+        socialLabel: 'Instagram',
+        socialUrl: 'https://instagram.com/northbeamcoffee',
+        socialHandle: '@northbeamcoffee',
+        footer: 'Need a hand? Just ask our team at the counter.'
+      }
+    };
+  }
+
+  /* ---------------- state ---------------- */
+  var state;
+  var license = null;
+  var logoImg = null;
+  var logoToken = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function escAttr(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function isPro() { return !!(license && license.plan === 'pro'); }
+  function isHexColor(s) { return /^#[0-9a-fA-F]{6}$/.test(String(s || '')); }
+
+  function mergeInto(base, saved) {
+    if (Array.isArray(base)) return Array.isArray(saved) ? saved : base;
+    if (base && typeof base === 'object') {
+      var out = {};
+      Object.keys(base).forEach(function (k) {
+        out[k] = (saved && typeof saved === 'object' && k in saved) ? mergeInto(base[k], saved[k]) : base[k];
+      });
+      return out;
+    }
+    return typeof saved === typeof base ? saved : base;
+  }
+
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      return (obj && typeof obj === 'object') ? obj : null;
+    } catch (e) { return null; }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: STATE_VERSION, data: state, license: license })); } catch (e) { /* storage full or blocked */ }
+  }
+  function initState() {
+    state = defaultState();
+    var stored = loadStore();
+    if (stored && stored.data && typeof stored.data === 'object') {
+      state = mergeInto(defaultState(), stored.data);
+    }
+    if (['review', 'menu', 'wifi'].indexOf(state.mode) < 0) state.mode = 'review';
+    if (!THEMES[state.theme]) state.theme = 'cafe';
+    if (['L', 'M', 'Q', 'H'].indexOf(state.ecc) < 0) state.ecc = 'M';
+    if (!Array.isArray(state.menu.sections) || !state.menu.sections.length) {
+      state.menu.sections = defaultState().menu.sections;
+    }
+    state.menu.sections = state.menu.sections.map(function (s) {
+      return {
+        name: String(s && s.name != null ? s.name : ''),
+        items: (Array.isArray(s && s.items) && s.items.length ? s.items : [{ name: '', price: '', desc: '', tags: '' }]).map(function (it) {
+          return { name: String(it && it.name != null ? it.name : ''), price: String(it && it.price != null ? it.price : ''), desc: String(it && it.desc != null ? it.desc : ''), tags: String(it && it.tags != null ? it.tags : '') };
+        })
+      };
+    });
+    license = null;
+    if (stored && stored.license && stored.license.key) {
+      var k = String(stored.license.key).toUpperCase();
+      if (LICENSE_CONFIG.demoKeys[k] || isOfflineKey(k)) license = stored.license;
+    }
+  }
+
+  /* ---------------- field bindings ---------------- */
+  var FIELD_MAP = [
+    ['rv-name', 'review', 'name'], ['rv-headline', 'review', 'headline'], ['rv-subline', 'review', 'subline'],
+    ['rv-url', 'review', 'url'], ['rv-tipnote', 'review', 'tipnote'], ['rv-tipurl', 'review', 'tipurl'],
+    ['rv-table', 'review', 'table'], ['rv-footer', 'review', 'footer'],
+    ['mn-name', 'menu', 'name'], ['mn-tagline', 'menu', 'tagline'], ['mn-url', 'menu', 'url'],
+    ['mn-currency', 'menu', 'currency'], ['mn-qrcaption', 'menu', 'qrcaption'], ['mn-footer', 'menu', 'footer'],
+    ['wf-name', 'wifi', 'name'], ['wf-heading', 'wifi', 'heading'], ['wf-ssid', 'wifi', 'ssid'], ['wf-pass', 'wifi', 'pass'],
+    ['wf-sec', 'wifi', 'sec'], ['wf-hidden', 'wifi', 'hidden'], ['wf-social-label', 'wifi', 'socialLabel'],
+    ['wf-social-url', 'wifi', 'socialUrl'], ['wf-social-handle', 'wifi', 'socialHandle'], ['wf-footer', 'wifi', 'footer']
+  ];
+
+  function syncInputs() {
+    FIELD_MAP.forEach(function (f) {
+      var el = $(f[0]); if (!el) return;
+      var v = state[f[1]][f[2]];
+      if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v;
+    });
+    $('ecc').value = state.ecc;
+    $('batch-from').value = state.review.batchFrom;
+    $('batch-to').value = state.review.batchTo;
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastTimer = null;
+  function toast(msg, warn) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.toggle('warn', !!warn);
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
+
+  /* ---------------- rendering pipeline ---------------- */
+  var rafId = null;
+  function scheduleRender() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(function () { rafId = null; saveState(); renderPreview(); });
+  }
+
+  function getBatchRange() {
+    var from = parseInt(state.review.batchFrom, 10), to = parseInt(state.review.batchTo, 10);
+    if (isNaN(from)) from = 1;
+    if (isNaN(to)) to = 12;
+    from = Math.max(1, Math.min(30, from));
+    to = Math.max(1, Math.min(30, to));
+    if (to < from) { var t = from; from = to; to = t; }
+    return { from: from, to: to, count: to - from + 1 };
+  }
+
+  function updateBatchSummary() {
+    if (state.mode !== 'review') return;
+    var pro = isPro();
+    var sum = $('batch-sum');
+    if (!pro) {
+      sum.innerHTML = 'Print tables <strong>1–12</strong> as a 12-card set — Pro unlocks batch numbering.';
+      return;
+    }
+    if (state.review.batch) {
+      var br = getBatchRange();
+      sum.innerHTML = 'Print tables <strong>' + br.from + '–' + br.to + '</strong> as a ' + br.count + '-card set (two cards per Letter page). Batch numbering applies to Print / PDF.';
+    } else {
+      sum.innerHTML = 'Batch off — Print / PDF outputs the single card with table number <strong>' + escAttr(state.review.table || '—') + '</strong>.';
+    }
+  }
+
+  function renderPreview() {
+    var pro = isPro();
+    var model = Render.buildModel(state, pro);
+    var opts = { pro: pro, logoImg: pro ? logoImg : null, scale: 2 };
+    if (state.mode === 'review' && pro && state.review.batch) opts.table = String(getBatchRange().from);
+    var info = Render.renderState($('poster'), state, opts);
+    window.__posterInfo = info;
+
+    // preview chips
+    $('chip-theme').textContent = info.themeName + (pro ? '' : ' · Free');
+    $('chip-mode').textContent = state.mode === 'review'
+      ? (pro && state.review.batch ? 'Batch tent · Table ' + info.table : 'Table tent')
+      : (state.mode === 'menu' ? 'Menu board' : 'Counter stand');
+
+    // QR inspector (SVG built in JS, no external calls)
+    var qr = model.primaryQR;
+    var host = $('qr-svg');
+    if (qr) {
+      var title = state.mode === 'wifi' ? 'Wi-Fi QR code' : (state.mode === 'menu' ? 'Menu QR code' : 'Google review QR code');
+      host.innerHTML = QR.toSVG(qr, { border: 4, dark: '#111111', light: '#ffffff', title: title });
+      $('qr-payload').textContent = model.primaryPayload;
+      var meta = info.primaryQR;
+      $('qr-meta').textContent = 'QR version ' + meta.version + ' · ' + meta.size + '×' + meta.size + ' modules · ECC ' + meta.ecc + ' · mask ' + meta.mask + ' · ' + meta.bytes + ' bytes' + (info.primaryError ? ' · ' + info.primaryError : '');
+    } else {
+      host.innerHTML = '<span style="font-size:11px;color:#8A93A1;text-align:center">Add a link to generate the QR code</span>';
+      $('qr-payload').textContent = model.primaryPayload || '—';
+      $('qr-meta').textContent = (info.primaryError && info.primaryError !== 'empty') ? info.primaryError : 'No QR payload yet';
+    }
+
+    var pngScale = state.mode === 'menu' ? 2 : 3;
+    $('export-note').textContent = 'PNG exports at ' + pngScale + '× resolution (' + (info.width * pngScale) + ' × ' + (info.height * pngScale) + ' px). Print opens your browser’s print dialog — only the card is printed.';
+
+    updateBatchSummary();
+  }
+
+  /* ---------------- PNG export ---------------- */
+  function exportPNG() {
+    var pro = isPro();
+    var model = Render.buildModel(state, pro);
+    if (model.primaryError && model.primaryError !== 'empty') { toast('QR error: ' + model.primaryError, true); return; }
+    var scale = state.mode === 'menu' ? 2 : 3;
+    var canvas = Render.exportCanvas(state, { pro: pro, logoImg: pro ? logoImg : null, scale: scale });
+    var name = Render.fileName(state, { pro: pro });
+    var finish = function (blob) {
+      if (!blob) { toast('PNG export failed — please try again.', true); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+      window.__lastExport = { name: name, width: canvas.width, height: canvas.height, size: blob.size };
+      toast('PNG exported — ' + name + ' (' + canvas.width + ' × ' + canvas.height + ' px)');
+    };
+    if (canvas.toBlob) canvas.toBlob(finish, 'image/png');
+    else {
+      try {
+        var bin = atob(canvas.toDataURL('image/png').split(',')[1]);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        finish(new Blob([arr], { type: 'image/png' }));
+      } catch (e) { toast('PNG export failed — please try again.', true); }
+    }
+  }
+
+  /* ---------------- print pipeline ---------------- */
+  function buildPrintRoot() {
+    var pro = isPro();
+    var root = $('print-root');
+    var logo = pro ? logoImg : null;
+    if (state.mode === 'review' && pro && state.review.batch) {
+      var br = getBatchRange();
+      var imgs = [];
+      for (var n = br.from; n <= br.to; n++) {
+        var c = Render.exportCanvas(state, { pro: pro, logoImg: logo, scale: 2, table: String(n) });
+        imgs.push('<img class="print-card handheld" data-table="' + n + '" alt="Table ' + n + ' Google review card" src="' + c.toDataURL('image/png') + '">');
+      }
+      root.innerHTML = '<div class="print-doc batch">' + imgs.join('') + '</div>';
+      window.__printInfo = { count: imgs.length, mode: 'review', batch: true, from: br.from, to: br.to };
+    } else {
+      var c2 = Render.exportCanvas(state, { pro: pro, logoImg: logo, scale: 2.5 });
+      var cls = state.mode === 'menu' ? 'menu' : 'handheld';
+      root.innerHTML = '<div class="print-doc single"><img class="print-card ' + cls + '" alt="Printable card" src="' + c2.toDataURL('image/png') + '"></div>';
+      window.__printInfo = { count: 1, mode: state.mode, batch: false };
+    }
+    return window.__printInfo;
+  }
+
+  function safeBuildPrintRoot() {
+    try { return buildPrintRoot(); } catch (e) { toast('Print preparation failed: ' + (e && e.message ? e.message : e), true); return null; }
+  }
+
+  function doPrint() {
+    var model = Render.buildModel(state, isPro());
+    if (model.primaryError && model.primaryError !== 'empty') { toast('QR error: ' + model.primaryError, true); return; }
+    if (!safeBuildPrintRoot()) return;
+    window.print();
+  }
+
+  window.addEventListener('beforeprint', function () {
+    if (!$('print-root').firstChild) safeBuildPrintRoot();
+  });
+  window.addEventListener('afterprint', function () {
+    $('print-root').innerHTML = '';
+  });
+
+  /* ---------------- theme / plan UI ---------------- */
+  function refreshThemeUI() {
+    var pro = isPro();
+    var effective = pro ? state.theme : 'cafe';
+    var cards = document.querySelectorAll('#theme-grid .theme-card');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var key = card.getAttribute('data-theme');
+      var locked = !pro && THEMES[key].pro;
+      card.classList.toggle('locked', locked);
+      card.classList.toggle('active', key === effective);
+      card.setAttribute('aria-checked', key === effective ? 'true' : 'false');
+      var lockEl = card.querySelector('.theme-lock');
+      if (lockEl) lockEl.hidden = !locked;
+    }
+    // accent color
+    var accentEl = $('accent');
+    accentEl.value = (pro && isHexColor(state.accent)) ? state.accent : THEMES[effective].accent;
+    accentEl.disabled = !pro;
+    $('btn-accent-reset').disabled = !pro || !isHexColor(state.accent);
+    $('accent-lock').hidden = pro;
+    $('accent-field').classList.toggle('is-locked', !pro);
+    // logo
+    var logoBtn = $('btn-logo');
+    logoBtn.classList.toggle('btn-ghost', pro);
+    logoBtn.classList.toggle('btn-pro', !pro);
+    logoBtn.textContent = pro ? 'Upload logo' : 'Upload logo (Pro)';
+    $('logo-lock').hidden = pro;
+    $('logo-field').classList.toggle('is-locked', !pro);
+    var thumb = $('logo-thumb');
+    if (pro && state.logo) { thumb.src = state.logo; thumb.hidden = false; $('btn-logo-remove').hidden = false; } else { thumb.hidden = true; $('btn-logo-remove').hidden = true; }
+    // batch box
+    $('batch-box').hidden = state.mode !== 'review';
+    var batchOn = $('batch-on');
+    batchOn.disabled = !pro;
+    batchOn.checked = !!(pro && state.review.batch);
+    $('batch-from').disabled = !pro || !state.review.batch;
+    $('batch-to').disabled = !pro || !state.review.batch;
+    $('batch-lock').hidden = pro;
+    $('rv-table').disabled = !!(pro && state.review.batch);
+    updateBatchSummary();
+  }
+
+  function applyPlanUI() {
+    var pro = isPro();
+    var badge = $('plan-badge');
+    badge.textContent = pro ? 'PRO' : 'FREE';
+    badge.classList.toggle('plan-pro', pro);
+    $('btn-upgrade-label').textContent = pro ? 'Pro active ✓' : 'Unlock Pro — $19';
+    $('btn-upgrade-short').textContent = pro ? 'Pro ✓' : 'Pro · $19';
+    var up = $('btn-upgrade');
+    up.classList.toggle('btn-pro', !pro);
+    up.classList.toggle('btn-ghost-dark', pro);
+    refreshThemeUI();
+  }
+
+  function maskKey(k) {
+    k = String(k || '');
+    if (k.length <= 10) return k;
+    return k.slice(0, 8) + '••••' + k.slice(-4);
+  }
+
+  function updateProModalState() {
+    var pro = isPro();
+    $('pro-active').hidden = !pro;
+    $('lic-box').hidden = pro;
+    $('btn-gumroad').style.display = pro ? 'none' : '';
+    if (pro && license) {
+      $('pro-active-plan').textContent = license.planLabel || LICENSE_CONFIG.planLabel;
+      $('pro-active-key').textContent = maskKey(license.key);
+      $('pro-active-date').textContent = license.activatedAt ? String(license.activatedAt).slice(0, 10) : '—';
+    }
+  }
+
+  function openProModal() {
+    $('modal-pro').hidden = false;
+    document.body.classList.add('modal-open');
+    updateProModalState();
+    var st = $('license-status');
+    st.textContent = ''; st.className = 'lic-status';
+    if (!isPro()) setTimeout(function () { try { $('license-input').focus(); } catch (e) {} }, 30);
+  }
+  function closeProModal() {
+    $('modal-pro').hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  function tryActivate() {
+    var input = $('license-input');
+    var status = $('license-status');
+    if (!input.value.trim()) { status.className = 'lic-status err'; status.textContent = 'Enter a license key first.'; return; }
+    var btn = $('btn-activate');
+    btn.disabled = true;
+    Promise.resolve(getLicenseAdapter().verify(input.value)).then(function (res) {
+      btn.disabled = false;
+      if (res && res.valid) {
+        license = {
+          key: String(input.value).trim().toUpperCase().replace(/\s+/g, ''),
+          plan: res.plan || 'pro',
+          planLabel: res.planLabel || LICENSE_CONFIG.planLabel,
+          activatedAt: new Date().toISOString()
+        };
+        status.className = 'lic-status ok'; status.textContent = res.message || 'License verified — Pro unlocked.';
+        input.value = '';
+        saveState();
+        applyPlanUI();
+        renderMenuEditor();
+        if (state.logo) loadLogo(state.logo);
+        updateProModalState();
+        renderPreview();
+        toast('Pro unlocked — all themes, logo, multi-section menus & batch printing are active.');
+      } else {
+        status.className = 'lic-status err';
+        status.textContent = (res && res.message) || 'That license key could not be verified.';
+      }
+    });
+  }
+
+  function deactivateLicense() {
+    license = null;
+    saveState();
+    applyPlanUI();
+    renderMenuEditor();
+    updateProModalState();
+    renderPreview();
+    toast('License removed — you are back on the Free plan.');
+  }
+
+  /* ---------------- menu editor ---------------- */
+  function renderMenuEditor() {
+    var host = $('mn-sections');
+    var pro = isPro();
+    var sections = state.menu.sections;
+    var html = '';
+    sections.forEach(function (sec, si) {
+      var locked = !pro && si >= 1;
+      html += '<div class="msec' + (locked ? ' locked' : '') + '" data-si="' + si + '">';
+      html += '<div class="msec-head"><span class="msec-num">' + (locked ? '🔒 PRO' : 'SECTION ' + (si + 1)) + '</span>';
+      html += '<input class="input sec-name" data-si="' + si + '" type="text" maxlength="28" value="' + escAttr(sec.name) + '" aria-label="Section ' + (si + 1) + ' name"' + (locked ? ' disabled' : '') + '>';
+      if (pro && sections.length > 1) html += '<button class="btn-x sec-remove" data-si="' + si + '" type="button" title="Remove section" aria-label="Remove section">×</button>';
+      html += '</div><div class="msec-body">';
+      html += '<div class="mrow-head"><span>Item</span><span>Price</span><span>Description</span><span>Tags</span><span></span></div>';
+      sec.items.forEach(function (item, ii) {
+        var dis = locked ? ' disabled' : '';
+        html += '<div class="mrow" data-si="' + si + '" data-ii="' + ii + '">';
+        html += '<input class="input item-name" data-f="name" type="text" maxlength="40" placeholder="Item name" value="' + escAttr(item.name) + '" aria-label="Item name"' + dis + '>';
+        html += '<input class="input price-in" data-f="price" type="text" maxlength="12" inputmode="decimal" placeholder="0.00" value="' + escAttr(item.price) + '" aria-label="Price"' + dis + '>';
+        html += '<input class="input item-desc" data-f="desc" type="text" maxlength="70" placeholder="Short description" value="' + escAttr(item.desc) + '" aria-label="Description"' + dis + '>';
+        html += '<input class="input" data-f="tags" type="text" maxlength="24" placeholder="V, GF" value="' + escAttr(item.tags) + '" aria-label="Dietary tags"' + dis + '>';
+        html += '<button class="btn-x item-remove" data-si="' + si + '" data-ii="' + ii + '" type="button" title="Remove item" aria-label="Remove item"' + dis + '>×</button>';
+        html += '</div>';
+      });
+      html += '<div class="msec-actions"><button class="btn btn-ghost btn-sm msec-additem" data-si="' + si + '" type="button"' + (locked ? ' disabled' : '') + '>+ Add item</button></div>';
+      html += '</div>';
+      if (locked) {
+        html += '<div class="msec-lockveil"><p>🔒 Pro sample section — Free prints 1 section</p><button class="btn btn-pro btn-sm sec-unlock" type="button">Unlock unlimited sections</button></div>';
+      }
+      html += '</div>';
+    });
+    host.innerHTML = html;
+    $('mn-section-tag').hidden = !pro;
+    var addBtn = $('btn-add-section');
+    addBtn.textContent = pro ? '+ Add section' : '+ Add section (Pro)';
+    addBtn.classList.toggle('btn-pro', !pro);
+    addBtn.classList.toggle('btn-ghost', pro);
+  }
+
+  /* ---------------- logo ---------------- */
+  function loadLogo(dataUrl) {
+    var token = ++logoToken;
+    return new Promise(function (resolve) {
+      if (!dataUrl) { logoImg = null; resolve(null); return; }
+      var img = new Image();
+      img.onload = function () {
+        if (token === logoToken) { logoImg = img; scheduleRender(); }
+        resolve(img);
+      };
+      img.onerror = function () {
+        if (token === logoToken) { logoImg = null; scheduleRender(); }
+        resolve(null);
+      };
+      img.src = dataUrl;
+    });
+  }
+
+  /* ---------------- mode switching ---------------- */
+  function setMode(mode) {
+    state.mode = mode;
+    var tabs = document.querySelectorAll('.mode-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-mode') === mode;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panels = document.querySelectorAll('[data-panel]');
+    for (var p = 0; p < panels.length; p++) panels[p].hidden = panels[p].getAttribute('data-panel') !== mode;
+    refreshThemeUI();
+    renderPreview();
+    saveState();
+  }
+
+  /* ---------------- reset sample ---------------- */
+  function resetSample() {
+    var d = defaultState();
+    if (state.mode === 'review') state.review = d.review;
+    else if (state.mode === 'menu') state.menu = d.menu;
+    else state.wifi = d.wifi;
+    syncInputs();
+    renderMenuEditor();
+    refreshThemeUI();
+    scheduleRender();
+    toast('Northbeam Coffee sample restored for this studio.');
+  }
+
+  /* ---------------- service worker ---------------- */
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { /* offline support unavailable */ });
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------- boot ---------------- */
+  function boot() {
+    initState();
+    syncInputs();
+
+    FIELD_MAP.forEach(function (f) {
+      var el = $(f[0]); if (!el) return;
+      var handler = function () {
+        state[f[1]][f[2]] = (el.type === 'checkbox') ? el.checked : el.value;
+        scheduleRender();
+      };
+      el.addEventListener('input', handler);
+      if (el.tagName === 'SELECT' || el.type === 'checkbox') el.addEventListener('change', handler);
+    });
+
+    // mode tabs
+    var tabs = document.querySelectorAll('.mode-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      (function (tab) {
+        tab.addEventListener('click', function () { setMode(tab.getAttribute('data-mode')); });
+      })(tabs[i]);
+    }
+
+    // theme cards
+    var cards = document.querySelectorAll('#theme-grid .theme-card');
+    for (var c = 0; c < cards.length; c++) {
+      (function (card) {
+        card.addEventListener('click', function () {
+          var key = card.getAttribute('data-theme');
+          if (!isPro() && THEMES[key].pro) { openProModal(); return; }
+          state.theme = key;
+          refreshThemeUI();
+          scheduleRender();
+          toast('Theme: ' + THEMES[key].name);
+        });
+      })(cards[c]);
+    }
+
+    // accent color
+    $('accent').addEventListener('input', function (e) {
+      if (!isPro()) { refreshThemeUI(); openProModal(); return; }
+      state.accent = e.target.value;
+      $('btn-accent-reset').disabled = false;
+      scheduleRender();
+    });
+    $('btn-accent-reset').addEventListener('click', function () {
+      if (!isPro()) { openProModal(); return; }
+      state.accent = '';
+      refreshThemeUI();
+      scheduleRender();
+    });
+
+    // logo
+    $('btn-logo').addEventListener('click', function () {
+      if (!isPro()) { openProModal(); return; }
+      $('logo-file').click();
+    });
+    $('logo-file').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { toast('Please choose an image file (PNG, JPG, WebP or SVG).', true); e.target.value = ''; return; }
+      if (file.size > 2 * 1024 * 1024) { toast('That image is larger than 2 MB — please choose a smaller logo.', true); e.target.value = ''; return; }
+      var reader = new FileReader();
+      reader.onload = function () {
+        state.logo = String(reader.result || '');
+        e.target.value = '';
+        loadLogo(state.logo).then(function (img) {
+          refreshThemeUI();
+          scheduleRender();
+          if (img) toast('Logo added — stored on this device only.');
+          else toast('That logo image could not be read.', true);
+        });
+      };
+      reader.onerror = function () { toast('That logo image could not be read.', true); e.target.value = ''; };
+      reader.readAsDataURL(file);
+    });
+    $('btn-logo-remove').addEventListener('click', function () {
+      state.logo = '';
+      logoImg = null;
+      logoToken++;
+      refreshThemeUI();
+      scheduleRender();
+      toast('Logo removed.');
+    });
+
+    // ECC
+    $('ecc').addEventListener('change', function (e) {
+      state.ecc = ['L', 'M', 'Q', 'H'].indexOf(e.target.value) >= 0 ? e.target.value : 'M';
+      scheduleRender();
+    });
+
+    // batch
+    $('batch-on').addEventListener('change', function (e) {
+      if (!isPro()) { e.target.checked = false; openProModal(); return; }
+      state.review.batch = e.target.checked;
+      refreshThemeUI();
+      scheduleRender();
+    });
+    $('batch-from').addEventListener('change', function (e) {
+      state.review.batchFrom = e.target.value; refreshThemeUI(); scheduleRender();
+    });
+    $('batch-to').addEventListener('change', function (e) {
+      state.review.batchTo = e.target.value; refreshThemeUI(); scheduleRender();
+    });
+
+    // menu sections
+    $('mn-sections').addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || t.tagName !== 'INPUT') return;
+      var row = t.closest('.mrow');
+      var si = t.classList.contains('sec-name') ? parseInt(t.getAttribute('data-si'), 10) : (row ? parseInt(row.getAttribute('data-si'), 10) : -1);
+      var sec = state.menu.sections[si];
+      if (!sec) return;
+      if (t.classList.contains('sec-name')) sec.name = t.value;
+      else {
+        var ii = parseInt(row.getAttribute('data-ii'), 10);
+        if (sec.items[ii]) sec.items[ii][t.getAttribute('data-f')] = t.value;
+      }
+      scheduleRender();
+    });
+    $('mn-sections').addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('button') : null;
+      if (!t) return;
+      if (t.classList.contains('sec-unlock')) { openProModal(); return; }
+      if (t.classList.contains('msec-additem')) {
+        var si = parseInt(t.getAttribute('data-si'), 10);
+        if (!isPro() && si >= 1) { openProModal(); return; }
+        state.menu.sections[si].items.push({ name: '', price: '', desc: '', tags: '' });
+        renderMenuEditor(); scheduleRender();
+        return;
+      }
+      if (t.classList.contains('item-remove')) {
+        var row = t.closest('.mrow');
+        var si2 = parseInt(row.getAttribute('data-si'), 10);
+        var ii2 = parseInt(row.getAttribute('data-ii'), 10);
+        var sec2 = state.menu.sections[si2];
+        if (!sec2) return;
+        if (sec2.items.length <= 1) { toast('Each section needs at least one item.', true); return; }
+        sec2.items.splice(ii2, 1);
+        renderMenuEditor(); scheduleRender();
+        return;
+      }
+      if (t.classList.contains('sec-remove')) {
+        var si3 = parseInt(t.getAttribute('data-si'), 10);
+        if (!isPro()) { openProModal(); return; }
+        if (state.menu.sections.length <= 1) { toast('Keep at least one section.', true); return; }
+        state.menu.sections.splice(si3, 1);
+        renderMenuEditor(); scheduleRender();
+        return;
+      }
+    });
+    $('btn-add-section').addEventListener('click', function () {
+      if (!isPro()) { openProModal(); return; }
+      state.menu.sections.push({ name: 'New Section', items: [{ name: '', price: '', desc: '', tags: '' }] });
+      renderMenuEditor();
+      scheduleRender();
+      toast('Section added.');
+    });
+
+    // reset sample
+    $('btn-reset').addEventListener('click', resetSample);
+
+    // print / png
+    $('btn-print').addEventListener('click', doPrint);
+    $('btn-print-2').addEventListener('click', doPrint);
+    $('btn-png').addEventListener('click', exportPNG);
+    $('btn-png-2').addEventListener('click', exportPNG);
+
+    // pro modal
+    $('btn-upgrade').addEventListener('click', openProModal);
+    $('btn-pro-close').addEventListener('click', closeProModal);
+    $('pro-backdrop').addEventListener('click', closeProModal);
+    $('btn-pro-done').addEventListener('click', closeProModal);
+    $('btn-activate').addEventListener('click', tryActivate);
+    $('license-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryActivate(); } });
+    $('btn-deactivate').addEventListener('click', deactivateLicense);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('modal-pro').hidden) closeProModal();
+    });
+
+    applyPlanUI();
+    renderMenuEditor();
+    if (state.logo && isPro()) loadLogo(state.logo);
+    setMode(state.mode);
+    registerSW();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  /* ---------------- test / debug surface ---------------- */
+  window.__studio = {
+    getState: function () { return JSON.parse(JSON.stringify(state)); },
+    getLicense: function () { return license ? Object.assign({}, license) : null; },
+    isPro: isPro,
+    setMode: setMode,
+    renderPreview: renderPreview,
+    buildPrintRoot: buildPrintRoot,
+    exportPNG: exportPNG,
+    openProModal: openProModal,
+    closeProModal: closeProModal,
+    resetSample: resetSample,
+    offlineKeyChecksum: offlineKeyChecksum,
+    licenseConfig: LICENSE_CONFIG
+  };
+})();
+
+</script>
+</body>
+</html>
