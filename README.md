@@ -15,3 +15,4 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - Capital Gains & Wash-Sale Calculator 2026 / 2027 — `/tax-loss-harvester/`
 - 2027 Paycheck-by-Paycheck Budget & Debt Snowball vs Avalanche Calculator — `/paycheck-debt-planner/`
 - 2026/2027 Renovation Bid Comparison & Draw Schedule Calculator — `/renovation-bid-planner/`
+- Invoice & Estimate Studio (PWA) — `/invoice-studio/`

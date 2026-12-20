@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "MoaTools Invoice & Estimate Studio",
+  "short_name": "Invoice Studio",
+  "description": "Private, offline-ready invoice and estimate maker for freelancers. Line items, tax, discount, tip, client address book, USD/EUR/GBP and A4 or Letter PDF printing. No account, no subscription.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F8FB",
+  "theme_color": "#0B1220",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
