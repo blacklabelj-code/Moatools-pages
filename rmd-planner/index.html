@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMD &amp; IRMAA Tax Planner 2026 / 2027 — MoaTools</title>
+<meta name="description" content="Free planner for 2026 and 2027 required minimum distributions (SECURE 2.0, IRS Uniform Lifetime Table) and Medicare Part B IRMAA cliffs. See your RMD, MAGI, bracket headroom and the cost of one dollar over the line.">
+<style>
+:root{
+  --ink:#0B1220; --navy:#132135; --teal:#0F766E; --teal2:#0D9488; --teal-l:#E6F5F2; --teal-p:#5EEAD4;
+  --teal-d:#0B5D56; --grey:#5B6B82; --grey-l:#8794A7; --line:#D8E0EA; --bg:#F6F8FB;
+  --amber:#B45309; --amber-l:#FDF3E3; --amber-b:#D9B26A; --red:#B42318; --red-l:#FDECEA;
+  --green:#0B7A53; --green-l:#E9F7F1; --white:#fff;
+  --radius:16px; --shadow:0 10px 30px rgba(11,18,32,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","FreeSans",sans-serif;
+  color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-l)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(1100px 480px at 8% -10%,rgba(13,148,136,.42),transparent 62%),
+             radial-gradient(900px 420px at 100% 110%,rgba(29,78,216,.25),transparent 60%),
+             linear-gradient(158deg,#0B1220 0%,#132135 58%,#0E2738 100%);
+  padding-bottom:38px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,#000,transparent 92%)}
+.hero .wrap{position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.22em;font-size:13px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--teal-p);display:inline-block;box-shadow:0 0 0 4px rgba(94,234,212,.18)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+.nav a{color:#B9C6D8}
+.nav a:hover{color:#fff;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;
+  border-radius:999px;padding:12px 20px;background:var(--teal-p);color:#04231F;transition:transform .12s ease,filter .12s ease;text-align:center}
+.btn:hover{filter:brightness(1.05);text-decoration:none;transform:translateY(-1px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-sm{padding:9px 15px;font-size:13px}
+.btn-top{background:var(--teal-p);color:#04231F;padding:9px 15px;font-size:13px}
+.nav a.btn-top,.nav a.btn-top:hover{color:#04231F;text-decoration:none}
+.hero-body{padding:30px 0 26px;max-width:860px}
+.hero-body .eyebrow{color:#8FE3D6;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,6vw,62px);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{color:var(--teal-p)}
+.hero .sub{margin-top:16px;color:#C7D3E4;font-size:clamp(15px,1.7vw,18.5px);max-width:720px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{font-size:12px;font-weight:600;color:#D7E3F2;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+  border-radius:999px;padding:6px 12px}
+.chip b{color:var(--teal-p);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.kpi{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);padding:16px 18px;min-width:0}
+.kpi span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#93A4BC}
+.kpi b{display:block;margin-top:6px;font-size:clamp(22px,2.6vw,30px);font-weight:800;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.kpi b.teal{color:var(--teal-p)}
+.kpi b.warn{color:#FDBA74}
+.kpi small{display:block;margin-top:4px;font-size:11.5px;color:#9FB0C7}
+
+/* ---------- layout ---------- */
+main{padding:34px 0 10px}
+.planner{display:grid;grid-template-columns:390px minmax(0,1fr);gap:22px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.card+.card{margin-top:18px}
+.card h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.card h2 small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-l);margin-bottom:6px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--grey-l)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;background:var(--teal-l);color:var(--teal-d);white-space:nowrap}
+.pill.warn{background:var(--amber-l);color:var(--amber)}
+.pill.red{background:var(--red-l);color:var(--red)}
+.pill.muted{background:var(--bg);color:var(--grey)}
+
+/* ---------- form ---------- */
+.fieldset{border:0;padding:0;margin:0 0 18px}
+.fieldset:last-of-type{margin-bottom:8px}
+.fieldset legend{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-d);margin-bottom:10px;padding:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0;margin-bottom:10px}
+.field .fl{font-size:12.5px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.field .fl em{font-style:normal;font-weight:600;font-size:11px;color:var(--grey-l)}
+.inp-wrap{display:flex;align-items:center;background:var(--amber-l);border:1px solid var(--amber-b);border-radius:10px;padding:0 11px;transition:box-shadow .12s ease,border-color .12s ease}
+.inp-wrap:focus-within{box-shadow:0 0 0 3px rgba(217,178,106,.35);border-color:var(--amber)}
+.inp-wrap .pre{font-weight:700;color:var(--amber);font-size:14px;margin-right:5px}
+.inp-wrap input,.inp-wrap select{width:100%;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-weight:700;font-size:16px;color:var(--navy);
+  padding:10px 0;font-variant-numeric:tabular-nums}
+.inp-wrap select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:18px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B45309' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 2px center}
+.inp-wrap.plain{background:var(--bg);border-color:var(--line)}
+.field small{font-size:11.5px;color:var(--grey);line-height:1.4}
+.simrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.simbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer;transition:background .12s ease,border-color .12s ease}
+.simbtn:hover{background:var(--teal-l);border-color:var(--teal2)}
+.simbtn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.simbtn.primary:hover{background:var(--teal-d)}
+.simbtn:disabled{opacity:.45;cursor:not-allowed}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.linkbtn{border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--teal);cursor:pointer;text-decoration:underline}
+.privacy{font-size:11.5px;color:var(--grey);display:flex;gap:6px;align-items:center}
+.privacy b{color:var(--green)}
+
+/* ---------- results ---------- */
+.bigline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px}
+.big{font-size:clamp(34px,4.6vw,46px);font-weight:800;letter-spacing:-.03em;color:var(--teal-d);font-variant-numeric:tabular-nums}
+.unit{font-size:13.5px;color:var(--grey);font-weight:600}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.mini-grid>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.mini-grid span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-l);line-height:1.3}
+.mini-grid b{display:block;margin-top:4px;font-size:17px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--grey);margin-top:14px;line-height:1.55}
+.note b{color:var(--navy)}
+.warnbox{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;background:var(--amber-l);border:1px solid #EBCB96;color:#6B3A06}
+.warnbox b{color:var(--amber)}
+.okbox{background:var(--teal-l);border-color:#A9DCD3;color:var(--teal-d)}
+.okbox b{color:var(--teal-d)}
+
+/* MAGI ledger */
+.ledger{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ledger .row{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;font-size:13.5px;border-bottom:1px solid #EDF1F6}
+.ledger .row:last-child{border-bottom:0}
+.ledger .row span{color:var(--navy);font-weight:600}
+.ledger .row span i{font-style:normal;color:var(--grey-l);font-weight:500;font-size:11.5px;margin-left:6px}
+.ledger .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger .total{background:var(--ink);color:#fff;padding:12px 14px}
+.ledger .total span{color:#D8E3F2;font-weight:800;letter-spacing:.02em}
+.ledger .total b{color:var(--teal-p);font-size:20px;font-weight:800}
+
+/* IRMAA cards */
+.ic-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ic-head h3{font-size:18px;font-weight:800}
+.ic-head h3 small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-l);font-weight:700;margin-bottom:4px}
+.ic-prem{text-align:right}
+.ic-prem b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ic-prem span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-l)}
+.tierline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.gauge-box{margin-top:16px}
+.gauge{position:relative;height:44px;border-radius:10px;overflow:visible;background:var(--bg);border:1px solid var(--line)}
+.gauge .bands{position:absolute;inset:0;border-radius:10px;overflow:hidden;display:flex}
+.gauge .band{height:100%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;letter-spacing:.04em;white-space:nowrap;overflow:hidden;min-width:0}
+.gauge .marker{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px solid var(--ink);z-index:3}
+.gauge .marker::after{content:"";position:absolute;left:-6px;top:-1px;border:5px solid transparent;border-top-color:var(--ink)}
+.gauge .marker .tag{position:absolute;left:50%;transform:translateX(-50%);top:-30px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:6px;z-index:4}
+.gauge .cliff{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #DC2626;z-index:2}
+.gauge .cliff .tag{position:absolute;left:50%;transform:translateX(-50%);bottom:-26px;background:#FEF2F2;color:#B42318;border:1px solid #FCA5A5;font-size:10.5px;font-weight:700;white-space:nowrap;padding:2px 7px;border-radius:6px}
+.gauge .cliff .tag.right{left:auto;right:0;transform:none}
+.gauge .cliff .tag.left{left:0;transform:none}
+.gauge-space{height:26px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat-grid>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.stat-grid span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--grey-l);line-height:1.3}
+.stat-grid b{display:block;margin-top:4px;font-size:16.5px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.stat-grid .hi{background:var(--teal-l);border-color:#A9DCD3}
+.stat-grid .hi b{color:var(--teal-d)}
+.stat-grid .danger{background:var(--red-l);border-color:#F5B5AE}
+.stat-grid .danger b{color:var(--red)}
+.alert{margin-top:14px;font-size:13px;line-height:1.55;padding:11px 13px;border-radius:11px;background:var(--bg);border:1px solid var(--line);color:var(--navy)}
+.alert b{font-weight:800}
+.alert.red{background:var(--red-l);border-color:#F5B5AE;color:#7A1B13}
+.alert.amber{background:var(--amber-l);border-color:#EBCB96;color:#6B3A06}
+
+/* actions */
+.actions{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.actions li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;padding:11px 13px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.actions li .dot{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:var(--teal);margin-top:1px}
+.actions li.warn{background:var(--amber-l);border-color:#EBCB96}
+.actions li.warn .dot{background:var(--amber)}
+.actions li.alert{background:var(--red-l);border-color:#F5B5AE}
+.actions li.alert .dot{background:var(--red)}
+.actions li b{font-weight:800}
+
+/* ---------- tables ---------- */
+.section{padding:34px 0 0}
+.section-head{max-width:760px;margin-bottom:16px}
+.section-head h2{font-size:clamp(24px,3.2vw,34px);font-weight:800}
+.section-head p{margin-top:8px;color:var(--grey);font-size:14.5px}
+details.ref{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+details.ref summary{cursor:pointer;padding:15px 18px;font-weight:800;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary::after{content:"+";font-size:20px;font-weight:600;color:var(--teal);line-height:1}
+details.ref[open] summary::after{content:"–"}
+details.ref .body{padding:2px 18px 18px;border-top:1px solid var(--line)}
+details.ref .body p{font-size:13px;color:var(--grey);margin:10px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.tbl th{background:var(--ink);color:#fff;font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:9px 11px;white-space:nowrap;font-weight:700}
+table.tbl td{padding:8px 11px;border-top:1px solid #EDF1F6;vertical-align:top}
+table.tbl tr:nth-child(even) td{background:#FAFBFD}
+table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
+table.tbl td.hl{background:var(--teal-l);font-weight:800;color:var(--teal-d)}
+.tbl-note{font-size:12px;color:var(--grey);margin-top:8px}
+.ult-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}
+.ult-col{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ult-col .u{display:flex;justify-content:space-between;padding:4px 10px;font-size:12px;border-top:1px solid #EDF1F6;font-variant-numeric:tabular-nums}
+.ult-col .u:first-child{border-top:0}
+.ult-col .u b{font-weight:700}
+.ult-col .u.h{background:var(--teal-l);color:var(--teal-d);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
+
+/* ---------- CTA ---------- */
+.cta{margin:44px 0 0;background:linear-gradient(150deg,#0B1220,#132135 60%,#0E2B3B);color:#fff;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.cta>*{min-width:0}
+.cta li,.cta p{overflow-wrap:anywhere}
+.cta .eyebrow{color:#8FE3D6}
+.cta h2{font-size:clamp(24px,3.4vw,36px);margin-top:10px}
+.cta h2 span{color:var(--teal-p)}
+.cta p{margin-top:12px;color:#C7D3E4;font-size:14.5px;line-height:1.6}
+.cta ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.cta li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#D7E3F2}
+.cta li::before{content:"✓";color:var(--teal-p);font-weight:800}
+.buy{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:22px}
+.buy .price{display:flex;align-items:baseline;gap:9px}
+.buy .price b{font-size:46px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.buy .price span{font-size:13px;color:#9FB0C7;font-weight:600}
+.buy .btn{width:100%;margin-top:14px}
+.buy small{display:block;margin-top:10px;font-size:11.5px;color:#93A4BC;text-align:center}
+.buy .share{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;color:#93A4BC;text-align:center;word-break:break-all}
+.buy .share a{color:#8FE3D6}
+
+/* ---------- footer ---------- */
+footer{padding:30px 0 44px;color:var(--grey);font-size:12px;line-height:1.6}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--navy)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .planner{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr}
+  .ult-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .card{padding:18px 15px}
+  .mini-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .nav a.hide-sm{display:none}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:13px 13px}
+  .kpi b{font-size:21px}
+  .ult-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .ult-col .u{padding:4px 8px;font-size:11.5px}
+  .cta{padding:24px 18px}
+  .buy{padding:18px}
+}
+@media (max-width:380px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .kpi b{font-size:19px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  body{background:#fff}
+  .hero{background:#fff;color:var(--ink);padding-bottom:8px}
+  .hero::before,.nav,.form-card .simrow,.form-foot,.cta .buy .btn,.btn{display:none!important}
+  .hero h1 span{color:var(--teal)}
+  .hero .sub,.chip,.kpi small{color:var(--grey)}
+  .kpi{background:#fff;border-color:var(--line)}
+  .kpi span{color:var(--grey)}
+  .kpi b{color:var(--ink)}
+  .kpi b.teal{color:var(--teal)}
+  .card{box-shadow:none;break-inside:avoid}
+  .planner{display:block}
+  .form-card{display:none}
+  details.ref{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><i></i>MOATOOLS</div>
+      <nav class="nav">
+        <a href="#tool">Planner</a>
+        <a href="#rules" class="hide-sm">Rules &amp; tables</a>
+        <a href="#toolkit" class="hide-sm">Toolkit</a>
+        <a href="https://blacklabel00.gumroad.com/l/rmd-planner" target="_blank" rel="noopener" class="btn btn-top">Get the Excel toolkit — $24</a>
+      </nav>
+    </div>
+    <div class="hero-body">
+      <div class="eyebrow">US retirement tax planner · SECURE 2.0 · IRS Pub. 590-B Table III · CMS 2026–2027</div>
+      <h1>RMD &amp; <span>IRMAA</span><br>Tax Planner</h1>
+      <p class="sub">Find this year's required minimum distribution, see the Medicare IRMAA cliff your income is heading for, and know exactly how much Roth conversion still fits under the line.</p>
+      <div class="chips">
+        <span class="chip"><b>✓</b> Nothing you type leaves this page</span>
+        <span class="chip"><b>✓</b> SECURE 2.0 RMD ages 73 / 75</span>
+        <span class="chip"><b>✓</b> 2026 &amp; 2027 Part B brackets</span>
+      </div>
+    </div>
+    <div class="kpis" id="kpis">
+      <div class="kpi"><span id="kpiRmdLabel">RMD for 2026</span><b class="teal" id="kpiRmd">—</b><small id="kpiRmdSub">—</small></div>
+      <div class="kpi"><span>Estimated MAGI</span><b id="kpiMagi">—</b><small id="kpiMagiSub">—</small></div>
+      <div class="kpi"><span id="kpiHeadLabel">Headroom to next IRMAA cliff</span><b id="kpiHeadroom">—</b><small id="kpiHeadSub">—</small></div>
+      <div class="kpi"><span>$1 over the cliff costs</span><b class="warn" id="kpiCliff">—</b><small id="kpiCliffSub">—</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============================ PLANNER ============================ -->
+  <section id="tool" class="wrap planner">
+    <div class="card form-card" id="formCard">
+      <h2><small>Your numbers</small>Plan the year</h2>
+      <p class="note" style="margin:8px 0 16px">Amber cells are the only places you type. Every result on the right recalculates as you go — nothing is sent anywhere.</p>
+      <form id="plannerForm" autocomplete="off" novalidate>
+        <fieldset class="fieldset">
+          <legend>1 · About you</legend>
+          <div class="grid2">
+            <label class="field" for="birthYear">
+              <span class="fl">Birth year</span>
+              <div class="inp-wrap"><input id="birthYear" type="number" inputmode="numeric" min="1930" max="1990" step="1" value="1952"></div>
+            </label>
+            <label class="field" for="planYear">
+              <span class="fl">Planning year</span>
+              <div class="inp-wrap plain"><select id="planYear"><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
+            </label>
+          </div>
+          <label class="field" for="status">
+            <span class="fl">Filing status</span>
+            <div class="inp-wrap plain"><select id="status"><option value="single" selected>Single</option><option value="mfj">Married filing jointly</option></select></div>
+            <small>IRMAA thresholds and the Social Security taxation thresholds follow your filing status.</small>
+          </label>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>2 · Accounts &amp; income</legend>
+          <label class="field" for="priorBalance">
+            <span class="fl">Traditional IRA balance at prior year-end <em id="balanceYearHint">Dec 31, 2025</em></span>
+            <div class="inp-wrap"><span class="pre">$</span><input id="priorBalance" type="number" inputmode="decimal" min="0" step="1000" value="850000"></div>
+            <small>The Dec 31 balance of last year is the one your RMD is based on. Keep 401(k) balances separate — 401(k) RMDs cannot be aggregated with IRAs.</small>
+          </label>
+          <label class="field" for="otherIncome">
+            <span class="fl">Other taxable income</span>
+            <div class="inp-wrap"><span class="pre">$</span><input id="otherIncome" type="number" inputmode="decimal" min="0" step="500" value="40000"></div>
+            <small>Pension, part-time work, interest, dividends and capital gains — everything except Social Security and IRA distributions.</small>
+          </label>
+          <div class="grid2">
+            <label class="field" for="ssBenefits">
+              <span class="fl">Social Security — gross annual</span>
+              <div class="inp-wrap"><span class="pre">$</span><input id="ssBenefits" type="number" inputmode="decimal" min="0" step="500" value="36000"></div>
+            </label>
+            <label class="field" for="taxExempt">
+              <span class="fl">Tax-exempt interest</span>
+              <div class="inp-wrap"><span class="pre">$</span><input id="taxExempt" type="number" inputmode="decimal" min="0" step="500" value="0"></div>
+            </label>
+          </div>
+          <small style="display:block;margin:-4px 0 12px;font-size:11.5px;color:var(--grey)">Box 5 of Form SSA-1099. Tax-exempt (municipal) interest is not taxed, but it counts toward both provisional income and IRMAA MAGI.</small>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>3 · This year's moves</legend>
+          <div class="grid2">
+            <label class="field" for="rothConversion">
+              <span class="fl">Roth conversion</span>
+              <div class="inp-wrap"><span class="pre">$</span><input id="rothConversion" type="number" inputmode="decimal" min="0" step="500" value="0"></div>
+            </label>
+            <label class="field" for="extraWithdrawal">
+              <span class="fl">Extra IRA withdrawal</span>
+              <div class="inp-wrap"><span class="pre">$</span><input id="extraWithdrawal" type="number" inputmode="decimal" min="0" step="500" value="0"></div>
+            </label>
+          </div>
+          <small style="display:block;margin:-4px 0 10px;font-size:11.5px;color:var(--grey)">Roth conversion moves traditional IRA dollars to a Roth IRA and adds the full amount to MAGI. Extra withdrawal is any traditional IRA distribution above the RMD.</small>
+          <div class="simrow">
+            <button type="button" class="simbtn" data-add="2500">+$2,500 conversion</button>
+            <button type="button" class="simbtn" data-add="5000">+$5,000 conversion</button>
+            <button type="button" class="simbtn primary" id="simCliff" title="Push your MAGI one dollar past the next IRMAA threshold">Push $1 past the cliff</button>
+          </div>
+        </fieldset>
+      </form>
+      <div class="form-foot">
+        <button type="button" class="linkbtn" id="loadDemo">Load example — Alex Rivera</button>
+        <span class="privacy"><b>●</b> Runs offline in your browser · no account, no tracking</span>
+      </div>
+    </div>
+
+    <div class="results" id="results">
+      <!-- RMD -->
+      <article class="card" id="rmdCard">
+        <div class="card-top">
+          <span class="kicker">Required minimum distribution · SECURE 2.0</span>
+          <span class="pill" id="rmdStatus">—</span>
+        </div>
+        <div class="bigline">
+          <span class="big" id="rmdAmount">—</span>
+          <span class="unit" id="rmdWhen">—</span>
+        </div>
+        <div class="mini-grid">
+          <div><span>Age in <span id="rmdYearSpan">2026</span></span><b id="rmdAge">—</b></div>
+          <div><span>RMD start age</span><b id="rmdStartAge">—</b></div>
+          <div><span>Table III divisor</span><b id="rmdFactor">—</b></div>
+          <div><span>Prior year-end balance</span><b id="rmdBalance">—</b></div>
+        </div>
+        <div class="warnbox" id="rmdNote">—</div>
+      </article>
+
+      <!-- MAGI -->
+      <article class="card" id="magiCard">
+        <div class="card-top">
+          <span class="kicker">How your MAGI adds up</span>
+          <span class="pill muted" id="magiPill">IRMAA uses MAGI</span>
+        </div>
+        <h2 style="margin-top:8px">Modified adjusted gross income</h2>
+        <div class="ledger">
+          <div class="row"><span>Other taxable income <i>pension, interest, dividends, gains</i></span><b id="magiOther">—</b></div>
+          <div class="row"><span>Required minimum distribution (RMD)</span><b id="magiRmd">—</b></div>
+          <div class="row"><span>Extra traditional IRA withdrawal</span><b id="magiExtra">—</b></div>
+          <div class="row"><span>Roth conversion <i>taxable in full</i></span><b id="magiRoth">—</b></div>
+          <div class="row"><span>Taxable Social Security <i id="magiSsNote">—</i></span><b id="magiTaxSs">—</b></div>
+          <div class="row"><span>Tax-exempt interest</span><b id="magiExempt">—</b></div>
+          <div class="row total"><span>MAGI for IRMAA</span><b id="magiTotal">—</b></div>
+        </div>
+        <p class="note" id="magiNote">—</p>
+      </article>
+
+      <!-- IRMAA 2026 -->
+      <article class="card irmaa-card" id="card2026">
+        <div class="ic-head">
+          <div>
+            <h3><small>Medicare Part B · IRMAA</small>2026 premium schedule</h3>
+            <div class="tierline"><span class="pill" id="tier2026">—</span><span class="eyebrow" style="letter-spacing:.06em">Based on 2024 MAGI</span></div>
+          </div>
+          <div class="ic-prem"><b id="premMonth2026">—</b><span>per month</span></div>
+        </div>
+        <div class="gauge-box"><div class="gauge-space"></div><div class="gauge" id="gauge2026"></div></div>
+        <div class="stat-grid">
+          <div><span>Annual Part B (12 months)</span><b id="premYear2026">—</b></div>
+          <div><span>Annual surcharge vs standard</span><b id="surch2026">—</b></div>
+          <div><span>Next threshold (≤ line)</span><b id="nextCap2026">—</b></div>
+          <div class="hi"><span>Headroom to next bracket</span><b id="headroom2026">—</b></div>
+          <div class="danger"><span>$1 over the line → yearly jump</span><b id="cliffCost2026">—</b></div>
+          <div><span>Max extra Roth conversion before the cliff</span><b id="maxRoth2026">—</b></div>
+        </div>
+        <div class="alert" id="alert2026">—</div>
+      </article>
+
+      <!-- IRMAA 2027 -->
+      <article class="card irmaa-card" id="card2027">
+        <div class="ic-head">
+          <div>
+            <h3><small>Medicare Part B · IRMAA</small>2027 premium schedule</h3>
+            <div class="tierline"><span class="pill" id="tier2027">—</span><span class="eyebrow" style="letter-spacing:.06em">Based on 2025 MAGI</span></div>
+          </div>
+          <div class="ic-prem"><b id="premMonth2027">—</b><span>per month</span></div>
+        </div>
+        <div class="gauge-box"><div class="gauge-space"></div><div class="gauge" id="gauge2027"></div></div>
+        <div class="stat-grid">
+          <div><span>Annual Part B (12 months)</span><b id="premYear2027">—</b></div>
+          <div><span>Annual surcharge vs standard</span><b id="surch2027">—</b></div>
+          <div><span>Next threshold (≤ line)</span><b id="nextCap2027">—</b></div>
+          <div class="hi"><span>Headroom to next bracket</span><b id="headroom2027">—</b></div>
+          <div class="danger"><span>$1 over the line → yearly jump</span><b id="cliffCost2027">—</b></div>
+          <div><span>Max extra Roth conversion before the cliff</span><b id="maxRoth2027">—</b></div>
+        </div>
+        <div class="alert" id="alert2027">—</div>
+      </article>
+
+      <!-- Actions -->
+      <article class="card" id="actionsCard">
+        <div class="card-top">
+          <span class="kicker">What to do next</span>
+          <span class="pill muted" id="actionsCount">—</span>
+        </div>
+        <ul class="actions" id="actions"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ RULES & TABLES ============================ -->
+  <section id="rules" class="wrap section">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-bottom:8px">Rules &amp; official tables</div>
+      <h2>The 2026 / 2027 numbers behind the planner</h2>
+      <p>SECURE 2.0 start ages, the IRS Uniform Lifetime Table (Publication 590-B, Table III) and the CMS Medicare Part B IRMAA schedules for 2026 and 2027.</p>
+    </div>
+
+    <details class="ref" open>
+      <summary>SECURE 2.0 RMD start age &amp; deadlines</summary>
+      <div class="body">
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Birth year</th><th>RMD start age</th><th>First RMD year</th><th>First RMD deadline</th><th>Later years</th></tr></thead>
+            <tbody>
+              <tr><td>1950 or earlier</td><td>72</td><td>The year you turn 72</td><td>April 1 of the following year</td><td>December 31</td></tr>
+              <tr><td>1951 – 1959</td><td><b>73</b></td><td>The year you turn 73</td><td>April 1 of the following year</td><td>December 31</td></tr>
+              <tr><td>1960 or later</td><td><b>75</b></td><td>The year you turn 75 (age-75 rule begins 2033)</td><td>April 1 of the following year</td><td>December 31</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>First-year deferral trap:</b> your first RMD may wait until April 1 of the following year, but then that year holds two RMDs — the deferred first one (by April 1) and the next year's own RMD (by December 31). Two RMDs in one calendar year can push your MAGI over an IRMAA cliff and into a higher tax bracket. Taking the first RMD by December 31 of the first year avoids the pile-up.</p>
+        <p><b>Missed RMD:</b> a 25% excise tax applies to the shortfall, reduced to 10% if corrected within the correction window (generally two years). File Form 5329 and request a waiver when the miss was due to reasonable error.</p>
+        <p><b>Spouse more than 10 years younger:</b> if your spouse is the sole beneficiary of the IRA and is more than 10 years younger than you, you use the Joint Life and Last Survivor Expectancy Table (Publication 590-B, Table II) instead of Table III — the divisor is smaller-relative-to-age and the RMD is lower. (This planner uses Table III.)</p>
+        <p><b>Account rules:</b> an RMD is calculated for each IRA, but RMDs from multiple IRAs may be taken from any combination of them. 401(k) and other employer-plan RMDs cannot be combined with IRA RMDs and must be taken from each plan. A Roth IRA has no lifetime RMDs; a designated Roth 401(k) no longer requires them either. Qualified charitable distributions (QCDs) from an IRA at age 70½ or older can satisfy the RMD and are excluded from MAGI subject to the annual QCD limit.</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>IRS Uniform Lifetime Table (Publication 590-B, Table III) — full divisor schedule</summary>
+      <div class="body">
+        <p>The RMD is the prior December 31 balance divided by the divisor for your age on your birthday in the distribution year.</p>
+        <div class="ult-grid" id="ultGrid"></div>
+        <p class="tbl-note">Ages 72–120+; age 120 and over uses 2.0. This table applies when the account owner is the sole beneficiary or the beneficiary is not a spouse more than 10 years younger.</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>CMS 2026 Medicare Part B IRMAA — full coverage schedule (based on 2024 MAGI)</summary>
+      <div class="body">
+        <div class="tbl-wrap">
+          <table class="tbl" id="tbl2026">
+            <thead><tr><th>Tier</th><th>Single MAGI (2024)</th><th>MFJ MAGI (2024)</th><th class="num">Monthly surcharge</th><th class="num">Monthly premium</th><th class="num">Annual premium</th><th class="num">Annual surcharge</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="tbl-note">Standard 2026 Part B premium: <b>$202.90</b> per month ($2,434.80 a year). IRMAA amounts are added to the standard premium; Part D IRMAA (not modeled here) can add more.</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>CMS 2027 Medicare Part B IRMAA — full coverage schedule (based on 2025 MAGI)</summary>
+      <div class="body">
+        <div class="tbl-wrap">
+          <table class="tbl" id="tbl2027">
+            <thead><tr><th>Tier</th><th>Single MAGI (2025)</th><th>MFJ MAGI (2025)</th><th class="num">Monthly surcharge</th><th class="num">Monthly premium</th><th class="num">Annual premium</th><th class="num">Annual surcharge</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="tbl-note">Standard 2027 Part B premium: <b>$209.40</b> per month ($2,512.80 a year).</p>
+      </div>
+    </details>
+
+    <details class="ref">
+      <summary>Why IRMAA is a cliff — and the two-year lookback</summary>
+      <div class="body">
+        <p>Part B premiums are income-linked at fixed thresholds, not phased in. One dollar of MAGI above a threshold moves your whole premium to the next tier for the entire year — for example, $1 over $109,000 (single, 2026) raises the monthly premium from $202.90 to $284.10, an extra $974.40 for the year.</p>
+        <p><b>Two-year lookback:</b> 2026 premiums use your 2024 MAGI; 2027 premiums use your 2025 MAGI. Every dollar of Roth conversion, extra IRA withdrawal or realized capital gain adds to MAGI, and because taxable Social Security phases in, a dollar of conversion can add as much as $1.85 to MAGI until 85% of your benefits is taxable.</p>
+        <p><b>What counts in MAGI:</b> adjusted gross income plus tax-exempt interest — so traditional IRA distributions (including the RMD), Roth conversions, pensions, wages, interest, dividends, capital gains, the taxable portion of Social Security and municipal-bond interest all count.</p>
+        <p><b>Income dropped?</b> If a life-changing event (retirement, loss of work, divorce, death of a spouse) cut your income, file Form SSA-44 with Social Security to ask for a lower IRMAA tier.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============================ TOOLKIT CTA ============================ -->
+  <section id="toolkit" class="wrap section">
+    <div class="cta">
+      <div>
+        <div class="eyebrow">MoaTools · paid toolkit</div>
+        <h2>Plan the whole <span>10-year</span> RMD &amp; Roth ladder</h2>
+        <p>The free tool above answers this year's question. The MoaTools workbook answers the next ten — with your own numbers, in Excel or Google Sheets, and a printable checklist for your desk.</p>
+        <ul>
+          <li><b>5-tab Excel workbook</b> (Sample + Blank, no macros): Dashboard, 10-Yr Withdrawal &amp; Roth Ladder, IRMAA Cliff Simulator, IRS Table III &amp; CMS Brackets, Checklist</li>
+          <li><b>10-year ladder</b> that applies the Uniform Lifetime Table year by year and shows the MAGI and IRMAA tier each year lands in</li>
+          <li><b>IRMAA Cliff Simulator</b> with the exact largest Roth conversion that stays under the line (built-in solver)</li>
+          <li><b>MoaTools_RMD_IRMAA_Checklist_2026_2027.pdf</b> — RMD deadlines, 2026 &amp; 2027 IRMAA tables and a printable year-end checklist</li>
+          <li>Works the same in <b>Excel 2016+ and Google Sheets</b>; sample numbers (Alex Rivera, age 74, $850,000) match this tool</li>
+        </ul>
+      </div>
+      <div class="buy">
+        <div class="price"><b>$24</b><span>one-time · instant download</span></div>
+        <a class="btn" href="https://blacklabel00.gumroad.com/l/rmd-planner" target="_blank" rel="noopener">Get the toolkit on Gumroad →</a>
+        <small>Excel workbook (Sample + Blank) · PDF checklist · README · $24</small>
+        <div class="share">Share this free planner:<br><a href="https://blacklabelj-code.github.io/Moatools-pages/rmd-planner/" target="_blank" rel="noopener">https://blacklabelj-code.github.io/Moatools-pages/rmd-planner/</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:760px">
+      <b>MoaTools</b> · RMD &amp; IRMAA Tax Planner (US 2026 / 2027) · Free web tool. Built with the SECURE 2.0 RMD start-age rules, IRS Publication 590-B Table III (Uniform Lifetime Table) and CMS 2026 and 2027 Medicare Part B IRMAA schedules.<br>
+      Educational planning tool only — not tax, legal, investment or medical advice. Figures and thresholds change; confirm with your tax adviser, IRS Publication 590-B and CMS before acting. Nothing you type is stored or transmitted.<br>
+      Free web tool: <a href="https://blacklabelj-code.github.io/Moatools-pages/rmd-planner/">blacklabelj-code.github.io/Moatools-pages/rmd-planner/</a> · Paid toolkit: <a href="https://blacklabel00.gumroad.com/l/rmd-planner">blacklabel00.gumroad.com/l/rmd-planner</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------------------------------------------------------- official tables */
+var ULT = {72:27.4,73:26.5,74:25.5,75:24.6,76:23.7,77:22.9,78:22.0,79:21.1,80:20.2,81:19.4,
+  82:18.5,83:17.7,84:16.8,85:16.0,86:15.2,87:14.4,88:13.7,89:12.9,90:12.2,91:11.5,92:10.8,
+  93:10.1,94:9.5,95:8.9,96:8.4,97:7.8,98:7.3,99:6.8,100:6.4,101:6.0,102:5.6,103:5.2,
+  104:4.9,105:4.6,106:4.3,107:4.1,108:3.9,109:3.7,110:3.5,111:3.4,112:3.3,113:3.1,114:3.0,
+  115:2.9,116:2.8,117:2.7,118:2.5,119:2.3,120:2.0};
+var IRMAA = {
+  2026: {magiYear:2024, standard:202.90,
+    caps:{single:[109000,137000,171000,205000,499999], mfj:[218000,274000,342000,410000,749999]},
+    ranges:{single:["$109,000 or less","$109,001 – $137,000","$137,001 – $171,000","$171,001 – $205,000","$205,001 – $499,999","$500,000 or more"],
+            mfj:["$218,000 or less","$218,001 – $274,000","$274,001 – $342,000","$342,001 – $410,000","$410,001 – $749,999","$750,000 or more"]},
+    increments:[0,81.20,202.90,324.60,446.30,487.00],
+    premiums:[202.90,284.10,405.80,527.50,649.20,689.90]},
+  2027: {magiYear:2025, standard:209.40,
+    caps:{single:[112000,141000,177000,212000,499999], mfj:[224000,282000,354000,424000,749999]},
+    ranges:{single:["$112,000 or less","$112,001 – $141,000","$141,001 – $177,000","$177,001 – $212,000","$212,001 – $499,999","$500,000 or more"],
+            mfj:["$224,000 or less","$224,001 – $282,000","$282,001 – $354,000","$354,001 – $424,000","$424,001 – $749,999","$750,000 or more"]},
+    increments:[0,83.70,209.40,335.00,460.60,502.40],
+    premiums:[209.40,293.10,418.80,544.40,670.00,711.80]}
+};
+var TIER_NAMES = ["Tier 0 · Standard","Tier 1","Tier 2","Tier 3","Tier 4","Tier 5"];
+var SS_THRESHOLDS = {single:[25000,34000], mfj:[32000,44000]};
+var DEMO = {birth_year:1952, plan_year:2026, status:"single", prior_balance:850000,
+  other_income:40000, tax_exempt:0, ss_benefits:36000, extra_withdrawal:0, roth_conversion:0};
+
+/* ---------------------------------------------------------------- engine (mirrors the Python reference) */
+function rmdStartAge(b){
+  if(b<=1950) return 72;
+  if(b<=1959) return 73;
+  return 75;
+}
+function ultFactor(age){
+  if(age<72) return null;
+  if(age>=120) return 2.0;
+  return ULT[age];
+}
+function taxableSs(ss, provisional, status){
+  if(ss<=0) return 0;
+  var t = SS_THRESHOLDS[status], t1=t[0], t2=t[1];
+  if(provisional<=t1) return 0;
+  if(provisional<=t2) return Math.min(0.5*ss, 0.5*(provisional-t1));
+  return Math.min(0.85*ss, 0.85*(provisional-t2) + Math.min(0.5*(t2-t1), 0.5*ss));
+}
+function irmaaTier(magi, year, status){
+  var caps = IRMAA[year].caps[status];
+  for(var i=0;i<caps.length;i++){ if(magi<=caps[i]) return i; }
+  return 5;
+}
+function round2(x){ return Math.round(x*100)/100; }
+function compute(s){
+  var birth = Math.trunc(s.birth_year), year = Math.trunc(s.plan_year), status = s.status;
+  var bal = +s.prior_balance, other = +s.other_income, exempt = +s.tax_exempt;
+  var ss = +s.ss_benefits, extra = +s.extra_withdrawal, roth = +s.roth_conversion;
+  var age = year - birth;
+  var startAge = rmdStartAge(birth);
+  var startYear = birth + startAge;
+  var factor = ultFactor(age);
+  var rmdStatus = year < startYear ? "before" : (year === startYear ? "first" : "active");
+  var rmd = (rmdStatus !== "before" && factor) ? bal/factor : 0;
+  var totalW = rmd + extra;
+  function magiAt(x){
+    var agiExcl = other + totalW + roth + x;
+    var pi = agiExcl + exempt + 0.5*ss;
+    var tss = taxableSs(ss, pi, status);
+    return [agiExcl + tss + exempt, pi, tss];
+  }
+  var m0 = magiAt(0), magi = m0[0], provisional = m0[1], tss = m0[2];
+  var agi = other + totalW + roth + tss;
+  var res = {age:age, start_age:startAge, start_year:startYear, rmd_status:rmdStatus,
+    factor: factor !== null ? factor : 0, has_factor: factor !== null,
+    rmd:rmd, total_withdrawals:totalW, agi_excl_ss: other + totalW + roth,
+    provisional_income:provisional, taxable_ss:tss,
+    ss_taxable_pct: ss>0 ? tss/ss : 0, agi:agi, magi:magi};
+  [2026,2027].forEach(function(y){
+    var sched = IRMAA[y];
+    var tier = irmaaTier(magi, y, status);
+    var prem = sched.premiums[tier], inc = sched.increments[tier];
+    var r = {year:y, tier:tier, tier_name:TIER_NAMES[tier], monthly:prem,
+      annual:round2(prem*12), surcharge_monthly:inc, surcharge_annual:round2(inc*12),
+      standard_monthly:sched.standard};
+    if(tier < 5){
+      var cap = sched.caps[status][tier];
+      var nxt = tier+1;
+      r.next_cap = cap;
+      r.headroom = cap - magi;
+      r.headroom_whole = Math.floor(cap - magi + 1e-9);
+      r.next_tier = nxt;
+      r.next_monthly = sched.premiums[nxt];
+      r.next_annual = round2(sched.premiums[nxt]*12);
+      r.next_surcharge_monthly = sched.increments[nxt];
+      r.next_surcharge_annual = round2(sched.increments[nxt]*12);
+      r.cliff_increase_monthly = round2(sched.premiums[nxt] - prem);
+      r.cliff_increase_annual = round2((sched.premiums[nxt] - prem)*12);
+      var hi = Math.max(0, cap - magi), maxRoth = 0;
+      if(hi > 0){
+        var lo = 0;
+        for(var k=0;k<60;k++){
+          var mid = (lo+hi)/2;
+          if(magiAt(mid)[0] <= cap) lo = mid; else hi = mid;
+        }
+        maxRoth = lo;
+      }
+      r.max_extra_roth = maxRoth;
+    } else {
+      r.next_cap=null; r.headroom=null; r.headroom_whole=null; r.next_tier=null;
+      r.next_monthly=null; r.next_annual=null; r.next_surcharge_monthly=null;
+      r.next_surcharge_annual=null; r.cliff_increase_monthly=null;
+      r.cliff_increase_annual=null; r.max_extra_roth=null;
+    }
+    if(tier >= 1){
+      r.drop_needed = magi - sched.caps[status][tier-1];
+      r.drop_saving_monthly = round2(prem - sched.premiums[tier-1]);
+      r.drop_saving_annual = round2((prem - sched.premiums[tier-1])*12);
+    } else {
+      r.drop_needed = 0; r.drop_saving_monthly = 0; r.drop_saving_annual = 0;
+    }
+    res["irmaa_"+y] = r;
+  });
+  return res;
+}
+
+/* ---------------------------------------------------------------- DOM helpers */
+function $(id){ return document.getElementById(id); }
+function money(v, d){
+  d = d || 0;
+  if(v === null || v === undefined || isNaN(v)) return "—";
+  var neg = v < 0;
+  var s = Math.abs(v).toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d});
+  return (neg ? "-$" : "$") + s;
+}
+function signed(v, d){
+  d = d || 0;
+  if(v === null || v === undefined) return "—";
+  return (v >= 0 ? "+" : "-") + "$" + Math.abs(v).toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d});
+}
+function numOf(id, fallback){
+  var el = $(id);
+  if(!el) return fallback || 0;
+  var v = parseFloat(String(el.value).replace(/,/g, ""));
+  return isFinite(v) ? v : (fallback || 0);
+}
+function readState(){
+  var birth = Math.trunc(numOf("birthYear", 1952));
+  if(birth < 1900 || birth > 2015) birth = 1952;
+  return {
+    birth_year: birth,
+    plan_year: parseInt($("planYear").value, 10),
+    status: $("status").value,
+    prior_balance: Math.max(0, numOf("priorBalance", 0)),
+    other_income: Math.max(0, numOf("otherIncome", 0)),
+    tax_exempt: Math.max(0, numOf("taxExempt", 0)),
+    ss_benefits: Math.max(0, numOf("ssBenefits", 0)),
+    extra_withdrawal: Math.max(0, numOf("extraWithdrawal", 0)),
+    roth_conversion: Math.max(0, numOf("rothConversion", 0))
+  };
+}
+
+/* ---------------------------------------------------------------- gauge */
+var BAND_COLORS = ["#0F766E", "#0D9488", "#C2410C", "#DC2626", "#991B1B", "#450A0A"];
+function renderGauge(el, year, status, magi, tier){
+  var sched = IRMAA[year], caps = sched.caps[status];
+  var scaleMax = caps[0] * 2;
+  var stops = [0];
+  for(var i=0;i<caps.length;i++){ if(caps[i] < scaleMax) stops.push(caps[i]); }
+  stops.push(scaleMax);
+  stops.sort(function(a,b){return a-b;});
+  var html = '<div class="bands">';
+  for(var k=0;k<stops.length-1;k++){
+    var a = stops[k], b = stops[k+1];
+    var w = (b-a)/scaleMax*100;
+    if(w <= 0.01) continue;
+    var mid = (a+b)/2, segTier = 5;
+    for(var t=0;t<caps.length;t++){ if(mid <= caps[t]){ segTier = t; break; } }
+    var label = w >= 8 ? ("T" + segTier) : "";
+    html += '<div class="band" style="width:'+w.toFixed(2)+'%;background:'+BAND_COLORS[segTier]+'">'+label+'</div>';
+  }
+  html += '</div>';
+  var pct = Math.max(0, Math.min(100, magi/scaleMax*100));
+  html += '<div class="marker" style="left:'+pct.toFixed(2)+'%"><span class="tag">Your MAGI '+money(magi)+'</span></div>';
+  var nextCap = tier < 5 ? caps[tier] : null;
+  if(nextCap !== null && nextCap < scaleMax){
+    var cp = nextCap/scaleMax*100;
+    var cls = cp > 80 ? "right" : (cp < 12 ? "left" : "");
+    html += '<div class="cliff" style="left:'+cp.toFixed(2)+'%"><span class="tag '+cls+'">Next cliff '+money(nextCap)+'</span></div>';
+  }
+  el.innerHTML = html;
+}
+
+/* ---------------------------------------------------------------- render */
+function render(){
+  var s = readState();
+  var r = compute(s);
+  window.__moatools = r;
+  var py = s.plan_year;
+  var pyR = r["irmaa_"+py];
+  var stLabel = s.status === "mfj" ? "Married filing jointly" : "Single";
+
+  /* KPI row */
+  $("kpiRmdLabel").textContent = "RMD for " + py;
+  $("kpiRmd").textContent = r.rmd_status === "before" ? "$0" : money(r.rmd);
+  $("kpiRmdSub").textContent = r.rmd_status === "active" ? ("Age " + r.age + " · divisor " + r.factor.toFixed(1) + " · due Dec 31, " + py)
+    : r.rmd_status === "first" ? ("First RMD year · due Apr 1, " + (py+1))
+    : ("No RMD until " + r.start_year + " (age " + r.start_age + ")");
+  $("kpiMagi").textContent = money(r.magi);
+  $("kpiMagiSub").textContent = "Taxable Social Security " + money(r.taxable_ss);
+  $("kpiHeadLabel").textContent = "Headroom to " + py + " IRMAA cliff";
+  if(pyR.tier < 5){
+    $("kpiHeadroom").textContent = "$" + pyR.headroom_whole.toLocaleString("en-US");
+    $("kpiHeadSub").textContent = "Next threshold " + money(pyR.next_cap) + " · " + stLabel;
+    $("kpiCliff").textContent = "+" + money(pyR.cliff_increase_annual, 2);
+    $("kpiCliffSub").textContent = "per year if MAGI reaches " + money(pyR.next_cap + 1) + " (Tier " + pyR.next_tier + ")";
+  } else {
+    $("kpiHeadroom").textContent = "None";
+    $("kpiHeadSub").textContent = "Top IRMAA tier";
+    $("kpiCliff").textContent = money(pyR.annual, 0);
+    $("kpiCliffSub").textContent = "Part B per year at the top tier";
+  }
+
+  /* RMD card */
+  $("rmdYearSpan").textContent = py;
+  $("rmdAmount").textContent = r.rmd_status === "before" ? "$0" : money(r.rmd);
+  var statusPill = $("rmdStatus");
+  if(r.rmd_status === "active"){
+    statusPill.textContent = "RMD required";
+    statusPill.className = "pill";
+    $("rmdWhen").textContent = "for " + py + " · withdraw by December 31, " + py;
+    $("rmdNote").className = "warnbox okbox";
+    $("rmdNote").innerHTML = "<b>Deadline December 31, " + py + ".</b> Your RMD is your prior December 31 balance divided by the Uniform Lifetime Table divisor for age " + r.age + ". There is no grace period for later-year RMDs — a missed amount faces a 25% excise tax (10% if corrected within the correction window).";
+  } else if(r.rmd_status === "first"){
+    statusPill.textContent = "First RMD year";
+    statusPill.className = "pill warn";
+    $("rmdWhen").textContent = "for " + py + " · first RMD deadline April 1, " + (py+1);
+    $("rmdNote").className = "warnbox";
+    $("rmdNote").innerHTML = "<b>First-year choice.</b> You may take this first RMD by December 31, " + py + " — or defer it to April 1, " + (py+1) + ". Deferring puts two RMDs in " + (py+1) + " (the deferred one by April 1 and next year's own RMD by December 31), which can push MAGI over an IRMAA cliff. This planner shows the income as if you take it in " + py + ".";
+  } else {
+    statusPill.textContent = "Before RMD age";
+    statusPill.className = "pill muted";
+    $("rmdWhen").textContent = "no RMD due for " + py;
+    $("rmdNote").className = "warnbox okbox";
+    $("rmdNote").innerHTML = "<b>No RMD for " + py + ".</b> Born " + s.birth_year + ", your SECURE 2.0 RMD start age is " + r.start_age + ". Your first RMD year is " + r.start_year + " (age " + r.start_age + "), due by April 1, " + (r.start_year+1) + " — take it by December 31, " + r.start_year + " to avoid two RMDs in " + (r.start_year+1) + ".";
+  }
+  $("rmdAge").textContent = r.age;
+  $("rmdStartAge").textContent = r.start_age + " (born " + (s.birth_year <= 1950 ? "1950 or earlier" : (s.birth_year <= 1959 ? "1951–1959" : "1960 or later")) + ")";
+  $("rmdFactor").textContent = r.has_factor ? r.factor.toFixed(1) : "—";
+  $("rmdBalance").textContent = money(s.prior_balance);
+
+  /* MAGI ledger */
+  $("magiOther").textContent = money(s.other_income);
+  $("magiRmd").textContent = money(r.rmd);
+  $("magiExtra").textContent = money(s.extra_withdrawal);
+  $("magiRoth").textContent = money(s.roth_conversion);
+  $("magiTaxSs").textContent = money(r.taxable_ss);
+  $("magiExempt").textContent = money(s.tax_exempt);
+  $("magiTotal").textContent = money(r.magi);
+  $("magiSsNote").textContent = s.ss_benefits > 0
+    ? (Math.round(r.ss_taxable_pct*1000)/10) + "% of " + money(s.ss_benefits) + " · provisional income " + money(r.provisional_income)
+    : "no Social Security entered";
+  var pctTxt = Math.round(r.ss_taxable_pct*1000)/10;
+  var torch = (s.ss_benefits > 0 && r.ss_taxable_pct < 0.8499) ? " Because your benefits are not yet 85% taxable, each extra $1 of conversion or withdrawal can add up to $1.85 to MAGI." : "";
+  $("magiNote").innerHTML = "Provisional income is " + money(r.provisional_income) + " (other income + IRA withdrawals + Roth conversion + tax-exempt interest + 50% of Social Security). Taxable Social Security is " + money(r.taxable_ss) + " — " + pctTxt + "% of your benefits." + torch + " IRMAA MAGI = AGI + tax-exempt interest.";
+
+  /* IRMAA cards */
+  [2026, 2027].forEach(function(y){
+    var ir = r["irmaa_"+y], sched = IRMAA[y];
+    var pill = $("tier"+y);
+    pill.textContent = ir.tier_name;
+    pill.className = "pill" + (ir.tier === 0 ? "" : (ir.tier <= 2 ? " warn" : " red"));
+    $("premMonth"+y).textContent = money(ir.monthly, 2);
+    $("premYear"+y).textContent = money(ir.annual, 2);
+    $("surch"+y).textContent = money(ir.surcharge_annual, 2);
+    if(ir.tier < 5){
+      $("nextCap"+y).textContent = money(ir.next_cap);
+      $("headroom"+y).textContent = money(ir.headroom, 2);
+      $("cliffCost"+y).textContent = "+" + money(ir.cliff_increase_annual, 2) + " / yr";
+      $("maxRoth"+y).textContent = money(ir.max_extra_roth, 2);
+    } else {
+      $("nextCap"+y).textContent = "—";
+      $("headroom"+y).textContent = "Top tier";
+      $("cliffCost"+y).textContent = "—";
+      $("maxRoth"+y).textContent = "—";
+    }
+    renderGauge($("gauge"+y), y, s.status, r.magi, ir.tier);
+    var al = $("alert"+y);
+    if(ir.tier < 5){
+      var txt = "";
+      if(ir.tier === 0){
+        txt = "You are <b>" + money(ir.headroom_whole) + "</b> below the " + y + " IRMAA cliff at <b>" + money(ir.next_cap) +
+          "</b> (" + stLabel + "). One dollar more of MAGI — " + money(ir.next_cap+1) + " — moves you to Tier 1: <b>+" +
+          money(ir.cliff_increase_annual, 2) + " a year</b> (" + money(ir.next_monthly, 2) + "/mo instead of " + money(ir.monthly, 2) +
+          "/mo). A Roth conversion of up to <b>" + money(ir.max_extra_roth, 2) + "</b> still fits under the line.";
+        al.className = "alert";
+      } else {
+        txt = "Your MAGI of " + money(r.magi) + " is in <b>" + ir.tier_name + "</b> for " + y + " — " + money(ir.surcharge_annual, 2) +
+          " a year above the standard premium. You can add <b>" + money(ir.headroom_whole) + "</b> more before the Tier " + ir.next_tier +
+          " cliff at " + money(ir.next_cap) + "; one dollar over adds another <b>+" + money(ir.cliff_increase_annual, 2) +
+          " a year</b>. Cutting MAGI by <b>" + money(ir.drop_needed, 2) + "</b> (to " + money(sched.caps[s.status][ir.tier-1]) +
+          " or less) would drop you to Tier " + (ir.tier-1) + " and save " + money(ir.drop_saving_annual, 2) + " a year.";
+        al.className = "alert" + (ir.tier <= 2 ? " amber" : " red");
+      }
+      al.innerHTML = txt;
+    } else {
+      al.className = "alert red";
+      al.innerHTML = "Your MAGI of " + money(r.magi) + " is in the <b>top IRMAA tier (Tier 5)</b> for " + y + ". Part B costs " +
+        money(ir.monthly, 2) + " a month (" + money(ir.annual, 2) + " a year) — <b>" + money(ir.surcharge_annual, 2) +
+        "</b> above the standard premium. There is no higher cliff, but reducing MAGI below " + money(sched.caps[s.status][4]) +
+        " would drop you to Tier 4 and save " + money(ir.drop_saving_annual, 2) + " a year.";
+    }
+  });
+
+  /* actions */
+  var actions = [];
+  if(r.rmd_status === "active"){
+    actions.push(["", "Take your <b>" + money(r.rmd) + "</b> RMD by <b>December 31, " + py + "</b>. RMDs cannot be rolled over — the first dollars out pay down your required amount."]);
+  } else if(r.rmd_status === "first"){
+    actions.push(["warn", "First RMD year: you may defer the <b>" + money(r.rmd) + "</b> RMD to April 1, " + (py+1) + ", but then <b>" + (py+1) + " carries two RMDs</b>. Taking it by December 31, " + py + " keeps your income level year to year."]);
+  } else {
+    actions.push(["", "No RMD is required for " + py + ". Your first RMD year is <b>" + r.start_year + "</b> at age " + r.start_age + " — the first one can wait until April 1, " + (r.start_year+1) + ", and taking it by December 31, " + r.start_year + " avoids two RMDs in " + (r.start_year+1) + "."]);
+  }
+  if(pyR.tier < 5){
+    actions.push([pyR.tier === 0 ? "" : "warn",
+      "<b>" + py + " IRMAA cliff:</b> " + money(pyR.headroom_whole) + " of MAGI headroom below " + money(pyR.next_cap) +
+      ". Cross it by $1 and the annual Part B cost jumps <b>+" + money(pyR.cliff_increase_annual, 2) + "</b> (Tier " + pyR.tier + " → Tier " + pyR.next_tier + ")."]);
+    actions.push(["", "Max extra <b>Roth conversion of " + money(pyR.max_extra_roth, 2) + "</b> keeps MAGI at or under " + money(pyR.next_cap) + " for the " + py + " schedule" +
+      (pyR.max_extra_roth < pyR.headroom ? " — less than the " + money(pyR.headroom, 2) + " headroom because more Social Security becomes taxable along the way." : ".")]);
+  } else {
+    actions.push(["alert", "<b>Top IRMAA tier for " + py + ".</b> Part B is " + money(pyR.monthly, 2) + "/mo — " + money(pyR.surcharge_annual, 2) + " a year above standard."]);
+  }
+  var otherY = py === 2026 ? 2027 : 2026, oR = r["irmaa_"+otherY];
+  if(oR.tier < 5){
+    actions.push(["", "<b>" + otherY + " look-ahead:</b> under the " + otherY + " schedule (based on " + IRMAA[otherY].magiYear + " MAGI) the same " + money(r.magi) + " of MAGI is " + oR.tier_name + " with <b>" + money(oR.headroom, 2) + "</b> of headroom below " + money(oR.next_cap) + "."]);
+  }
+  if(s.ss_benefits > 0 && r.ss_taxable_pct < 0.8499){
+    actions.push(["warn", "Only <b>" + pctTxt + "%</b> of your Social Security is taxable right now. Each extra $1 of Roth conversion or IRA withdrawal can pull up to $0.85 of benefits into taxable income — up to <b>$1.85 of MAGI per $1</b> — so the IRMAA headroom shrinks faster than you might expect."]);
+  }
+  if(s.roth_conversion > 0){
+    actions.push(["", "Your <b>" + money(s.roth_conversion) + "</b> Roth conversion is included in MAGI in full. Pay the conversion tax from outside the IRA if you can, and consider a quarterly estimated payment."]);
+  }
+  if(r.rmd_status === "active" && s.prior_balance > 0 && s.roth_conversion + s.extra_withdrawal === 0 && pyR.tier === 0){
+    actions.push(["", "Consider whether a Roth conversion up to the headroom makes sense for you — it fills today's lower bracket and shrinks future RMDs, which is exactly what pushes later MAGI over IRMAA thresholds."]);
+  }
+  var list = $("actions");
+  list.innerHTML = "";
+  actions.forEach(function(a){
+    var li = document.createElement("li");
+    if(a[0]) li.className = a[0];
+    var d = document.createElement("span");
+    d.className = "dot";
+    d.textContent = a[0] === "alert" ? "!" : (a[0] === "warn" ? "!" : "✓");
+    var t = document.createElement("span");
+    t.innerHTML = a[1];
+    li.appendChild(d); li.appendChild(t);
+    list.appendChild(li);
+  });
+  $("actionsCount").textContent = actions.length + " checks";
+
+  /* context hints */
+  $("balanceYearHint").textContent = "Dec 31, " + (py - 1);
+  var cliffBtn = $("simCliff");
+  cliffBtn.disabled = pyR.tier >= 5;
+  cliffBtn.title = pyR.tier >= 5 ? "Already in the top IRMAA tier" : "Push your MAGI one dollar past the " + py + " threshold at " + money(pyR.next_cap);
+
+  renderRefTables();
+}
+
+/* ---------------------------------------------------------------- reference tables (static, built once) */
+var refBuilt = false;
+function renderRefTables(){
+  if(refBuilt) return;
+  refBuilt = true;
+  /* Uniform Lifetime Table, 72..120+ in four columns */
+  var ages = [];
+  for(var a=72;a<=120;a++) ages.push(a);
+  var per = Math.ceil(ages.length/4);
+  var gh = "";
+  for(var c=0;c<4;c++){
+    gh += '<div class="ult-col"><div class="u h"><span>Age</span><span>Divisor</span></div>';
+    for(var i=c*per;i<Math.min(ages.length,(c+1)*per);i++){
+      var ag = ages[i];
+      gh += '<div class="u"><span>'+(ag===120?"120+":ag)+'</span><b>'+ULT[ag].toFixed(1)+'</b></div>';
+    }
+    gh += '</div>';
+  }
+  $("ultGrid").innerHTML = gh;
+
+  [2026,2027].forEach(function(y){
+    var sched = IRMAA[y];
+    var tb = $("tbl"+y).querySelector("tbody");
+    var h = "";
+    for(var t=0;t<6;t++){
+      h += "<tr><td><b>"+TIER_NAMES[t]+"</b></td><td>"+sched.ranges.single[t]+"</td><td>"+sched.ranges.mfj[t]+
+        "</td><td class='num'>"+money(sched.increments[t],2)+"</td><td class='num'><b>"+money(sched.premiums[t],2)+
+        "</b></td><td class='num'>"+money(sched.premiums[t]*12,2)+"</td><td class='num'>"+money(sched.increments[t]*12,2)+"</td></tr>";
+    }
+    tb.innerHTML = h;
+  });
+}
+
+/* ---------------------------------------------------------------- events */
+var form = $("plannerForm");
+["input","change"].forEach(function(evt){
+  form.addEventListener(evt, function(e){
+    if(e.target && (e.target.id === "birthYear" || e.target.id === "planYear")) {
+      if(e.target.id === "birthYear"){ /* keep permissive while typing */ }
+    }
+    render();
+  });
+});
+$("loadDemo").addEventListener("click", function(){
+  $("birthYear").value = DEMO.birth_year;
+  $("planYear").value = String(DEMO.plan_year);
+  $("status").value = DEMO.status;
+  $("priorBalance").value = DEMO.prior_balance;
+  $("otherIncome").value = DEMO.other_income;
+  $("taxExempt").value = DEMO.tax_exempt;
+  $("ssBenefits").value = DEMO.ss_benefits;
+  $("extraWithdrawal").value = DEMO.extra_withdrawal;
+  $("rothConversion").value = DEMO.roth_conversion;
+  render();
+});
+document.querySelectorAll("[data-add]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var add = parseFloat(btn.getAttribute("data-add"));
+    $("rothConversion").value = Math.max(0, numOf("rothConversion", 0) + add);
+    render();
+  });
+});
+$("simCliff").addEventListener("click", function(){
+  var s = readState(), r = compute(s), py = s.plan_year, ir = r["irmaa_"+py];
+  if(ir.tier < 5){
+    $("rothConversion").value = Math.round((s.roth_conversion + ir.max_extra_roth + 1) * 100) / 100;
+    render();
+  }
+});
+
+/* initial render */
+render();
+})();
+</script>
+</body>
+</html>
