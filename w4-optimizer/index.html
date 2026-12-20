@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W-4 Withholding &amp; Tax Refund Optimizer 2026 / 2027 | MoaTools</title>
+<meta name="description" content="Free Form W-4 withholding calculator for tax years 2026 and 2027: estimate your federal income tax after the standard deduction and child tax credit, run IRS Publication 15-T Worksheet 1A on what is withheld today, and get the exact Step 2(c), 3, 4(a), 4(b) and 4(c) entries to hit your refund target. Runs in your browser.">
+<meta name="author" content="MoaTools">
+<meta name="theme-color" content="#0B1220">
+<style>
+  :root{
+    --ink:#0B1220; --navy:#132135; --navy2:#1B2C45;
+    --teal:#0F766E; --teal2:#0D9488; --teal-soft:#E6F5F2; --teal-line:#BFE3DC;
+    --bg:#F6F8FB; --card:#FFFFFF; --line:#D8E0EA; --grey:#5B6B82; --grey2:#8794A7;
+    --amber:#B45309; --amber-soft:#FDF3E3; --amber-line:#EBCB9B;
+    --red:#B42318; --red-soft:#FDECEA; --red-line:#F3B7B0;
+    --green:#0B7A53; --green-soft:#E9F7F1; --green-line:#A9DCC6;
+    --radius:14px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",FreeSans,sans-serif;
+    font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0; line-height:1.2; letter-spacing:-0.01em}
+  p{margin:0}
+  a{color:var(--teal); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:100%; max-width:1180px; margin:0 auto; padding:0 20px}
+  @media (max-width:520px){ .wrap{padding:0 14px} }
+
+  /* header */
+  .top{background:var(--ink); color:#fff; border-bottom:1px solid #22314A}
+  .top .wrap{display:flex; align-items:center; gap:14px; height:58px}
+  .brand{font-weight:800; letter-spacing:.14em; font-size:13px; text-transform:uppercase; color:#fff; white-space:nowrap}
+  .brand span{color:#5EEAD4}
+  .top nav{margin-left:auto; display:flex; align-items:center; gap:16px}
+  .top nav a{color:#C7D2E0; font-size:13.5px; font-weight:500}
+  .top nav a:hover{color:#fff; text-decoration:none}
+  @media (max-width:760px){ .top nav .hide-sm{display:none} }
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px;
+    font-weight:700; font-size:14.5px; padding:12px 18px; border:1px solid transparent; cursor:pointer;
+    text-decoration:none; white-space:nowrap; font-family:inherit;
+    transition:transform .06s ease, background .15s ease;}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal2); color:#04231F}
+  .btn-primary:hover{background:#14b3a5; text-decoration:none}
+  .btn-dark{background:#fff; color:var(--ink); border-color:#fff}
+  .btn-dark:hover{text-decoration:none; background:#EFF6FF}
+  .btn-ghost{background:#fff; color:var(--navy); border:1px solid var(--line)}
+  .btn-ghost:hover{background:#F1F5F9; text-decoration:none}
+  .btn-sm{padding:8px 12px; font-size:13px; border-radius:9px}
+
+  /* hero */
+  .hero{background:
+      radial-gradient(900px 340px at 12% -20%, rgba(13,148,136,.38), transparent 60%),
+      radial-gradient(700px 300px at 92% 0%, rgba(56,189,248,.16), transparent 60%),
+      var(--ink);
+    color:#fff; padding:34px 0 30px}
+  .hero h1{font-size:clamp(26px,4.4vw,40px); font-weight:800; letter-spacing:-0.025em; max-width:26ch}
+  .hero p{margin-top:10px; color:#B9C6D8; font-size:clamp(14.5px,1.7vw,17px); max-width:70ch}
+  .pills{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .pill{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600;
+    padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.16); color:#D6E2F0}
+  .dot{width:7px; height:7px; border-radius:50%; background:#34D399; box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+
+  /* privacy strip */
+  .privacy{background:#0B3B36; color:#D7F5EE; font-size:13px; border-bottom:1px solid #0A322D}
+  .privacy .wrap{display:flex; align-items:center; gap:10px; padding:9px 20px; flex-wrap:wrap}
+  .privacy b{color:#8DF0DF}
+  .lock{width:16px; height:16px; flex:0 0 auto}
+
+  main{padding:26px 0 60px}
+  .grid{display:grid; gap:18px; grid-template-columns:minmax(0,1fr)}
+  @media (min-width:980px){ .grid{grid-template-columns:minmax(0,430px) minmax(0,1fr); align-items:start} }
+  .grid2{display:grid; gap:18px; grid-template-columns:minmax(0,1fr)}
+  @media (min-width:900px){ .grid2{grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 1px 2px rgba(16,24,40,.04); min-width:0}
+  .card + .card{margin-top:18px}
+  .card-pad{padding:20px}
+  @media (max-width:520px){ .card-pad{padding:15px} }
+  .eyebrow{font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--grey); font-weight:800}
+  .card h2{font-size:15px; margin-bottom:2px}
+  .sub{color:var(--grey); font-size:13px; margin-top:4px}
+  .note{font-size:12px; color:var(--grey); margin-top:6px}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:34px 0 12px; flex-wrap:wrap}
+  .sec-head .eyebrow{margin-bottom:2px}
+  .sec-head h2{font-size:21px; letter-spacing:-0.02em}
+  .sec-head .sub{margin-top:2px}
+  section{scroll-margin-top:70px}
+
+  /* inputs */
+  .field{margin-top:14px}
+  .field:first-of-type{margin-top:4px}
+  .lbl{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:13.5px; font-weight:600; color:var(--navy)}
+  .lbl .hint{font-weight:500; font-size:11.5px; color:var(--grey2); text-align:right}
+  .inp{margin-top:6px; display:flex; align-items:center; gap:8px; border:1px solid var(--line);
+    border-radius:10px; background:#fff; padding:0 12px; height:44px}
+  .inp:focus-within{border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .inp .cur{color:var(--grey); font-weight:700; font-size:15px}
+  .inp input{border:0; outline:0; width:100%; min-width:0; font:inherit; font-size:16.5px; font-weight:700;
+    color:var(--navy); background:transparent; padding:0; text-align:right; font-variant-numeric:tabular-nums}
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+  .inp input[type=number]{-moz-appearance:textfield}
+  select{width:100%; margin-top:6px; height:44px; border-radius:10px; border:1px solid var(--line); background:#fff;
+    padding:0 10px; font:inherit; font-size:15px; font-weight:700; color:var(--navy)}
+  select:focus{outline:0; border-color:var(--teal2); box-shadow:0 0 0 3px rgba(13,148,136,.14)}
+  .row2{display:grid; gap:12px; grid-template-columns:1fr 1fr}
+  @media (max-width:420px){ .row2{grid-template-columns:1fr} }
+  .tools{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+
+  /* verdict */
+  .big{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap}
+  .big .cap{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--grey); font-weight:800}
+  .big .num{font-size:clamp(34px,5vw,48px); font-weight:800; letter-spacing:-0.03em; color:var(--navy); font-variant-numeric:tabular-nums; line-height:1.08; margin-top:2px}
+  .big .who{font-size:14px; color:var(--grey); margin-top:2px; font-weight:600}
+  .badge{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:800; padding:8px 13px; border-radius:999px; white-space:nowrap}
+  .badge.ok{background:var(--green-soft); color:var(--green); border:1px solid var(--green-line)}
+  .badge.warn{background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-line)}
+  .badge.bad{background:var(--red-soft); color:var(--red); border:1px solid var(--red-line)}
+
+  .kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px}
+  @media (min-width:620px){ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .kpi{background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:10px 12px; min-width:0}
+  .kpi .k{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--grey); font-weight:800}
+  .kpi .v{font-size:19px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .kpi .u{font-size:11.5px; color:var(--grey); font-weight:600; margin-top:1px}
+  .kpi.good{background:var(--green-soft); border-color:var(--green-line)}
+  .kpi.good .v{color:var(--green)}
+  .kpi.bad{background:var(--red-soft); border-color:var(--red-line)}
+  .kpi.bad .v{color:var(--red)}
+  .kpi.total{background:var(--navy); border-color:var(--navy)}
+  .kpi.total .k{color:#9FB3C8}
+  .kpi.total .v{color:#5EEAD4}
+  .kpi.total .u{color:#9FB3C8}
+
+  .w4bars{margin-top:16px; display:grid; gap:10px}
+  .w4row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; align-items:baseline; font-size:12.5px}
+  .w4row .nm{font-weight:700; color:var(--navy)}
+  .w4row .amt{text-align:right; font-weight:800; font-variant-numeric:tabular-nums; color:var(--navy)}
+  .w4row .trk{grid-column:1 / 3; height:10px; background:#EEF2F7; border-radius:999px; overflow:hidden}
+  .w4row .trk i{display:block; height:100%; border-radius:999px; background:var(--teal2)}
+  .w4row.tax .trk i{background:#94A3B8}
+  .w4row.rec .trk i{background:linear-gradient(90deg,#0D9488,#14B8A6)}
+  .w4row.default .trk i{background:#F59E0B}
+
+  /* W-4 card */
+  .w4card{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff}
+  .w4head{background:var(--ink); color:#fff; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .w4head b{font-size:13px; letter-spacing:.02em}
+  .w4head span{font-size:11.5px; color:#9FE8DC; font-weight:700}
+  .w4line{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; padding:11px 14px; border-top:1px solid var(--line)}
+  .w4line .lab{font-size:13px; color:var(--grey); font-weight:600}
+  .w4line .lab b{display:block; color:var(--navy); font-size:13.5px; font-weight:800}
+  .w4line .val{font-size:17px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+  .w4line .val.big{font-size:24px; color:var(--teal)}
+  .w4line .val.txt{font-size:14px; white-space:normal; text-align:right}
+  .w4line.hl{background:var(--teal-soft)}
+  .chk{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:5px; border:2px solid var(--teal); background:#fff; color:var(--teal); font-weight:900; font-size:14px; line-height:1; vertical-align:middle; margin-right:7px}
+  .chk.on{background:var(--teal); color:#fff}
+  .w4foot{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px 14px; background:var(--bg); border-top:1px solid var(--line)}
+  @media (max-width:520px){ .w4foot{grid-template-columns:1fr} }
+  .w4foot div .k{font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--grey); font-weight:800}
+  .w4foot div .v{font-size:17px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums}
+  .w4foot div .v.good{color:var(--green)}
+  .w4foot div .v.bad{color:var(--red)}
+
+  /* tables */
+  .tblwrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin-top:12px; background:#fff}
+  table{border-collapse:collapse; width:100%; min-width:640px}
+  th{font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--grey); font-weight:800; text-align:left;
+     padding:9px 9px; border-bottom:1px solid var(--teal); background:var(--bg); white-space:nowrap}
+  td{padding:7px 9px; border-bottom:1px solid var(--line); font-size:13.5px; vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  th.r, td.r{text-align:right}
+  th.c, td.c{text-align:center}
+  td.cat{font-weight:700; color:var(--ink); white-space:nowrap}
+  td.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.calc{background:var(--bg); font-weight:800; color:var(--navy); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+  td.muted{color:var(--grey2)}
+  tfoot td{font-weight:800; border-top:1px solid var(--navy); background:var(--bg)}
+  .scen td.b{font-weight:800; color:var(--navy)}
+  .scen tr.hl td{background:var(--teal-soft)}
+  .scen tr.owed td:last-child{color:var(--red)}
+  .scen tr.refund td:last-child{color:var(--green)}
+  table.scen{min-width:860px}
+  table.brk{min-width:560px}
+
+  .callout{margin-top:10px; padding:11px 13px; border-radius:10px; font-size:13px; font-weight:600; border:1px solid var(--line); background:var(--bg); color:var(--navy)}
+  .callout.warn{background:var(--amber-soft); border-color:var(--amber-line); color:#7A3E06}
+  .callout.bad{background:var(--red-soft); border-color:var(--red-line); color:#7A1A12}
+  .callout.ok{background:var(--green-soft); border-color:var(--green-line); color:#0A4F37}
+  .callout.info{background:#EEF4FF; border-color:#CBD9F5; color:#1E3A8A}
+
+  .steps{display:grid; gap:10px; margin-top:10px}
+  .step{display:grid; grid-template-columns:30px minmax(0,1fr); gap:12px; align-items:start; border-top:1px solid var(--line); padding-top:10px}
+  .step:first-child{border-top:0; padding-top:0}
+  .step .n{display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:8px; background:var(--teal-soft); color:var(--teal); font-weight:800; font-size:13px}
+  .step h3{font-size:14px; margin-bottom:2px}
+  .step p{font-size:13px; color:var(--grey)}
+
+  details{border-top:1px solid var(--line); padding:12px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer; font-weight:700; font-size:14.5px; color:var(--navy)}
+  details p{margin-top:8px; color:var(--grey); font-size:13.5px}
+  .kit{display:grid; gap:9px; margin-top:10px}
+  .kit div{display:flex; gap:9px; font-size:13.5px; color:var(--navy)}
+  .tick{color:var(--teal2); font-weight:800}
+  .cta{background:var(--ink); color:#fff; border-radius:var(--radius); padding:26px 22px; margin-top:22px;
+    display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .cta h3{font-size:19px; font-weight:800}
+  .cta p{color:#B9C6D8; font-size:13.5px; margin-top:6px; max-width:60ch}
+  .price{font-size:26px; font-weight:800; color:#5EEAD4}
+  footer{border-top:1px solid var(--line); padding:22px 0 40px; color:var(--grey); font-size:12.5px}
+  footer b{color:var(--navy)}
+  .footlinks{display:flex; gap:14px; flex-wrap:wrap; margin-top:10px}
+
+  @media print{
+    .top nav,.hero-cta,.privacy,.tools,.cta,.noprint,footer .footlinks{display:none !important}
+    body{background:#fff}
+    .hero{background:#fff; color:#000}
+    .hero h1,.hero p{color:#000}
+    .card{box-shadow:none; break-inside:avoid}
+    .tblwrap{overflow:visible}
+    table{min-width:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">MOA<span>TOOLS</span></div>
+    <nav>
+      <a class="hide-sm" href="#calc">Calculator</a>
+      <a class="hide-sm" href="#w4">Your W-4</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="btn btn-primary btn-sm" href="https://blacklabel00.gumroad.com/l/w4-optimizer">Get the $24 kit</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Your W-4 sets your paycheck and your refund. Set it on purpose.</h1>
+    <p>Enter your salary, other income, deductions and credits. This page estimates your 2026 or 2027 federal
+      income tax, runs IRS Publication 15-T Worksheet 1A on what your employer withholds today, and prints the exact
+      Step 2(c), Step 3, Step 4(a), Step 4(b) and Step 4(c) entries that bring your year-end withholding to zero
+      balance &mdash; or to the refund you want.</p>
+    <div class="pills">
+      <span class="pill"><i class="dot"></i> 2026 &amp; 2027 IRS figures</span>
+      <span class="pill"><i class="dot"></i> Publication 15-T Worksheet 1A</span>
+      <span class="pill"><i class="dot"></i> Weekly · Biweekly · Semimonthly · Monthly</span>
+      <span class="pill"><i class="dot"></i> Runs only in your browser</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#calc">Open the calculator</a>
+      <a class="btn btn-dark" href="https://blacklabel00.gumroad.com/l/w4-optimizer">Get the $24 Excel + PDF kit</a>
+    </div>
+  </div>
+</section>
+
+<div class="privacy">
+  <div class="wrap">
+    <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#8DF0DF" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <span><b>Nothing you type leaves this page.</b> No sign-up, no server, no tracking &mdash; close the tab and it is gone.</span>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- ============================================================ CALCULATOR -->
+    <section id="calc">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 1 &middot; your numbers</div>
+          <h2>Your tax year in a few entries</h2>
+          <div class="sub">The amber fields match boxes on a pay stub and a draft Form W-4.</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- inputs -->
+        <section class="card card-pad">
+          <div class="eyebrow">Inputs</div>
+          <h2>Tell the calculator about your year</h2>
+
+          <div class="row2">
+            <div class="field">
+              <div class="lbl"><span>Tax year</span></div>
+              <select id="year" aria-label="Tax year">
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>Filing status</span></div>
+              <select id="status" aria-label="Filing status">
+                <option value="single" selected>Single / MFS</option>
+                <option value="mfj">Married filing jointly / QSS</option>
+                <option value="hoh">Head of household</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <div class="lbl"><span>Pay frequency</span></div>
+              <select id="freq" aria-label="Pay frequency">
+                <option value="weekly">Weekly (52)</option>
+                <option value="biweekly" selected>Biweekly (26)</option>
+                <option value="semimonthly">Semimonthly (24)</option>
+                <option value="monthly">Monthly (12)</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>Paychecks left this year</span><span class="hint">incl. next</span></div>
+              <div class="inp"><input id="ppr" type="number" inputmode="numeric" min="0" step="1" value="13" aria-label="Remaining pay periods"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>Annual salary &mdash; taxable wages from this job</span></div>
+            <div class="inp"><span class="cur">$</span><input id="salary" type="number" inputmode="decimal" min="0" step="100" value="98000" aria-label="Annual salary"></div>
+            <div class="note">Gross taxable wages for the year, not what is left to pay this year.</div>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>Additional income not from this job</span><span class="hint">Step 4(a)</span></div>
+            <div class="inp"><span class="cur">$</span><input id="other" type="number" inputmode="decimal" min="0" step="100" value="4200" aria-label="Additional income"></div>
+            <div class="note">Interest, dividends, retirement income, 1099 side work &mdash; taxable, with no withholding.</div>
+          </div>
+
+          <div class="field">
+            <div class="lbl"><span>Deductions beyond the standard deduction</span><span class="hint">Step 4(b)</span></div>
+            <div class="inp"><span class="cur">$</span><input id="ded" type="number" inputmode="decimal" min="0" step="100" value="2400" aria-label="Deductions beyond the standard deduction"></div>
+            <div class="note">The Form W-4 Deductions Worksheet result: traditional IRA, student loan interest, HSA, itemized deductions over the standard deduction, the 2026 tips / overtime / car-loan deductions.</div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <div class="lbl"><span>Qualifying children under 17</span></div>
+              <div class="inp"><input id="kids" type="number" inputmode="numeric" min="0" step="1" value="2" aria-label="Qualifying children under 17"></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>Other dependents</span></div>
+              <div class="inp"><input id="deps" type="number" inputmode="numeric" min="0" step="1" value="0" aria-label="Other dependents"></div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <div class="lbl"><span>Other credits</span></div>
+              <div class="inp"><span class="cur">$</span><input id="otherCredits" type="number" inputmode="decimal" min="0" step="100" value="0" aria-label="Other credits"></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>Federal tax withheld so far (YTD)</span></div>
+              <div class="inp"><span class="cur">$</span><input id="ytd" type="number" inputmode="decimal" min="0" step="10" value="3460" aria-label="Year-to-date federal withholding"></div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <div class="lbl"><span>Refund cushion target</span><span class="hint">want back at filing</span></div>
+              <div class="inp"><span class="cur">$</span><input id="target" type="number" inputmode="decimal" min="0" step="100" value="0" aria-label="Refund cushion target"></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span>Other job / spouse wages</span><span class="hint">optional, Step 2(c)</span></div>
+              <div class="inp"><span class="cur">$</span><input id="secondJob" type="number" inputmode="decimal" min="0" step="100" value="0" aria-label="Other job or spouse annual wages"></div>
+            </div>
+          </div>
+
+          <div class="tools">
+            <button class="btn btn-ghost btn-sm" id="loadDemo" type="button">Load the worked example</button>
+            <button class="btn btn-ghost btn-sm" id="reset" type="button">Reset</button>
+          </div>
+          <div class="note" style="margin-top:12px">Two jobs: enter the other job's annual wages above. The calculator assumes the other job is paid on the same schedule with a Step 2(c)-only W-4.</div>
+        </section>
+
+        <!-- results -->
+        <div>
+          <section class="card card-pad">
+            <div class="eyebrow" id="ctxLine">2026 &middot; Single / MFS &middot; Biweekly (26)</div>
+            <div class="big" style="margin-top:10px">
+              <div>
+                <div class="cap">Expected federal income tax for the year</div>
+                <div class="num" id="bigTax">$8,726</div>
+                <div class="who" id="bigWho">after credits &middot; before withholding</div>
+              </div>
+              <span class="badge ok" id="verdictBadge">Refund $0.11</span>
+            </div>
+
+            <div class="kpis">
+              <div class="kpi">
+                <div class="k">If you do nothing</div>
+                <div class="v" id="kpiDefault">$1,099</div>
+                <div class="u" id="kpiDefaultNote">refund from a plain W-4</div>
+              </div>
+              <div class="kpi total">
+                <div class="k">Recommended W-4</div>
+                <div class="v" id="kpiPer">$405.09</div>
+                <div class="u">withheld per paycheck</div>
+              </div>
+              <div class="kpi">
+                <div class="k">Change per paycheck</div>
+                <div class="v" id="kpiChange">&minus;$84.53</div>
+                <div class="u">vs doing nothing</div>
+              </div>
+              <div class="kpi">
+                <div class="k">Credits</div>
+                <div class="v" id="kpiCredits">$4,400</div>
+                <div class="u">child + dependent + other</div>
+              </div>
+              <div class="kpi">
+                <div class="k">Marginal rate</div>
+                <div class="v" id="kpiMarg">22.0%</div>
+                <div class="u">on your next dollar</div>
+              </div>
+              <div class="kpi">
+                <div class="k">Effective rate</div>
+                <div class="v" id="kpiEff">8.5%</div>
+                <div class="u">net tax &divide; total income</div>
+              </div>
+            </div>
+
+            <div class="w4bars" id="bars"></div>
+
+            <div id="insights"></div>
+          </section>
+
+          <!-- W-4 card -->
+          <section class="card card-pad" id="w4" style="margin-top:18px">
+            <div class="eyebrow">Step 2 &middot; the answer</div>
+            <h2 id="w4Title" style="font-size:19px; margin-top:2px">Copy these onto your 2026 Form W-4</h2>
+            <div class="sub">In the order the form asks for them. Leave everything else on the form at its default.</div>
+
+            <div class="w4card" style="margin-top:14px">
+              <div class="w4head">
+                <b>Form W-4 &middot; Employee&rsquo;s Withholding Certificate</b>
+                <span id="w4YearTag">2026</span>
+              </div>
+              <div class="w4line">
+                <div class="lab"><b>Step 1(c) &middot; Filing status</b>Check this box</div>
+                <div class="val txt" id="w4Status">Single or Married filing separately</div>
+              </div>
+              <div class="w4line">
+                <div class="lab"><b>Step 2 &middot; Multiple jobs or spouse works</b><span id="w4Step2Note">Leave the 2(c) box blank</span></div>
+                <div class="val txt"><span class="chk" id="w4Chk">&nbsp;</span><span id="w4Step2">One job</span></div>
+              </div>
+              <div class="w4line">
+                <div class="lab"><b>Step 3 &middot; Claim dependent and other credits</b>Child credit + other dependents + other credits</div>
+                <div class="val" id="w4Step3">$4,400</div>
+              </div>
+              <div class="w4line">
+                <div class="lab"><b>Step 4(a) &middot; Other income (not from jobs)</b>Income that has no withholding</div>
+                <div class="val" id="w4Step4a">$4,200</div>
+              </div>
+              <div class="w4line">
+                <div class="lab"><b>Step 4(b) &middot; Deductions</b>From the Deductions Worksheet on page 4</div>
+                <div class="val" id="w4Step4b">$2,400</div>
+              </div>
+              <div class="w4line hl">
+                <div class="lab"><b>Step 4(c) &middot; Extra withholding each pay period</b>The catch-up that lands the year on target</div>
+                <div class="val big" id="w4Step4c">$69.47</div>
+              </div>
+              <div class="w4foot">
+                <div>
+                  <div class="k">Withheld each paycheck after this W-4</div>
+                  <div class="v" id="w4Per">$405.09</div>
+                </div>
+                <div>
+                  <div class="k">Projected refund (+) / balance due (&minus;) at filing</div>
+                  <div class="v good" id="w4Balance">$0.11</div>
+                </div>
+              </div>
+            </div>
+            <div class="note" style="margin-top:10px">Hand a new Form W-4 to your employer; it applies to the next paycheck after they
+              receive it. Do not send anything to the IRS. With two jobs, put Steps 3&ndash;4(b) on the higher-paying job&rsquo;s W-4 only.</div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ BREAKDOWN -->
+    <section id="breakdown">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 3 &middot; the tax</div>
+          <h2>How your federal income tax is built</h2>
+          <div class="sub">Taxable income after the standard deduction and Step 4(b) deductions, bracket by bracket, then credits.</div>
+        </div>
+      </div>
+      <div class="grid2">
+        <section class="card card-pad">
+          <div class="eyebrow" id="brkEyebrow">2026 &middot; Single / MFS brackets</div>
+          <div class="tblwrap">
+            <table class="brk" id="bracketTable">
+              <thead>
+                <tr><th>Bracket</th><th class="r">From</th><th class="r">To</th><th class="r">Taxed at this rate</th><th class="r">Tax</th></tr>
+              </thead>
+              <tbody id="bracketBody"></tbody>
+              <tfoot id="bracketFoot"></tfoot>
+            </table>
+          </div>
+        </section>
+        <section class="card card-pad">
+          <div class="eyebrow">Credits &amp; the bottom line</div>
+          <div class="tblwrap">
+            <table style="min-width:420px" id="creditTable">
+              <thead><tr><th>Line</th><th class="r">Amount</th></tr></thead>
+              <tbody id="creditBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================================================ SCENARIOS -->
+    <section id="scenarios">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 4 &middot; compare</div>
+          <h2>Where each choice lands you at filing</h2>
+          <div class="sub">Same income, same tax &mdash; only the W-4 entries change between rows.</div>
+        </div>
+      </div>
+      <section class="card card-pad">
+        <div class="tblwrap" style="margin-top:0">
+          <table class="scen" id="scenTable">
+            <thead>
+              <tr>
+                <th>Scenario</th><th class="c">Step 2(c)</th><th class="r">Step 3</th><th class="r">Step 4(a)</th>
+                <th class="r">Step 4(b)</th><th class="r">Step 4(c)</th><th class="r">Per paycheck</th>
+                <th class="r">Year-end withheld</th><th class="r">Refund (+) / owed (&minus;)</th>
+              </tr>
+            </thead>
+            <tbody id="scenBody"></tbody>
+          </table>
+        </div>
+        <div class="note" style="margin-top:10px">The recommended row lands on your target because Step 4(c) is solved for it. The cushioned rows
+          buy a bigger refund on purpose; the two-job row only differs from the recommended row when another job or a spouse has wages.</div>
+      </section>
+    </section>
+
+    <!-- ============================================================ HOW -->
+    <section id="how">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Step 5 &middot; the method</div>
+          <h2>How the recommendation is figured</h2>
+          <div class="sub">No estimates by feel: the same worksheet your payroll system uses, solved backwards for the entries you control.</div>
+        </div>
+      </div>
+      <div class="grid2">
+        <section class="card card-pad">
+          <div class="steps">
+            <div class="step"><span class="n">1</span><div><h3>Expected tax</h3><p>Total income (salary + other income + other job wages) minus the standard deduction and your Step 4(b) deductions is taxable income. The bracket table gives the tax; the Child Tax Credit ($2,200 per child under 17 for 2026, $2,300 for 2027), the $500 Credit for Other Dependents and your other credits come off it, with the phaseout above $200,000 ($400,000 married filing jointly).</p></div></div>
+            <div class="step"><span class="n">2</span><div><h3>What is withheld today</h3><p>A plain W-4 with no Step 2 box and Steps 3&ndash;4 blank is run through Publication 15-T Worksheet 1A: annual wages, the $8,600 ($12,900 MFJ) line 1g adjustment, the percentage method schedule, then Step 3 credits divided by pay periods and Step 4(c) added back.</p></div></div>
+            <div class="step"><span class="n">3</span><div><h3>Target withholding</h3><p>Expected tax plus the refund cushion you asked for, minus what is already withheld year-to-date and what the other job withholds, is what the remaining paychecks still have to cover.</p></div></div>
+            <div class="step"><span class="n">4</span><div><h3>The five W-4 entries</h3><p>Step 4(a) takes your other income, Step 4(b) your deductions, Step 3 your credits, and Step 2(c) is checked only when a second job or a spouse&rsquo;s job has wages. Whatever gap is left between what that W-4 withholds and your target becomes Step 4(c), rounded up to the cent.</p></div></div>
+            <div class="step"><span class="n">5</span><div><h3>Why the extra withholding</h3><p>Step 4(c) is the only line that can add withholding. When the projection is already ahead of target, it stays at $0 and the surplus shows up as the refund at filing.</p></div></div>
+          </div>
+        </section>
+        <section class="card card-pad">
+          <div class="eyebrow">Questions</div>
+          <h2 style="margin-bottom:8px">Before you hand it to payroll</h2>
+          <details>
+            <summary>Why does doing nothing still give a refund?</summary>
+            <p>Because a plain W-4 withholds as if you had only the standard deduction: it knows nothing about your children, your deductions or your other income. With a salary paid evenly the schedule is close to the tax on wages alone, so credits and deductions you never claimed on the W-4 come back as a refund &mdash; the interest-free loan the IRS gets every year.</p>
+          </details>
+          <details>
+            <summary>What does the Step 2(c) checkbox do?</summary>
+            <p>It tells payroll to use the &ldquo;Step 2 checkbox&rdquo; schedule, which cuts the standard deduction and every bracket in half for your job. With two jobs that each check the box, the two W-4s together withhold close to the tax on the combined wages. It is most accurate when the two jobs pay about the same; on very uneven pay the checkbox over-withholds, and the two-job path (leave it blank, catch up in Step 4(c)) lands closer.</p>
+          </details>
+          <details>
+            <summary>What if I am filling this out half-way through the year?</summary>
+            <p>Enter the federal tax already withheld this year (box 2 of your pay stub, year-to-date) and the number of paychecks left. The calculator solves Step 4(c) for the remaining paychecks only, so the year still lands on target.</p>
+          </details>
+          <details>
+            <summary>What counts as &ldquo;deductions beyond the standard deduction&rdquo;?</summary>
+            <p>The last line of the Deductions Worksheet on page 4 of the 2026 or 2027 Form W-4: pre-tax-style adjustments such as traditional IRA, student loan interest and HSA contributions, itemized deductions only to the extent they beat the standard deduction, the new 2026 deductions for qualified tips, overtime and car-loan interest, the senior deduction, and up to $1,000 ($2,000 married) of cash charity if you take the standard deduction.</p>
+          </details>
+          <details>
+            <summary>Will too little withholding cost me a penalty?</summary>
+            <p>Possibly. The safe harbor is paying at least 90% of this year&rsquo;s tax, or 100% of last year&rsquo;s (110% if last year&rsquo;s AGI was over $150,000), through withholding or estimated payments. This tool aims for your exact expected tax, so it lands just inside the 90% test &mdash; if your income is uneven or self-employment income is involved, check irs.gov/W4App.</p>
+          </details>
+          <details>
+            <summary>What does this calculator leave out?</summary>
+            <p>State and local income tax, social security and Medicare (and the additional Medicare tax), self-employment tax, capital gains and qualified dividend rates, itemized deductions that are close to the standard deduction, and credits you do not enter. It is an estimator for federal income tax on wages and ordinary income, not tax advice.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================================================ CTA -->
+    <section class="card card-pad" style="margin-top:34px">
+      <div class="eyebrow">Keep it</div>
+      <h2 style="font-size:20px; margin-top:2px">The whole method in a 6-sheet Excel workbook and a 10-page guide</h2>
+      <div class="grid2" style="margin-top:10px">
+        <div class="kit">
+          <div><span class="tick">&#10003;</span><span><b>6-sheet workbook</b> &mdash; Start Here, Tax Calculator, Withholding Engine (Publication 15-T Worksheet 1A line for line), W-4 Optimizer with scenarios and charts, Rate Schedules (2026 &amp; 2027), Year-End Tracker &mdash; Blank and worked example, works in Excel 2016+ and Google Sheets.</span></div>
+          <div><span class="tick">&#10003;</span><span><b>W-4 Step-by-Step Guide (PDF)</b> &mdash; every box, the 2026 and 2027 figures, the new 2026 deductions, two-job examples and a pre-submit checklist.</span></div>
+          <div><span class="tick">&#10003;</span><span><b>What-if scenarios</b> &mdash; $0, $500 and $1,000 refund cushions, the two-job path, and a 52-row paycheck log to check your pace all year.</span></div>
+        </div>
+        <div>
+          <span class="price">$24</span>
+          <div class="note" style="margin-top:2px">Instant download &middot; Excel + PDF &middot; 2026 / 2027</div>
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn btn-primary" href="https://blacklabel00.gumroad.com/l/w4-optimizer">Get the kit on Gumroad</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <b>MoaTools &middot; W-4 Withholding &amp; Tax Refund Optimizer 2026 / 2027</b>
+      </div>
+      <p style="margin-top:8px">Educational estimator, not tax or legal advice. It models federal income tax on wages and other ordinary income only.
+        Figures: Rev. Proc. 2025-32 (tax year 2026), Rev. Proc. 2026-35 (tax year 2027), IRS Publication 15-T (2026 and 2027) Worksheet 1A and percentage
+        method schedules, Form W-4 (2026) and Form W-4 (2027). When your situation is unusual, confirm with a tax professional or irs.gov/W4App.</p>
+      <div class="footlinks">
+        <a href="https://blacklabelj-code.github.io/Moatools-pages/w4-optimizer/">Share this free tool</a>
+        <a href="https://blacklabel00.gumroad.com/l/w4-optimizer">Excel + PDF kit ($24)</a>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ------------------------------------------------------------------ data */
+  var PERIODS = {weekly:52, biweekly:26, semimonthly:24, monthly:12};
+  var FREQ_LABEL = {weekly:"Weekly (52)", biweekly:"Biweekly (26)", semimonthly:"Semimonthly (24)", monthly:"Monthly (12)"};
+  var STATUS_LABEL = {single:"Single / MFS", mfj:"MFJ / QSS", hoh:"Head of Household"};
+  var STATUS_LONG = {single:"Single or Married filing separately", mfj:"Married filing jointly or QSS", hoh:"Head of Household"};
+  var ADJ_NONE = {single:8600, hoh:8600, mfj:12900};
+  var CTC = {2026:2200, 2027:2300};
+  var ACTC_CAP = {2026:1700, 2027:1800};
+  var ODC = 500, PHASEOUT_STEP = 1000, PHASEOUT_REDUCTION = 50, ACTC_EARNED_FLOOR = 2500, ACTC_RATE = 0.15;
+
+  var STD_DEDUCTION = {
+    2026: {single:16100, mfj:32200, hoh:24150},
+    2027: {single:16600, mfj:33200, hoh:24925}
+  };
+  // [lower, upper or null, rate, base tax]
+  var TAX_BRACKETS = {
+    2026: {
+      single: [[0,12400,0.10,0],[12400,50400,0.12,1240],[50400,105700,0.22,5800],[105700,201775,0.24,17966],[201775,256225,0.32,41024],[256225,640600,0.35,58448],[640600,null,0.37,192979.25]],
+      mfj: [[0,24800,0.10,0],[24800,100800,0.12,2480],[100800,211400,0.22,11600],[211400,403550,0.24,35932],[403550,512450,0.32,82048],[512450,768700,0.35,116896],[768700,null,0.37,206583.50]],
+      hoh: [[0,17700,0.10,0],[17700,67450,0.12,1770],[67450,105700,0.22,7740],[105700,201750,0.24,16155],[201750,256200,0.32,39207],[256200,640600,0.35,56631],[640600,null,0.37,191171]]
+    },
+    2027: {
+      single: [[0,12800,0.10,0],[12800,52025,0.12,1280],[52025,109125,0.22,5987],[109125,208325,0.24,18549],[208325,264550,0.32,42357],[264550,661375,0.35,60349],[661375,null,0.37,199237.75]],
+      mfj: [[0,25600,0.10,0],[25600,104050,0.12,2560],[104050,218250,0.22,11974],[218250,416650,0.24,37098],[416650,529100,0.32,84714],[529100,793650,0.35,120698],[793650,null,0.37,213290.50]],
+      hoh: [[0,18250,0.10,0],[18250,69650,0.12,1825],[69650,109100,0.22,7993],[109100,208300,0.24,16672],[208300,264550,0.32,40480],[264550,661350,0.35,58480],[661350,null,0.37,197360]]
+    }
+  };
+  // Publication 15-T percentage method schedules: [at least, less than or null, base, rate]
+  var STD_SCHEDULE = {
+    2026: {
+      single: [[0,7500,0,0],[7500,19900,0,0.10],[19900,57900,1240,0.12],[57900,113200,5800,0.22],[113200,209275,17966,0.24],[209275,263725,41024,0.32],[263725,648100,58448,0.35],[648100,null,192979.25,0.37]],
+      mfj: [[0,19300,0,0],[19300,44100,0,0.10],[44100,120100,2480,0.12],[120100,230700,11600,0.22],[230700,422850,35932,0.24],[422850,531750,82048,0.32],[531750,788000,116896,0.35],[788000,null,206583.50,0.37]],
+      hoh: [[0,15550,0,0],[15550,33250,0,0.10],[33250,83000,1770,0.12],[83000,121250,7740,0.22],[121250,217300,16155,0.24],[217300,271750,39207,0.32],[271750,656150,56631,0.35],[656150,null,191171,0.37]]
+    },
+    2027: {
+      single: [[0,8000,0,0],[8000,20800,0,0.10],[20800,60025,1280,0.12],[60025,117125,5987,0.22],[117125,216325,18549,0.24],[216325,272550,42357,0.32],[272550,669375,60349,0.35],[669375,null,199237.75,0.37]],
+      mfj: [[0,20300,0,0],[20300,45900,0,0.10],[45900,124350,2560,0.12],[124350,238550,11974,0.22],[238550,436950,37098,0.24],[436950,549400,84714,0.32],[549400,813950,120698,0.35],[813950,null,213290.50,0.37]],
+      hoh: [[0,16325,0,0],[16325,34575,0,0.10],[34575,85975,1825,0.12],[85975,125425,7993,0.22],[125425,224625,16672,0.24],[224625,280875,40480,0.32],[280875,677675,58480,0.35],[677675,null,197360,0.37]]
+    }
+  };
+  var STEP2_SCHEDULE = {
+    2026: {
+      single: [[0,8050,0,0],[8050,14250,0,0.10],[14250,33250,620,0.12],[33250,60900,2900,0.22],[60900,108938,8983,0.24],[108938,136163,20512,0.32],[136163,328350,29224,0.35],[328350,null,96489.63,0.37]],
+      mfj: [[0,16100,0,0],[16100,28500,0,0.10],[28500,66500,1240,0.12],[66500,121800,5800,0.22],[121800,217875,17966,0.24],[217875,272325,41024,0.32],[272325,400450,58448,0.35],[400450,null,103291.75,0.37]],
+      hoh: [[0,12075,0,0],[12075,20925,0,0.10],[20925,45800,885,0.12],[45800,64925,3870,0.22],[64925,112950,8077.50,0.24],[112950,140175,19603.50,0.32],[140175,332375,28315.50,0.35],[332375,null,95585.50,0.37]]
+    },
+    2027: {
+      single: [[0,8300,0,0],[8300,14700,0,0.10],[14700,34313,640,0.12],[34313,62863,2993.50,0.22],[62863,112463,9274.50,0.24],[112463,140575,21178.50,0.32],[140575,338988,30174.50,0.35],[338988,null,99618.88,0.37]],
+      mfj: [[0,16600,0,0],[16600,29400,0,0.10],[29400,68625,1280,0.12],[68625,125725,5987,0.22],[125725,224925,18549,0.24],[224925,281150,42357,0.32],[281150,413425,60349,0.35],[413425,null,106645.25,0.37]],
+      hoh: [[0,12463,0,0],[12463,21588,0,0.10],[21588,47288,912.50,0.12],[47288,67013,3996.50,0.22],[67013,116613,8336,0.24],[116613,144738,20240,0.32],[144738,343138,29240,0.35],[343138,null,98680,0.37]]
+    }
+  };
+
+  /* --------------------------------------------------------------- helpers */
+  function num(v, d){ var n = parseFloat(v); return isFinite(n) ? n : (d === undefined ? 0 : d); }
+  function intnum(v, d){ var n = num(v, d === undefined ? 0 : d); return Math.round(n); }
+  function ceil2(x){ return Math.ceil(Math.round(x * 1e6) / 1e6 * 100 - 1e-7) / 100; }
+  function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+  function r2(x){ return Math.round((x + Number.EPSILON) * 100) / 100; }
+  function money(v){ var n = Math.round(Math.abs(v)); var s = "$" + n.toLocaleString("en-US"); return v < -0.5 ? "-" + s : s; }
+  function money2(v){
+    var neg = v < 0;
+    var s = "$" + Math.abs(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+    return neg ? "-" + s : s;
+  }
+  function money2Signed(v){ return (v >= 0 ? "+" : "\u2212") + "$" + Math.abs(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function pct1(v){ return (v * 100).toFixed(1) + "%"; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function readState(){
+    var st = {
+      year: parseInt(document.getElementById("year").value, 10) || 2026,
+      status: document.getElementById("status").value || "single",
+      frequency: document.getElementById("freq").value || "biweekly",
+      salary: num(document.getElementById("salary").value),
+      other_income: num(document.getElementById("other").value),
+      deductions: num(document.getElementById("ded").value),
+      children: intnum(document.getElementById("kids").value),
+      dependents: intnum(document.getElementById("deps").value),
+      other_credits: num(document.getElementById("otherCredits").value),
+      ytd_withholding: num(document.getElementById("ytd").value),
+      target_refund: num(document.getElementById("target").value),
+      second_job_wages: num(document.getElementById("secondJob").value),
+      periods_remaining: document.getElementById("ppr").value === "" ? null : intnum(document.getElementById("ppr").value)
+    };
+    return normalize(st);
+  }
+
+  function normalize(s){
+    var year = (s.year === 2027) ? 2027 : 2026;
+    var status = (s.status === "mfj" || s.status === "hoh") ? s.status : "single";
+    var frequency = PERIODS[s.frequency] ? s.frequency : "biweekly";
+    var N = PERIODS[frequency];
+    var rawR = (s.periods_remaining !== undefined && s.periods_remaining !== null && s.periods_remaining !== "") ? s.periods_remaining
+             : (s.R !== undefined && s.R !== null) ? s.R : null;
+    var R = (rawR === null || rawR === undefined || isNaN(rawR)) ? N : clamp(Math.round(rawR), 0, N);
+    return {
+      year: year, status: status, frequency: frequency, N: N, R: R, periods_remaining: R,
+      salary: Math.max(0, num(s.salary)),
+      other_income: Math.max(0, num(s.other_income)),
+      deductions: Math.max(0, num(s.deductions)),
+      children: Math.max(0, intnum(s.children)),
+      dependents: Math.max(0, intnum(s.dependents)),
+      other_credits: Math.max(0, num(s.other_credits)),
+      ytd_withholding: Math.max(0, num(s.ytd_withholding)),
+      target_refund: Math.max(0, num(s.target_refund)),
+      second_job_wages: Math.max(0, num(s.second_job_wages))
+    };
+  }
+
+  function bracketTax(year, status, taxable){
+    var rows = TAX_BRACKETS[year][status], out = [], total = 0;
+    for (var i = 0; i < rows.length; i++){
+      var lo = rows[i][0], hi = rows[i][1], rate = rows[i][2], base = rows[i][3];
+      var top = (hi === null) ? Infinity : hi;
+      var amt = (taxable > lo) ? Math.max(0, Math.min(taxable, top) - lo) : 0;
+      var tax = amt * rate;
+      out.push({lo:lo, hi:hi, rate:rate, base:base, amount_taxed:amt, tax:tax});
+      total += tax;
+    }
+    return {total: total, rows: out};
+  }
+
+  function marginalRate(year, status, taxable){
+    var rows = TAX_BRACKETS[year][status], rate = rows[0][2];
+    for (var i = 0; i < rows.length; i++){ if (taxable > rows[i][0]) rate = rows[i][2]; }
+    return rate;
+  }
+
+  function scheduleValue(rows, aawa){
+    var picked = rows[0];
+    for (var i = 0; i < rows.length; i++){
+      var a = rows[i][0], b = rows[i][1];
+      if (aawa >= a && (b === null || aawa < b)){ picked = rows[i]; break; }
+      if (b !== null && aawa >= b) picked = rows[i];
+    }
+    return {value: picked[2] + picked[3] * Math.max(0, aawa - picked[0]), row: picked};
+  }
+
+  function w4PerPeriod(year, status, step2, N, wages, step4a, step4b, step3, step4c){
+    var adjNone = step2 ? 0 : ADJ_NONE[status];
+    var aawa = Math.max(0, wages + step4a - step4b - adjNone);
+    var sched = step2 ? STEP2_SCHEDULE[year][status] : STD_SCHEDULE[year][status];
+    var v = scheduleValue(sched, aawa).value;
+    var tentPer = v / N;
+    var creditPer = step3 / N;
+    var perWithout = Math.max(0, tentPer - creditPer);
+    return {aawa:aawa, tent_annual:v, tent_per:tentPer, credit_per:creditPer, per_without_4c:perWithout, per:perWithout + step4c};
+  }
+
+  /* ----------------------------------------------------------------- engine */
+  function compute(s){
+    var st = normalize(s);
+    var year = st.year, status = st.status, N = st.N, R = st.R;
+    var salary = st.salary, other = st.other_income, ded = st.deductions;
+    var kids = st.children, deps = st.dependents, otherCredits = st.other_credits;
+    var ytd = st.ytd_withholding, targetRefund = st.target_refund, w2 = st.second_job_wages;
+
+    var gross = salary + other + w2;
+    var stdDed = STD_DEDUCTION[year][status];
+    var totalDed = stdDed + ded;
+    var taxable = Math.max(0, gross - totalDed);
+    var bt = bracketTax(year, status, taxable);
+    var taxBefore = bt.total;
+    var marg = marginalRate(year, status, taxable);
+
+    var ctcRate = CTC[year], actcCap = ACTC_CAP[year];
+    var ctcGross = kids * ctcRate, odcGross = deps * ODC;
+    var phaseThreshold = (status === "mfj") ? 400000 : 200000;
+    var over = Math.max(0, gross - phaseThreshold);
+    var phaseSteps = over > 0 ? Math.ceil(over / PHASEOUT_STEP - 1e-9) : 0;
+    var phaseReduction = PHASEOUT_REDUCTION * phaseSteps;
+    var depAfter = Math.max(0, ctcGross + odcGross - phaseReduction);
+    var ctcAfter = Math.min(ctcGross, depAfter);
+    var odcAfter = Math.max(0, depAfter - ctcAfter);
+    var totalCredits = depAfter + otherCredits;
+
+    var nonrefCtc = Math.min(ctcAfter, taxBefore);
+    var remTax = taxBefore - nonrefCtc;
+    var nonrefOther = Math.min(odcAfter + otherCredits, remTax);
+    var nonrefCredits = nonrefCtc + nonrefOther;
+    var taxAfterCredits = taxBefore - nonrefCredits;
+
+    var earned = salary + w2;
+    var actc = 0;
+    if (kids > 0){
+      actc = Math.min(actcCap * kids, Math.max(0, ACTC_RATE * (earned - ACTC_EARNED_FLOOR)), Math.max(0, ctcAfter - nonrefCtc));
+    }
+    var netTax = taxAfterCredits - actc;
+    var effRate = gross > 0 ? netTax / gross : 0;
+    var step3Rec = Math.min(totalCredits, taxBefore);
+    var step4aRec = other, step4bRec = ded;
+    var step2cRec = w2 > 0;
+
+    var schedStd = STD_SCHEDULE[year][status];
+    var adjNone = ADJ_NONE[status];
+    var plainAnnual = scheduleValue(schedStd, Math.max(0, salary - adjNone)).value;
+    var plainPer = plainAnnual / N;
+    var plainOtherAnnual = w2 > 0 ? scheduleValue(schedStd, Math.max(0, w2 - adjNone)).value : 0;
+    var defaultTotal = ytd + plainPer * R + plainOtherAnnual;
+    var defaultBalance = defaultTotal - netTax;
+
+    var rec = w4PerPeriod(year, status, step2cRec, N, salary, step4aRec, step4bRec, step3Rec, 0);
+    var perWithout4c = rec.per_without_4c;
+    var schedOther = step2cRec ? STEP2_SCHEDULE[year][status] : STD_SCHEDULE[year][status];
+    var otherAfter = w2 > 0 ? scheduleValue(schedOther, Math.max(0, w2)).value : 0;
+
+    function solve(targetRefundAmt, step2cOverride){
+      var st2 = (step2cOverride === undefined) ? step2cRec : step2cOverride;
+      var basePer, oth, baseAnnual, tentAnnual;
+      if (step2cOverride !== undefined && step2cOverride !== step2cRec){
+        var alt = w4PerPeriod(year, status, st2, N, salary, step4aRec, step4bRec, step3Rec, 0);
+        basePer = alt.per_without_4c;
+        var sch = st2 ? STEP2_SCHEDULE[year][status] : STD_SCHEDULE[year][status];
+        oth = w2 > 0 ? scheduleValue(sch, Math.max(0, w2 - (st2 ? 0 : adjNone))).value : 0;
+        baseAnnual = alt.tent_annual;
+      } else {
+        basePer = perWithout4c;
+        oth = otherAfter;
+        baseAnnual = rec.tent_annual;
+      }
+      var targetTotal = netTax + targetRefundAmt;
+      var gap = targetTotal - ytd - basePer * R - oth;
+      var c4 = (R > 0 && gap > 0) ? ceil2(gap / R) : 0;
+      var per = basePer + c4;
+      var projectedRemaining = per * R;
+      var projectedTotal = ytd + projectedRemaining + oth;
+      var balance = projectedTotal - netTax;
+      return {
+        step2c: st2, target_refund: targetRefundAmt, target_total_withholding: targetTotal,
+        tentative_annual: baseAnnual, per_without_4c: basePer, step4c: c4, per_period: per,
+        other_annual: oth, projected_remaining: projectedRemaining, projected_total: projectedTotal,
+        balance: balance, refund: Math.max(0, balance), owed: Math.max(0, -balance), gap_before_4c: gap
+      };
+    }
+
+    var recommended = solve(targetRefund);
+    var cushion500 = solve(500);
+    var cushion1000 = solve(1000);
+    var twoJobAlt = (w2 > 0) ? solve(targetRefund, false) : null;
+
+    return {
+      year: year, status: status, frequency: st.frequency, periods: N, periods_remaining: R,
+      salary: salary, other_income: other, deductions: ded, children: kids, dependents: deps,
+      other_credits: otherCredits, ytd_withholding: ytd, target_refund: targetRefund, second_job_wages: w2,
+      gross_income: gross, std_deduction: stdDed, total_deductions: totalDed, taxable_income: taxable,
+      tax_before_credits: taxBefore, bracket_rows: bt.rows, marginal_rate: marg, effective_rate: effRate,
+      ctc_rate: ctcRate, actc_cap: actcCap, ctc_gross: ctcGross, odc_gross: odcGross,
+      phaseout_threshold: phaseThreshold, phaseout_reduction: phaseReduction,
+      dep_credit_after_phaseout: depAfter, ctc_after: ctcAfter, odc_after: odcAfter,
+      total_credits: totalCredits, nonref_credits: nonrefCredits, tax_after_credits: taxAfterCredits,
+      actc: actc, net_tax: netTax, step3_recommended: step3Rec, step4a_recommended: step4aRec,
+      step4b_recommended: step4bRec, step2c_recommended: step2cRec, adj_standard: adjNone,
+      default: {per_period: plainPer, annual_this: plainAnnual, other_annual: plainOtherAnnual,
+                projected_remaining: plainPer * R, projected_total: defaultTotal,
+                balance: defaultBalance, refund: Math.max(0, defaultBalance), owed: Math.max(0, -defaultBalance)},
+      recommended: recommended, cushion_500: cushion500, cushion_1000: cushion1000, two_job_alt: twoJobAlt,
+      change_per_period: recommended.per_period - plainPer,
+      catch_up_needed: Math.max(0, netTax + targetRefund - ytd - recommended.other_annual),
+      catch_up_per_period: R > 0 ? Math.max(0, netTax + targetRefund - ytd - recommended.other_annual) / R : 0
+    };
+  }
+
+  function scenarioRows(r){
+    var rows = [
+      {key:"default", label:"Do nothing \u2014 plain W-4 on file", step2c:false, step3:0, step4a:0, step4b:0, step4c:0,
+       per_period:r.default.per_period, projected_total:r.default.projected_total, balance:r.default.balance},
+      {key:"recommended", label:"Recommended W-4 (this calculator)", step2c:r.recommended.step2c, step3:r.step3_recommended,
+       step4a:r.step4a_recommended, step4b:r.step4b_recommended, step4c:r.recommended.step4c,
+       per_period:r.recommended.per_period, projected_total:r.recommended.projected_total, balance:r.recommended.balance},
+      {key:"cushion_500", label:"Recommended + $500 refund cushion", step2c:r.cushion_500.step2c, step3:r.step3_recommended,
+       step4a:r.step4a_recommended, step4b:r.step4b_recommended, step4c:r.cushion_500.step4c,
+       per_period:r.cushion_500.per_period, projected_total:r.cushion_500.projected_total, balance:r.cushion_500.balance},
+      {key:"cushion_1000", label:"Recommended + $1,000 refund cushion", step2c:r.cushion_1000.step2c, step3:r.step3_recommended,
+       step4a:r.step4a_recommended, step4b:r.step4b_recommended, step4c:r.cushion_1000.step4c,
+       per_period:r.cushion_1000.per_period, projected_total:r.cushion_1000.projected_total, balance:r.cushion_1000.balance}
+    ];
+    if (r.two_job_alt){
+      rows.push({key:"two_job_alt", label:"Two jobs \u2014 no Step 2(c), catch up in Step 4(c)", step2c:false, step3:r.step3_recommended,
+        step4a:r.step4a_recommended, step4b:r.step4b_recommended, step4c:r.two_job_alt.step4c,
+        per_period:r.two_job_alt.per_period, projected_total:r.two_job_alt.projected_total, balance:r.two_job_alt.balance});
+    }
+    return rows;
+  }
+
+  function insights(r){
+    var out = [];
+    if (r.salary <= 0 && r.second_job_wages <= 0){
+      out.push(["info", "Enter your annual wages to see your numbers."]);
+      return out;
+    }
+    if (r.periods_remaining === 0){
+      out.push(["warn", "No pay periods remain this year. Use the result for next year's W-4, or make a fourth-quarter estimated payment on Form 1040-ES (due January 15)."]);
+    }
+    var bal = r.default.balance;
+    if (bal < 0) out.push(["bad", "Doing nothing projects a balance due of " + money(-bal) + " \u2014 withholding is running under your expected tax."]);
+    else if (bal > 400) out.push(["info", "Doing nothing projects a " + money(bal) + " refund \u2014 that is withholding past your tax, not a bonus."]);
+    if (r.recommended.step4c > 0) out.push(["warn", "You need about " + money2(r.recommended.step4c) + " extra withheld each remaining paycheck (Step 4(c)) to land on your target by year-end."]);
+    else out.push(["ok", "Your remaining paychecks already cover your target \u2014 leave Step 4(c) blank (or $0)."]);
+    if (r.actc > 0) out.push(["info", "About " + money(r.actc) + " of your child credit is refundable even with zero tax (Additional Child Tax Credit, up to " + money(r.actc_cap) + " per child for " + r.year + ")."]);
+    if (r.gross_income > r.phaseout_threshold) out.push(["warn", "Your income is over the " + money(r.phaseout_threshold) + " phaseout threshold, so the child and dependent credits are reduced by " + money(r.phaseout_reduction) + "."]);
+    if (r.two_job_alt){
+      var err = r.recommended.balance - r.recommended.target_refund;
+      if (Math.abs(err) > 150) out.push(["warn", "With two jobs and uneven pay, the Step 2(c) checkbox alone misses your target by " + money(Math.abs(err)) + "; the two-job path (no Step 2(c), catch up in Step 4(c)) lands on it."]);
+    }
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- render */
+  function $(id){ return document.getElementById(id); }
+  function setText(id, t){ var el = $(id); if (el) el.textContent = t; }
+
+  function render(r){
+    setText("ctxLine", r.year + " \u00b7 " + STATUS_LABEL[r.status] + " \u00b7 " + FREQ_LABEL[r.frequency]);
+    setText("bigTax", money(r.net_tax));
+    setText("bigWho", "after " + money(r.total_credits) + " of credits \u00b7 before withholding");
+
+    var bal = r.recommended.balance;
+    var badge = $("verdictBadge");
+    if (bal >= -0.5){
+      badge.className = "badge ok";
+      badge.textContent = "Refund " + money2(bal);
+    } else {
+      badge.className = "badge bad";
+      badge.textContent = "Balance due " + money2(-bal);
+    }
+
+    var d = r.default;
+    setText("kpiDefault", d.balance >= 0 ? money2(d.balance) : "\u2212" + money2(-d.balance));
+    $("kpiDefault").parentNode.className = "kpi " + (d.balance >= 0 ? "" : "bad");
+    setText("kpiDefaultNote", d.balance >= 0 ? "refund from a plain W-4" : "balance due from a plain W-4");
+    setText("kpiPer", money2(r.recommended.per_period));
+    var ch = r.change_per_period;
+    setText("kpiChange", (ch <= 0 ? "\u2212" : "+") + "$" + Math.abs(ch).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}));
+    setText("kpiCredits", money(r.total_credits));
+    setText("kpiMarg", pct1(r.marginal_rate));
+    setText("kpiEff", pct1(r.effective_rate));
+
+    // bars: do nothing, expected tax, recommended (annual amounts)
+    var maxV = Math.max(r.default.projected_total, r.recommended.projected_total, r.net_tax, 1);
+    var barHtml = "";
+    function barRow(cls, name, val){
+      var w = Math.max(2, Math.round(val / maxV * 100));
+      return '<div class="w4row ' + cls + '"><span class="nm">' + name + '</span><span class="amt">' + money2(val) + '</span><span class="trk"><i style="width:' + w + '%"></i></span></div>';
+    }
+    barHtml += barRow("default", "Do nothing \u2014 year-end withholding", r.default.projected_total);
+    barHtml += barRow("tax", "Expected federal income tax", r.net_tax);
+    barHtml += barRow("rec", "Recommended W-4 \u2014 year-end withholding", r.recommended.projected_total);
+    $("bars").innerHTML = barHtml;
+
+    // insights
+    var ih = "";
+    insights(r).forEach(function(it){ ih += '<div class="callout ' + it[0] + '">' + esc(it[1]) + '</div>'; });
+    $("insights").innerHTML = ih;
+
+    // W-4 card
+    setText("w4Title", "Copy these onto your " + r.year + " Form W-4");
+    setText("w4YearTag", String(r.year));
+    setText("w4Status", STATUS_LONG[r.status]);
+    var chk = $("w4Chk"), s2 = r.step2c_recommended;
+    chk.className = "chk" + (s2 ? " on" : "");
+    chk.textContent = s2 ? "\u2713" : "";
+    setText("w4Step2", s2 ? "Check 2(c) on both W-4s" : "One job \u2014 leave blank");
+    setText("w4Step2Note", s2 ? "Check the 2(c) box" : "Leave the 2(c) box blank");
+    setText("w4Step3", money(r.step3_recommended));
+    setText("w4Step4a", money(r.step4a_recommended));
+    setText("w4Step4b", money(r.step4b_recommended));
+    setText("w4Step4c", money2(r.recommended.step4c));
+    setText("w4Per", money2(r.recommended.per_period));
+    var wb = $("w4Balance");
+    if (bal >= 0){ wb.className = "v good"; wb.textContent = money2(bal); }
+    else { wb.className = "v bad"; wb.textContent = "\u2212" + money2(-bal); }
+
+    // bracket table
+    setText("brkEyebrow", r.year + " \u00b7 " + STATUS_LABEL[r.status] + " brackets \u00b7 taxable income " + money(r.taxable_income));
+    var bh = "";
+    var names = ["10%","12%","22%","24%","32%","35%","37%"];
+    r.bracket_rows.forEach(function(b, i){
+      var hi = (b.hi === null) ? "and up" : money(b.hi);
+      var dim = b.amount_taxed > 0 ? "" : ' class="muted"';
+      bh += '<tr' + dim + '><td class="cat">Bracket ' + (i + 1) + ' \u00b7 ' + names[i] + '</td><td class="num">' + money(b.lo) + '</td><td class="num">' + hi + '</td><td class="num">' + money(b.amount_taxed) + '</td><td class="calc">' + money(b.tax) + '</td></tr>';
+    });
+    $("bracketBody").innerHTML = bh;
+    $("bracketFoot").innerHTML = '<tr><td class="cat">Tax before credits</td><td class="num" colspan="2"></td><td class="num">' + money(r.taxable_income) + '</td><td class="calc">' + money(r.tax_before_credits) + '</td></tr>';
+
+    // credits table
+    var credits = [
+      ["Total income (salary + other + other job)", money(r.gross_income)],
+      ["Standard deduction", "\u2212" + money(r.std_deduction)],
+      ["Deductions beyond the standard deduction", "\u2212" + money(r.deductions)],
+      ["Taxable income", money(r.taxable_income)],
+      ["Federal income tax before credits", money(r.tax_before_credits)],
+      ["Child Tax Credit (" + r.children + " \u00d7 " + money(r.ctc_rate) + ")", money(r.ctc_gross)],
+      ["Credit for Other Dependents (" + r.dependents + " \u00d7 $500)", money(r.odc_gross)],
+      ["Phaseout reduction", (r.phaseout_reduction > 0 ? "\u2212" : "") + money(r.phaseout_reduction)],
+      ["Other credits you entered", money(r.other_credits)],
+      ["Credits used against tax (nonrefundable)", "\u2212" + money(r.nonref_credits)],
+      ["Additional Child Tax Credit (refundable)", (r.actc > 0 ? "\u2212" : "") + money(r.actc)],
+      ["Net federal income tax for the year", money(r.net_tax)]
+    ];
+    var chh = "";
+    credits.forEach(function(row, i){
+      var last = (i === credits.length - 1);
+      chh += '<tr><td' + (last ? ' class="cat"' : '') + '>' + esc(row[0]) + '</td><td class="' + (last ? 'calc' : 'num') + '">' + row[1] + '</td></tr>';
+    });
+    $("creditBody").innerHTML = chh;
+
+    // scenarios
+    var sh = "";
+    scenarioRows(r).forEach(function(sc){
+      var hl = sc.key === "recommended";
+      var cls = hl ? "hl" : "";
+      sh += '<tr class="' + cls + ' ' + (sc.balance >= 0 ? "refund" : "owed") + '">' +
+        '<td class="b">' + esc(sc.label) + '</td>' +
+        '<td class="c">' + (sc.step2c ? "Checked" : "Blank") + '</td>' +
+        '<td class="num">' + money(sc.step3) + '</td>' +
+        '<td class="num">' + money(sc.step4a) + '</td>' +
+        '<td class="num">' + money(sc.step4b) + '</td>' +
+        '<td class="num"><b>' + money2(sc.step4c) + '</b></td>' +
+        '<td class="num">' + money2(sc.per_period) + '</td>' +
+        '<td class="num">' + money2(sc.projected_total) + '</td>' +
+        '<td class="calc">' + money2Signed(sc.balance) + '</td></tr>';
+    });
+    $("scenBody").innerHTML = sh;
+  }
+
+  /* ------------------------------------------------------------------ demo */
+  var DEMO = {year:2026, status:"single", frequency:"biweekly", salary:98000, other_income:4200, deductions:2400,
+              children:2, dependents:0, other_credits:0, ytd_withholding:3460, periods_remaining:13, target_refund:0, second_job_wages:0};
+
+  function fillInputs(s){
+    $("year").value = String(s.year || 2026);
+    $("status").value = s.status || "single";
+    $("freq").value = s.frequency || "biweekly";
+    function put(id, v){ $(id).value = (v === null || v === undefined || v === "") ? "" : String(v); }
+    put("salary", s.salary); put("other", s.other_income); put("ded", s.deductions);
+    put("kids", s.children); put("deps", s.dependents); put("otherCredits", s.other_credits);
+    put("ytd", s.ytd_withholding); put("ppr", s.periods_remaining); put("target", s.target_refund);
+    put("secondJob", s.second_job_wages);
+  }
+
+  var current = null;
+  function paint(){
+    current = compute(readState());
+    render(current);
+    window.__moatools = current;
+  }
+
+  function init(){
+    ["year","status","freq"].forEach(function(id){ $(id).addEventListener("change", paint); });
+    ["salary","other","ded","kids","deps","otherCredits","ytd","ppr","target","secondJob"].forEach(function(id){
+      $(id).addEventListener("input", paint);
+    });
+    $("loadDemo").addEventListener("click", function(){ fillInputs(DEMO); paint(); });
+    $("reset").addEventListener("click", function(){
+      fillInputs({year:2026, status:"single", frequency:"biweekly"});
+      paint();
+    });
+    fillInputs(DEMO);
+    paint();
+  }
+
+  window.__compute = compute;
+  window.__scenarioRows = scenarioRows;
+  window.__insights = insights;
+  window.__normalize = normalize;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
