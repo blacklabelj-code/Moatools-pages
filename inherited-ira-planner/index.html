@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inherited IRA 10-Year Rule &amp; Beneficiary RMD Tax Planner 2026 / 2027 — MoaTools</title>
+<meta name="description" content="Free calculator for the inherited IRA 10-year rule (SECURE Act 2.0), eligible designated beneficiary RMDs, IRS Pub. 590-B Table I and 2026 / 2027 federal tax brackets. Compare minimum/defer, even split and bracket-fill strategies for your beneficiary RMD.">
+<style>
+:root{
+  --ink:#0B1220; --navy:#132135; --teal:#0F766E; --teal2:#0D9488; --teal-l:#E6F5F2; --teal-p:#5EEAD4;
+  --teal-d:#0B5D56; --grey:#5B6B82; --grey-l:#8794A7; --line:#D8E0EA; --bg:#F6F8FB;
+  --amber:#B45309; --amber-l:#FDF3E3; --amber-b:#D9B26A; --red:#B42318; --red-l:#FDECEA;
+  --green:#0B7A53; --green-l:#E9F7F1; --blue:#1D4ED8; --blue-l:#EAF0FD; --white:#fff;
+  --radius:16px; --shadow:0 10px 30px rgba(11,18,32,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","FreeSans",sans-serif;
+  color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-l)}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(1100px 480px at 8% -10%,rgba(13,148,136,.42),transparent 62%),
+             radial-gradient(900px 420px at 100% 110%,rgba(29,78,216,.25),transparent 60%),
+             linear-gradient(158deg,#0B1220 0%,#132135 58%,#0E2738 100%);
+  padding-bottom:38px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,#000,transparent 92%)}
+.hero .wrap{position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.22em;font-size:13px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--teal-p);display:inline-block;box-shadow:0 0 0 4px rgba(94,234,212,.18)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+.nav a{color:#B9C6D8}
+.nav a:hover{color:#fff;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;
+  border-radius:999px;padding:12px 20px;background:var(--teal-p);color:#04231F;transition:transform .12s ease,filter .12s ease;text-align:center}
+.btn:hover{filter:brightness(1.05);text-decoration:none;transform:translateY(-1px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-sm{padding:9px 15px;font-size:13px}
+.btn-top{background:var(--teal-p);color:#04231F;padding:9px 15px;font-size:13px}
+.nav a.btn-top,.nav a.btn-top:hover{color:#04231F;text-decoration:none}
+.hero-body{padding:30px 0 26px;max-width:880px}
+.hero-body .eyebrow{color:#8FE3D6;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5.6vw,58px);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{color:var(--teal-p)}
+.hero .sub{margin-top:16px;color:#C7D3E4;font-size:clamp(15px,1.7vw,18px);max-width:740px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{font-size:12px;font-weight:600;color:#D7E3F2;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+  border-radius:999px;padding:6px 12px}
+.chip b{color:var(--teal-p);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.kpi{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);padding:16px 18px;min-width:0}
+.kpi span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#93A4BC}
+.kpi b{display:block;margin-top:6px;font-size:clamp(19px,2.2vw,26px);font-weight:800;color:#fff;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi b.teal{color:var(--teal-p)}
+.kpi b.warn{color:#FDBA74}
+.kpi small{display:block;margin-top:4px;font-size:11.5px;color:#9FB0C7}
+
+/* ---------- layout ---------- */
+main{padding:34px 0 10px}
+.planner{display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;align-items:start}
+.planner>div{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;min-width:0}
+.tbl-wrap{max-width:100%}
+.card+.card{margin-top:18px}
+.card h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.card h2 small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-l);margin-bottom:6px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--grey-l)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;background:var(--teal-l);color:var(--teal-d);white-space:nowrap}
+.pill.warn{background:var(--amber-l);color:var(--amber)}
+.pill.red{background:var(--red-l);color:var(--red)}
+.pill.muted{background:var(--bg);color:var(--grey)}
+.pill.blue{background:var(--blue-l);color:var(--blue)}
+
+/* ---------- form ---------- */
+.fieldset{border:0;padding:0;margin:0 0 16px}
+.fieldset:last-of-type{margin-bottom:8px}
+.fieldset legend{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-d);margin-bottom:10px;padding:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0;margin-bottom:10px}
+.field .fl{font-size:12.5px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.field .fl em{font-style:normal;font-weight:600;font-size:11px;color:var(--grey-l)}
+.inp-wrap{display:flex;align-items:center;background:var(--amber-l);border:1px solid var(--amber-b);border-radius:10px;padding:0 11px;transition:box-shadow .12s ease,border-color .12s ease}
+.inp-wrap:focus-within{box-shadow:0 0 0 3px rgba(217,178,106,.35);border-color:var(--amber)}
+.inp-wrap .pre,.inp-wrap .suf{font-weight:700;color:var(--amber);font-size:13px}
+.inp-wrap .pre{margin-right:5px}
+.inp-wrap .suf{margin-left:5px}
+.inp-wrap input,.inp-wrap select{width:100%;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-weight:700;font-size:15.5px;color:var(--navy);
+  padding:9px 0;font-variant-numeric:tabular-nums}
+.inp-wrap select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:18px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B45309' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 2px center}
+.inp-wrap.plain{background:var(--bg);border-color:var(--line)}
+.field small{font-size:11.5px;color:var(--grey);line-height:1.4}
+.simrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.simbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer;transition:background .12s ease,border-color .12s ease}
+.simbtn:hover{background:var(--teal-l);border-color:var(--teal2)}
+.simbtn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.simbtn.primary:hover{background:var(--teal-d)}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.privacy{font-size:11.5px;color:var(--grey);display:flex;gap:6px;align-items:center}
+.privacy b{color:var(--green)}
+
+/* ---------- results ---------- */
+.bigline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px}
+.big{font-size:clamp(32px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;color:var(--teal-d);font-variant-numeric:tabular-nums}
+.unit{font-size:13px;color:var(--grey);font-weight:600}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.mini-grid>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.mini-grid span{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-l);line-height:1.3}
+.mini-grid b{display:block;margin-top:4px;font-size:16px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--grey);margin-top:14px;line-height:1.55}
+.note b{color:var(--navy)}
+.rule-title{font-size:16.5px;font-weight:800;color:var(--navy);margin-top:10px;letter-spacing:-.01em}
+.rule-note{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:12.8px;line-height:1.55;background:var(--teal-l);border:1px solid #BFE5DF;color:#0B403B}
+.rule-note.warn{background:var(--amber-l);border-color:#EBCB96;color:#6B3A06}
+.insights{margin:8px 0 0;padding:0;list-style:none}
+.insights li{position:relative;padding:8px 0 8px 22px;font-size:13px;color:#2B3A52;border-bottom:1px dashed var(--line);line-height:1.5}
+.insights li:last-child{border-bottom:0}
+.insights li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--teal2)}
+.insights li b{color:var(--navy)}
+.insights li.warn::before{background:var(--amber)}
+.insights li.good::before{background:var(--green)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.6px;min-width:640px}
+table.tbl th{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--grey-l);font-weight:700;text-align:right;padding:8px 8px;border-bottom:2px solid var(--teal);white-space:nowrap}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left}
+table.tbl td{padding:7px 8px;border-bottom:1px solid #EDF1F6;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl td.lbl{text-align:left;white-space:normal}
+table.tbl tr.hi td{background:var(--teal-l);font-weight:700}
+table.tbl tr.final td{background:var(--amber-l);font-weight:700}
+table.tbl tr.best td{background:var(--green-l)}
+table.tbl tfoot td{font-weight:800;border-top:2px solid var(--line);background:var(--bg)}
+.col-teal{color:var(--teal-d)}
+.col-blue{color:var(--blue)}
+.col-amber{color:var(--amber)}
+.col-green{color:var(--green)}
+.col-red{color:var(--red)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:700;color:var(--navy);cursor:pointer}
+.tab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab[data-s="2"].active{background:var(--blue);border-color:var(--blue)}
+.tab[data-s="3"].active{background:var(--amber);border-color:var(--amber)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--grey);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg.chart{width:100%;height:auto;display:block;margin-top:8px}
+
+/* ---------- sections ---------- */
+section.block{padding:14px 0 4px}
+section.block>.wrap>h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.025em}
+section.block>.wrap>.lead{color:var(--grey);margin-top:8px;font-size:15px;max-width:820px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.grid2c{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.tile h3{font-size:15.5px;font-weight:800;color:var(--navy)}
+.tile p{font-size:13px;color:var(--grey);margin-top:6px;line-height:1.55}
+.tile .num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-size:12px;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.matrix{width:100%;border-collapse:collapse;font-size:12.8px;margin-top:14px}
+.matrix th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey-l);padding:9px 12px;border-bottom:2px solid var(--teal);background:var(--bg)}
+.matrix td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.matrix td:first-child{font-weight:700;color:var(--navy);width:22%}
+.matrix td.pre{color:var(--teal-d);width:39%}
+.matrix td.aft{color:var(--amber);width:39%}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
+details.faq summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--navy);list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";float:right;color:var(--teal);font-weight:800}
+details.faq[open] summary::after{content:"–"}
+details.faq p{font-size:13px;color:var(--grey);margin-top:8px;line-height:1.6}
+.cta-band{background:linear-gradient(150deg,#0B1220,#132135 60%,#0E2738);color:#fff;border-radius:22px;padding:30px;margin-top:18px;
+  display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+.cta-band>*{min-width:0}
+.cta-band li,.cta-band h2,.cta-band p,.pricebox small,.pricebox a{overflow-wrap:anywhere}
+.cta-band h2{font-size:clamp(22px,3vw,30px);font-weight:800;color:#fff}
+.cta-band p{color:#C7D3E4;font-size:13.5px;margin-top:8px}
+.cta-band ul{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:#D2DFEF}
+.cta-band li{padding:4px 0 4px 22px;position:relative}
+.cta-band li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--teal-p)}
+.pricebox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;text-align:center}
+.pricebox .price{font-size:44px;font-weight:800;letter-spacing:-.03em}
+.pricebox small{display:block;color:#9FB0C7;font-size:12px;margin-bottom:14px}
+footer{padding:26px 0 40px;color:var(--grey);font-size:12px;line-height:1.6}
+footer .wrap{border-top:1px solid var(--line);padding-top:20px}
+footer a{color:var(--teal)}
+.disc{margin-top:10px;color:var(--grey-l);font-size:11.5px}
+
+@media (max-width:960px){
+  .planner{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .mini-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-band{grid-template-columns:1fr}
+  .grid3,.grid2c{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .grid2{grid-template-columns:1fr}
+  .nav{gap:12px;font-size:12.5px}
+  .nav a.hide-m{display:none}
+  .card{padding:18px 16px}
+  .matrix{display:block;overflow-x:auto;white-space:nowrap}
+}
+@media print{
+  body{background:#fff;font-size:11px}
+  .hero{background:#fff!important;color:#000;padding-bottom:0}
+  .hero::before,.topbar,.nav,.btn,.simrow,.form-foot,.cta-band,.faq,#chartCard .legend{display:none!important}
+  .hero-body{padding:0 0 8px}
+  .hero h1{font-size:24px;color:#000}
+  .hero h1 span{color:#0F766E}
+  .hero .sub,.chip,.kpi span,.kpi small{color:#333}
+  .chips{display:none}
+  .kpi{background:#fff;border:1px solid #ccc}
+  .kpi b{color:#000}
+  .card,.tile{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+  .planner{display:block}
+  .tbl-wrap{overflow:visible}
+  table.tbl{min-width:0;font-size:9.5px}
+  section.block{break-before:auto}
+  a{color:#0F766E}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><i></i>MOATOOLS</div>
+      <nav class="nav">
+        <a href="#calculator">Calculator</a>
+        <a href="#strategies" class="hide-m">Strategies</a>
+        <a href="#rules" class="hide-m">The rules</a>
+        <a href="#toolkit" class="hide-m">Excel toolkit</a>
+        <a class="btn btn-top" href="https://blacklabel00.gumroad.com/l/inherited-ira-planner" target="_blank" rel="noopener">$24 Toolkit &rarr;</a>
+      </nav>
+    </div>
+    <div class="hero-body">
+      <div class="eyebrow">US 2026 / 2027 &middot; Inherited IRA &middot; SECURE Act 2.0 &amp; final regulations</div>
+      <h1>Inherited IRA <span>10-Year Rule</span><br>&amp; Beneficiary RMD Tax Planner</h1>
+      <p class="sub">Which rule applies to your inherited IRA, what your Year 1 required distribution is, and how three withdrawal strategies compare in federal tax over 10 years. Every number is calculated in your browser — nothing is sent anywhere.</p>
+      <div class="chips">
+        <span class="chip"><b>IRS Pub. 590-B</b> Table I, ages 0&ndash;120</span>
+        <span class="chip"><b>2026 &amp; 2027</b> federal brackets &amp; standard deduction</span>
+        <span class="chip"><b>10-year / 5-year / life expectancy</b> beneficiary rules</span>
+        <span class="chip"><b>3 strategies</b> &amp; 6 target brackets</span>
+      </div>
+    </div>
+    <div class="kpis" id="kpis">
+      <div class="kpi"><span>Your rule</span><b id="kpiRule" class="teal">&mdash;</b><small id="kpiDeadline">&nbsp;</small></div>
+      <div class="kpi"><span>Year 1 RMD</span><b id="kpiFirstRmd">&mdash;</b><small id="kpiFirstRmdSub">&nbsp;</small></div>
+      <div class="kpi"><span>Lowest-tax pace</span><b id="kpiBest" class="teal">&mdash;</b><small id="kpiBestSub">&nbsp;</small></div>
+      <div class="kpi"><span id="kpiYearEndLabel">Defer to the final year</span><b id="kpiYearEndTax" class="warn">&mdash;</b><small id="kpiYearEndSub">&nbsp;</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ======================================================= CALCULATOR -->
+  <div class="wrap" id="calculator">
+    <div class="planner">
+      <div class="card" id="formCard">
+        <div class="card-top">
+          <h2><small>Your inputs</small>Start with the beneficiary</h2>
+          <span class="pill">100% local</span>
+        </div>
+        <p class="note" style="margin-top:8px">The default example is <b>Alex Rivera</b> — age 50 in 2026, an adult child (non-EDB), parent died in 2025 at 78 after the RBD, $600,000 inherited IRA, 6% return, $55,000 other income, Single, 22% target bracket.</p>
+        <form id="calcForm" autocomplete="off" style="margin-top:14px">
+          <fieldset class="fieldset">
+            <legend>1 &middot; The beneficiary and the death</legend>
+            <div class="field">
+              <label class="fl" for="benName">Beneficiary name <em>optional</em></label>
+              <div class="inp-wrap plain"><input id="benName" type="text" value="Alex Rivera" maxlength="60"></div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="fl" for="age1">Age in Year 1</label>
+                <div class="inp-wrap"><input id="age1" type="number" min="0" max="120" step="1" value="50"></div>
+              </div>
+              <div class="field">
+                <label class="fl" for="year1">Year 1 <em>year after death</em></label>
+                <div class="inp-wrap"><select id="year1"><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="fl" for="beneficiary">Beneficiary type</label>
+                <div class="inp-wrap"><select id="beneficiary">
+                  <option value="Non-EDB" selected>Non-EDB</option>
+                  <option value="Surviving spouse">Surviving spouse</option>
+                  <option value="Minor child">Minor child</option>
+                  <option value="Disabled">Disabled</option>
+                  <option value="Chronically ill">Chronically ill</option>
+                  <option value="Not &gt;10 yrs younger">Not &gt;10 yrs younger</option>
+                  <option value="Non-designated">Non-designated</option>
+                </select></div>
+                <small>Non-EDB: adult child, sibling, friend, most trusts. Non-designated: estate / non-see-through trust.</small>
+              </div>
+              <div class="field">
+                <label class="fl" for="diedAfter">Owner died on/after RBD?</label>
+                <div class="inp-wrap"><select id="diedAfter"><option value="Yes" selected>Yes</option><option value="No">No</option></select></div>
+                <small>RBD = Apr 1 of the year after the owner reaches 73 (born 1951&ndash;59) or 75 (born 1960+).</small>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="fl" for="edbElect">EDB elects 10-year rule?</label>
+                <div class="inp-wrap"><select id="edbElect"><option value="No" selected>No</option><option value="Yes">Yes</option></select></div>
+                <small>Only available to an EDB when the owner died before the RBD.</small>
+              </div>
+              <div class="field">
+                <label class="fl" for="ownerAge">Owner's age in year of death</label>
+                <div class="inp-wrap"><input id="ownerAge" type="number" min="0" max="120" step="1" value="78"></div>
+                <small>Used after the RBD (longer-of rule) and for a non-designated beneficiary.</small>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>2 &middot; The account and your tax picture</legend>
+            <div class="field">
+              <label class="fl" for="balance">Inherited IRA balance at start of Year 1</label>
+              <div class="inp-wrap"><span class="pre">$</span><input id="balance" type="number" min="0" step="1000" value="600000"></div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="fl" for="returnRate">Expected annual return</label>
+                <div class="inp-wrap"><input id="returnRate" type="number" min="-10" max="20" step="0.1" value="6"><span class="suf">%</span></div>
+              </div>
+              <div class="field">
+                <label class="fl" for="otherIncome">Other taxable income / yr</label>
+                <div class="inp-wrap"><span class="pre">$</span><input id="otherIncome" type="number" min="0" step="1000" value="55000"></div>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="fl" for="status">Filing status</label>
+                <div class="inp-wrap"><select id="status">
+                  <option value="Single" selected>Single</option>
+                  <option value="Married filing jointly">Married filing jointly</option>
+                  <option value="Head of household">Head of household</option>
+                  <option value="Married filing separately">Married filing separately</option>
+                </select></div>
+              </div>
+              <div class="field">
+                <label class="fl" for="senior">Age 65 or older?</label>
+                <div class="inp-wrap"><select id="senior"><option value="No" selected>No</option><option value="Yes">Yes</option></select></div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="fl" for="target">Target bracket to fill <em>Strategy 3</em></label>
+              <div class="inp-wrap"><select id="target">
+                <option value="10%">10%</option><option value="12%">12%</option><option value="22%" selected>22%</option>
+                <option value="24%">24%</option><option value="32%">32%</option><option value="35%">35%</option>
+              </select></div>
+            </div>
+          </fieldset>
+          <div class="simrow">
+            <button type="button" class="simbtn primary" id="loadDemo">Load the Alex Rivera example</button>
+            <button type="button" class="simbtn" data-preset="before">Owner died before RBD</button>
+            <button type="button" class="simbtn" data-preset="spouse">Surviving spouse</button>
+            <button type="button" class="simbtn" data-preset="mfj2027">2027 / married</button>
+          </div>
+          <div class="form-foot">
+            <div class="privacy"><b>&#10003;</b> Nothing you type leaves this page. No accounts, no tracking, no network requests.</div>
+            <a class="btn btn-sm btn-dark" href="https://blacklabel00.gumroad.com/l/inherited-ira-planner" target="_blank" rel="noopener">Get the Excel toolkit &middot; $24</a>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <!-- RULE -->
+        <div class="card" id="ruleCard">
+          <div class="card-top">
+            <h2><small>Your beneficiary rule</small><span id="ruleHeading">10-Year Rule</span></h2>
+            <span class="pill" id="rulePill">10-year</span>
+          </div>
+          <div class="rule-title" id="ruleTitle">&mdash;</div>
+          <div class="mini-grid">
+            <div><span>Annual RMDs, Years 1&ndash;9</span><b id="ruleAnnual">&mdash;</b></div>
+            <div><span>Final deadline</span><b id="ruleDeadline" style="font-size:13px">&mdash;</b></div>
+            <div><span>Table I factor, Year 1</span><b id="ruleFactor">&mdash;</b></div>
+            <div><span>Year 1 required minimum</span><b id="ruleFirstRmd">&mdash;</b></div>
+          </div>
+          <div class="rule-note" id="ruleNote">&mdash;</div>
+          <div class="mini-grid" style="margin-top:12px">
+            <div><span>Standard deduction used</span><b id="stdDed">&mdash;</b></div>
+            <div><span>Target bracket top</span><b id="targetTop">&mdash;</b></div>
+            <div><span>Room to fill it / yr</span><b id="capacity">&mdash;</b></div>
+            <div><span>Marginal rate on other income</span><b id="baseMarg">&mdash;</b></div>
+          </div>
+        </div>
+
+        <!-- COMPARISON -->
+        <div class="card" id="compareCard">
+          <div class="card-top">
+            <h2><small>Three ways to empty the account</small>Strategy comparison over 10 years</h2>
+            <span class="pill muted" id="horizonPill">Horizon: 10 years</span>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="cmpTable">
+              <thead><tr><th>Metric</th><th>1 &middot; Minimum / Defer</th><th>2 &middot; Even Split</th><th>3 &middot; Bracket Fill <span id="cmpTarget">22%</span></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="note" id="verdictA"></p>
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="card" id="insightCard">
+          <h2><small>What stands out</small>Live notes for your numbers</h2>
+          <ul class="insights" id="insights"></ul>
+        </div>
+
+        <!-- CHART -->
+        <div class="card" id="chartCard">
+          <div class="card-top">
+            <h2><small>Withdrawals by year</small>How the three strategies spread the account</h2>
+            <div class="legend">
+              <span><i style="background:#0F766E"></i>Minimum / Defer</span>
+              <span><i style="background:#1D4ED8"></i>Even Split</span>
+              <span><i style="background:#B45309"></i>Bracket Fill</span>
+            </div>
+          </div>
+          <svg class="chart" id="chart" viewBox="0 0 860 260" role="img" aria-label="Withdrawal by year for the three strategies"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================= STRATEGIES -->
+  <section class="block" id="strategies">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Year-by-year detail</div>
+          <h2>Distribution planner &amp; tax bracket simulator</h2>
+          <p class="lead">Pick a strategy to see every year: the Table I factor, the required minimum, the planned withdrawal, taxable income, federal tax and your marginal rate. Then sweep all six target brackets to find the lowest-tax pace.</p>
+        </div>
+        <a class="btn btn-sm btn-dark" href="https://blacklabel00.gumroad.com/l/inherited-ira-planner" target="_blank" rel="noopener">Download the Excel planner &middot; $24</a>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <div class="card-top">
+          <h2><small>10-year detail</small><span id="detailHeading">Strategy 1 &middot; Minimum / Defer</span></h2>
+          <div class="tabs" id="strategyTabs">
+            <button type="button" class="tab active" data-s="1">1 &middot; Minimum / Defer</button>
+            <button type="button" class="tab" data-s="2">2 &middot; Even Split</button>
+            <button type="button" class="tab" data-s="3">3 &middot; Bracket Fill</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="detailTable">
+            <thead><tr>
+              <th>Year</th><th>Calendar yr</th><th>Age</th><th>Table I factor</th><th>Beginning balance</th><th>RMD required</th>
+              <th>Withdrawal</th><th>Ending balance</th><th>Taxable income</th><th>Federal tax</th><th>Tax due to withdrawal</th><th>Marginal</th>
+            </tr></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <p class="note" id="detailNote"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h2><small>Tax bracket simulator</small>What if you fill a different bracket each year?</h2>
+          <span class="pill warn" id="sweepPill">&mdash;</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="sweepTable">
+            <thead><tr>
+              <th>Target bracket</th><th>Room / yr</th><th>Total withdrawn</th><th>Tax attributable to IRA</th>
+              <th>All-in federal tax</th><th>Peak year tax</th><th>Balance after Year 10</th><th>vs Defer</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note" id="sweepVerdict"></p>
+        <p class="note">Each target fills taxable income to the top of that bracket (bracket top + standard deduction &minus; other income), never less than the RMD floor and never more than the balance. In the final year of a 10-year or 5-year rule the entire remaining balance comes out, so a target that leaves money behind creates a tax bomb that year. Not modeled: state income tax, NIIT, Medicare IRMAA, credits or the time value of money.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= RULES -->
+  <section class="block" id="rules">
+    <div class="wrap">
+      <div class="eyebrow">The law in one page</div>
+      <h2>Which inherited IRA rule applies to you?</h2>
+      <p class="lead">SECURE Act 2.0 and the final regulations (TD 10001, effective for distribution calendar years beginning on or after January 1, 2025) govern who must drain an inherited IRA within 10 years, who may spread payments over life expectancy, and when annual required minimum distributions are due inside the 10-year window.</p>
+
+      <div class="card" style="margin-top:18px">
+        <h2><small>Decision matrix</small>Beneficiary type &times; whether the owner died before or on/after the RBD</h2>
+        <div class="tbl-wrap" style="overflow-x:auto">
+        <table class="matrix" id="matrixTable">
+          <thead><tr><th>Beneficiary</th><th>Owner died BEFORE the RBD</th><th>Owner died ON / AFTER the RBD</th></tr></thead>
+          <tbody>
+            <tr><td>Non-EDB<br><span style="font-weight:500;color:var(--grey-l);font-size:11.5px">adult child, sibling, friend, most trusts</span></td>
+              <td class="pre">10-year rule. No annual RMDs in Years 1&ndash;9; entire balance by Dec 31 of Year 10.</td>
+              <td class="aft">10-year rule. Annual RMDs in Years 1&ndash;9 (Table I, &minus;1 each year; or the owner's remaining life expectancy if longer); entire balance by Dec 31 of Year 10.</td></tr>
+            <tr><td>Surviving spouse<br><span style="font-weight:500;color:var(--grey-l);font-size:11.5px">sole beneficiary (EDB)</span></td>
+              <td class="pre">EDB. Life-expectancy payments (Table I, re-determined each year) or elect the 10-year rule. May roll over to or treat the IRA as their own.</td>
+              <td class="aft">EDB. Life-expectancy payments (Table I, re-determined each year). May treat the IRA as their own (Table III; RMDs start at own age 73 or 75).</td></tr>
+            <tr><td>Minor child<br><span style="font-weight:500;color:var(--grey-l);font-size:11.5px">EDB until age 21</span></td>
+              <td class="pre">EDB. Life-expectancy payments, or elect the 10-year rule. At majority (21): 10-year rule begins.</td>
+              <td class="aft">EDB. Life-expectancy payments. At majority (21): remaining balance within 10 years.</td></tr>
+            <tr><td>Disabled</td>
+              <td class="pre">EDB. Life-expectancy payments (Table I, &minus;1 each year). 10-year rule only after the EDB's death.</td>
+              <td class="aft">EDB. Life-expectancy payments (longer of beneficiary / owner life expectancy). 10-year rule only after the EDB's death.</td></tr>
+            <tr><td>Chronically ill</td>
+              <td class="pre">EDB. Life-expectancy payments (Table I, &minus;1 each year). 10-year rule only after the EDB's death.</td>
+              <td class="aft">EDB. Life-expectancy payments (longer of beneficiary / owner life expectancy). 10-year rule only after the EDB's death.</td></tr>
+            <tr><td>Not more than 10 years younger</td>
+              <td class="pre">EDB. Life-expectancy payments (Table I, &minus;1 each year).</td>
+              <td class="aft">EDB. Life-expectancy payments (longer of beneficiary / owner life expectancy).</td></tr>
+            <tr><td>Non-designated<br><span style="font-weight:500;color:var(--grey-l);font-size:11.5px">estate, non-see-through trust, charity</span></td>
+              <td class="pre">5-year rule. No annual RMDs; entire balance by Dec 31 of Year 5.</td>
+              <td class="aft">Owner's remaining life expectancy only (Table I at the owner's age in the year of death, &minus;1 each year). No 10-year deadline.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="tile"><span class="num">1</span><h3>The 10-year clock</h3><p>Year 1 is the calendar year after the owner's death. A beneficiary who is not an eligible designated beneficiary must empty the inherited IRA by December 31 of Year 10 — the year containing the 10th anniversary of the death. For a minor child EDB the 10-year clock starts at age 21.</p></div>
+        <div class="tile"><span class="num">2</span><h3>Annual RMDs inside the 10 years</h3><p>If the owner died <b>on or after the required beginning date</b>, the final regulations require an RMD in each of Years 1&ndash;9 as well. The factor is the beneficiary's Table I life expectancy in Year 1 (&minus;1 each year), or the owner's remaining life expectancy if longer. If the owner died <b>before</b> the RBD, no distribution is required until Year 10.</p></div>
+        <div class="tile"><span class="num">3</span><h3>Eligible designated beneficiaries</h3><p>Surviving spouse, minor child, disabled, chronically ill, or not more than 10 years younger than the owner. An EDB takes life-expectancy payments (Table I) instead of the 10-year rule; an EDB may elect the 10-year rule only if the owner died before the RBD. A surviving spouse may roll the IRA over and use Table III at their own RMD age (73 or 75).</p></div>
+        <div class="tile"><span class="num">4</span><h3>Required beginning date (RBD)</h3><p>April 1 of the year after the owner reaches their applicable age: 73 for owners born 1951&ndash;1959, 75 for owners born 1960 or later, 72 for owners born 1950 or earlier. Whether the owner died before or on/after this date changes the beneficiary's annual RMD duty.</p></div>
+        <div class="tile"><span class="num">5</span><h3>5-year rule &amp; non-designated beneficiaries</h3><p>An estate, a non-see-through trust, a charity, or no named beneficiary: the 5-year rule applies if the owner died before the RBD. If the owner died on or after the RBD, the IRA is paid over the owner's remaining life expectancy only. A see-through trust may look through to its beneficiaries.</p></div>
+        <div class="tile"><span class="num">6</span><h3>Penalties &amp; corrections</h3><p>A missed RMD triggers a 25% excise tax on the shortfall (10% if corrected within the correction window, Form 5329). SECURE 2.0 also lowered the penalty from 50%. The IRS waived the penalty for 10-year-rule beneficiaries in 2021&ndash;2024 (Notices 2022-53, 2023-54, 2024-35); the final regulations apply from 2025.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= TOOLKIT -->
+  <section class="block" id="toolkit">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <div class="eyebrow" style="color:#8FE3D6">MoaTools Excel toolkit &middot; $24</div>
+          <h2>US 2026/2027 Inherited IRA (10-Year Rule) &amp; Beneficiary RMD Tax Planner</h2>
+          <p>Take this calculator into Excel or Google Sheets. The workbook keeps the same engine, adds a beneficiary rule check with every EDB definition, a full Table I reference and a printable guide.</p>
+          <ul>
+            <li><b>Blank &amp; Sample workbooks</b> (Excel 2016+ / Google Sheets, no macros) with 6 sheets: Dashboard, Beneficiary_Rule_Check, 10Yr_Distribution_Planner, Tax_Bracket_Simulator, IRS_Table_I_Ref, Tax_Brackets_2026_2027</li>
+            <li><b>Inherited_IRA_10Year_Rule_Guide_2026_2027.pdf</b> — the SECURE 2.0 rules, TD 10001, strategies and a worked example</li>
+            <li><b>Tax_Bracket_and_Life_Expectancy_Reference.pdf</b> — 2026 &amp; 2027 brackets, standard deductions, Table I and Table III</li>
+          </ul>
+        </div>
+        <div class="pricebox">
+          <div class="price">$24</div>
+          <small>instant download &middot; Excel + PDF</small>
+          <a class="btn" style="width:100%" href="https://blacklabel00.gumroad.com/l/inherited-ira-planner" target="_blank" rel="noopener">Get the toolkit on Gumroad &rarr;</a>
+          <small style="margin-top:12px;margin-bottom:0">Free web calculator stays free — share it: <a href="https://blacklabelj-code.github.io/Moatools-pages/inherited-ira-planner/" style="color:#8FE3D6">inherited-ira-planner</a></small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions this planner answers</h2>
+      <div class="grid2c">
+        <div>
+          <details class="faq" open><summary>What is the 10-year rule for an inherited IRA?</summary><p>Most non-spouse beneficiaries who inherit an IRA after 2019 are "designated beneficiaries" who are not eligible designated beneficiaries (non-EDBs). They must withdraw the entire inherited IRA by December 31 of the year containing the 10th anniversary of the owner's death. Since 2025, if the owner died on or after the required beginning date, an annual RMD is also required in each of Years 1&ndash;9.</p></details>
+          <details class="faq"><summary>Can I just wait until Year 10 to take everything?</summary><p>You can, if the owner died before the RBD and you are not required to take annual RMDs. But the whole balance comes out in one year and stacks on top of your other income — in the example above, a $761,666 withdrawal in Year 10 creates $252,167 of federal tax at a 37% marginal rate. The planner shows the cost of waiting and the lower-tax pace.</p></details>
+          <details class="faq"><summary>What if the owner died on or after the RBD?</summary><p>Then a 10-year-rule beneficiary must take an annual RMD in Years 1&ndash;9. The factor is the beneficiary's Table I life expectancy for Year 1, reduced by 1 each year; if the owner's remaining life expectancy is longer (common when the beneficiary is older than the owner), the longer factor applies. The entire remaining balance is still due by December 31 of Year 10.</p></details>
+          <details class="faq"><summary>Who is an eligible designated beneficiary (EDB)?</summary><p>The owner's surviving spouse, the owner's minor child, a disabled individual, a chronically ill individual, or any individual not more than 10 years younger than the owner. An EDB uses life-expectancy payments (Table I) and may elect the 10-year rule only if the owner died before the RBD. A minor child becomes subject to the 10-year rule at the age of majority (21).</p></details>
+        </div>
+        <div>
+          <details class="faq"><summary>How do I figure the Table I factor?</summary><p>Find your age in the first distribution year (the calendar year after the owner's death) on IRS Publication 590-B, Table I. That is your Year 1 factor. Each later year, subtract 1 — do not re-read the table. Example: age 57 in 2026 gives 29.8; 2027 gives 28.8; 2028 gives 27.8. A surviving spouse beneficiary re-determines the factor each year from their age that year.</p></details>
+          <details class="faq"><summary>Should I fill the 22% bracket or a higher one?</summary><p>It depends on the balance and the return. If filling a bracket leaves a large balance for Year 10, the last withdrawal can jump into 32% or 35% and cost more overall. The Tax_Bracket_Simulator compares all six targets from 10% to 35% and ranks them by the tax attributable to the IRA. In the default example, filling 22% leaves about $200,010 for Year 10 ($52,907 of tax that year), while filling 24% clears the account by Year 5 with the lowest total tax.</p></details>
+          <details class="faq"><summary>What about a surviving spouse?</summary><p>A surviving spouse who is the sole beneficiary can roll the IRA over to their own IRA or treat it as their own — RMDs then start at their own age 73 or 75 and Table III applies. If they instead remain a beneficiary, Table I is re-determined each year and the 10-year rule may be elected only when the owner died before the RBD.</p></details>
+          <details class="faq"><summary>Does this include state tax, IRMAA or NIIT?</summary><p>No. The calculator models federal ordinary income tax using the standard deduction and the 2026 or 2027 brackets, held constant for all 10 years. State and local tax, the 3.8% net investment income tax, additional Medicare tax, Medicare IRMAA and tax credits are not included. It is an educational planning aid, not tax advice.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--navy);letter-spacing:.18em">MOATOOLS</b> &nbsp;&middot;&nbsp; US 2026/2027 Inherited IRA (10-Year Rule) &amp; Beneficiary RMD Tax Planner</div>
+    <div style="margin-top:8px">Free web tool: <a href="https://blacklabelj-code.github.io/Moatools-pages/inherited-ira-planner/">https://blacklabelj-code.github.io/Moatools-pages/inherited-ira-planner/</a> &nbsp;&middot;&nbsp; Excel toolkit: <a href="https://blacklabel00.gumroad.com/l/inherited-ira-planner" target="_blank" rel="noopener">Gumroad &middot; $24</a></div>
+    <div class="disc">Sources: IRS Rev. Proc. 2025-32 (2026 amounts), Rev. Proc. 2026-35 (2027 amounts), IRS Publication 590-B (2025) Appendix B Table I and Table III, SECURE Act 2.0, and the final required-minimum-distribution regulations (TD 10001, effective January 1, 2025). Educational planning aid only — not tax, legal or investment advice. All calculations run locally in your browser; no data is collected or transmitted.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============================================================ REFERENCE DATA */
+var TABLE_I = [84.6,83.7,82.8,81.8,80.8,79.8,78.8,77.9,76.9,75.9,74.9,73.9,72.9,71.9,70.9,69.9,69.0,68.0,67.0,66.0,65.0,64.1,63.1,62.1,61.1,60.2,59.2,58.2,57.3,56.3,55.3,54.4,53.4,52.5,51.5,50.5,49.6,48.6,47.7,46.7,45.7,44.8,43.8,42.9,41.9,41.0,40.0,39.0,38.1,37.1,36.2,35.3,34.3,33.4,32.5,31.6,30.6,29.8,28.9,28.0,27.1,26.2,25.4,24.5,23.7,22.9,22.0,21.2,20.4,19.6,18.8,18.0,17.2,16.4,15.6,14.8,14.1,13.3,12.6,11.9,11.2,10.5,9.9,9.3,8.7,8.1,7.6,7.1,6.6,6.1,5.7,5.3,4.9,4.6,4.3,4.0,3.7,3.4,3.2,3.0,2.8,2.6,2.5,2.3,2.2,2.1,2.1,2.1,2.0,2.0,2.0,2.0,2.0,1.9,1.9,1.8,1.8,1.6,1.4,1.1,1.0];            /* ages 0..120; 120 = 1.0 */
+var STD = {2026:{Single:16100,"Married filing jointly":32200,"Head of household":24150,"Married filing separately":16100},
+           2027:{Single:16600,"Married filing jointly":33200,"Head of household":24925,"Married filing separately":16600}};
+var AGED = {2026:{Single:2050,"Married filing jointly":1650,"Head of household":2050,"Married filing separately":1650},
+            2027:{Single:2100,"Married filing jointly":1700,"Head of household":2100,"Married filing separately":1700}};
+var BR = {2026:{"Single":[12400,50400,105700,201775,256225,640600],
+                "Married filing jointly":[24800,100800,211400,403550,512450,768700],
+                "Head of household":[17700,67450,105700,201750,256200,640600],
+                "Married filing separately":[12400,50400,105700,201775,256225,384350]},
+          2027:{"Single":[12800,52025,109125,208325,264550,661375],
+                "Married filing jointly":[25600,104050,218250,416650,529100,793650],
+                "Head of household":[18250,69650,109100,208300,264550,661350],
+                "Married filing separately":[12800,52025,109125,208325,264550,396825]}};
+var RATES=[0.10,0.12,0.22,0.24,0.32,0.35,0.37];
+var TARGETS=["10%","12%","22%","24%","32%","35%"];
+var EDB=["Surviving spouse","Minor child","Disabled","Chronically ill","Not >10 yrs younger"];
+
+/* ============================================================ ENGINE (mirrors the Python reference engine) */
+function tableI(age){ age=Math.max(0,Math.min(120,Math.floor(age))); return TABLE_I[age]; }
+function classify(btype, diedAfter, edbElect){
+  var after=String(diedAfter).toLowerCase()==="yes";
+  var elect=String(edbElect).toLowerCase()==="yes";
+  var isEdb=EDB.indexOf(btype)>=0, isSpouse=btype==="Surviving spouse";
+  var isNonDesig=btype==="Non-designated", isNonEdb=btype==="Non-EDB";
+  var rule, electUsed=false;
+  if(isNonDesig){ rule=after?"owner-le":"5-year"; }
+  else if(isNonEdb){ rule="10-year"; }
+  else if(isEdb){ if(!after && elect){ rule="10-year"; electUsed=true; } else { rule="life-expectancy"; } }
+  else { rule="10-year"; }
+  var annual=(rule==="10-year"&&after)||rule==="life-expectancy"||rule==="owner-le";
+  var forced=rule==="10-year"?10:(rule==="5-year"?5:0);
+  var title, short;
+  if(rule==="10-year"){
+    if(after){ title="10-Year Rule — annual RMDs in Years 1-9, then all remaining by Dec 31 of Year 10"; short="10-year · annual RMDs Years 1-9"; }
+    else { title="10-Year Rule — no annual RMDs; all remaining by Dec 31 of Year 10"; short="10-year · defer to Year 10"; }
+  } else if(rule==="5-year"){ title="5-Year Rule — no annual RMDs; all remaining by Dec 31 of Year 5"; short="5-year · defer to Year 5"; }
+  else if(rule==="life-expectancy"){ title="Life-Expectancy Payments (Table I) — an RMD every year; the 10-year rule does not apply"; short="EDB life expectancy · annual RMDs"; }
+  else { title="Owner's Remaining Life Expectancy (Table I) — an RMD every year; the 10-year rule does not apply"; short="owner life expectancy · annual RMDs"; }
+  return {edb:isEdb,spouse:isSpouse,non_designated:isNonDesig,non_edb:isNonEdb,rule:rule,rule_title:title,rule_short:short,
+          annual_rmd:annual,forced_year:forced,horizon:forced?forced:10,died_after_rbd:after,edb_elect_used:electUsed};
+}
+function factorsFor(c, age1, ownerAge){
+  var rule=c.rule, after=c.died_after_rbd, out=[];
+  if(rule==="5-year"){ for(var i=0;i<10;i++) out.push(0); return out; }
+  if(rule==="owner-le"){ for(var y=1;y<=10;y++) out.push(Math.max(1.0, tableI(ownerAge)-y)); return out; }
+  if(rule==="life-expectancy" && c.spouse){ for(var y2=1;y2<=10;y2++) out.push(tableI(Math.min(120,Math.floor(age1)+y2-1))); return out; }
+  var base=tableI(age1);
+  for(var y3=1;y3<=10;y3++){
+    var ben=Math.max(1.0, base-(y3-1));
+    if(after){ var own=Math.max(1.0, tableI(ownerAge)-y3); out.push(Math.max(ben,own)); }
+    else out.push(ben);
+  }
+  return out;
+}
+function fedTax(taxable, year, status){
+  if(taxable<=0) return 0;
+  var b=BR[year][status], tax=0, lower=0;
+  for(var i=0;i<b.length;i++){
+    if(taxable<=b[i]) return tax + RATES[i]*(taxable-lower);
+    tax += RATES[i]*(b[i]-lower);
+    lower=b[i];
+  }
+  return tax + 0.37*(taxable-lower);
+}
+function marginalRate(taxable, year, status){
+  if(taxable<=0) return 0;
+  var b=BR[year][status];
+  for(var i=0;i<b.length;i++){ if(taxable<=b[i]) return RATES[i]; }
+  return 0.37;
+}
+function bracketTop(year, status, target){
+  var idx=TARGETS.indexOf(target); if(idx<0) idx=2;
+  return BR[year][status][idx];
+}
+function stdDeduction(year, status, senior){
+  return STD[year][status] + (String(senior).toLowerCase()==="yes" ? AGED[year][status] : 0);
+}
+function compute(s){
+  var year=parseInt(s.year1,10)||2026, status=s.status, btype=s.beneficiary;
+  var c=classify(btype, s.died_after_rbd, s.edb_elect||"No");
+  var age1=Math.max(0,Math.min(120,parseInt(s.age1,10)||0));
+  var ownerAge=Math.max(0,Math.min(120,parseInt(s.owner_age,10)||0));
+  var bal0=Number(s.balance)||0, ret=Number(s.return_rate)||0, other=Number(s.other_income)||0;
+  var std=stdDeduction(year,status,s.senior);
+  var baseTaxable=Math.max(0,other-std);
+  var baseTax=fedTax(baseTaxable,year,status);
+  var top=bracketTop(year,status,s.target||"22%");
+  var capacity=Math.max(0, top+std-other);
+  var fac=c.annual_rmd ? factorsFor(c,age1,ownerAge) : [0,0,0,0,0,0,0,0,0,0];
+  var forced=c.forced_year, n=forced?forced:10, annual=c.annual_rmd;
+  var level=0;
+  if(bal0>0){
+    if(Math.abs(ret)<1e-12) level=bal0/n;
+    else level=bal0*ret*Math.pow(1+ret,n-1)/(Math.pow(1+ret,n)-1);
+  }
+  function run(strategy){
+    var rows=[], begin=bal0;
+    for(var y=1;y<=10;y++){
+      var f=annual ? fac[y-1] : 0;
+      var rmd=(annual && f>0) ? begin/f : 0;
+      var w;
+      if(strategy===1){
+        if(forced && y===forced) w=begin;
+        else if(forced && y>forced) w=0;
+        else w=rmd;
+      } else if(strategy===2){
+        if(y>n) w=0; else if(y===n) w=begin; else w=Math.min(begin, Math.max(rmd, level));
+      } else {
+        if(forced && y>forced) w=0;
+        else if(forced && y===forced) w=begin;
+        else w=Math.min(begin, Math.max(rmd, capacity));
+      }
+      if(w<0) w=0;
+      var end=(begin-w)*(1+ret);
+      var taxable=Math.max(0, other+w-std);
+      var tax=fedTax(taxable,year,status);
+      var incr=tax-baseTax;
+      rows.push({y:y, cal_year:year+y-1, age:age1+y-1, factor:f, begin:begin, rmd:rmd, withdrawal:w, end:end,
+                 taxable:taxable, tax:tax, incr_tax:incr, marginal:marginalRate(taxable,year,status),
+                 eff_rate:w>0?incr/w:0});
+      begin=end;
+    }
+    var totalW=0,totalTax=0,totalIncr=0,peak=rows[0],maxMarg=0;
+    rows.forEach(function(r){ totalW+=r.withdrawal; totalTax+=r.tax; totalIncr+=r.incr_tax; if(r.tax>peak.tax) peak=r; if(r.marginal>maxMarg) maxMarg=r.marginal; });
+    return {rows:rows, total_withdrawn:totalW, total_tax:totalTax, total_tax_ira:totalIncr, peak_tax:peak.tax,
+            peak_year:peak.y, peak_cal_year:peak.cal_year, peak_marginal:maxMarg, ending_balance:rows[9].end,
+            year10_withdrawal:rows[9].withdrawal, year10_tax:rows[9].tax, effective_rate:totalW>0?totalIncr/totalW:0};
+  }
+  var strategies={1:run(1),2:run(2),3:run(3)};
+  var firstRmd=(annual && fac[0]>0) ? bal0/fac[0] : 0;
+  var deadline;
+  if(c.rule==="10-year") deadline="December 31, "+(year+9);
+  else if(c.rule==="5-year") deadline="December 31, "+(year+4);
+  else deadline="December 31 each year, starting December 31, "+year;
+  return {year1:year, age1:age1, status:status, standard_deduction:std, base_taxable:baseTaxable, base_tax:baseTax,
+          bracket_top:top, capacity:capacity, rule:c.rule, rule_title:c.rule_title, rule_short:c.rule_short,
+          edb:c.edb, spouse:c.spouse, non_designated:c.non_designated, annual_rmd:c.annual_rmd,
+          edb_elect_used:c.edb_elect_used, forced_year:forced, horizon:c.horizon, factors:fac, factor_y1:fac[0],
+          first_rmd:firstRmd, level_payment:level, deadline:deadline, strategies:strategies,
+          strategy_names:{1:"Minimum / Defer",2:"Even Split",3:"Bracket Fill"}};
+}
+
+/* ============================================================ FORMATTING */
+function fm(v,dec){ dec=dec||0; v=Number(v)||0; var neg=v<0; var a=Math.abs(v);
+  var s=a.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  return (neg?"-$":"$")+s; }
+function fnum(v,dec){ dec=dec||0; return (Number(v)||0).toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+function fp(v,dec){ dec=(dec===undefined)?1:dec; return ((Number(v)||0)*100).toFixed(dec)+"%"; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ============================================================ STATE + RENDER */
+var $=function(id){ return document.getElementById(id); };
+function numVal(id, dflt){ var el=$(id); var v=el.value; if(v===""||v===null) return dflt; var n=Number(v); return isNaN(n)?dflt:n; }
+function readState(){
+  return {name:$("benName").value, age1:numVal("age1",0), year1:parseInt($("year1").value,10),
+    status:$("status").value, beneficiary:$("beneficiary").value, died_after_rbd:$("diedAfter").value,
+    edb_elect:$("edbElect").value, owner_age:numVal("ownerAge",0), balance:numVal("balance",0),
+    return_rate:numVal("returnRate",0)/100, other_income:numVal("otherIncome",0), senior:$("senior").value,
+    target:$("target").value};
+}
+var CURRENT=null, CURSTATE=null, DETAIL=1;
+
+function render(){
+  var s=readState();
+  var r=compute(s); CURRENT=r; CURSTATE=s;
+  window.__moatools=r; window.__moatools_state=s;
+  var st=r.strategies, bestTarget=null, bestTargetTax=Infinity;
+  var sweep=[];
+  TARGETS.forEach(function(t){
+    var alt={}; for(var k in s) alt[k]=s[k]; alt.target=t;
+    var ra=compute(alt); var s3=ra.strategies[3];
+    sweep.push({target:t, capacity:ra.capacity, total_w:s3.total_withdrawn, total_ira:s3.total_tax_ira,
+                total_tax:s3.total_tax, peak:s3.peak_tax, peak_year:s3.peak_year, end:s3.ending_balance,
+                eff:s3.effective_rate});
+    if(s3.total_tax_ira<bestTargetTax){ bestTargetTax=s3.total_tax_ira; bestTarget=t; }
+  });
+  r.sweep=sweep;
+  var bestStrategy=1; if(st[2].total_tax_ira<st[bestStrategy].total_tax_ira) bestStrategy=2; if(st[3].total_tax_ira<st[bestStrategy].total_tax_ira) bestStrategy=3;
+
+  /* ---- KPI strip */
+  $("kpiRule").textContent = r.rule==="10-year" ? "10-Year Rule" : (r.rule==="5-year" ? "5-Year Rule" : (r.rule==="life-expectancy" ? "EDB Life Expectancy" : "Owner Life Expectancy"));
+  if(r.forced_year>0){ $("kpiDeadline").textContent = (r.annual_rmd ? "RMDs in Years 1–9 · due " : "No annual RMD · due ") + r.deadline; }
+  else { $("kpiDeadline").textContent = "RMD every year · starts " + r.deadline.replace("December 31 each year, starting ", ""); }
+  if(r.annual_rmd){ $("kpiFirstRmd").textContent=fm(r.first_rmd); $("kpiFirstRmdSub").textContent="age "+s.age1+" · Table I "+r.factor_y1.toFixed(1)+" · "+fm(s.balance); }
+  else { $("kpiFirstRmd").textContent="$0"; $("kpiFirstRmdSub").textContent="no annual RMD in Years 1–9"; }
+  var bestName, bestSub;
+  if(bestTargetTax < st[bestStrategy].total_tax_ira - 0.5){ bestName="Fill "+bestTarget; bestSub=fm(bestTargetTax)+" tax on the IRA · best bracket"; }
+  else { bestName=r.strategy_names[bestStrategy]; bestSub=fm(st[bestStrategy].total_tax_ira)+" tax on the IRA"; }
+  $("kpiBest").textContent=bestName; $("kpiBestSub").textContent=bestSub;
+  if(r.forced_year>0){
+    $("kpiYearEndLabel").textContent = "Defer to the final year";
+    $("kpiYearEndTax").textContent = fm(st[1].year10_tax);
+    $("kpiYearEndSub").textContent = "Year-10 tax · "+fp(st[1].peak_marginal,0)+" marginal";
+  } else {
+    $("kpiYearEndLabel").textContent = "Still in the IRA after Year 10";
+    $("kpiYearEndTax").textContent = fm(st[1].ending_balance);
+    $("kpiYearEndSub").textContent = "life-expectancy payments continue";
+  }
+
+  /* ---- rule card */
+  $("ruleHeading").textContent = r.rule==="10-year" ? "10-Year Rule" : (r.rule==="5-year" ? "5-Year Rule" : (r.rule==="life-expectancy" ? "EDB Life-Expectancy Payments" : "Owner's Remaining Life Expectancy"));
+  var pill=$("rulePill"); pill.textContent=r.rule_short; pill.className="pill"+(r.rule==="10-year"&&r.annual_rmd?"":" "+(r.rule==="5-year"?"warn":(r.rule==="life-expectancy"||r.rule==="owner-le"?"blue":"muted")));
+  $("ruleTitle").textContent=r.rule_title;
+  $("ruleAnnual").textContent=(r.annual_rmd?"Yes":"No");
+  $("ruleDeadline").textContent=r.deadline;
+  $("ruleFactor").textContent=r.factor_y1>0?r.factor_y1.toFixed(1):"—";
+  $("ruleFirstRmd").textContent=fm(r.first_rmd);
+  $("ruleNote").textContent=ruleNote(s,r);
+  $("ruleNote").className="rule-note"+((r.rule==="10-year"&&!r.annual_rmd)?" warn":"");
+  $("stdDed").textContent=fm(r.standard_deduction);
+  $("targetTop").textContent=fm(r.bracket_top);
+  $("capacity").textContent=fm(r.capacity);
+  $("baseMarg").textContent=fp(marginalRate(Math.max(0,s.other_income-r.standard_deduction),s.year1,s.status),0);
+
+  /* ---- comparison table */
+  var rowsCmp=[
+    ["Total withdrawn over 10 years","total_withdrawn",0],
+    ["Tax attributable to the IRA (10 yrs)","total_tax_ira",0],
+    ["All-in federal tax (10 yrs)","total_tax",0],
+    ["Peak single-year federal tax","peak_tax",0],
+    ["Highest marginal rate","peak_marginal","pct"],
+    ["Effective rate on withdrawals","effective_rate","pct"],
+    ["Balance left after Year 10","ending_balance",0],
+    ["Year-10 federal income tax","year10_tax",0]
+  ];
+  var html="";
+  rowsCmp.forEach(function(row){
+    var fmt=function(v){ return row[2]==="pct"?fp(v,0):fm(v); };
+    var cls=row[1]==="total_tax_ira"?' class="hi"':"";
+    html+="<tr"+cls+"><td class='lbl'>"+row[0]+"</td><td class='col-teal'>"+fmt(st[1][row[1]])+"</td><td class='col-blue'>"+fmt(st[2][row[1]])+"</td><td class='col-amber'>"+fmt(st[3][row[1]])+"</td></tr>";
+  });
+  $("cmpTable").querySelector("tbody").innerHTML=html;
+  $("cmpTarget").textContent=s.target;
+  $("horizonPill").textContent="Horizon: "+r.horizon+" year"+(r.horizon>1?"s":"");
+  var spread=Math.max(st[1].total_tax_ira,st[2].total_tax_ira,st[3].total_tax_ira)-Math.min(st[1].total_tax_ira,st[2].total_tax_ira,st[3].total_tax_ira);
+  var worstStrategy=1; if(st[2].total_tax_ira>st[worstStrategy].total_tax_ira) worstStrategy=2; if(st[3].total_tax_ira>st[worstStrategy].total_tax_ira) worstStrategy=3;
+  $("verdictA").innerHTML="Lowest tax attributable to the IRA among the three strategies: <b>"+r.strategy_names[bestStrategy]+" — "+fm(st[bestStrategy].total_tax_ira)+"</b>. Most expensive: <b>"+r.strategy_names[worstStrategy]+" — "+fm(st[worstStrategy].total_tax_ira)+"</b>; the spread is <b>"+fm(spread)+"</b> over 10 years. Tax attributable = federal tax with the withdrawal minus federal tax on your other income alone. <a href='#strategies'>See the year-by-year detail ↓</a>";
+
+  /* ---- insights */
+  var ins=[];
+  if(r.annual_rmd){
+    ins.push({cls:"",t:"<b>First required distribution:</b> "+fm(r.first_rmd)+" in "+s.year1+" — age "+s.age1+" × Table I factor "+r.factor_y1.toFixed(1)+" on "+fm(s.balance)+"."});
+  } else {
+    ins.push({cls:"",t:"<b>No annual RMD in Years 1–9.</b> The entire balance is due by "+r.deadline+"."});
+  }
+  if(r.forced_year>0){
+    ins.push({cls:"warn",t:"<b>Deferring to the final year:</b> "+fm(st[1].year10_withdrawal)+" comes out in "+(s.year1+r.forced_year-1)+" → <b>"+fm(st[1].year10_tax)+"</b> of federal tax that year ("+fp(st[1].peak_marginal,0)+" marginal). Total tax attributable to the IRA: "+fm(st[1].total_tax_ira)+"."});
+  } else {
+    ins.push({cls:"",t:"<b>Life-expectancy payments:</b> the Year-1 RMD is "+fm(r.first_rmd)+" and the factor is re-determined or reduced each year; after Year 10, "+fm(st[1].ending_balance)+" would still be in the IRA under minimum-only withdrawals."});
+  }
+  ins.push({cls:"",t:"<b>Even split:</b> "+fm(r.level_payment)+" a year for "+r.horizon+" years → "+fm(st[2].total_tax_ira)+" of tax attributable to the IRA (peak "+fm(st[2].peak_tax)+" in "+st[2].peak_cal_year+")."});
+  ins.push({cls:"",t:"<b>Bracket fill at "+s.target+":</b> "+fm(r.capacity)+" a year leaves "+fm(st[3].year10_withdrawal)+" for the final year → "+fm(st[3].year10_tax)+" of federal tax that year; total tax attributable to the IRA "+fm(st[3].total_tax_ira)+"."});
+  ins.push({cls:"good",t:"<b>Best of the six target brackets: "+bestTarget+"</b> → "+fm(bestTargetTax)+" of tax attributable to the IRA (deferring to the final year: "+fm(st[1].total_tax_ira)+")."});
+  ins.push({cls:"",t:"<b>Room to the top of your "+s.target+" bracket:</b> "+fm(r.capacity)+" a year ("+fm(r.bracket_top)+" bracket top + "+fm(r.standard_deduction)+" standard deduction − "+fm(s.other_income)+" other income)."});
+  $("insights").innerHTML=ins.map(function(x){ return "<li class='"+x.cls+"'>"+x.t+"</li>"; }).join("");
+
+  /* ---- detail table */
+  renderDetail(r,s,DETAIL);
+  /* ---- sweep */
+  var shtml="";
+  var bestTargetRow=null;
+  sweep.forEach(function(row){
+    var isBest=(row.target===bestTarget);
+    if(isBest) bestTargetRow=row;
+    var saved=st[1].total_tax_ira-row.total_ira;
+    shtml+="<tr class='"+(isBest?"best":"")+"'><td><b>"+row.target+"</b>"+(row.target===s.target?" <span class='pill muted' style='font-size:10px'>your target</span>":"")+"</td><td>"+fm(row.capacity)+"</td><td>"+fm(row.total_w)+"</td><td>"+fm(row.total_ira)+"</td><td>"+fm(row.total_tax)+"</td><td>"+fm(row.peak)+"</td><td>"+fm(row.end)+"</td><td>"+fm(saved)+"</td></tr>";
+  });
+  $("sweepTable").querySelector("tbody").innerHTML=shtml;
+  $("sweepPill").textContent = "Lowest tax: "+bestTarget+" → "+fm(bestTargetTax);
+  $("sweepVerdict").innerHTML="<b>Lowest tax among the six target brackets: "+bestTarget+" — "+fm(bestTargetTax)+" of tax attributable to the IRA.</b> That is "+(st[1].total_tax_ira-bestTargetTax>0?fm(st[1].total_tax_ira-bestTargetTax)+" less than deferring to the final year":"")+" and compared with an even split ("+fm(st[2].total_tax_ira)+") it is "+(st[2].total_tax_ira-bestTargetTax>0?fm(st[2].total_tax_ira-bestTargetTax)+" lower":"higher")+".";
+
+  renderChart(r);
+}
+
+function ruleNote(s,r){
+  if(r.rule==="10-year"){
+    if(r.annual_rmd) return "Owner died on or after the RBD: an annual RMD is required in each of Years 1–9 using the longer of the beneficiary's Table I life expectancy or the owner's remaining life expectancy; the entire balance must be withdrawn by December 31 of Year 10.";
+    if(r.edb_elect_used) return "Eligible designated beneficiary elected the 10-year rule (available because the owner died before the RBD): no annual RMDs; withdraw everything by December 31 of Year 10.";
+    return "Owner died before the RBD: no annual RMDs are required in Years 1–9, but the entire balance must be withdrawn by December 31 of Year 10.";
+  }
+  if(r.rule==="5-year") return "No designated beneficiary (estate or non-see-through trust): the 5-year rule applies because the owner died before the RBD. No annual RMDs; withdraw everything by December 31 of Year 5.";
+  if(r.rule==="owner-le") return "No designated beneficiary and the owner died on or after the RBD: the IRA is paid over the owner's remaining life expectancy (Table I at the owner's age in the year of death, minus 1 each year). No 10-year deadline.";
+  if(s.beneficiary==="Surviving spouse") return "Surviving spouse as sole beneficiary: you may roll the IRA over to your own IRA (RMDs then start at your own age 73 or 75, Table III), treat it as your own, or take life-expectancy payments using Table I (re-determined each year). If the owner died before the RBD you may instead elect the 10-year rule.";
+  if(s.beneficiary==="Minor child") return "Minor child: an EDB only until the age of majority (21 under the final regulations). Life-expectancy payments while a minor, then the remaining balance must be withdrawn within 10 years of reaching majority.";
+  if(s.beneficiary==="Disabled"||s.beneficiary==="Chronically ill") return "Disabled or chronically ill beneficiary: life-expectancy payments are allowed for life when the IRS definition is met (written certification required). The 10-year rule applies only after the EDB's death.";
+  return "An individual not more than 10 years younger than the owner is an EDB: life-expectancy payments (Table I) apply.";
+}
+
+function renderDetail(r,s,which){
+  var st=r.strategies[which];
+  var names=r.strategy_names;
+  $("detailHeading").textContent="Strategy "+which+" · "+names[which]+(which===3?(" · target "+s.target):"");
+  var body="";
+  st.rows.forEach(function(row){
+    var finalRow=(r.forced_year>0 && row.y===r.forced_year);
+    body+="<tr"+(finalRow?" class='final'":"")+"><td><b>"+row.y+"</b>"+(finalRow?" <span class='pill warn' style='font-size:10px'>final</span>":"")+"</td><td>"+row.cal_year+"</td><td>"+row.age+"</td><td>"+(row.factor>0?row.factor.toFixed(1):"—")+"</td><td>"+fm(row.begin)+"</td><td>"+fm(row.rmd)+"</td><td><b>"+fm(row.withdrawal)+"</b></td><td>"+fm(row.end)+"</td><td>"+fm(row.taxable)+"</td><td>"+fm(row.tax)+"</td><td>"+fm(row.incr_tax)+"</td><td>"+fp(row.marginal,0)+"</td></tr>";
+  });
+  $("detailTable").querySelector("tbody").innerHTML=body;
+  $("detailTable").querySelector("tfoot").innerHTML="<tr><td class='lbl'>10-year total / ending position</td><td></td><td></td><td></td><td></td><td>"+fm(st.rows.reduce(function(a,b){return a+b.rmd;},0))+"</td><td>"+fm(st.total_withdrawn)+"</td><td>"+fm(st.ending_balance)+"</td><td></td><td>"+fm(st.total_tax)+"</td><td>"+fm(st.total_tax_ira)+"</td><td>"+fp(st.peak_marginal,0)+"</td></tr>";
+  var noteText;
+  if(which===1) noteText="Strategy 1 takes only the required minimum each year (0 when the owner died before the RBD) and withdraws the entire remaining balance in Year "+r.forced_year+". For an EDB on life-expectancy payments there is no forced final year — the required minimum continues each year.";
+  else if(which===2) noteText="Strategy 2 is a level payment of "+fm(r.level_payment)+" computed to empty the account across "+r.horizon+" years at your assumed return (withdrawals during the year; growth on the remainder), never less than the RMD floor. Year "+r.horizon+" takes the last balance.";
+  else noteText="Strategy 3 withdraws enough each year to bring taxable income to the top of the "+s.target+" bracket ("+fm(r.bracket_top)+" top + "+fm(r.standard_deduction)+" standard deduction − "+fm(s.other_income)+" other income = "+fm(r.capacity)+"), never less than the RMD floor, then takes everything left in the final year.";
+  $("detailNote").textContent=noteText+"  Effective rate = tax due to the withdrawal ÷ the withdrawal. All years use the "+s.year1+" federal schedule (no inflation indexing).";
+}
+
+function renderChart(r){
+  var svg=$("chart"); var W=860,H=260, left=8, right=8, top=18, bottom=30;
+  var plotW=W-left-right, plotH=H-top-bottom;
+  var all=[]; [1,2,3].forEach(function(k){ r.strategies[k].rows.forEach(function(row){ all.push(row.withdrawal); }); });
+  var maxV=Math.max.apply(null,all.concat([1]));
+  var step=plotW/10, groupW=step*0.72, barW=groupW/3;
+  var colors={1:"#0F766E",2:"#1D4ED8",3:"#B45309"};
+  var out="";
+  /* gridlines */
+  for(var g=0; g<=2; g++){
+    var gy=top+plotH-(plotH*g/2);
+    out+="<line x1='"+left+"' y1='"+gy+"' x2='"+(W-right)+"' y2='"+gy+"' stroke='#E3E9F1' stroke-width='1'/>";
+    out+="<text x='"+(left+2)+"' y='"+(gy-4)+"' font-size='10' fill='#8794A7'>"+(g===0?"$0":fm(maxV*g/2))+"</text>";
+  }
+  for(var i=0;i<10;i++){
+    var gx=left+step*i+(step-groupW)/2;
+    var yr=r.strategies[1].rows[i].cal_year;
+    out+="<text x='"+(left+step*i+step/2)+"' y='"+(H-10)+"' font-size='10.5' fill='#5B6B82' text-anchor='middle'>"+yr+"</text>";
+    for(var k=1;k<=3;k++){
+      var v=r.strategies[k].rows[i].withdrawal;
+      var h=maxV>0 ? (v/maxV)*plotH : 0;
+      var x=gx+(k-1)*barW;
+      var y=top+plotH-h;
+      out+="<rect x='"+x.toFixed(1)+"' y='"+y.toFixed(1)+"' width='"+Math.max(1,barW-1.5).toFixed(1)+"' height='"+h.toFixed(1)+"' rx='2' fill='"+colors[k]+"'><title>Year "+(i+1)+" ("+yr+") · "+r.strategy_names[k]+" · "+fm(v)+"</title></rect>";
+    }
+  }
+  svg.innerHTML=out;
+}
+
+/* ============================================================ EVENTS */
+function loadDemo(){
+  $("benName").value="Alex Rivera"; $("age1").value=50; $("year1").value="2026"; $("status").value="Single";
+  $("beneficiary").value="Non-EDB"; $("diedAfter").value="Yes"; $("edbElect").value="No"; $("ownerAge").value=78;
+  $("balance").value=600000; $("returnRate").value=6; $("otherIncome").value=55000; $("senior").value="No"; $("target").value="22%";
+  DETAIL=1; setTabs(); render();
+}
+function applyPreset(p){
+  var s=readState();
+  if(p==="before"){ s.died_after_rbd="No"; s.beneficiary="Non-EDB"; s.edb_elect="No"; }
+  if(p==="spouse"){ s.beneficiary="Surviving spouse"; s.died_after_rbd="Yes"; s.edb_elect="No"; }
+  if(p==="mfj2027"){ s.year1=2027; s.status="Married filing jointly"; s.target="24%"; }
+  $("diedAfter").value=s.died_after_rbd; $("beneficiary").value=s.beneficiary; $("edbElect").value=s.edb_elect;
+  $("year1").value=String(s.year1); $("status").value=s.status; $("target").value=s.target;
+  render();
+}
+function setTabs(){
+  var tabs=document.querySelectorAll("#strategyTabs .tab");
+  for(var i=0;i<tabs.length;i++){ tabs[i].className="tab"+(parseInt(tabs[i].getAttribute("data-s"),10)===DETAIL?" active":""); }
+}
+var form=$("calcForm");
+form.addEventListener("input", function(){ render(); });
+form.addEventListener("change", function(){ render(); });
+form.addEventListener("submit", function(e){ e.preventDefault(); render(); });
+$("loadDemo").addEventListener("click", loadDemo);
+var presetBtns=document.querySelectorAll("[data-preset]");
+for(var i=0;i<presetBtns.length;i++){ presetBtns[i].addEventListener("click", function(){ applyPreset(this.getAttribute("data-preset")); }); }
+var tabs=document.querySelectorAll("#strategyTabs .tab");
+for(var j=0;j<tabs.length;j++){ tabs[j].addEventListener("click", function(){ DETAIL=parseInt(this.getAttribute("data-s"),10); setTabs(); renderDetail(CURRENT,CURSTATE,DETAIL); }); }
+
+/* initial render: default form values are the Alex Rivera example */
+window.__moatoolsCompute=compute;
+window.__moatoolsClassify=classify;
+render();
+})();
+</script>
+</body>
+</html>
