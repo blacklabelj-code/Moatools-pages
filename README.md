@@ -19,3 +19,4 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - 2026/2027 W-4 Withholding & Tax Refund Optimizer — `/w4-optimizer/`
 - QR Menu, Tip & Google Review Card Studio (PWA) — `/qr-menu-studio/`
 - US 2026/2027 RMD & Medicare IRMAA Tax Planner — `/rmd-planner/`
+- US 2026/2027 Inherited IRA (10-Year Rule) & Beneficiary RMD Tax Planner — `/inherited-ira-planner/`
