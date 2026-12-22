@@ -1,0 +1,3653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoaTools Gift Certificate &amp; Store Voucher Studio — Offline Gift Voucher Maker</title>
+<meta name="description" content="MoaTools Gift Certificate &amp; Store Voucher Studio: design printable gift certificates and store vouchers with scannable QR verification codes, issue them to a local ledger, track partial redemptions, and print US Letter or A4 sheets in your browser. Works offline. Pro license $19 once.">
+<meta name="author" content="MoaTools">
+<meta name="theme-color" content="#1B1630">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gift Studio">
+<style>
+:root{
+  --bg:#F4F1EC; --panel:#FFFFFF; --panel-2:#FAF8F4; --ink:#1D1A26; --muted:#6E6979; --faint:#9A94A5;
+  --line:#E9E4DC; --line-2:#D8D1C6;
+  --brand:#E4572E; --brand-2:#FB923C; --plum:#1B1630;
+  --ok:#15803D; --ok-bg:#DCFCE7; --warn:#92400E; --warn-bg:#FEF3C7; --info:#1E40AF; --info-bg:#DBEAFE; --danger:#B91C1C; --danger-bg:#FEE2E2;
+  --mono:ui-monospace,"SFMono-Regular","Liberation Mono","Courier New",monospace;
+  --shadow-sm:0 1px 2px rgba(27,22,48,.05),0 6px 18px rgba(27,22,48,.045);
+  --shadow-md:0 10px 30px rgba(27,22,48,.10),0 2px 6px rgba(27,22,48,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",FreeSans,sans-serif;font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none !important}
+code{font-family:var(--mono)}
+
+/* ---------------- top bar ---------------- */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 26px;background:linear-gradient(180deg,#241C42 0%,#1B1630 100%);color:#fff;box-shadow:0 8px 24px rgba(27,22,48,.28)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(160deg,var(--brand-2),var(--brand));display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;flex-shrink:0;box-shadow:0 0 0 2px rgba(255,255,255,.14) inset}
+.brand-name{font-size:13px;font-weight:800;letter-spacing:.15em;white-space:nowrap;color:#EDE9FF}
+.brand-name em{font-style:normal;color:#FCD34D}
+.plan-badge{font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);color:#E7E2F5;border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.plan-badge.plan-pro{background:linear-gradient(160deg,#FCD34D,#F59E0B);color:#3B2200;border-color:transparent}
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-actions .btn svg{width:15px;height:15px;flex-shrink:0}
+
+/* ---------------- buttons ---------------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;transition:transform .05s ease,background .15s ease,box-shadow .15s ease,filter .15s ease;user-select:none;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.btn-primary{background:linear-gradient(160deg,#F8723F,#D9481F);color:#fff;box-shadow:0 2px 8px rgba(217,72,31,.3)}
+.btn-primary:hover{filter:brightness(1.04)}
+.btn-pro{background:linear-gradient(160deg,#FCD34D,#F59E0B);color:#3A2100;box-shadow:0 2px 10px rgba(245,158,11,.35)}
+.btn-ghost{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{background:var(--panel-2)}
+.btn-ghost-dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#F3F0FF}
+.btn-ghost-dark:hover{background:rgba(255,255,255,.15)}
+.btn-danger{background:#fff;border-color:#FCA5A5;color:var(--danger)}
+.btn-danger:hover{background:#FEF2F2}
+.btn-sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.btn-lg{padding:12px 18px;font-size:14.5px;border-radius:12px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn .lg{display:inline}
+.btn .sm{display:none}
+
+/* ---------------- layout & tabs ---------------- */
+.wrap{max-width:1400px;margin:0 auto;padding:20px 26px 60px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;margin-bottom:20px;box-shadow:var(--shadow-sm)}
+.tab-btn{display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:9px 12px;color:var(--ink);min-width:0}
+.tab-btn:hover{background:var(--panel-2)}
+.tab-btn.active{background:var(--plum);color:#fff;box-shadow:0 8px 20px rgba(27,22,48,.18)}
+.tab-btn.active:hover{background:var(--plum)}
+.tab-icon{width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#FBEFE7;color:#C2410C}
+.tab-icon svg{width:19px;height:19px}
+.tab-btn.active .tab-icon{background:linear-gradient(160deg,#FB923C,#E4572E);color:#fff}
+.tab-text{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.tab-text strong{font-size:13.5px;font-weight:800}
+.tab-text span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab-btn.active .tab-text span{color:#C9C2E0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow-sm);min-width:0}
+.editor-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.step-badge{width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.card-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.card-head p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.card-head-action{margin-left:auto;flex-shrink:0}
+
+/* ---------------- forms ---------------- */
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:13px}
+.field-row-3{grid-template-columns:0.95fr 1.02fr 1.55fr}
+.label{font-size:10.5px;font-weight:800;letter-spacing:.075em;color:var(--muted);text-transform:uppercase}
+.label-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;margin-bottom:9px;flex-wrap:wrap}
+.input{width:100%;height:42px;padding:9px 12px;border:1px solid var(--line-2);border-radius:11px;background:#fff;color:var(--ink);font-size:14.5px;line-height:1.3;outline:none;transition:border-color .12s,box-shadow .12s;min-width:0}
+.input:focus{border-color:#C2410C;box-shadow:0 0 0 3px rgba(234,88,12,.16)}
+.input::placeholder{color:#A7A1B0}
+.input.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.textarea{height:auto;min-height:64px;resize:vertical;line-height:1.45}
+.hint{font-size:12px;color:var(--muted);line-height:1.45}
+.hint.center{text-align:center}
+.hint code{background:#F1EDE6;padding:1px 6px;border-radius:5px;color:#3F3A4E;font-size:.95em}
+.hint-row{margin:-2px 0 12px}
+.serial-row,.amount-row,.color-row,.logo-row,.preset-row{display:flex;align-items:center;gap:8px;min-width:0}
+.serial-row .input{font-weight:700;color:#3F3A4E;background:var(--panel-2);padding:8px 9px;font-size:12.5px;letter-spacing:0}
+.serial-row .btn{padding:6px 8px;flex-shrink:0}
+.amount-row .input{flex:1;min-width:0}
+
+/* ---------------- batch ---------------- */
+.batch-box{border:1px solid var(--line);background:var(--panel-2);border-radius:13px;padding:11px 13px}
+.check-line{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.check-line input[type=checkbox]{margin:2px 0 0;width:17px;height:17px;accent-color:#D9481F;flex-shrink:0}
+.check-text{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:13.5px}
+.check-text strong{font-weight:800}
+.check-text .hint{flex-basis:100%}
+.batch-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.inline-field{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.inline-field input{width:70px;height:34px;border:1px solid var(--line-2);border-radius:8px;padding:4px 8px;font-size:14px;font-family:inherit}
+.pro-tag{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:999px;background:linear-gradient(160deg,#FDE68A,#FBBF24);color:#5A3400;vertical-align:middle;line-height:1.3}
+
+/* ---------------- theme cards ---------------- */
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.theme-card{display:flex;flex-direction:column;text-align:left;gap:2px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px;min-width:0;transition:border-color .12s,box-shadow .12s}
+.theme-card:hover{border-color:#C9C1B4}
+.theme-card.selected{border-color:#E4572E;box-shadow:0 0 0 3px rgba(228,87,46,.16)}
+.theme-thumb{height:56px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:"Liberation Serif","Times New Roman",Georgia,serif;font-size:10px;letter-spacing:.06em;overflow:hidden;margin-bottom:6px;border:1px solid rgba(0,0,0,.06);white-space:nowrap}
+.thumb-elegant{background:linear-gradient(160deg,#FCF9F2,#F1E7D2);color:#7A5F2A;border:3px double #B99A57;font-weight:700}
+.thumb-minimal{background:#fff;color:#1F3A5F;font-family:"Liberation Sans",Arial,sans-serif;font-weight:800;border-left:8px solid #1F3A5F;justify-content:flex-start;padding-left:10px}
+.thumb-boutique{background:linear-gradient(150deg,#F8E3D2,#F2D0B7);color:#B4532A;font-style:italic;font-weight:700;position:relative;padding-right:26px}
+.thumb-boutique::after{content:"";position:absolute;right:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:5px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.theme-name{font-size:13px;font-weight:800;line-height:1.3}
+.theme-sub{font-size:11px;color:var(--muted)}
+
+/* ---------------- brand / logo / presets ---------------- */
+.brand-row{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin-bottom:14px}
+.swatch-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:38px}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line-2);padding:0;transition:box-shadow .12s,transform .08s}
+.swatch:hover{transform:scale(1.08)}
+.swatch.active{box-shadow:0 0 0 2.5px #1D1A26}
+.color-row{min-height:38px}
+.color-row input[type=color]{width:38px;height:34px;border:1px solid var(--line-2);border-radius:9px;padding:2px;background:#fff;cursor:pointer;flex-shrink:0}
+.color-val{flex:1;font-size:11.5px;font-family:var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-row{flex-wrap:wrap}
+.logo-drop{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--line-2);background:var(--panel-2);border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;color:var(--ink);flex-wrap:wrap}
+.logo-drop:hover{border-color:#C2410C;color:#9A3412}
+.logo-drop .hint{font-weight:400}
+.logo-preview{display:flex;align-items:center;gap:8px}
+.logo-preview img{height:46px;max-width:120px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px}
+.field > .hint{margin-top:2px}
+.preset-box{border:1px solid var(--line);background:var(--panel-2);border-radius:13px;padding:12px 13px;margin-top:2px}
+.preset-row .input{flex:1;height:36px;font-size:13px}
+.preset-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.preset-chips:empty{display:none}
+.preset-chip{display:inline-flex;align-items:center;border:1px solid var(--line-2);background:#fff;border-radius:999px;overflow:hidden}
+.preset-chip button{border:0;background:transparent;padding:5px 10px;font-size:12px;font-weight:700;color:var(--ink)}
+.preset-chip .preset-apply:hover{background:#FFF1E8;color:#9A3412}
+.preset-chip .preset-remove{padding:5px 8px;color:var(--muted);border-left:1px solid var(--line)}
+.preset-chip .preset-remove:hover{background:#FEE2E2;color:var(--danger)}
+
+/* ---------------- studio preview ---------------- */
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:20px;align-items:start}
+.preview-col{position:sticky;top:78px;min-width:0}
+.preview-head{display:flex;align-items:center;gap:8px;margin-bottom:13px;flex-wrap:wrap}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.18);flex-shrink:0}
+.live-label{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink)}
+.preview-chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:#FBEFE7;color:#9A3412;border:1px solid #F6D8C4;white-space:nowrap}
+.chip.chip-plain{background:var(--panel-2);color:var(--muted);border-color:var(--line)}
+.canvas-stage{background:radial-gradient(circle at 30% 20%,#F4EFE6,#EDE7DB);border-radius:14px;padding:16px;display:flex;justify-content:center;border:1px solid var(--line)}
+#voucher-canvas{width:100%;max-width:640px;height:auto;display:block;border-radius:8px;box-shadow:0 18px 36px rgba(27,22,48,.20),0 2px 6px rgba(27,22,48,.12);background:#fff}
+.preview-actions{display:grid;grid-template-columns:1.25fr .9fr .9fr;gap:8px;margin:14px 0 12px}
+.preview-actions .btn{padding-left:8px;padding-right:8px}
+.payload-box{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:4px}
+.payload-box code{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.45;color:#37324A;word-break:break-all}
+.preview-meta{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:11.5px;color:var(--muted);margin-top:9px}
+.dotsep{opacity:.6}
+
+/* ---------------- print panel ---------------- */
+.print-grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:20px;align-items:start}
+.setting-group{margin-bottom:16px}
+.setting-group > .label{display:block;margin-bottom:7px}
+.seg{display:flex;gap:6px;background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:4px;flex-wrap:wrap}
+.seg-btn{flex:1;border:0;background:transparent;border-radius:8px;padding:8px 8px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.seg-btn.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(27,22,48,.14)}
+.seg-btn:hover:not(.active){color:var(--ink)}
+.ledger-pick{margin-top:9px;border:1px solid var(--line);border-radius:11px;background:var(--panel-2);padding:9px 10px}
+.pick-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.pick-links{display:flex;gap:10px}
+.link-btn{border:0;background:transparent;padding:0;font-size:11.5px;font-weight:700;color:#C2410C;text-decoration:underline;text-underline-offset:2px}
+.pick-list{max-height:196px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.pick-row{display:flex;align-items:center;gap:8px;padding:6px 6px;border-radius:8px;font-size:12px;cursor:pointer}
+.pick-row:hover{background:#fff}
+.pick-row input{accent-color:#D9481F;width:15px;height:15px;flex-shrink:0}
+.pick-row .mono{font-family:var(--mono);font-size:11px;font-weight:700;white-space:nowrap}
+.pick-row .pick-who{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.pick-row .pick-amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pick-row.void{opacity:.55}
+.layout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.layout-card{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;text-align:center;min-width:0}
+.layout-card:hover{border-color:#C9C1B4}
+.layout-card.selected{border-color:#E4572E;box-shadow:0 0 0 3px rgba(228,87,46,.16)}
+.layout-ico{width:34px;height:40px;border:1.5px solid #C9C1B4;border-radius:3px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-bottom:4px;padding:3px}
+.layout-ico i{display:block;width:26px;height:8px;border-radius:1px;background:#E6DED2;border:1px solid #C9C1B4}
+.ico-1 i{height:22px;width:27px}
+.layout-name{font-size:12.5px;font-weight:800;white-space:nowrap}
+.layout-sub{font-size:10.5px;color:var(--muted)}
+.print-summary{background:#F2F0FF;border:1px solid #DDD6FE;color:#3B2F7A;border-radius:11px;padding:9px 12px;font-size:12.5px;font-weight:700;margin:14px 0 10px;text-align:center}
+.print-settings > .hint{margin-top:9px}
+.print-preview-card{min-width:0}
+.print-preview-host{display:flex;flex-direction:column;gap:16px;align-items:center;background:radial-gradient(circle at 30% 10%,#F4EFE6,#EAE4D8);border:1px solid var(--line);border-radius:14px;padding:20px 16px;min-height:200px}
+.page-preview{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%}
+.page-label{font-size:10.5px;font-weight:800;letter-spacing:.09em;color:var(--muted);text-transform:uppercase}
+.sheet-frame{position:relative;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(27,22,48,.20),0 2px 6px rgba(27,22,48,.10);border-radius:4px;max-width:100%}
+.sheet-scale{transform-origin:top left}
+.print-empty-note{font-size:13px;color:var(--muted);text-align:center;padding:40px 10px}
+
+/* ---------------- print pages (shared by preview + print root) ---------------- */
+.print-page{position:relative;overflow:hidden;background:#fff}
+.print-slot{position:absolute;display:block}
+.cropmarks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#print-root{display:none}
+@media print{
+  html,body{background:#fff !important;margin:0 !important;padding:0 !important;width:auto !important;height:auto !important}
+  body > *:not(#print-root){display:none !important}
+  #print-root{display:block !important}
+  #print-root .print-page{break-after:page;page-break-after:always;box-shadow:none;margin:0}
+  #print-root .print-page:last-child{break-after:auto;page-break-after:auto}
+}
+
+/* ---------------- ledger ---------------- */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow-sm);min-width:0}
+.stat-card-accent{background:linear-gradient(160deg,#241C42,#1B1630);color:#fff;border-color:transparent}
+.stat-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.stat-card-accent .stat-label{color:#C9C2E0}
+.stat-value{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat-sub{font-size:12px;color:var(--muted)}
+.stat-card-accent .stat-sub{color:#B9B1D6}
+.ledger-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.ledger-card{padding:16px 16px 8px;min-width:0}
+.ledger-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.search-box{position:relative;flex:1;min-width:200px}
+.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint)}
+.search-box .input{padding-left:34px;height:38px;font-size:13.5px}
+.ledger-actions{display:flex;gap:6px;flex-wrap:wrap}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filter-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--muted)}
+.filter-chip:hover{color:var(--ink)}
+.filter-chip.active{background:var(--plum);border-color:var(--plum);color:#fff}
+.filter-chip .count{font-size:10.5px;font-weight:800;background:rgba(0,0,0,.07);border-radius:999px;padding:1px 6px}
+.filter-chip.active .count{background:rgba(255,255,255,.18)}
+.table-wrap{overflow-x:auto;margin:0 -4px}
+.ledger-table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+.ledger-table th{font-size:10px;font-weight:800;letter-spacing:.07em;color:var(--muted);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ledger-table th.num{text-align:right}
+.ledger-table td{padding:10px 8px;border-bottom:1px solid #F1EDE6;vertical-align:middle}
+.ledger-table tr:last-child td{border-bottom:0}
+.ledger-table tbody tr:hover{background:var(--panel-2)}
+.ledger-table td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.cell-serial{font-family:var(--mono);font-size:11.5px;font-weight:700;white-space:nowrap}
+.cell-who strong{display:block;font-weight:700;font-size:13px}
+.cell-who span{display:block;font-size:11px;color:var(--muted)}
+.cell-date{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.row-manage{padding:5px 9px;font-size:11.5px}
+.pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.pill-active{background:var(--ok-bg);color:#166534}
+.pill-partial{background:var(--warn-bg);color:var(--warn)}
+.pill-redeemed{background:var(--info-bg);color:var(--info)}
+.pill-void{background:var(--danger-bg);color:#991B1B}
+.empty-state{font-size:13px;color:var(--muted);text-align:center;padding:26px 10px}
+.verify-card h3{margin:0 0 6px;font-size:15px;font-weight:800}
+.verify-card .hint{margin:0 0 10px}
+.verify-card .textarea{font-size:11.5px;margin-bottom:9px;min-height:76px}
+.verify-result{margin-top:11px;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.5;border:1px solid transparent;word-break:break-word}
+.verify-result.ok{background:#F0FDF4;border-color:#BBF7D0;color:#14532D}
+.verify-result.err{background:#FEF2F2;border-color:#FECACA;color:#7F1D1D}
+.verify-result strong{display:block;font-size:13px;margin-bottom:2px}
+.verify-result code{font-family:var(--mono);font-size:11px;word-break:break-all}
+
+/* ---------------- modals ---------------- */
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(16,12,30,.58);backdrop-filter:blur(3px)}
+.modal-card{position:relative;background:#fff;border-radius:22px;width:100%;max-width:600px;max-height:92vh;overflow:auto;padding:26px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.42)}
+.modal-pro{max-width:680px}
+.modal-manage{max-width:600px}
+.modal-x{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:19px;line-height:1;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.modal-x:hover{background:var(--panel-2);color:var(--ink)}
+.modal-kicker{font-size:10px;font-weight:800;letter-spacing:.1em;color:#C2410C}
+.modal-card h2{margin:4px 0 4px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.modal-lead{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.compare{display:grid;grid-template-columns:1fr 1.15fr;gap:10px;margin-bottom:14px}
+.compare-col{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel-2);min-width:0}
+.compare-pro{background:linear-gradient(170deg,#FFF8E6,#FFF1D6);border-color:#F5D48A}
+.compare-col h4{margin:0 0 8px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.price-pill{font-size:10px;font-weight:800;background:#1B1630;color:#FDE68A;padding:2px 8px;border-radius:999px}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.ticks li{position:relative;padding-left:19px;font-size:12px;line-height:1.4;color:#3F3A4E}
+.ticks li::before{content:"\2713";position:absolute;left:0;top:0;font-size:11px;font-weight:800;color:#15803D}
+.ticks-gold li::before{color:#B45309}
+.btn-gumroad{background:linear-gradient(160deg,#FF7A3D,#D9481F);color:#fff;box-shadow:0 6px 18px rgba(217,72,31,.35);font-size:15px}
+.btn-gumroad:hover{filter:brightness(1.05)}
+.or-line{display:flex;align-items:center;gap:10px;margin:16px 0 10px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.or-line::before,.or-line::after{content:"";flex:1;height:1px;background:var(--line)}
+.lic-row{display:flex;gap:8px}
+.lic-row .input{flex:1;font-family:var(--mono);letter-spacing:.04em;font-size:13px}
+.lic-status{font-size:12.5px;font-weight:600;min-height:18px;margin:6px 0 2px}
+.lic-status.ok{color:#15803D}
+.lic-status.err{color:#B91C1C}
+.pro-active{border:1px solid #BBF7D0;background:#F0FDF4;border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.pro-active h4{margin:0 0 8px;font-size:13px;font-weight:800;color:#14532D}
+.pro-active dl{margin:0 0 10px;display:flex;flex-direction:column;gap:4px}
+.pro-active dl div{display:flex;gap:8px;font-size:12px}
+.pro-active dt{font-weight:800;color:#166534;min-width:74px}
+.pro-active dd{margin:0;font-family:var(--mono);word-break:break-all}
+.modal-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.manage-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+.serial-badge{font-family:var(--mono);font-size:13px;font-weight:700;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+.manage-sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.manage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.manage-grid div{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.manage-grid span{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.manage-grid strong{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.redeem-form{border-top:1px dashed var(--line-2);padding-top:12px;margin-bottom:6px}
+.redeem-form .field-row{margin-bottom:8px}
+.manage-note{background:var(--panel-2);border:1px dashed var(--line-2);border-radius:11px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.history-title{margin:12px 0 6px;font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+.history-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:5px}
+.history-list li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;background:var(--panel-2);border-radius:9px;padding:7px 10px;flex-wrap:wrap}
+.history-list .h-date{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.history-list .h-amt{font-weight:800;color:#B45309}
+.history-list .h-note{color:var(--muted);flex-basis:100%;font-size:12px}
+.history-empty{font-size:12.5px;color:var(--muted);padding:4px 2px 10px}
+.void-info{font-size:12px;color:#991B1B;background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.manage-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;background:#1D1A26;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:120;transition:opacity .2s ease,transform .2s ease;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.warn{background:#9A3412}
+body.modal-open{overflow:hidden}
+
+/* ---------------- responsive ---------------- */
+@media (max-width:1080px){
+  .studio-grid{grid-template-columns:1fr}
+  .preview-col{position:static}
+  .print-grid{grid-template-columns:1fr}
+  .ledger-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:14px 14px 48px}
+  .topbar{padding:10px 14px;flex-wrap:wrap;gap:9px}
+  .brand-name{font-size:12px;letter-spacing:.12em}
+  .top-actions{width:100%;gap:6px}
+  .top-actions .btn{flex:1;padding:9px 8px;font-size:12.5px}
+  .btn .lg{display:none}
+  .btn .sm{display:inline}
+  .tabs{grid-template-columns:1fr;gap:4px;padding:6px;margin-bottom:14px}
+  .tab-btn{padding:7px 10px}
+  .tab-text span{display:none}
+  .field-row,.field-row-3{grid-template-columns:1fr;gap:11px}
+  .theme-grid{grid-template-columns:1fr;gap:8px}
+  .theme-card{flex-direction:row;align-items:center;flex-wrap:wrap;gap:2px 10px}
+  .theme-thumb{width:74px;height:44px;margin-bottom:0;flex-shrink:0;font-size:8px}
+  .brand-row{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr;gap:10px}
+  .preview-actions{grid-template-columns:1fr 1fr}
+  .preview-actions #btn-issue{grid-column:1 / -1}
+  .manage-grid{grid-template-columns:1fr 1fr}
+  .compare{grid-template-columns:1fr}
+  .modal-card{padding:22px 16px 18px}
+  .card{padding:16px 14px}
+  .ledger-card{padding:12px 10px 6px}
+  .card-head{flex-wrap:wrap}
+  .card-head-action{margin-left:0}
+  .seg-btn{font-size:11.5px;padding:8px 6px}
+  .preview-chips{margin-left:0}
+  .stat-value{font-size:26px}
+  .color-row{flex-wrap:wrap}
+  .color-val{flex-basis:100%;white-space:normal}
+  .amount-row{flex-wrap:wrap}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">M</span>
+    <span class="brand-name">MOATOOLS <em>GIFT STUDIO</em></span>
+    <span id="plan-badge" class="plan-badge">FREE</span>
+  </div>
+  <div class="top-actions">
+    <button id="btn-upgrade" class="btn btn-pro" type="button" title="Unlock Pro">
+      <span aria-hidden="true">★</span>
+      <span class="lg" id="btn-upgrade-lg">Unlock Pro — $19</span>
+      <span class="sm" id="btn-upgrade-sm">Pro $19</span>
+    </button>
+    <button id="btn-top-print" class="btn btn-ghost-dark" type="button" title="Print or save PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+      <span class="lg">Print / PDF</span><span class="sm">Print</span>
+    </button>
+    <button id="btn-top-png" class="btn btn-primary" type="button" title="Download the voucher as PNG">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+      <span class="lg">Download PNG</span><span class="sm">PNG</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Studio sections">
+    <button class="tab-btn active" id="tab-studio" data-tab="studio" type="button" role="tab" aria-selected="true" aria-controls="panel-studio">
+      <span class="tab-icon tab-icon-studio" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M15 6v12" stroke-dasharray="2 2.2"/><path d="M6.5 10.5c1.2-1 2.6-1 3.8 0M6.5 13.5c1.2 1 2.6 1 3.8 0"/></svg>
+      </span>
+      <span class="tab-text"><strong>Voucher Studio</strong><span>Design &amp; issue gift certificates</span></span>
+    </button>
+    <button class="tab-btn" id="tab-print" data-tab="print" type="button" role="tab" aria-selected="false" aria-controls="panel-print">
+      <span class="tab-icon tab-icon-print" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+      </span>
+      <span class="tab-text"><strong>Print Sheet</strong><span>1-up, 2-up &amp; 3-up layouts · A4 / Letter</span></span>
+    </button>
+    <button class="tab-btn" id="tab-ledger" data-tab="ledger" type="button" role="tab" aria-selected="false" aria-controls="panel-ledger">
+      <span class="tab-icon tab-icon-ledger" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+      </span>
+      <span class="tab-text"><strong>Voucher Ledger</strong><span>Issued vouchers, balances &amp; redemptions</span></span>
+    </button>
+  </nav>
+
+  <!-- ============================== STUDIO ============================== -->
+  <section id="panel-studio" class="tab-panel" role="tabpanel" aria-labelledby="tab-studio">
+    <div class="studio-grid">
+      <div class="editor-col">
+        <div class="card">
+          <div class="card-head">
+            <span class="step-badge">1</span>
+            <div><h2>Voucher details</h2><p>Who it&rsquo;s for, how much it&rsquo;s worth, and when it expires.</p></div>
+          </div>
+          <div class="field-row">
+            <label class="field"><span class="label">BUSINESS NAME</span><input class="input" id="f-business" type="text" maxlength="42" autocomplete="off" placeholder="Your shop or studio"></label>
+            <label class="field"><span class="label">TAGLINE</span><input class="input" id="f-tagline" type="text" maxlength="64" autocomplete="off" placeholder="One line about your shop"></label>
+          </div>
+          <div class="field-row field-row-3">
+            <label class="field"><span class="label">AMOUNT (USD)</span><input class="input" id="f-amount" type="text" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="50"></label>
+            <label class="field"><span class="label">EXPIRY DATE</span><input class="input" id="f-expiry" type="date"></label>
+            <label class="field"><span class="label">SERIAL NUMBER</span>
+              <span class="serial-row"><input class="input mono" id="f-serial" type="text" readonly aria-label="Serial number"><button class="btn btn-ghost btn-sm" id="btn-new-serial" type="button" title="Generate a new serial number">↻ New</button></span>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span class="label">TO (RECIPIENT)</span><input class="input" id="f-recipient" type="text" maxlength="42" autocomplete="off" placeholder="Name on the voucher"></label>
+            <label class="field"><span class="label">FROM (SENDER)</span><input class="input" id="f-sender" type="text" maxlength="42" autocomplete="off" placeholder="Who it&rsquo;s from"></label>
+          </div>
+          <label class="field"><span class="label">GIFT MESSAGE</span><input class="input" id="f-message" type="text" maxlength="90" autocomplete="off" placeholder="A short line printed on the voucher"></label>
+          <label class="field"><span class="label">TERMS &amp; NOTES</span><textarea class="input textarea" id="f-terms" rows="2" maxlength="240" placeholder="Valid in-store only. Not redeemable for cash."></textarea></label>
+          <div class="hint-row"><span class="hint">The QR verification payload follows the serial, amount and expiry automatically. Each issued voucher is added to your local ledger on this device.</span></div>
+          <div class="batch-box">
+            <label class="check-line" for="batch-on">
+              <input type="checkbox" id="batch-on">
+              <span class="check-text"><strong>Batch issue</strong> <span class="pro-tag">PRO</span><span class="hint">Issue a run of uniquely serialized vouchers in one click (up to 25).</span></span>
+            </label>
+            <div class="batch-controls" id="batch-controls" hidden>
+              <label class="inline-field">Quantity <input type="number" id="batch-qty" min="1" max="25" step="1" value="5"></label>
+              <span class="hint">Each voucher gets its own serial number and its own ledger entry.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="step-badge">2</span>
+            <div><h2>Design &amp; branding</h2><p>Template, brand color, logo and saved brand presets.</p></div>
+            <button class="btn btn-ghost btn-sm card-head-action" id="btn-reset-sample" type="button">Reset sample</button>
+          </div>
+          <div class="label-row"><span class="label">TEMPLATE</span><span class="hint" id="theme-note">Free includes Elegant Classic — Pro unlocks all three.</span></div>
+          <div class="theme-grid" id="theme-grid">
+            <button class="theme-card selected" type="button" data-theme="elegant">
+              <span class="theme-thumb thumb-elegant" aria-hidden="true"><span>GIFT CERTIFICATE</span></span>
+              <span class="theme-name">Elegant Classic</span>
+              <span class="theme-sub">Ivory · serif · gold rules</span>
+            </button>
+            <button class="theme-card" type="button" data-theme="minimal">
+              <span class="theme-thumb thumb-minimal" aria-hidden="true"><span>GIFT CARD</span></span>
+              <span class="theme-name">Modern Minimal <span class="pro-tag">PRO</span></span>
+              <span class="theme-sub">White · bold type · accent ticks</span>
+            </button>
+            <button class="theme-card" type="button" data-theme="boutique">
+              <span class="theme-thumb thumb-boutique" aria-hidden="true"><span>Gift Voucher</span></span>
+              <span class="theme-name">Warm Boutique <span class="pro-tag">PRO</span></span>
+              <span class="theme-sub">Blush ticket · tear-off QR stub</span>
+            </button>
+          </div>
+          <div class="brand-row">
+            <div class="field">
+              <span class="label">BRAND COLOR</span>
+              <div class="swatch-row" id="swatch-row" role="group" aria-label="Brand color presets"></div>
+            </div>
+            <div class="field color-field">
+              <span class="label">CUSTOM COLOR</span>
+              <div class="color-row">
+                <input type="color" id="accent-picker" aria-label="Custom brand color" value="#8A6A2F">
+                <span class="color-val" id="accent-value">#8A6A2F · theme default</span>
+                <button class="btn btn-ghost btn-sm" id="btn-accent-reset" type="button">Theme default</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">LOGO (OPTIONAL)</span>
+            <div class="logo-row">
+              <button class="logo-drop" id="btn-logo" type="button">＋ Upload logo<span class="hint">PNG, JPG or SVG · up to 2 MB</span></button>
+              <div class="logo-preview" id="logo-preview" hidden>
+                <img id="logo-thumb" alt="Uploaded logo preview">
+                <button class="btn btn-ghost btn-sm" id="btn-logo-remove" type="button">Remove</button>
+              </div>
+              <input type="file" id="logo-file" accept="image/*" hidden>
+            </div>
+            <p class="hint">Without a logo the voucher shows a monogram seal with your business initial. Images stay on this device.</p>
+          </div>
+          <div class="preset-box">
+            <div class="label-row"><span class="label">BRAND PRESETS <span class="pro-tag">PRO</span></span><span class="hint">Save name, tagline, logo, palette &amp; terms for one-click reuse.</span></div>
+            <div class="preset-row">
+              <input class="input" id="preset-name" type="text" maxlength="28" placeholder="Preset name (e.g., Holiday 2026)" autocomplete="off">
+              <button class="btn btn-ghost btn-sm" id="btn-preset-save" type="button">Save preset</button>
+            </div>
+            <div class="preset-chips" id="preset-chips"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-col">
+        <div class="card preview-card">
+          <div class="preview-head">
+            <span class="live-dot" aria-hidden="true"></span><span class="live-label">LIVE PREVIEW</span>
+            <span class="preview-chips"><span class="chip" id="preview-theme-chip">Elegant Classic · Free</span><span class="chip chip-plain">7 : 4 landscape</span></span>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="voucher-canvas" width="2100" height="1200" aria-label="Gift voucher live preview"></canvas>
+          </div>
+          <div class="preview-actions">
+            <button class="btn btn-primary btn-lg" id="btn-issue" type="button">Issue voucher</button>
+            <button class="btn btn-ghost" id="btn-print" type="button">Print / PDF</button>
+            <button class="btn btn-ghost" id="btn-png" type="button">Download PNG</button>
+          </div>
+          <div class="payload-box">
+            <span class="label">QR VERIFICATION PAYLOAD</span>
+            <code id="qr-payload"></code>
+          </div>
+          <div class="preview-meta"><span id="qr-meta"></span><span class="dotsep">·</span><span id="preview-note"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PRINT ============================== -->
+  <section id="panel-print" class="tab-panel" role="tabpanel" aria-labelledby="tab-print" hidden>
+    <div class="print-grid">
+      <div class="card print-settings">
+        <div class="card-head">
+          <span class="step-badge">P</span>
+          <div><h2>Print sheet setup</h2><p>Cut-ready sheets on US Letter or A4, printed straight from your browser.</p></div>
+        </div>
+
+        <div class="setting-group">
+          <span class="label">VOUCHERS TO PRINT</span>
+          <div class="seg" id="print-source-seg" role="group" aria-label="Vouchers to print">
+            <button class="seg-btn active" type="button" data-source="draft" id="print-src-draft">Studio voucher</button>
+            <button class="seg-btn" type="button" data-source="ledger" id="print-src-ledger">Ledger vouchers</button>
+          </div>
+          <p class="hint" id="print-source-hint">Prints the voucher shown on the studio screen right now.</p>
+          <div class="ledger-pick" id="ledger-pick" hidden>
+            <div class="pick-head"><span class="hint" id="pick-count">0 selected</span><span class="pick-links"><button class="link-btn" id="btn-pick-all" type="button">Select all</button><button class="link-btn" id="btn-pick-none" type="button">Clear</button></span></div>
+            <div class="pick-list" id="print-voucher-list"></div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="label">SHEET LAYOUT</span>
+          <div class="layout-grid" id="layout-grid">
+            <button class="layout-card active" type="button" data-layout="1">
+              <span class="layout-ico ico-1" aria-hidden="true"><i></i></span>
+              <span class="layout-name">1-up</span><span class="layout-sub">Single voucher</span>
+            </button>
+            <button class="layout-card" type="button" data-layout="2">
+              <span class="layout-ico ico-2" aria-hidden="true"><i></i><i></i></span>
+              <span class="layout-name">2-up <span class="pro-tag">PRO</span></span><span class="layout-sub">Two per page</span>
+            </button>
+            <button class="layout-card" type="button" data-layout="3">
+              <span class="layout-ico ico-3" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="layout-name">3-up <span class="pro-tag">PRO</span></span><span class="layout-sub">Three per page</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="label">PAPER SIZE</span>
+          <div class="seg" id="paper-seg" role="group" aria-label="Paper size">
+            <button class="seg-btn active" type="button" data-paper="letter" id="paper-letter">US Letter · 8.5 × 11 in</button>
+            <button class="seg-btn" type="button" data-paper="a4" id="paper-a4">A4 · 210 × 297 mm</button>
+          </div>
+        </div>
+
+        <label class="check-line" for="print-cutmarks">
+          <input type="checkbox" id="print-cutmarks" checked>
+          <span class="check-text"><strong>Cut marks</strong><span class="hint">Adds corner crop marks around every voucher for easy trimming.</span></span>
+        </label>
+
+        <div class="print-summary" id="print-summary">1 voucher · 1-up · 1 page · US Letter</div>
+        <button class="btn btn-primary btn-lg btn-block" id="btn-print-sheet" type="button">Print / Save PDF</button>
+        <p class="hint">In the print dialog choose &ldquo;Save as PDF&rdquo; for a digital copy. Print at 100% scale for accurate voucher size.</p>
+      </div>
+
+      <div class="card print-preview-card">
+        <div class="preview-head">
+          <span class="live-dot" aria-hidden="true"></span><span class="live-label">PRINT PREVIEW</span>
+          <span class="preview-chips"><span class="chip" id="print-pages-chip">Page 1 of 1</span></span>
+        </div>
+        <div class="print-preview-host" id="print-preview"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== LEDGER ============================== -->
+  <section id="panel-ledger" class="tab-panel" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+    <div class="stats-row">
+      <div class="stat-card"><span class="stat-label">TOTAL ISSUED</span><strong class="stat-value" id="stat-issued">$0.00</strong><span class="stat-sub" id="stat-issued-sub">0 vouchers</span></div>
+      <div class="stat-card"><span class="stat-label">REDEEMED TO DATE</span><strong class="stat-value" id="stat-redeemed">$0.00</strong><span class="stat-sub" id="stat-redeemed-sub">Full &amp; partial use</span></div>
+      <div class="stat-card stat-card-accent"><span class="stat-label">OUTSTANDING BALANCE</span><strong class="stat-value" id="stat-outstanding">$0.00</strong><span class="stat-sub" id="stat-outstanding-sub">Active + partially used</span></div>
+    </div>
+    <div class="ledger-grid">
+      <div class="card ledger-card">
+        <div class="ledger-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="input" id="ledger-search" type="search" placeholder="Search serial, recipient, sender or business" aria-label="Search vouchers" autocomplete="off">
+          </div>
+          <div class="ledger-actions">
+            <button class="btn btn-ghost btn-sm" id="btn-csv" type="button">Export CSV <span class="pro-tag" id="csv-pro-tag">PRO</span></button>
+            <button class="btn btn-ghost btn-sm" id="btn-backup" type="button">Backup JSON</button>
+            <button class="btn btn-ghost btn-sm" id="btn-restore" type="button">Restore JSON</button>
+            <input type="file" id="restore-file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter by status">
+          <button class="filter-chip active" type="button" data-filter="all">All <span class="count" id="count-all">0</span></button>
+          <button class="filter-chip" type="button" data-filter="active">Active <span class="count" id="count-active">0</span></button>
+          <button class="filter-chip" type="button" data-filter="partial">Partially Used <span class="count" id="count-partial">0</span></button>
+          <button class="filter-chip" type="button" data-filter="redeemed">Redeemed <span class="count" id="count-redeemed">0</span></button>
+          <button class="filter-chip" type="button" data-filter="void">Void <span class="count" id="count-void">0</span></button>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table" id="ledger-table">
+            <thead><tr><th>SERIAL</th><th>RECIPIENT</th><th class="num">FACE VALUE</th><th class="num">BALANCE</th><th>STATUS</th><th>EXPIRES</th><th></th></tr></thead>
+            <tbody id="ledger-body"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="ledger-empty" hidden>No vouchers match your search.</div>
+      </div>
+      <aside class="card verify-card">
+        <h3>Verify a voucher code</h3>
+        <p class="hint">Paste the text decoded from a voucher&rsquo;s QR code. The studio checks its signature and looks up the live balance in this ledger.</p>
+        <textarea class="input textarea mono" id="verify-input" rows="3" placeholder="MOATOOLS-GIFT|1|GVS-...|50.00|2027-12-22|XXXX" aria-label="Voucher code to verify" spellcheck="false"></textarea>
+        <button class="btn btn-primary btn-block" id="btn-verify" type="button">Verify code</button>
+        <div class="verify-result" id="verify-result" hidden></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== PRO MODAL ============================== -->
+<div id="modal-pro" class="modal" hidden>
+  <div class="modal-backdrop" id="pro-backdrop"></div>
+  <div class="modal-card modal-pro" role="dialog" aria-modal="true" aria-labelledby="pro-title">
+    <button class="modal-x" id="btn-pro-close" type="button" aria-label="Close">×</button>
+    <span class="modal-kicker">MOATOOLS GIFT STUDIO · PRO LICENSE</span>
+    <h2 id="pro-title">Unlock the full voucher studio</h2>
+    <p class="modal-lead">One-time <strong>$19</strong> · lifetime license for the 1.x app · no subscription · works offline.</p>
+    <div class="compare">
+      <div class="compare-col">
+        <h4>Free includes</h4>
+        <ul class="ticks">
+          <li>Elegant Classic template</li>
+          <li>Custom text, amount, To / From, expiry &amp; terms</li>
+          <li>Logo upload &amp; brand color</li>
+          <li>Real scannable QR verification code</li>
+          <li>Issue to the local ledger &amp; track partial use</li>
+          <li>1-up print / PDF and 2100 × 1200 PNG</li>
+          <li>JSON backup &amp; restore</li>
+        </ul>
+      </div>
+      <div class="compare-col compare-pro">
+        <h4>Pro adds <span class="price-pill">$19 once</span></h4>
+        <ul class="ticks ticks-gold">
+          <li><strong>All 3 templates</strong> — Elegant Classic, Modern Minimal, Warm Boutique</li>
+          <li><strong>Batch issue</strong> — up to 25 uniquely serialized vouchers at once</li>
+          <li><strong>2-up &amp; 3-up print sheets</strong> on US Letter &amp; A4</li>
+          <li><strong>Saved brand presets</strong> — reuse name, logo, palette &amp; terms</li>
+          <li><strong>CSV ledger export</strong></li>
+          <li><strong>Footer credit removed</strong> from every voucher</li>
+        </ul>
+      </div>
+    </div>
+    <a class="btn btn-gumroad btn-lg btn-block" id="btn-gumroad" href="https://blacklabel00.gumroad.com/l/gift-voucher-studio" target="_blank" rel="noopener">Buy Pro on Gumroad — $19</a>
+    <p class="hint center">Opens Gumroad in a new tab. Pay once, keep the license key on your receipt.</p>
+    <div class="or-line"><span>Already have a license key?</span></div>
+    <div class="lic-box" id="lic-box">
+      <div class="lic-row">
+        <input class="input mono" id="license-input" type="text" placeholder="MOAT-GVS-PRO-XXXX-XXXX or demo key" autocomplete="off" spellcheck="false" aria-label="License key">
+        <button class="btn btn-primary" id="btn-activate" type="button">Activate</button>
+      </div>
+      <div class="lic-status" id="license-status" role="status"></div>
+      <p class="hint">No purchase yet? Try the offline demo key <code>MOAT-GVS-PRO-DEMO</code>. Verification runs on this device — no network request is made.</p>
+    </div>
+    <div class="pro-active" id="pro-active" hidden>
+      <h4>Pro is active on this device</h4>
+      <dl>
+        <div><dt>Plan</dt><dd id="pro-active-plan">Pro Lifetime License</dd></div>
+        <div><dt>Key</dt><dd id="pro-active-key">—</dd></div>
+        <div><dt>Activated</dt><dd id="pro-active-date">—</dd></div>
+      </dl>
+      <button class="btn btn-danger btn-sm" id="btn-deactivate" type="button">Deactivate on this device</button>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" id="btn-pro-done" type="button">Done</button></div>
+  </div>
+</div>
+
+<!-- ============================== MANAGE / REDEEM MODAL ============================== -->
+<div id="modal-redeem" class="modal" hidden>
+  <div class="modal-backdrop" id="redeem-backdrop"></div>
+  <div class="modal-card modal-manage" role="dialog" aria-modal="true" aria-labelledby="redeem-title">
+    <button class="modal-x" id="btn-redeem-close" type="button" aria-label="Close">×</button>
+    <span class="modal-kicker">VOUCHER LEDGER</span>
+    <h2 id="redeem-title">Manage voucher</h2>
+    <div class="manage-head">
+      <code class="serial-badge" id="redeem-serial">GVS-…</code>
+      <span class="pill" id="redeem-status-pill">Active</span>
+    </div>
+    <p class="manage-sub" id="redeem-recipient">—</p>
+    <div class="manage-grid">
+      <div><span>Face value</span><strong id="redeem-face">$0.00</strong></div>
+      <div><span>Current balance</span><strong id="redeem-balance">$0.00</strong></div>
+      <div><span>Expires</span><strong id="redeem-expiry">—</strong></div>
+      <div><span>Issued</span><strong id="redeem-issued">—</strong></div>
+    </div>
+    <div class="redeem-form" id="redeem-form">
+      <div class="field-row">
+        <label class="field"><span class="label">AMOUNT TO REDEEM (USD)</span>
+          <span class="amount-row">
+            <input class="input" id="redeem-amount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off">
+            <button class="btn btn-ghost btn-sm" id="btn-redeem-full" type="button">Full balance</button>
+          </span>
+        </label>
+        <label class="field"><span class="label">NOTE (OPTIONAL)</span>
+          <input class="input" id="redeem-note" type="text" maxlength="70" placeholder="e.g., In-store purchase" autocomplete="off">
+        </label>
+      </div>
+      <div class="lic-status" id="redeem-status" role="status"></div>
+      <button class="btn btn-primary btn-block" id="btn-redeem-submit" type="button">Record redemption</button>
+    </div>
+    <div class="manage-note" id="redeem-closed-note" hidden></div>
+    <h3 class="history-title">Redemption history</h3>
+    <ul class="history-list" id="redeem-history"></ul>
+    <div class="void-info" id="redeem-voidinfo" hidden></div>
+    <div class="manage-actions">
+      <button class="btn btn-ghost btn-sm" id="btn-load-studio" type="button">Load design into studio</button>
+      <button class="btn btn-ghost btn-sm" id="btn-print-one" type="button">Print this voucher</button>
+      <button class="btn btn-danger btn-sm" id="btn-void" type="button">Void voucher</button>
+      <button class="btn btn-ghost btn-sm" id="btn-reactivate" type="button" hidden>Reactivate voucher</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<style id="page-style"></style>
+<div id="print-root" aria-hidden="true"></div>
+
+<script>
+/* =====================================================================
+ * MoaTools Gift Studio — built-in QR Code encoder (pure JavaScript)
+ * ---------------------------------------------------------------------
+ * No external libraries, no CDN, no network calls. Implements ISO/IEC 18004
+ * QR Code Model 2:
+ *   - Byte mode (UTF-8) with automatic version selection (1–40)
+ *   - Error correction levels L / M / Q / H (Reed-Solomon over GF(256))
+ *   - Block interleaving, function patterns, alignment & version patterns
+ *   - All 8 data masks with the standard penalty scoring (auto or forced)
+ *   - Output as a boolean module matrix, vector SVG, or Canvas drawing
+ * ===================================================================== */
+(function (global) {
+  'use strict';
+
+  var ECC_LEVELS = { L: 0, M: 1, Q: 2, H: 3 };
+  var FORMAT_BITS = [1, 0, 3, 2]; // format info value for L, M, Q, H
+
+  // Error correction codewords per block, indexed [eccLevel][version]
+  var ECC_PER_BLOCK = [
+    [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+    [-1, 13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30, 28, 30, 30, 30, 30, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28, 30, 24, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+  ];
+
+  // Number of error correction blocks, indexed [eccLevel][version]
+  var NUM_BLOCKS = [
+    [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25],
+    [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49],
+    [-1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20, 23, 23, 25, 27, 29, 34, 34, 35, 38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68],
+    [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81]
+  ];
+
+  /* ---------------- Reed-Solomon over GF(256), poly 0x11D ---------------- */
+  var GF_EXP = new Uint8Array(512);
+  var GF_LOG = new Uint8Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) GF_EXP[j] = GF_EXP[j - 255];
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGenerator(degree) {
+    var poly = [1];
+    for (var i = 0; i < degree; i++) {
+      var next = new Array(poly.length + 1);
+      for (var k = 0; k < next.length; k++) next[k] = 0;
+      var root = GF_EXP[i];
+      for (var j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], root);
+      }
+      poly = next;
+    }
+    return poly; // length degree+1, poly[0] === 1
+  }
+
+  function rsRemainder(data, degree) {
+    var gen = rsGenerator(degree);
+    var rem = new Array(degree);
+    for (var i = 0; i < degree; i++) rem[i] = 0;
+    for (var d = 0; d < data.length; d++) {
+      var factor = data[d] ^ rem[0];
+      rem.shift();
+      rem.push(0);
+      if (factor !== 0) {
+        for (var j = 0; j < degree; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return rem;
+  }
+
+  /* ---------------- Capacity helpers ---------------- */
+  function rawDataModules(ver) {
+    var result = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      var numAlign = Math.floor(ver / 7) + 2;
+      result -= (25 * numAlign - 10) * numAlign - 55;
+      if (ver >= 7) result -= 36;
+    }
+    return result;
+  }
+
+  function totalCodewords(ver) {
+    return Math.floor(rawDataModules(ver) / 8);
+  }
+
+  function dataCodewords(ver, eccIdx) {
+    return totalCodewords(ver) - ECC_PER_BLOCK[eccIdx][ver] * NUM_BLOCKS[eccIdx][ver];
+  }
+
+  function byteCapacity(ver, eccName) {
+    var eccIdx = ECC_LEVELS[String(eccName || 'M').toUpperCase()];
+    if (eccIdx === undefined) eccIdx = 1;
+    var bits = dataCodewords(ver, eccIdx) * 8;
+    return Math.floor((bits - 4 - (ver <= 9 ? 8 : 16)) / 8);
+  }
+
+  function alignmentPositions(ver) {
+    if (ver === 1) return [];
+    var numAlign = Math.floor(ver / 7) + 2;
+    var step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (numAlign * 2 - 2)) * 2;
+    var result = [6];
+    for (var pos = ver * 4 + 10; result.length < numAlign; pos -= step) result.splice(1, 0, pos);
+    return result;
+  }
+
+  function getBit(x, i) {
+    return ((x >>> i) & 1) !== 0;
+  }
+
+  function utf8Bytes(text) {
+    if (typeof TextEncoder !== 'undefined') return Array.prototype.slice.call(new TextEncoder().encode(text));
+    var out = [];
+    var s = unescape(encodeURIComponent(text));
+    for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i) & 0xff);
+    return out;
+  }
+
+  /* ---------------- Encoding ---------------- */
+  function encode(text, eccName, maskChoice) {
+    text = String(text == null ? '' : text);
+    var eccKey = String(eccName || 'M').toUpperCase();
+    var eccIdx = ECC_LEVELS[eccKey];
+    if (eccIdx === undefined) { eccKey = 'M'; eccIdx = 1; }
+    var bytes = utf8Bytes(text);
+
+    // 1. Pick the smallest version that fits (byte mode, 4-bit mode + count + data)
+    var version = 0;
+    for (var v = 1; v <= 40; v++) {
+      var cap = dataCodewords(v, eccIdx) * 8;
+      var countBits = v <= 9 ? 8 : 16;
+      if (4 + countBits + bytes.length * 8 <= cap) { version = v; break; }
+    }
+    if (!version) throw new Error('QR payload is too long (max ' + byteCapacity(40, eccKey) + ' bytes at level ' + eccKey + ')');
+
+    // 2. Build the data bit stream
+    var bits = [];
+    function push(val, len) {
+      for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    }
+    push(4, 4); // byte mode indicator 0100
+    push(bytes.length, version <= 9 ? 8 : 16);
+    for (var b = 0; b < bytes.length; b++) push(bytes[b], 8);
+
+    var capBits = dataCodewords(version, eccIdx) * 8;
+    for (var t = 0; t < 4 && bits.length < capBits; t++) bits.push(0); // terminator
+    while (bits.length % 8 !== 0) bits.push(0);
+    var pad = [0xec, 0x11];
+    var pi = 0;
+    while (bits.length < capBits) { push(pad[pi & 1], 8); pi++; }
+
+    var dataBytes = [];
+    for (var i = 0; i < bits.length; i += 8) {
+      var w = 0;
+      for (var j = 0; j < 8; j++) w = (w << 1) | bits[i + j];
+      dataBytes.push(w);
+    }
+
+    // 3. Split into blocks, compute Reed-Solomon ECC, interleave
+    var numBlocks = NUM_BLOCKS[eccIdx][version];
+    var eccLen = ECC_PER_BLOCK[eccIdx][version];
+    var rawCw = totalCodewords(version);
+    var numShort = numBlocks - (rawCw % numBlocks);
+    var shortBlockLen = Math.floor(rawCw / numBlocks);
+    var shortDataLen = shortBlockLen - eccLen;
+    var dataBlocks = [];
+    var eccBlocks = [];
+    var off = 0;
+    for (var blk = 0; blk < numBlocks; blk++) {
+      var len = shortDataLen + (blk < numShort ? 0 : 1);
+      var d = dataBytes.slice(off, off + len);
+      off += len;
+      dataBlocks.push(d);
+      eccBlocks.push(rsRemainder(d, eccLen));
+    }
+    var codewords = [];
+    for (var ci = 0; ci <= shortDataLen; ci++) {
+      for (var cj = 0; cj < numBlocks; cj++) {
+        if (ci < dataBlocks[cj].length) codewords.push(dataBlocks[cj][ci]);
+      }
+    }
+    for (var ei = 0; ei < eccLen; ei++) {
+      for (var ej = 0; ej < numBlocks; ej++) codewords.push(eccBlocks[ej][ei]);
+    }
+
+    // 4. Build the module matrix
+    var size = version * 4 + 17;
+    var modules = [];
+    var isFunc = [];
+    for (var y = 0; y < size; y++) {
+      modules.push(new Array(size).fill(false));
+      isFunc.push(new Array(size).fill(false));
+    }
+
+    function setFunc(x, yy, dark) {
+      if (x < 0 || yy < 0 || x >= size || yy >= size) return;
+      modules[yy][x] = dark;
+      isFunc[yy][x] = true;
+    }
+
+    // Finder patterns + separators
+    function drawFinder(cx, cy) {
+      for (var dy = -1; dy <= 7; dy++) {
+        for (var dx = -1; dx <= 7; dx++) {
+          var dist = Math.max(Math.abs(dx - 3), Math.abs(dy - 3));
+          setFunc(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+        }
+      }
+    }
+    drawFinder(0, 0);
+    drawFinder(size - 7, 0);
+    drawFinder(0, size - 7);
+
+    // Timing patterns
+    for (var ti = 8; ti < size - 8; ti++) {
+      var dark = ti % 2 === 0;
+      setFunc(ti, 6, dark);
+      setFunc(6, ti, dark);
+    }
+
+    // Alignment patterns
+    var apos = alignmentPositions(version);
+    for (var ai = 0; ai < apos.length; ai++) {
+      for (var aj = 0; aj < apos.length; aj++) {
+        var last = apos.length - 1;
+        if ((ai === 0 && aj === 0) || (ai === 0 && aj === last) || (ai === last && aj === 0)) continue;
+        var ax = apos[ai];
+        var ay = apos[aj];
+        for (var ady = -2; ady <= 2; ady++) {
+          for (var adx = -2; adx <= 2; adx++) {
+            setFunc(ax + adx, ay + ady, Math.max(Math.abs(adx), Math.abs(ady)) !== 1);
+          }
+        }
+      }
+    }
+
+    // Format info (reserved with a dummy mask first, written for real later)
+    var formatBitsFor = function (mask) {
+      var data = (FORMAT_BITS[eccIdx] << 3) | mask;
+      var rem = data;
+      for (var r = 0; r < 10; r++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      return ((data << 10) | rem) ^ 0x5412; // 15 bits
+    };
+    function placeFormat(target, mask) {
+      var fbits = formatBitsFor(mask);
+      var i;
+      for (i = 0; i <= 5; i++) target[i][8] = getBit(fbits, i);
+      target[7][8] = getBit(fbits, 6);
+      target[8][8] = getBit(fbits, 7);
+      target[8][7] = getBit(fbits, 8);
+      for (i = 9; i < 15; i++) target[8][14 - i] = getBit(fbits, i);
+      for (i = 0; i < 8; i++) target[8][size - 1 - i] = getBit(fbits, i);
+      for (i = 8; i < 15; i++) target[size - 15 + i][8] = getBit(fbits, i);
+      target[size - 8][8] = true; // fixed dark module
+    }
+    // Reserve format cells as function modules
+    (function reserveFormat() {
+      var fbits = formatBitsFor(0);
+      function mark(x, y, dark) { modules[y][x] = dark; isFunc[y][x] = true; }
+      var i;
+      for (i = 0; i <= 5; i++) mark(8, i, getBit(fbits, i));
+      mark(8, 7, getBit(fbits, 6));
+      mark(8, 8, getBit(fbits, 7));
+      mark(7, 8, getBit(fbits, 8));
+      for (i = 9; i < 15; i++) mark(14 - i, 8, getBit(fbits, i));
+      for (i = 0; i < 8; i++) mark(size - 1 - i, 8, getBit(fbits, i));
+      for (i = 8; i < 15; i++) mark(8, size - 15 + i, getBit(fbits, i));
+      mark(8, size - 8, true);
+    })();
+
+    // Version info (version >= 7)
+    if (version >= 7) {
+      var vrem = version;
+      for (var vi = 0; vi < 12; vi++) vrem = (vrem << 1) ^ ((vrem >>> 11) * 0x1f25);
+      var vbits = (version << 12) | vrem;
+      for (var vb = 0; vb < 18; vb++) {
+        var bit = getBit(vbits, vb);
+        var a = size - 11 + (vb % 3);
+        var bb = Math.floor(vb / 3);
+        modules[bb][a] = bit; isFunc[bb][a] = true;
+        modules[a][bb] = bit; isFunc[a][bb] = true;
+      }
+    }
+
+    // 5. Place data bits in the zigzag pattern
+    var bitIndex = 0;
+    var totalDataBits = codewords.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var jj = 0; jj < 2; jj++) {
+          var xx = right - jj;
+          var upward = ((right + 1) & 2) === 0;
+          var yy = upward ? size - 1 - vert : vert;
+          if (!isFunc[yy][xx] && bitIndex < totalDataBits) {
+            var cw = codewords[bitIndex >>> 3];
+            modules[yy][xx] = ((cw >>> (7 - (bitIndex & 7))) & 1) !== 0;
+            bitIndex++;
+          }
+        }
+      }
+    }
+
+    // 6. Mask selection
+    function maskApplies(mask, x, yy) {
+      switch (mask) {
+        case 0: return (x + yy) % 2 === 0;
+        case 1: return yy % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + yy) % 3 === 0;
+        case 4: return (Math.floor(yy / 2) + Math.floor(x / 3)) % 2 === 0;
+        case 5: return (x * yy) % 2 + (x * yy) % 3 === 0;
+        case 6: return ((x * yy) % 2 + (x * yy) % 3) % 2 === 0;
+        case 7: return ((x + yy) % 2 + (x * yy) % 3) % 2 === 0;
+      }
+      return false;
+    }
+
+    function maskedCopy(mask) {
+      var out = [];
+      for (var my = 0; my < size; my++) {
+        var row = new Array(size);
+        for (var mx = 0; mx < size; mx++) {
+          var val = modules[my][mx];
+          if (!isFunc[my][mx] && maskApplies(mask, mx, my)) val = !val;
+          row[mx] = val;
+        }
+        out.push(row);
+      }
+      placeFormat(out, mask);
+      return out;
+    }
+
+    function penalty(mat) {
+      var score = 0;
+      var n = size;
+      var x, yy, run, color, runLen;
+      // N1: runs of 5+ in rows and columns
+      for (yy = 0; yy < n; yy++) {
+        runLen = 1;
+        for (x = 1; x <= n; x++) {
+          if (x < n && mat[yy][x] === mat[yy][x - 1]) {
+            runLen++;
+          } else {
+            if (runLen >= 5) score += 3 + (runLen - 5);
+            runLen = 1;
+          }
+        }
+      }
+      for (x = 0; x < n; x++) {
+        runLen = 1;
+        for (yy = 1; yy <= n; yy++) {
+          if (yy < n && mat[yy][x] === mat[yy - 1][x]) {
+            runLen++;
+          } else {
+            if (runLen >= 5) score += 3 + (runLen - 5);
+            runLen = 1;
+          }
+        }
+      }
+      // N2: 2x2 blocks of the same color
+      for (yy = 0; yy < n - 1; yy++) {
+        for (x = 0; x < n - 1; x++) {
+          var c = mat[yy][x];
+          if (c === mat[yy][x + 1] && c === mat[yy + 1][x] && c === mat[yy + 1][x + 1]) score += 3;
+        }
+      }
+      // N3: finder-like 1:1:3:1:1 patterns with 4 light modules on either side
+      var P1 = [true, false, true, true, true, false, true, false, false, false, false];
+      var P2 = [false, false, false, false, true, false, true, true, true, false, true];
+      function matches(get, start) {
+        var ok1 = true, ok2 = true;
+        for (var k = 0; k < 11; k++) {
+          var vv = get(start + k);
+          if (vv !== P1[k]) ok1 = false;
+          if (vv !== P2[k]) ok2 = false;
+        }
+        return ok1 || ok2;
+      }
+      for (yy = 0; yy < n; yy++) {
+        (function (row) {
+          for (var s = 0; s <= n - 11; s++) if (matches(function (i) { return row[i]; }, s)) score += 40;
+        })(mat[yy]);
+      }
+      for (x = 0; x < n; x++) {
+        (function (col) {
+          for (var s = 0; s <= n - 11; s++) if (matches(function (i) { return col[i]; }, s)) score += 40;
+        })(function (i) { return mat[i][x]; });
+      }
+      // N4: balance of dark and light
+      var darkCount = 0;
+      for (yy = 0; yy < n; yy++) for (x = 0; x < n; x++) if (mat[yy][x]) darkCount++;
+      var total = n * n;
+      var k = Math.floor(Math.abs(darkCount * 100 / total - 50) / 5);
+      score += k * 10;
+      return score;
+    }
+
+    var bestMask = -1;
+    var bestScore = Infinity;
+    var bestMatrix = null;
+    if (maskChoice !== undefined && maskChoice !== null && maskChoice >= 0 && maskChoice <= 7) {
+      bestMask = maskChoice | 0;
+      bestMatrix = maskedCopy(bestMask);
+    } else {
+      for (var m = 0; m < 8; m++) {
+        var cand = maskedCopy(m);
+        var sc = penalty(cand);
+        if (sc < bestScore) { bestScore = sc; bestMatrix = cand; bestMask = m; }
+      }
+    }
+
+    return {
+      text: text,
+      ecc: eccKey,
+      version: version,
+      size: size,
+      mask: bestMask,
+      maskScore: bestScore === Infinity ? null : bestScore,
+      bytes: bytes.length,
+      capacityBytes: byteCapacity(version, eccKey),
+      dataCodewords: dataCodewords(version, eccIdx),
+      eccCodewords: eccLen * numBlocks,
+      blocks: numBlocks,
+      modules: bestMatrix
+    };
+  }
+
+  /* ---------------- SVG output ---------------- */
+  function xmlEscape(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function toSVG(qr, opts) {
+    opts = opts || {};
+    var border = opts.border == null ? 4 : opts.border;
+    var dark = opts.dark || '#0b0b0b';
+    var light = opts.light || '#ffffff';
+    var n = qr.size;
+    var total = n + border * 2;
+    var d = '';
+    for (var y = 0; y < n; y++) {
+      var x = 0;
+      while (x < n) {
+        if (qr.modules[y][x]) {
+          var run = 1;
+          while (x + run < n && qr.modules[y][x + run]) run++;
+          d += 'M' + (x + border) + ' ' + (y + border) + 'h' + run + 'v1h-' + run + 'z';
+          x += run;
+        } else {
+          x++;
+        }
+      }
+    }
+    var label = opts.title ? '<title>' + xmlEscape(opts.title) + '</title>' : '';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" role="img"' +
+      (opts.title ? ' aria-label="' + xmlEscape(opts.title) + '"' : '') +
+      ' shape-rendering="crispEdges" data-qr-version="' + qr.version + '" data-qr-size="' + n + '" data-qr-mask="' + qr.mask + '">' +
+      label +
+      '<rect width="' + total + '" height="' + total + '" fill="' + light + '"/>' +
+      '<path d="' + d + '" fill="' + dark + '"/>' +
+      '</svg>';
+  }
+
+  /* ---------------- Canvas drawing ---------------- */
+  function drawToCanvas(ctx, qr, x, y, size, opts) {
+    opts = opts || {};
+    var border = opts.border == null ? 0 : opts.border;
+    var dark = opts.dark || '#0b0b0b';
+    var light = opts.light || '#ffffff';
+    var n = qr.size;
+    var total = n + border * 2;
+    var cell = size / total;
+    if (light) {
+      ctx.fillStyle = light;
+      ctx.fillRect(x, y, size, size);
+    }
+    ctx.fillStyle = dark;
+    var ox = x + border * cell;
+    var oy = y + border * cell;
+    for (var row = 0; row < n; row++) {
+      var col = 0;
+      while (col < n) {
+        if (qr.modules[row][col]) {
+          var run = 1;
+          while (col + run < n && qr.modules[row][col + run]) run++;
+          ctx.fillRect(ox + col * cell, oy + row * cell, run * cell + 0.02, cell + 0.02);
+          col += run;
+        } else {
+          col++;
+        }
+      }
+    }
+  }
+
+  global.QR = {
+    encode: encode,
+    toSVG: toSVG,
+    drawToCanvas: drawToCanvas,
+    byteCapacity: byteCapacity,
+    dataCodewords: dataCodewords,
+    totalCodewords: totalCodewords,
+    alignmentPositions: alignmentPositions,
+    ECC_LEVELS: ['L', 'M', 'Q', 'H']
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* =====================================================================
+ * MoaTools Gift Studio — voucher canvas renderer
+ * ---------------------------------------------------------------------
+ * Draws the gift certificate / voucher in a 1050 × 600 design space.
+ * The same renderer feeds the live preview, PNG export and print sheets.
+ * No external assets, no network calls, no third-party libraries.
+ * ===================================================================== */
+(function (global) {
+  'use strict';
+
+  var QR = global.QR;
+  var W = 1050, H = 600;
+
+  var SERIF = "'Liberation Serif', 'Times New Roman', Georgia, 'DejaVu Serif', serif";
+  var SANS = "'Liberation Sans', Arial, 'Helvetica Neue', 'Segoe UI', 'DejaVu Sans', sans-serif";
+  var MONO = "'Liberation Mono', 'Courier New', 'DejaVu Sans Mono', monospace";
+
+  var THEMES = {
+    elegant: {
+      key: 'elegant', name: 'Elegant Classic', pro: false,
+      defaultAccent: '#8A6A2F', heading: 'GIFT CERTIFICATE',
+      blurb: 'Ivory paper, double rule frame, classic serif'
+    },
+    minimal: {
+      key: 'minimal', name: 'Modern Minimal', pro: true,
+      defaultAccent: '#1F3A5F', heading: 'GIFT CARD',
+      blurb: 'Clean white card, bold type, sharp accent ticks'
+    },
+    boutique: {
+      key: 'boutique', name: 'Warm Boutique', pro: true,
+      defaultAccent: '#B4532A', heading: 'GIFT VOUCHER',
+      blurb: 'Blush ticket, tear-off QR stub, friendly serif'
+    }
+  };
+
+  var COLOR_PRESETS = [
+    { name: 'Antique Gold', hex: '#8A6A2F' },
+    { name: 'Forest', hex: '#1F5F4A' },
+    { name: 'Burgundy', hex: '#7A2E3B' },
+    { name: 'Midnight Navy', hex: '#1F3A5F' },
+    { name: 'Terracotta', hex: '#B4532A' },
+    { name: 'Plum', hex: '#4C3560' }
+  ];
+
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /* ---------------- small helpers ---------------- */
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function parseHex(hex, fallback) {
+    var h = String(hex || '').trim().replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) h = String(fallback || '#8A6A2F').replace('#', '');
+    return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+  }
+  function toHex(c) {
+    function p(n) { n = clamp(Math.round(n), 0, 255); return (n < 16 ? '0' : '') + n.toString(16); }
+    return '#' + p(c.r) + p(c.g) + p(c.b);
+  }
+  function mix(a, b, t) {
+    var A = parseHex(a), B = parseHex(b);
+    return toHex({ r: A.r + (B.r - A.r) * t, g: A.g + (B.g - A.g) * t, b: A.b + (B.b - A.b) * t });
+  }
+  function alpha(hex, a) {
+    var c = parseHex(hex);
+    return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')';
+  }
+  function luminance(hex) {
+    var c = parseHex(hex);
+    return (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255;
+  }
+  function isHexColor(s) { return /^#[0-9a-fA-F]{6}$/.test(String(s || '').trim()); }
+
+  /* ---------------- text helpers ---------------- */
+  function setFont(ctx, size, weight, style, family) {
+    ctx.font = (style ? style + ' ' : '') + (weight || '400') + ' ' + size + 'px ' + family;
+  }
+  function textWidth(ctx, text) { return ctx.measureText(String(text)).width; }
+
+  function trackedWidth(ctx, text, tracking) {
+    text = String(text);
+    var w = 0;
+    for (var i = 0; i < text.length; i++) w += ctx.measureText(text[i]).width + (i < text.length - 1 ? tracking : 0);
+    return w;
+  }
+  function drawTracked(ctx, text, x, y, tracking, align) {
+    text = String(text);
+    var total = trackedWidth(ctx, text, tracking);
+    var cx = align === 'center' ? x - total / 2 : (align === 'right' ? x - total : x);
+    var prev = ctx.textAlign;
+    ctx.textAlign = 'left';
+    for (var i = 0; i < text.length; i++) {
+      ctx.fillText(text[i], cx, y);
+      cx += ctx.measureText(text[i]).width + tracking;
+    }
+    ctx.textAlign = prev;
+    return total;
+  }
+  function truncateText(ctx, text, maxW) {
+    text = String(text == null ? '' : text);
+    if (textWidth(ctx, text) <= maxW) return text;
+    var t = text;
+    while (t.length > 1 && textWidth(ctx, t + '…') > maxW) t = t.slice(0, -1);
+    return t.replace(/\s+$/, '') + '…';
+  }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+    if (!words.length || !words[0]) return [];
+    var lines = [];
+    var cur = '';
+    var idx = 0;
+    var guard = 0;
+    while (idx < words.length && guard++ < 500) {
+      var w = words[idx];
+      var test = cur ? cur + ' ' + w : w;
+      if (textWidth(ctx, test) <= maxW) { cur = test; idx++; continue; }
+      if (cur) { lines.push(cur); cur = ''; continue; }
+      var piece = w;
+      while (piece.length > 1 && textWidth(ctx, piece) > maxW) piece = piece.slice(0, -1);
+      lines.push(piece);
+      var rest = w.slice(piece.length);
+      if (rest) words[idx] = rest; else idx++;
+    }
+    if (cur) lines.push(cur);
+    if (maxLines && lines.length > maxLines) {
+      lines.length = maxLines;
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && textWidth(ctx, last + '…') > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last.replace(/\s+$/, '') + '…';
+    }
+    return lines;
+  }
+
+  /* ---------------- formatting helpers ---------------- */
+  function formatMoney(n) {
+    n = Number(n);
+    if (!isFinite(n)) n = 0;
+    var neg = n < 0;
+    n = Math.abs(n);
+    var whole = Math.floor(n + 1e-9);
+    var cents = Math.round((n - whole) * 100);
+    if (cents === 100) { whole++; cents = 0; }
+    var ws = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = '$' + ws + (cents ? '.' + (cents < 10 ? '0' : '') + cents : '');
+    return (neg ? '-' : '') + out;
+  }
+  function formatMoney2(n) {
+    n = Number(n);
+    if (!isFinite(n)) n = 0;
+    var neg = n < 0;
+    var s = (Math.round(Math.abs(n) * 100) / 100).toFixed(2);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + '$' + parts.join('.');
+  }
+  function formatDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    var mo = parseInt(m[2], 10);
+    if (mo < 1 || mo > 12) return String(iso);
+    return MONTHS[mo - 1] + ' ' + parseInt(m[3], 10) + ', ' + m[1];
+  }
+
+  /* ---------------- drawing primitives ---------------- */
+  function roundRect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function diamond(ctx, cx, cy, r, fill) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r);
+    ctx.lineTo(cx + r, cy);
+    ctx.lineTo(cx, cy + r);
+    ctx.lineTo(cx - r, cy);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); } else { ctx.stroke(); }
+  }
+
+  function measureLogo(o, maxW, maxH, fallbackSize) {
+    var img = o.logoImg;
+    if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      var k = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
+      return { image: true, img: img, w: img.naturalWidth * k, h: img.naturalHeight * k };
+    }
+    return { image: false, img: null, w: fallbackSize * 2, h: fallbackSize * 2 };
+  }
+
+  function drawLogo(ctx, v, cx, cy, m, opts) {
+    opts = opts || {};
+    if (m.image) {
+      ctx.drawImage(m.img, cx - m.w / 2, cy - m.h / 2, m.w, m.h);
+      return m;
+    }
+    var letter = (String(v.business || 'M').trim().charAt(0) || 'M').toUpperCase();
+    ctx.save();
+    if (opts.shape === 'circle') {
+      var rr = opts.r || 22;
+      ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+      ctx.fillStyle = opts.fill || '#8A6A2F'; ctx.fill();
+      setFont(ctx, opts.size || 24, '700', '', SERIF);
+    } else {
+      var half = opts.r || 26;
+      roundRect(ctx, cx - half, cy - half, half * 2, half * 2, 10);
+      ctx.fillStyle = opts.fill || '#1F3A5F'; ctx.fill();
+      setFont(ctx, opts.size || 26, '800', '', SANS);
+    }
+    ctx.fillStyle = opts.color || '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(letter, cx, cy + 1);
+    ctx.restore();
+    return m;
+  }
+
+  function drawQR(ctx, payload, x, y, size, opts) {
+    opts = opts || {};
+    var qr;
+    try { qr = QR.encode(payload || '', 'M'); }
+    catch (e) {
+      // Extremely long payload: still draw a placeholder box instead of failing the render.
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(x, y, size, size);
+      ctx.strokeStyle = '#B91C1C'; ctx.lineWidth = 2; ctx.strokeRect(x + 2, y + 2, size - 4, size - 4);
+      return null;
+    }
+    if (opts.box) {
+      ctx.save();
+      ctx.fillStyle = opts.boxFill || '#FFFFFF';
+      roundRect(ctx, x - opts.box, y - opts.box, size + opts.box * 2, size + opts.box * 2, opts.radius == null ? 8 : opts.radius);
+      ctx.fill();
+      ctx.restore();
+    }
+    QR.drawToCanvas(ctx, qr, x, y, size, {
+      border: opts.border == null ? 3 : opts.border,
+      dark: opts.dark || '#17130E',
+      light: '#FFFFFF'
+    });
+    return qr;
+  }
+
+  function drawCredit(ctx, x, y, align, color) {
+    ctx.save();
+    setFont(ctx, 9.5, '600', '', SANS);
+    ctx.fillStyle = color;
+    drawTracked(ctx, 'CREATED WITH MOATOOLS GIFT STUDIO', x, y, 1.8, align || 'center');
+    ctx.restore();
+  }
+
+  /* =====================================================================
+   * Theme 1 — Elegant Classic (Free)
+   * ===================================================================== */
+  function drawElegant(ctx, v, o) {
+    var accent = o.accent, ink = '#2B2419', muted = '#6E6250';
+
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#FCF9F2');
+    g.addColorStop(1, '#F5EEDF');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(525, 300, 60, 525, 300, 620);
+    rg.addColorStop(0, 'rgba(255,255,255,0.55)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+
+    // double frame + hairline
+    ctx.strokeStyle = accent; ctx.lineWidth = 1.5;
+    ctx.strokeRect(20, 20, W - 40, H - 40);
+    ctx.lineWidth = 0.9; ctx.globalAlpha = 0.9;
+    ctx.strokeRect(30, 30, W - 60, H - 60);
+    ctx.lineWidth = 0.6; ctx.globalAlpha = 0.55;
+    ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.globalAlpha = 1;
+    // corner diamonds on the middle frame
+    [[30, 30], [W - 30, 30], [30, H - 30], [W - 30, H - 30]].forEach(function (p) {
+      diamond(ctx, p[0], p[1], 4.4, '#FBF7EF');
+      ctx.strokeStyle = accent; ctx.lineWidth = 1;
+      diamond(ctx, p[0], p[1], 4.4, null);
+    });
+
+    // top ornament rules around the logo / seal
+    ctx.strokeStyle = alpha(accent, 0.65); ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(215, 84); ctx.lineTo(430, 84);
+    ctx.moveTo(620, 84); ctx.lineTo(835, 84);
+    ctx.stroke();
+    [[430, 84, 3.2], [620, 84, 3.2], [215, 84, 2.2], [835, 84, 2.2]].forEach(function (p) {
+      diamond(ctx, p[0], p[1], p[2], accent);
+    });
+    var lmE = measureLogo(o, 170, 56, 23);
+    drawLogo(ctx, v, 525, 84, lmE, { shape: 'circle', r: 23, fill: accent, size: 24, color: '#FFF9EE' });
+
+    // business name + tagline
+    ctx.textBaseline = 'alphabetic';
+    setFont(ctx, 26, '700', '', SERIF);
+    ctx.fillStyle = ink;
+    var bn = truncateText(ctx, String(v.business || '').toUpperCase(), 760);
+    drawTracked(ctx, bn, 525, 146, 5, 'center');
+    setFont(ctx, 15.5, '400', 'italic', SERIF);
+    ctx.fillStyle = muted;
+    ctx.textAlign = 'center';
+    ctx.fillText(truncateText(ctx, v.tagline || '', 780), 525, 172);
+
+    // heading
+    setFont(ctx, 40, '400', '', SERIF);
+    ctx.fillStyle = ink;
+    drawTracked(ctx, 'GIFT CERTIFICATE', 525, 224, 9, 'center');
+    ctx.strokeStyle = alpha(accent, 0.85); ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(375, 242); ctx.lineTo(505, 242);
+    ctx.moveTo(545, 242); ctx.lineTo(675, 242);
+    ctx.stroke();
+    diamond(ctx, 525, 242, 5, accent);
+    diamond(ctx, 375, 242, 2.4, accent);
+    diamond(ctx, 675, 242, 2.4, accent);
+
+    // amount
+    var amtText = formatMoney(v.amount);
+    setFont(ctx, 74, '700', '', SERIF);
+    var aw = textWidth(ctx, amtText);
+    if (aw > 560) { setFont(ctx, 74 * 560 / aw, '700', '', SERIF); aw = textWidth(ctx, amtText); }
+    ctx.fillStyle = accent;
+    ctx.textAlign = 'center';
+    ctx.fillText(amtText, 525, 322);
+    ctx.strokeStyle = alpha(accent, 0.7); ctx.lineWidth = 1;
+    var gapL = 525 - aw / 2 - 26, gapR = 525 + aw / 2 + 26;
+    ctx.beginPath();
+    ctx.moveTo(180, 296); ctx.lineTo(gapL - 12, 296);
+    ctx.moveTo(gapR + 12, 296); ctx.lineTo(870, 296);
+    ctx.stroke();
+    diamond(ctx, gapL, 296, 3.2, accent);
+    diamond(ctx, gapR, 296, 3.2, accent);
+
+    // presented to
+    setFont(ctx, 10, '700', '', SANS); ctx.fillStyle = muted;
+    drawTracked(ctx, 'PRESENTED TO', 525, 360, 3.2, 'center');
+    ctx.textAlign = 'center';
+    if (v.recipient) {
+      setFont(ctx, 33, '600', '', SERIF); ctx.fillStyle = ink;
+      ctx.fillText(truncateText(ctx, v.recipient, 640), 525, 396);
+    } else {
+      ctx.strokeStyle = alpha(ink, 0.35); ctx.lineWidth = 1; ctx.setLineDash([2, 5]);
+      ctx.beginPath(); ctx.moveTo(385, 398); ctx.lineTo(665, 398); ctx.stroke(); ctx.setLineDash([]);
+    }
+    setFont(ctx, 16.5, '400', 'italic', SERIF); ctx.fillStyle = muted;
+    if (v.sender) ctx.fillText(truncateText(ctx, 'From ' + v.sender, 620), 525, 428);
+    setFont(ctx, 13, '400', '', SANS); ctx.fillStyle = muted;
+    ctx.fillText(v.expiry ? 'Valid through ' + formatDate(v.expiry) : 'No expiry date', 525, 450);
+
+    // terms (bottom-left)
+    var terms = String(v.terms || '').trim();
+    if (terms) {
+      setFont(ctx, 9, '700', '', SANS); ctx.fillStyle = accent;
+      drawTracked(ctx, 'TERMS', 64, 478, 2.4, 'left');
+      setFont(ctx, 13.5, '400', '', SERIF); ctx.fillStyle = muted;
+      ctx.textAlign = 'left';
+      var tl = wrapLines(ctx, terms, 700, 3);
+      for (var i = 0; i < tl.length; i++) ctx.fillText(tl[i], 64, 496 + i * 18);
+    }
+
+    // serial (top-right)
+    setFont(ctx, 12.5, '600', '', MONO); ctx.fillStyle = alpha(ink, 0.8);
+    drawTracked(ctx, 'NO. ' + String(v.serial || ''), 1000, 60, 1.1, 'right');
+
+    // QR (bottom-right)
+    drawQR(ctx, o.payload, 878, 414, 122, { box: 6, boxFill: '#FFFFFF', radius: 6, border: 3, dark: '#17130E' });
+    ctx.strokeStyle = alpha(accent, 0.4); ctx.lineWidth = 0.8;
+    roundRect(ctx, 873, 409, 132, 132, 6); ctx.stroke();
+    setFont(ctx, 8.5, '700', '', SANS); ctx.fillStyle = muted;
+    drawTracked(ctx, 'SCAN TO VERIFY', 939, 550, 1.6, 'center');
+
+    if (!o.pro) drawCredit(ctx, 525, 591, 'center', alpha(muted, 0.85));
+  }
+
+  /* =====================================================================
+   * Theme 2 — Modern Minimal (Pro)
+   * ===================================================================== */
+  function drawMinimal(ctx, v, o) {
+    var accent = o.accent, ink = '#121318', muted = '#626B7A';
+
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+    // soft accent disc behind the right half
+    ctx.fillStyle = alpha(accent, 0.07);
+    ctx.beginPath(); ctx.arc(918, 224, 124, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = alpha(accent, 0.22); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(918, 224, 92, 0, Math.PI * 2); ctx.stroke();
+    // left accent band
+    ctx.fillStyle = accent; ctx.fillRect(0, 0, 16, H);
+
+    // logo / monogram (wordmark or seal), then business name sits beside it
+    var lmM = measureLogo(o, 130, 54, 27);
+    drawLogo(ctx, v, 66 + lmM.w / 2, 84, lmM, { shape: 'square', r: 27, fill: accent, size: 26, color: '#FFFFFF' });
+    var txM = 66 + lmM.w + 18;
+
+    // business + tagline
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    setFont(ctx, 27, '800', '', SANS); ctx.fillStyle = ink;
+    ctx.fillText(truncateText(ctx, v.business || '', Math.max(200, 790 - txM)), txM, 80);
+    setFont(ctx, 14.5, '400', '', SANS); ctx.fillStyle = muted;
+    ctx.fillText(truncateText(ctx, v.tagline || '', Math.max(200, 830 - txM)), txM, 104);
+
+    // top-right heading + serial
+    setFont(ctx, 15, '800', '', SANS); ctx.fillStyle = accent;
+    drawTracked(ctx, 'GIFT CARD', 1002, 74, 4.5, 'right');
+    setFont(ctx, 12.5, '500', '', MONO); ctx.fillStyle = muted;
+    drawTracked(ctx, String(v.serial || ''), 1002, 98, 1.1, 'right');
+
+    // divider
+    ctx.strokeStyle = alpha(ink, 0.1); ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(64, 134); ctx.lineTo(1002, 134); ctx.stroke();
+
+    // value + amount
+    setFont(ctx, 10.5, '800', '', SANS); ctx.fillStyle = muted;
+    drawTracked(ctx, 'VALUE', 68, 194, 3.2, 'left');
+    var numText = formatMoney(v.amount).replace(/^\$/, '');
+    var numSize = 100;
+    setFont(ctx, numSize, '800', '', SANS);
+    var fullW = textWidth(ctx, '$' + numText);
+    if (fullW > 600) numSize = numSize * 600 / fullW;
+    setFont(ctx, numSize * 0.62, '700', '', SANS); ctx.fillStyle = accent;
+    var dollarW = textWidth(ctx, '$');
+    ctx.fillText('$', 64, 304 - numSize * 0.27);
+    setFont(ctx, numSize, '800', '', SANS); ctx.fillStyle = ink;
+    ctx.fillText(numText, 64 + dollarW + 4, 304);
+    ctx.fillStyle = accent;
+    roundRect(ctx, 68, 330, 72, 6, 3); ctx.fill();
+
+    // presented to
+    setFont(ctx, 10, '800', '', SANS); ctx.fillStyle = muted;
+    drawTracked(ctx, 'PRESENTED TO', 68, 378, 3.2, 'left');
+    if (v.recipient) {
+      setFont(ctx, 35, '700', '', SANS); ctx.fillStyle = ink;
+      ctx.fillText(truncateText(ctx, v.recipient, 600), 66, 418);
+    } else {
+      ctx.strokeStyle = alpha(ink, 0.3); ctx.lineWidth = 1; ctx.setLineDash([2, 5]);
+      ctx.beginPath(); ctx.moveTo(68, 420); ctx.lineTo(368, 420); ctx.stroke(); ctx.setLineDash([]);
+    }
+    // from / expires
+    setFont(ctx, 9.5, '800', '', SANS); ctx.fillStyle = muted;
+    drawTracked(ctx, 'FROM', 68, 450, 2.6, 'left');
+    setFont(ctx, 16, '600', '', SANS); ctx.fillStyle = ink;
+    ctx.fillText(truncateText(ctx, v.sender || '—', 196), 120, 451);
+    setFont(ctx, 9.5, '800', '', SANS); ctx.fillStyle = muted;
+    drawTracked(ctx, 'EXPIRES', 342, 450, 2.6, 'left');
+    setFont(ctx, 16, '600', '', SANS); ctx.fillStyle = ink;
+    ctx.fillText(v.expiry ? formatDate(v.expiry) : 'No expiry', 418, 451);
+
+    // terms
+    var terms = String(v.terms || '').trim();
+    if (terms) {
+      setFont(ctx, 9.5, '800', '', SANS); ctx.fillStyle = muted;
+      drawTracked(ctx, 'TERMS', 68, 492, 2.6, 'left');
+      setFont(ctx, 12.5, '400', '', SANS); ctx.fillStyle = muted;
+      ctx.textAlign = 'left';
+      var tl = wrapLines(ctx, terms, 650, 3);
+      for (var i = 0; i < tl.length; i++) ctx.fillText(tl[i], 68, 510 + i * 16.5);
+    }
+
+    // QR block (right)
+    var qx = 852, qy = 362, qs = 148;
+    ctx.strokeStyle = accent; ctx.lineWidth = 2.4;
+    var pad = 7, len = 15;
+    [[qx - pad, qy - pad, 1, 1], [qx + qs + pad, qy - pad, -1, 1], [qx - pad, qy + qs + pad, 1, -1], [qx + qs + pad, qy + qs + pad, -1, -1]].forEach(function (c) {
+      ctx.beginPath();
+      ctx.moveTo(c[0] + c[2] * len, c[1]);
+      ctx.lineTo(c[0], c[1]);
+      ctx.lineTo(c[0], c[1] + c[3] * len);
+      ctx.stroke();
+    });
+    drawQR(ctx, o.payload, qx, qy, qs, { box: 0, border: 4, dark: '#111318' });
+    setFont(ctx, 8.5, '800', '', SANS); ctx.fillStyle = muted;
+    drawTracked(ctx, 'SCAN TO VERIFY', qx + qs / 2, qy + qs + 28, 1.8, 'center');
+
+    if (!o.pro) drawCredit(ctx, 1002, 588, 'right', alpha(muted, 0.85));
+  }
+
+  /* =====================================================================
+   * Theme 3 — Warm Boutique (Pro)
+   * ===================================================================== */
+  function drawBoutique(ctx, v, o) {
+    var accent = o.accent, ink = '#3B2418', muted = '#7C5B49';
+
+    // outer warm background
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, mix(accent, '#FFF4E8', 0.80));
+    bg.addColorStop(1, mix(accent, '#FFE3CE', 0.62));
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // soft decorative circles
+    ctx.fillStyle = alpha(accent, 0.14);
+    ctx.beginPath(); ctx.arc(985, 60, 150, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(60, 565, 120, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.beginPath(); ctx.arc(885, 505, 70, 0, Math.PI * 2); ctx.fill();
+
+    // ticket card with soft shadow
+    ctx.save();
+    ctx.shadowColor = alpha(mix(accent, '#3B2418', 0.4), 0.28);
+    ctx.shadowBlur = 26;
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = '#FFFBF5';
+    roundRect(ctx, 26, 26, W - 52, H - 52, 26);
+    ctx.fill();
+    ctx.restore();
+
+    // notches + perforation line (QR stub)
+    var px = 772;
+    ctx.save();
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(px, 26, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(px, H - 26, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = alpha(accent, 0.5); ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.setLineDash([3, 9]);
+    ctx.beginPath(); ctx.moveTo(px, 56); ctx.lineTo(px, H - 56); ctx.stroke();
+    ctx.restore();
+
+    // logo + business
+    var lmB = measureLogo(o, 150, 54, 28);
+    drawLogo(ctx, v, 60 + lmB.w / 2, 86, lmB, { shape: 'circle', r: 28, fill: accent, size: 28, color: '#FFF7EE' });
+    var txB = 60 + lmB.w + 14;
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    setFont(ctx, 27, '800', '', SANS); ctx.fillStyle = ink;
+    ctx.fillText(truncateText(ctx, v.business || '', Math.max(200, 740 - txB)), txB, 82);
+    setFont(ctx, 14.5, '400', '', SANS); ctx.fillStyle = muted;
+    ctx.fillText(truncateText(ctx, v.tagline || '', Math.max(200, 740 - txB)), txB, 106);
+
+    // heading
+    setFont(ctx, 46, '700', 'italic', SERIF);
+    ctx.fillStyle = accent;
+    ctx.fillText('Gift Voucher', 60, 188);
+
+    // amount + swash
+    var amtText = formatMoney(v.amount);
+    setFont(ctx, 86, '700', '', SERIF);
+    var aw = textWidth(ctx, amtText);
+    if (aw > 560) { setFont(ctx, 86 * 560 / aw, '700', '', SERIF); aw = textWidth(ctx, amtText); }
+    ctx.fillStyle = ink;
+    ctx.fillText(amtText, 60, 288);
+    ctx.strokeStyle = alpha(accent, 0.7); ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(64, 306); ctx.lineTo(64 + Math.min(aw, 220), 306); ctx.stroke();
+
+    // message
+    if (v.message) {
+      setFont(ctx, 16.5, '400', 'italic', SERIF); ctx.fillStyle = muted;
+      ctx.fillText(truncateText(ctx, v.message, 630), 60, 338);
+    }
+
+    // recipient block
+    setFont(ctx, 10, '700', '', SANS); ctx.fillStyle = muted;
+    drawTracked(ctx, 'PRESENTED TO', 62, 372, 3, 'left');
+    if (v.recipient) {
+      setFont(ctx, 32, '600', '', SERIF); ctx.fillStyle = ink;
+      ctx.fillText(truncateText(ctx, v.recipient, 600), 60, 408);
+    } else {
+      ctx.strokeStyle = alpha(ink, 0.3); ctx.lineWidth = 1; ctx.setLineDash([2, 5]);
+      ctx.beginPath(); ctx.moveTo(62, 410); ctx.lineTo(362, 410); ctx.stroke(); ctx.setLineDash([]);
+    }
+    setFont(ctx, 16.5, '400', 'italic', SERIF); ctx.fillStyle = muted;
+    if (v.sender) ctx.fillText(truncateText(ctx, 'From ' + v.sender, 560), 60, 440);
+    setFont(ctx, 13, '400', '', SANS); ctx.fillStyle = muted;
+    ctx.fillText(v.expiry ? 'Valid through ' + formatDate(v.expiry) : 'No expiry date', 60, 462);
+
+    // terms
+    var terms = String(v.terms || '').trim();
+    if (terms) {
+      setFont(ctx, 9, '700', '', SANS); ctx.fillStyle = accent;
+      drawTracked(ctx, 'TERMS', 62, 490, 2.4, 'left');
+      setFont(ctx, 13, '400', '', SERIF); ctx.fillStyle = muted;
+      ctx.textAlign = 'left';
+      var tl = wrapLines(ctx, terms, 660, 2);
+      for (var i = 0; i < tl.length; i++) ctx.fillText(tl[i], 62, 507 + i * 17);
+    }
+
+    // ---- QR stub ----
+    var sx = 898;
+    ctx.fillStyle = accent;
+    diamond(ctx, sx, 84, 5, accent);
+    // white rounded box for the QR
+    ctx.save();
+    ctx.shadowColor = alpha(mix(accent, '#3B2418', 0.3), 0.16);
+    ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+    ctx.fillStyle = '#FFFFFF';
+    roundRect(ctx, 820, 106, 156, 156, 18); ctx.fill();
+    ctx.restore();
+    drawQR(ctx, o.payload, 828, 114, 140, { box: 0, border: 4, dark: '#2A1A12' });
+    setFont(ctx, 8.5, '700', '', SANS); ctx.fillStyle = muted;
+    drawTracked(ctx, 'SCAN TO VERIFY', sx, 290, 1.8, 'center');
+
+    // serial pill
+    ctx.fillStyle = alpha(accent, 0.12);
+    roundRect(ctx, 788, 306, 220, 32, 16); ctx.fill();
+    setFont(ctx, 11.5, '700', '', MONO); ctx.fillStyle = accent;
+    ctx.textAlign = 'center';
+    ctx.fillText(String(v.serial || ''), sx, 327);
+
+    // stub value + expiry
+    setFont(ctx, 9, '700', '', SANS); ctx.fillStyle = muted;
+    drawTracked(ctx, 'VALUE', sx, 376, 2.6, 'center');
+    setFont(ctx, 34, '700', '', SERIF); ctx.fillStyle = accent;
+    ctx.textAlign = 'center';
+    ctx.fillText(formatMoney(v.amount), sx, 412);
+    setFont(ctx, 10.5, '600', '', SANS); ctx.fillStyle = muted;
+    ctx.fillText(v.expiry ? 'Expires ' + formatDate(v.expiry) : 'No expiry', sx, 438);
+
+    if (!o.pro) drawCredit(ctx, 399, 556, 'center', alpha(muted, 0.85));
+  }
+
+  /* =====================================================================
+   * Public render API
+   * ===================================================================== */
+  function drawVoucher(ctx, x, y, w, h, v, opts) {
+    opts = opts || {};
+    var themeKey = THEMES[v.theme] ? v.theme : 'elegant';
+    var theme = THEMES[themeKey];
+    var accent = isHexColor(v.accent) ? String(v.accent).trim() : theme.defaultAccent;
+    var o = {
+      accent: accent,
+      pro: !!opts.pro,
+      logoImg: opts.logoImg || null,
+      payload: v.payload || ''
+    };
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.translate(x, y);
+    ctx.scale(w / W, h / H);
+    ctx.textBaseline = 'alphabetic';
+    if (themeKey === 'minimal') drawMinimal(ctx, v, o);
+    else if (themeKey === 'boutique') drawBoutique(ctx, v, o);
+    else drawElegant(ctx, v, o);
+    ctx.restore();
+  }
+
+  function exportCanvas(v, opts) {
+    opts = opts || {};
+    var scale = opts.scale || 2;
+    var c = document.createElement('canvas');
+    c.width = Math.round(W * scale);
+    c.height = Math.round(H * scale);
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, c.width, c.height);
+    drawVoucher(ctx, 0, 0, c.width, c.height, v, opts);
+    return c;
+  }
+
+  global.Render = {
+    W: W, H: H,
+    THEMES: THEMES,
+    COLOR_PRESETS: COLOR_PRESETS,
+    SERIF: SERIF, SANS: SANS, MONO: MONO,
+    drawVoucher: drawVoucher,
+    exportCanvas: exportCanvas,
+    formatMoney: formatMoney,
+    formatMoney2: formatMoney2,
+    formatDate: formatDate,
+    mix: mix,
+    alpha: alpha,
+    luminance: luminance,
+    isHexColor: isHexColor
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* =====================================================================
+ * MoaTools Gift Studio — application logic
+ * ---------------------------------------------------------------------
+ * State, live preview, local voucher ledger, redemptions, print sheets,
+ * JSON backup / CSV export and the Free / Pro license gate.
+ * Runs 100% on this device: no network requests, no analytics, no account.
+ * ===================================================================== */
+(function () {
+  'use strict';
+
+  var QR = window.QR;
+  var Render = window.Render;
+  var THEMES = Render.THEMES;
+
+  var STORAGE_KEY = 'moatools-gift-studio-v1';
+  var STATE_VERSION = 1;
+  var APP_NAME = 'MoaTools Gift Certificate & Store Voucher Studio';
+
+  /* ---------------- license configuration & adapters ----------------
+   * mode: 'demo'  -> license keys are verified offline on this device:
+   *                  the built-in demo keys plus checksummed offline keys
+   *                  in the format MOAT-GVS-PRO-XXXX-XXXX.
+   *       'proxy' -> POSTs { license_key, product_permalink } to proxyEndpoint
+   *                  (your own serverless proxy that calls Gumroad's
+   *                  POST https://api.gumroad.com/v2/licenses/verify and
+   *                  returns { valid: true|false }).
+   * Full setup notes live in GUMROAD_LICENSE_INTEGRATION.md.
+   */
+  var LICENSE_CONFIG = {
+    mode: 'demo',
+    productPermalink: 'gift-voucher-studio',
+    gumroadUrl: 'https://blacklabel00.gumroad.com/l/gift-voucher-studio',
+    freeAppUrl: 'https://blacklabelj-code.github.io/Moatools-pages/gift-voucher-studio/',
+    proxyEndpoint: '',
+    planLabel: 'Pro Lifetime License',
+    demoKeys: {
+      'MOAT-GVS-PRO-DEMO': { plan: 'pro', planLabel: 'Pro Lifetime License' }
+    }
+  };
+
+  var KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var SERIAL_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+  function offlineKeyChecksum(part) {
+    var s = 'MOAT-GVS-PRO-' + part;
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    var out = '';
+    for (var k = 0; k < 4; k++) out += KEY_ALPHABET[(h >>> (k * 5)) & 31];
+    return out;
+  }
+  function isOfflineKey(key) {
+    var m = /^MOAT-GVS-PRO-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(key);
+    if (!m) return false;
+    var both = m[1] + m[2];
+    for (var i = 0; i < both.length; i++) if (KEY_ALPHABET.indexOf(both.charAt(i)) < 0) return false;
+    return offlineKeyChecksum(m[1]) === m[2];
+  }
+
+  var DemoLicenseAdapter = {
+    verify: function (licenseKey) {
+      var key = String(licenseKey || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (!key) return Promise.resolve({ valid: false, message: 'Enter a license key first.' });
+      if (LICENSE_CONFIG.demoKeys[key]) {
+        var d = LICENSE_CONFIG.demoKeys[key];
+        return Promise.resolve({ valid: true, plan: d.plan, planLabel: d.planLabel, message: 'License verified on this device — Pro unlocked.' });
+      }
+      if (isOfflineKey(key)) {
+        return Promise.resolve({ valid: true, plan: 'pro', planLabel: LICENSE_CONFIG.planLabel, message: 'Offline license verified on this device — Pro unlocked.' });
+      }
+      return Promise.resolve({ valid: false, message: 'That license key is not valid. Check for typos, or try the demo key MOAT-GVS-PRO-DEMO.' });
+    }
+  };
+
+  var GumroadProxyAdapter = {
+    verify: function (licenseKey) {
+      var endpoint = LICENSE_CONFIG.proxyEndpoint;
+      if (!endpoint) return Promise.resolve({ valid: false, message: 'License server endpoint is not configured.' });
+      if (typeof fetch !== 'function') return Promise.resolve({ valid: false, message: 'This browser cannot reach the license server.' });
+      return fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ license_key: String(licenseKey || '').trim(), product_permalink: LICENSE_CONFIG.productPermalink })
+      }).then(function (res) {
+        if (!res.ok) throw new Error('bad status');
+        return res.json();
+      }).then(function (data) {
+        return {
+          valid: !!(data && data.valid),
+          plan: 'pro',
+          planLabel: (data && data.planLabel) || LICENSE_CONFIG.planLabel,
+          message: (data && data.message) || (data && data.valid ? 'License verified.' : 'That license key could not be verified.')
+        };
+      }).catch(function () {
+        return { valid: false, message: 'Could not reach the license server. Check your connection and try again.' };
+      });
+    }
+  };
+
+  function getLicenseAdapter() { return LICENSE_CONFIG.mode === 'proxy' ? GumroadProxyAdapter : DemoLicenseAdapter; }
+
+  /* ---------------- tiny utilities ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function escAttr(s) { return escHtml(s); }
+  function round2(n) { n = Number(n); if (!isFinite(n)) return 0; return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function clampInt(v, lo, hi, d) { var n = parseInt(v, 10); if (!isFinite(n)) n = d; return Math.max(lo, Math.min(hi, n)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayIso() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function nextYearIso() {
+    var d = new Date();
+    d.setFullYear(d.getFullYear() + 1);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function newId(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function parseMoney(v) {
+    var s = String(v == null ? '' : v).replace(/[$,\s]/g, '').trim();
+    if (!/^\d+(\.\d{0,2})?$/.test(s)) return NaN;
+    var n = parseFloat(s);
+    return isFinite(n) ? Math.round(n * 100) / 100 : NaN;
+  }
+  function randomChars(n) {
+    var out = '';
+    var arr = new Uint32Array(n);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(arr);
+    else for (var i = 0; i < n; i++) arr[i] = Math.floor(Math.random() * 0xffffffff);
+    for (var j = 0; j < n; j++) out += SERIAL_ALPHABET[arr[j] % SERIAL_ALPHABET.length];
+    return out;
+  }
+  function isSerial(s) { return /^GVS-\d{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(String(s || '')); }
+  function generateSerial(avoidSerial) {
+    var year = new Date().getFullYear();
+    var used = {};
+    if (state && Array.isArray(state.ledger)) state.ledger.forEach(function (e) { used[e.serial] = true; });
+    if (avoidSerial) used[avoidSerial] = true;
+    for (var t = 0; t < 60; t++) {
+      var s = 'GVS-' + year + '-' + randomChars(4) + '-' + randomChars(4);
+      if (!used[s]) return s;
+    }
+    return 'GVS-' + year + '-' + randomChars(4) + '-' + randomChars(4);
+  }
+
+  /* ---------------- QR verification payload ----------------
+   * Format:  MOATOOLS-GIFT|1|SERIAL|AMOUNT|EXPIRY|CHECK
+   * Example: MOATOOLS-GIFT|1|GVS-2026-7K4M-9Q2X|50.00|2027-12-22|ABCD
+   * CHECK is a 4-character checksum of SERIAL|AMOUNT|EXPIRY so a
+   * mistyped or altered code fails verification on the ledger screen.
+   */
+  function payloadChecksum(base) {
+    var h = 2166136261;
+    for (var i = 0; i < base.length; i++) { h ^= base.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    var out = '';
+    for (var k = 0; k < 4; k++) out += KEY_ALPHABET[(h >>> (k * 5)) & 31];
+    return out;
+  }
+  function buildPayload(v) {
+    var amt = (Math.round((Number(v.amount) || 0) * 100) / 100).toFixed(2);
+    var exp = v.expiry && /^\d{4}-\d{2}-\d{2}$/.test(String(v.expiry)) ? String(v.expiry) : 'NONE';
+    var serial = String(v.serial || '');
+    var base = serial + '|' + amt + '|' + exp;
+    return 'MOATOOLS-GIFT|1|' + base + '|' + payloadChecksum(base);
+  }
+  function parsePayload(text) {
+    var raw = String(text == null ? '' : text).trim();
+    if (!raw) return { ok: false, error: 'Paste a voucher code first.' };
+    var parts = raw.split('|');
+    if (parts.length !== 6 || parts[0] !== 'MOATOOLS-GIFT') return { ok: false, error: 'This is not a MoaTools gift voucher code.' };
+    if (parts[1] !== '1') return { ok: false, error: 'Unsupported voucher code version.' };
+    var serial = parts[2], amtRaw = parts[3], exp = parts[4], chk = parts[5];
+    if (!isSerial(serial)) return { ok: false, error: 'The serial number in this code is not valid.' };
+    if (!/^\d+(\.\d{2})?$/.test(amtRaw)) return { ok: false, error: 'The amount in this code is not valid.' };
+    var amt = parseFloat(amtRaw);
+    if (!isFinite(amt) || amt <= 0) return { ok: false, error: 'The amount in this code is not valid.' };
+    if (!/^(NONE|\d{4}-\d{2}-\d{2})$/.test(exp)) return { ok: false, error: 'The expiry date in this code is not valid.' };
+    var base = serial + '|' + amtRaw + '|' + exp;
+    if (payloadChecksum(base) !== chk) return { ok: false, error: 'Signature check failed — the code may be mistyped or altered.', parsed: { serial: serial } };
+    return { ok: true, serial: serial, amount: amt, expiry: exp === 'NONE' ? '' : exp, checksum: chk };
+  }
+
+  /* ---------------- default sample data (fictional) ---------------- */
+  var DEFAULT_TAGLINE = 'Small-batch roasters & fresh-baked mornings';
+  var DEFAULT_MESSAGE = 'Thank you for your support!';
+  var DEFAULT_TERMS = 'Valid in-store only. Not redeemable for cash. One voucher per visit.';
+  var DEFAULT_BUSINESS = 'Northbeam Roasters';
+
+  function defaultDraft() {
+    return {
+      serial: '',
+      business: DEFAULT_BUSINESS,
+      tagline: DEFAULT_TAGLINE,
+      theme: 'elegant',
+      accent: '',
+      logo: '',
+      amount: '50',
+      recipient: 'Alex Rivera',
+      sender: 'Morgan Reed',
+      expiry: nextYearIso(),
+      message: DEFAULT_MESSAGE,
+      terms: DEFAULT_TERMS
+    };
+  }
+
+  function makeEntry(o) {
+    return {
+      id: o.id || newId('v'),
+      serial: o.serial,
+      amount: o.amount,
+      balance: o.balance == null ? o.amount : o.balance,
+      status: o.status || 'active',
+      recipient: o.recipient || '',
+      sender: o.sender || '',
+      expiry: o.expiry || '',
+      issued: o.issued || todayIso(),
+      business: o.business || DEFAULT_BUSINESS,
+      tagline: o.tagline == null ? DEFAULT_TAGLINE : o.tagline,
+      theme: o.theme || 'elegant',
+      accent: o.accent || '',
+      logo: o.logo || '',
+      message: o.message == null ? DEFAULT_MESSAGE : o.message,
+      terms: o.terms == null ? DEFAULT_TERMS : o.terms,
+      history: Array.isArray(o.history) ? o.history : [],
+      voidedAt: o.voidedAt || '',
+      voidReason: o.voidReason || ''
+    };
+  }
+
+  function sampleLedger() {
+    return [
+      makeEntry({ id: 'v-sample-1', serial: 'GVS-2026-BR7K-2M9Q', amount: 50, balance: 30, status: 'partial', recipient: 'Alex Rivera', sender: 'Morgan Reed', expiry: '2027-06-30', issued: '2026-11-20', theme: 'elegant', history: [{ id: 'h-sample-1', date: '2026-12-18', amount: 20, note: 'Pour-over flight + beans' }] }),
+      makeEntry({ id: 'v-sample-2', serial: 'GVS-2026-H4NW-8T3C', amount: 25, balance: 25, status: 'active', recipient: 'Jordan Blake', sender: 'Casey Lin', expiry: '2027-03-31', issued: '2026-12-01', theme: 'boutique', history: [] }),
+      makeEntry({ id: 'v-sample-3', serial: 'GVS-2026-Q9XD-5R2V', amount: 100, balance: 0, status: 'redeemed', recipient: 'Taylor Brooks', sender: 'Morgan Reed', expiry: '2027-12-31', issued: '2026-12-10', theme: 'minimal', history: [{ id: 'h-sample-2', date: '2026-12-20', amount: 100, note: 'Holiday gift box — in store' }] }),
+      makeEntry({ id: 'v-sample-4', serial: 'GVS-2026-K3PM-7W6B', amount: 40, balance: 40, status: 'void', recipient: 'Sam Okafor', sender: 'Casey Lin', expiry: '2026-12-31', issued: '2026-11-25', theme: 'elegant', history: [], voidedAt: '2026-11-28', voidReason: 'Issued in error' })
+    ];
+  }
+
+  function defaultState() {
+    return {
+      tab: 'studio',
+      draft: defaultDraft(),
+      ledger: sampleLedger(),
+      brandPresets: [],
+      batch: { enabled: false, qty: 5 },
+      print: { source: 'draft', layout: 1, paper: 'letter', cutMarks: true, selected: ['GVS-2026-BR7K-2M9Q', 'GVS-2026-H4NW-8T3C', 'GVS-2026-Q9XD-5R2V'] }
+    };
+  }
+
+  var STATUS_LABEL = { active: 'Active', partial: 'Partially Used', redeemed: 'Redeemed', void: 'Void' };
+  function statusLabel(s) { return STATUS_LABEL[s] || 'Active'; }
+
+  /* ---------------- state load / save ---------------- */
+  var state;
+  var license = null;
+
+  function sanitizeEntry(e) {
+    if (!e || typeof e !== 'object') return null;
+    var serial = String(e.serial || '').trim().toUpperCase();
+    if (!isSerial(serial)) return null;
+    var amount = round2(Number(e.amount));
+    if (!isFinite(amount) || amount <= 0) return null;
+    var balance = e.balance == null ? amount : round2(Number(e.balance));
+    if (!isFinite(balance) || balance < 0) balance = 0;
+    if (balance > amount) balance = amount;
+    var status = ['active', 'partial', 'redeemed', 'void'].indexOf(e.status) >= 0 ? e.status : 'active';
+    if (status !== 'void') status = balance <= 0 ? 'redeemed' : (balance < amount ? 'partial' : 'active');
+    var history = [];
+    if (Array.isArray(e.history)) {
+      e.history.forEach(function (h) {
+        if (!h || typeof h !== 'object') return;
+        var a = round2(Number(h.amount));
+        if (!isFinite(a) || a <= 0) return;
+        history.push({ id: String(h.id || newId('h')), date: String(h.date || ''), amount: a, note: String(h.note || '') });
+      });
+    }
+    return {
+      id: String(e.id || newId('v')),
+      serial: serial, amount: amount, balance: balance, status: status,
+      recipient: String(e.recipient || ''), sender: String(e.sender || ''),
+      expiry: /^\d{4}-\d{2}-\d{2}$/.test(String(e.expiry || '')) ? String(e.expiry) : '',
+      issued: /^\d{4}-\d{2}-\d{2}$/.test(String(e.issued || '')) ? String(e.issued) : todayIso(),
+      business: String(e.business || DEFAULT_BUSINESS),
+      tagline: String(e.tagline == null ? '' : e.tagline),
+      theme: THEMES[e.theme] ? e.theme : 'elegant',
+      accent: Render.isHexColor(e.accent) ? String(e.accent) : '',
+      logo: typeof e.logo === 'string' && e.logo.indexOf('data:image/') === 0 ? e.logo : '',
+      message: String(e.message == null ? '' : e.message),
+      terms: String(e.terms == null ? '' : e.terms),
+      history: history,
+      voidedAt: String(e.voidedAt || ''),
+      voidReason: String(e.voidReason || '')
+    };
+  }
+
+  function sanitizePreset(p) {
+    if (!p || typeof p !== 'object') return null;
+    var name = String(p.name || '').trim().slice(0, 28);
+    if (!name) return null;
+    return {
+      id: String(p.id || newId('p')),
+      name: name,
+      business: String(p.business || ''),
+      tagline: String(p.tagline || ''),
+      logo: typeof p.logo === 'string' && p.logo.indexOf('data:image/') === 0 ? p.logo : '',
+      theme: THEMES[p.theme] ? p.theme : 'elegant',
+      accent: Render.isHexColor(p.accent) ? String(p.accent) : '',
+      terms: String(p.terms || ''),
+      message: String(p.message || '')
+    };
+  }
+
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      return (obj && typeof obj === 'object') ? obj : null;
+    } catch (e) { return null; }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: STATE_VERSION, data: state, license: license })); }
+    catch (e) { /* storage full or blocked */ }
+  }
+
+  function initState() {
+    var def = defaultState();
+    var stored = loadStore();
+    if (stored && stored.data && typeof stored.data === 'object') {
+      var d = stored.data;
+      state = def;
+      if (d.draft && typeof d.draft === 'object') {
+        Object.keys(def.draft).forEach(function (k) {
+          if (d.draft[k] !== undefined && d.draft[k] !== null) state.draft[k] = d.draft[k];
+        });
+      }
+      if (Array.isArray(d.ledger)) {
+        var seen = {};
+        state.ledger = [];
+        d.ledger.forEach(function (e) {
+          var s = sanitizeEntry(e);
+          if (s && !seen[s.serial]) { seen[s.serial] = true; state.ledger.push(s); }
+        });
+      }
+      if (Array.isArray(d.brandPresets)) state.brandPresets = d.brandPresets.map(sanitizePreset).filter(Boolean).slice(0, 12);
+      if (d.print && typeof d.print === 'object') {
+        state.print.source = d.print.source === 'ledger' ? 'ledger' : 'draft';
+        state.print.layout = [1, 2, 3].indexOf(Number(d.print.layout)) >= 0 ? Number(d.print.layout) : 1;
+        state.print.paper = d.print.paper === 'a4' ? 'a4' : 'letter';
+        state.print.cutMarks = d.print.cutMarks !== false;
+        if (Array.isArray(d.print.selected)) state.print.selected = d.print.selected.filter(function (s) { return typeof s === 'string'; });
+      }
+      if (d.batch && typeof d.batch === 'object') {
+        state.batch.enabled = !!d.batch.enabled;
+        state.batch.qty = clampInt(d.batch.qty, 1, 25, 5);
+      }
+      if (d.tab === 'ledger' || d.tab === 'print' || d.tab === 'studio') state.tab = d.tab;
+      if (stored.license && stored.license.key && (LICENSE_CONFIG.demoKeys[stored.license.key] || isOfflineKey(stored.license.key))) license = stored.license;
+    } else {
+      state = def;
+    }
+    // Normalise draft fields
+    var dr = state.draft;
+    ['serial', 'business', 'tagline', 'theme', 'accent', 'logo', 'amount', 'recipient', 'sender', 'expiry', 'message', 'terms'].forEach(function (k) {
+      if (typeof dr[k] !== 'string') dr[k] = def.draft[k] || '';
+    });
+    if (!THEMES[dr.theme] || (!isPro() && THEMES[dr.theme].pro)) dr.theme = 'elegant';
+    if (!Render.isHexColor(dr.accent)) dr.accent = '';
+    if (dr.logo.indexOf('data:image/') !== 0) dr.logo = '';
+    if (!isSerial(dr.serial) || state.ledger.some(function (e) { return e.serial === dr.serial; })) dr.serial = generateSerial();
+    if (!isPro()) { state.batch.enabled = false; state.print.layout = 1; }
+    if (!state.print.selected) state.print.selected = [];
+  }
+
+  /* ---------------- runtime UI state ---------------- */
+  var logoImg = null;
+  var logoToken = 0;
+  var activeVoucherId = null;
+  var filterStatus = 'all';
+  var searchQuery = '';
+  var toastTimer = null;
+  var rafId = null;
+  var printPreviewTimer = null;
+  var printRenderToken = 0;
+  var lastPreviewVoucher = null;
+  var logoCache = {};
+
+  function isPro() { return !!(license && license.plan === 'pro'); }
+
+  function getLogoImage(dataUrl) {
+    if (!dataUrl) return Promise.resolve(null);
+    if (logoCache[dataUrl]) return logoCache[dataUrl];
+    var p = new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = dataUrl;
+    });
+    logoCache[dataUrl] = p;
+    return p;
+  }
+  function loadDraftLogo(dataUrl) {
+    var token = ++logoToken;
+    return getLogoImage(dataUrl).then(function (img) {
+      if (token === logoToken) { logoImg = img || null; scheduleRender(); }
+      return img;
+    });
+  }
+
+  function activeDraftLogoImage() {
+    if (!logoImg) return null;
+    return logoImg;
+  }
+
+  /* ---------------- draft / entry → renderable voucher ---------------- */
+  function draftVoucher() {
+    var d = state.draft;
+    var amt = parseMoney(d.amount);
+    if (!isFinite(amt)) amt = 0;
+    return {
+      serial: d.serial, business: d.business, tagline: d.tagline, theme: d.theme, accent: d.accent,
+      logo: d.logo, amount: amt, recipient: d.recipient, sender: d.sender, expiry: d.expiry,
+      message: d.message, terms: d.terms,
+      payload: buildPayload({ serial: d.serial, amount: amt, expiry: d.expiry })
+    };
+  }
+  function entryVoucher(e) {
+    return {
+      serial: e.serial, business: e.business, tagline: e.tagline, theme: e.theme, accent: e.accent,
+      logo: e.logo, amount: e.amount, recipient: e.recipient, sender: e.sender, expiry: e.expiry,
+      message: e.message, terms: e.terms,
+      payload: buildPayload({ serial: e.serial, amount: e.amount, expiry: e.expiry })
+    };
+  }
+
+  /* ---------------- toast ---------------- */
+  function toast(msg, warn) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.toggle('warn', !!warn);
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, warn ? 3600 : 2600);
+  }
+
+  /* ---------------- live preview ---------------- */
+  function scheduleRender() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(function () { rafId = null; renderPreview(); });
+  }
+
+  function renderPreview() {
+    if (!state) return;
+    var v = draftVoucher();
+    lastPreviewVoucher = v;
+    var pro = isPro();
+    var canvas = $('voucher-canvas');
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    Render.drawVoucher(ctx, 0, 0, canvas.width, canvas.height, v, { pro: pro, logoImg: activeDraftLogoImage() });
+    var qrInfo = null;
+    try {
+      var q = QR.encode(v.payload, 'M');
+      qrInfo = { version: q.version, size: q.size, mask: q.mask, ecc: q.ecc, bytes: q.bytes };
+    } catch (e) { qrInfo = null; }
+    $('qr-payload').textContent = v.payload;
+    $('qr-meta').textContent = qrInfo
+      ? ('QR v' + qrInfo.version + ' · ' + qrInfo.size + '×' + qrInfo.size + ' modules · ECC ' + qrInfo.ecc + ' · mask ' + qrInfo.mask + ' · ' + qrInfo.bytes + ' bytes')
+      : 'QR payload too long';
+    var th = THEMES[v.theme] || THEMES.elegant;
+    var watermark = !pro;
+    $('preview-theme-chip').textContent = th.name + ' · ' + (pro ? 'Pro' : 'Free');
+    $('preview-note').textContent = watermark
+      ? 'PNG export 2100 × 1200 px · Free vouchers carry a small footer credit.'
+      : 'PNG export 2100 × 1200 px · Footer credit removed.';
+    window.__previewInfo = {
+      theme: v.theme, pro: pro, watermark: watermark, amount: v.amount, serial: v.serial,
+      business: v.business, recipient: v.recipient, sender: v.sender, expiry: v.expiry,
+      accent: v.accent || th.defaultAccent, qrPayload: v.payload,
+      qrVersion: qrInfo ? qrInfo.version : null, qrSize: qrInfo ? qrInfo.size : null,
+      qrMask: qrInfo ? qrInfo.mask : null, canvasW: canvas.width, canvasH: canvas.height
+    };
+  }
+
+  /* ---------------- form sync ---------------- */
+  var FIELD_MAP = [
+    ['f-business', 'business'], ['f-tagline', 'tagline'], ['f-amount', 'amount'],
+    ['f-recipient', 'recipient'], ['f-sender', 'sender'], ['f-message', 'message'],
+    ['f-terms', 'terms'], ['f-expiry', 'expiry']
+  ];
+
+  function syncInputs() {
+    var d = state.draft;
+    $('f-business').value = d.business || '';
+    $('f-tagline').value = d.tagline || '';
+    $('f-amount').value = d.amount || '';
+    $('f-expiry').value = d.expiry || '';
+    $('f-serial').value = d.serial || '';
+    $('f-recipient').value = d.recipient || '';
+    $('f-sender').value = d.sender || '';
+    $('f-message').value = d.message || '';
+    $('f-terms').value = d.terms || '';
+    $('batch-on').checked = !!state.batch.enabled;
+    $('batch-qty').value = state.batch.qty;
+    $('batch-controls').hidden = !state.batch.enabled;
+  }
+
+  function syncLogoUI() {
+    var has = !!(state.draft.logo && String(state.draft.logo).indexOf('data:image/') === 0);
+    $('logo-preview').hidden = !has;
+    if (has) $('logo-thumb').src = state.draft.logo;
+    $('btn-logo').innerHTML = (has ? '↻ Replace logo' : '＋ Upload logo') + '<span class="hint">PNG, JPG or SVG · up to 2 MB</span>';
+  }
+
+  function refreshThemeUI() {
+    var pro = isPro();
+    var d = state.draft;
+    var cards = document.querySelectorAll('#theme-grid .theme-card');
+    for (var i = 0; i < cards.length; i++) {
+      var key = cards[i].getAttribute('data-theme');
+      var on = key === d.theme;
+      cards[i].classList.toggle('selected', on);
+      cards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    $('theme-note').textContent = pro
+      ? 'All three templates unlocked — pick a look and recolour it.'
+      : 'Free includes Elegant Classic — Pro unlocks all three.';
+    var host = $('swatch-row');
+    var html = '';
+    Render.COLOR_PRESETS.forEach(function (p) {
+      var sel = String(d.accent || '').toLowerCase() === p.hex.toLowerCase();
+      html += '<button class="swatch' + (sel ? ' active' : '') + '" type="button" title="' + escAttr(p.name + ' · ' + p.hex) + '" aria-label="' + escAttr(p.name) + '" data-hex="' + p.hex + '" style="background:' + p.hex + '"></button>';
+    });
+    host.innerHTML = html;
+    var th = THEMES[d.theme] || THEMES.elegant;
+    var custom = Render.isHexColor(d.accent);
+    var effective = custom ? String(d.accent) : th.defaultAccent;
+    $('accent-picker').value = effective.toLowerCase();
+    $('accent-value').textContent = effective.toUpperCase() + (custom ? ' · custom' : ' · theme default');
+    $('btn-accent-reset').disabled = !custom;
+    $('batch-on').checked = !!state.batch.enabled;
+    $('batch-qty').value = state.batch.qty;
+    $('batch-controls').hidden = !state.batch.enabled;
+    syncLogoUI();
+  }
+
+  function renderPresetChips() {
+    var host = $('preset-chips');
+    var html = '';
+    state.brandPresets.forEach(function (p) {
+      html += '<span class="preset-chip"><button class="preset-apply" type="button" data-id="' + escAttr(p.id) + '">' + escHtml(p.name) + '</button><button class="preset-remove" type="button" data-id="' + escAttr(p.id) + '" aria-label="Delete preset">×</button></span>';
+    });
+    host.innerHTML = html;
+  }
+
+  /* ---------------- plan UI ---------------- */
+  function applyPlanUI() {
+    var pro = isPro();
+    var badge = $('plan-badge');
+    badge.textContent = pro ? 'PRO' : 'FREE';
+    badge.classList.toggle('plan-pro', pro);
+    $('btn-upgrade-lg').textContent = pro ? 'Pro active ✓' : 'Unlock Pro — $19';
+    $('btn-upgrade-sm').textContent = pro ? 'Pro ✓' : 'Pro $19';
+    var up = $('btn-upgrade');
+    up.classList.toggle('btn-pro', !pro);
+    up.classList.toggle('btn-ghost-dark', pro);
+    $('csv-pro-tag').hidden = pro;
+  }
+
+  function afterPlanChange() {
+    if (!isPro()) {
+      if (THEMES[state.draft.theme] && THEMES[state.draft.theme].pro) state.draft.theme = 'elegant';
+      state.batch.enabled = false;
+      state.print.layout = 1;
+    }
+    applyPlanUI();
+    syncInputs();
+    refreshThemeUI();
+    renderPresetChips();
+    renderLedger();
+    renderPickList();
+    refreshPrintUI();
+    renderPreview();
+    if (state.tab === 'print') renderPrintPreview();
+  }
+
+  /* ---------------- Pro modal ---------------- */
+  function maskKey(k) {
+    k = String(k || '');
+    if (k.length <= 12) return k;
+    return k.slice(0, 9) + '••••' + k.slice(-4);
+  }
+  function updateProModalState() {
+    var pro = isPro();
+    $('pro-active').hidden = !pro;
+    $('lic-box').hidden = pro;
+    $('btn-gumroad').style.display = pro ? 'none' : '';
+    var modal = $('modal-pro');
+    var orLine = modal.querySelector('.or-line');
+    var centerHint = modal.querySelector('.hint.center');
+    if (orLine) orLine.style.display = pro ? 'none' : '';
+    if (centerHint) centerHint.style.display = pro ? 'none' : '';
+    if (pro && license) {
+      $('pro-active-plan').textContent = license.planLabel || LICENSE_CONFIG.planLabel;
+      $('pro-active-key').textContent = maskKey(license.key);
+      $('pro-active-date').textContent = license.activatedAt ? String(license.activatedAt).slice(0, 10) : '—';
+    }
+  }
+  function openProModal() {
+    $('modal-pro').hidden = false;
+    document.body.classList.add('modal-open');
+    updateProModalState();
+    var st = $('license-status');
+    st.textContent = ''; st.className = 'lic-status';
+    if (!isPro()) setTimeout(function () { try { $('license-input').focus(); } catch (e) {} }, 30);
+  }
+  function closeProModal() {
+    $('modal-pro').hidden = true;
+    if ($('modal-redeem').hidden) document.body.classList.remove('modal-open');
+  }
+  function tryActivate() {
+    var input = $('license-input');
+    var status = $('license-status');
+    if (!input.value.trim()) { status.className = 'lic-status err'; status.textContent = 'Enter a license key first.'; return; }
+    var btn = $('btn-activate');
+    btn.disabled = true;
+    Promise.resolve(getLicenseAdapter().verify(input.value)).then(function (res) {
+      btn.disabled = false;
+      if (res && res.valid) {
+        license = {
+          key: String(input.value).trim().toUpperCase().replace(/\s+/g, ''),
+          plan: res.plan || 'pro',
+          planLabel: res.planLabel || LICENSE_CONFIG.planLabel,
+          activatedAt: new Date().toISOString()
+        };
+        status.className = 'lic-status ok'; status.textContent = res.message || 'License verified — Pro unlocked.';
+        input.value = '';
+        saveState();
+        afterPlanChange();
+        updateProModalState();
+        toast('Pro unlocked — all templates, batch issue, 2-up / 3-up sheets, brand presets and CSV export are active.');
+      } else {
+        status.className = 'lic-status err';
+        status.textContent = (res && res.message) || 'That license key could not be verified.';
+      }
+    });
+  }
+  function deactivateLicense() {
+    license = null;
+    saveState();
+    afterPlanChange();
+    updateProModalState();
+    toast('License removed — you are back on the Free plan.');
+  }
+
+  /* ---------------- issuing ---------------- */
+  function issueVouchers() {
+    var d = state.draft;
+    var amt = parseMoney(d.amount);
+    if (!isFinite(amt) || amt <= 0) { toast('Enter a voucher amount greater than zero.', true); try { $('f-amount').focus(); } catch (e) {} return []; }
+    if (amt > 100000) { toast('Voucher amount is limited to $100,000.', true); return []; }
+    if (d.expiry && !/^\d{4}-\d{2}-\d{2}$/.test(d.expiry)) { toast('Enter a valid expiry date, or leave it blank for no expiry.', true); return []; }
+    var qty = (state.batch.enabled && isPro()) ? clampInt(state.batch.qty, 1, 25, 1) : 1;
+    if (state.batch.enabled) state.batch.qty = qty;
+    var issued = [];
+    for (var i = 0; i < qty; i++) {
+      var serial;
+      if (i === 0) {
+        serial = d.serial;
+        if (!isSerial(serial) || state.ledger.some(function (e) { return e.serial === serial; })) serial = generateSerial();
+      } else {
+        serial = generateSerial();
+      }
+      var entry = makeEntry({
+        serial: serial, amount: amt, balance: amt, status: 'active',
+        recipient: String(d.recipient || '').trim().slice(0, 42),
+        sender: String(d.sender || '').trim().slice(0, 42),
+        expiry: d.expiry || '', issued: todayIso(),
+        business: String(d.business || '').trim().slice(0, 42) || 'Your Business',
+        tagline: String(d.tagline || '').trim().slice(0, 64),
+        theme: d.theme, accent: d.accent, logo: d.logo,
+        message: String(d.message || '').trim().slice(0, 90),
+        terms: String(d.terms || '').trim().slice(0, 240),
+        history: []
+      });
+      state.ledger.unshift(entry);
+      issued.push(entry);
+    }
+    d.serial = generateSerial(issued[issued.length - 1].serial);
+    saveState();
+    $('f-serial').value = d.serial;
+    renderLedger();
+    renderPickList();
+    refreshPrintUI();
+    if (state.tab === 'print') schedulePrintPreview();
+    renderPreview();
+    if (qty === 1) toast('Voucher ' + issued[0].serial + ' issued and added to the ledger.');
+    else toast(qty + ' vouchers issued — ' + issued[0].serial + ' to ' + issued[issued.length - 1].serial + ' added to the ledger.');
+    window.__lastIssued = issued.map(function (e) { return e.serial; });
+    return issued;
+  }
+
+  /* ---------------- ledger ---------------- */
+  function findEntry(serialOrId) {
+    for (var i = 0; i < state.ledger.length; i++) {
+      if (state.ledger[i].serial === serialOrId || state.ledger[i].id === serialOrId) return state.ledger[i];
+    }
+    return null;
+  }
+  function ledgerTotals() {
+    var t = { issued: 0, redeemed: 0, outstanding: 0, count: 0, active: 0, partial: 0, redeemedCount: 0, voidCount: 0 };
+    state.ledger.forEach(function (e) {
+      t.count++;
+      if (e.status === 'active') t.active++;
+      else if (e.status === 'partial') t.partial++;
+      else if (e.status === 'redeemed') t.redeemedCount++;
+      else if (e.status === 'void') t.voidCount++;
+      if (e.status !== 'void') {
+        t.issued += e.amount;
+        t.redeemed += (e.amount - e.balance);
+        t.outstanding += e.balance;
+      }
+    });
+    t.issued = round2(t.issued); t.redeemed = round2(t.redeemed); t.outstanding = round2(t.outstanding);
+    return t;
+  }
+
+  function renderLedger() {
+    if (!state) return;
+    var t = ledgerTotals();
+    $('stat-issued').textContent = Render.formatMoney2(t.issued);
+    $('stat-issued-sub').textContent = (t.count - t.voidCount) + ' issued' + (t.voidCount ? ' · ' + t.voidCount + ' void' : '');
+    $('stat-redeemed').textContent = Render.formatMoney2(t.redeemed);
+    $('stat-redeemed-sub').textContent = t.redeemedCount + ' fully redeemed · ' + t.partial + ' partially used';
+    $('stat-outstanding').textContent = Render.formatMoney2(t.outstanding);
+    $('stat-outstanding-sub').textContent = t.active + ' active · ' + t.partial + ' partially used';
+    $('count-all').textContent = t.count;
+    $('count-active').textContent = t.active;
+    $('count-partial').textContent = t.partial;
+    $('count-redeemed').textContent = t.redeemedCount;
+    $('count-void').textContent = t.voidCount;
+    var chips = document.querySelectorAll('#filter-chips .filter-chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('active', chips[i].getAttribute('data-filter') === filterStatus);
+
+    var q = String(searchQuery || '').trim().toLowerCase();
+    var rows = state.ledger.filter(function (e) {
+      if (filterStatus !== 'all' && e.status !== filterStatus) return false;
+      if (!q) return true;
+      return [e.serial, e.recipient, e.sender, e.business, statusLabel(e.status), e.issued].join(' ').toLowerCase().indexOf(q) >= 0;
+    });
+    var html = '';
+    rows.forEach(function (e) {
+      html += '<tr data-serial="' + escAttr(e.serial) + '">' +
+        '<td class="cell-serial">' + escHtml(e.serial) + '</td>' +
+        '<td class="cell-who"><strong>' + escHtml(e.recipient || '—') + '</strong><span>' + (e.sender ? 'From ' + escHtml(e.sender) : 'No sender') + '</span></td>' +
+        '<td class="num">' + Render.formatMoney2(e.amount) + '</td>' +
+        '<td class="num">' + Render.formatMoney2(e.balance) + '</td>' +
+        '<td><span class="pill pill-' + e.status + '">' + statusLabel(e.status) + '</span></td>' +
+        '<td class="cell-date">' + escHtml(e.expiry || 'None') + '</td>' +
+        '<td><button class="btn btn-ghost row-manage" type="button" data-manage="' + escAttr(e.serial) + '">Manage</button></td>' +
+        '</tr>';
+    });
+    $('ledger-body').innerHTML = html;
+    $('ledger-empty').hidden = rows.length > 0;
+    window.__ledgerInfo = {
+      total: t.count, shown: rows.length, filter: filterStatus, search: searchQuery,
+      totals: { issued: t.issued, redeemed: t.redeemed, outstanding: t.outstanding },
+      counts: { active: t.active, partial: t.partial, redeemed: t.redeemedCount, void: t.voidCount }
+    };
+  }
+
+  /* ---------------- manage / redeem modal ---------------- */
+  function openRedeem(serial) {
+    var e = findEntry(serial);
+    if (!e) { toast('Voucher not found in the ledger.', true); return; }
+    activeVoucherId = e.id;
+    $('modal-redeem').hidden = false;
+    document.body.classList.add('modal-open');
+    $('redeem-amount').value = '';
+    $('redeem-note').value = '';
+    var st = $('redeem-status'); st.textContent = ''; st.className = 'lic-status';
+    renderRedeemModal();
+  }
+  function closeRedeem() {
+    $('modal-redeem').hidden = true;
+    activeVoucherId = null;
+    if ($('modal-pro').hidden) document.body.classList.remove('modal-open');
+  }
+  function renderRedeemModal() {
+    var e = activeVoucherId ? findEntry(activeVoucherId) : null;
+    if (!e) { closeRedeem(); return; }
+    $('redeem-serial').textContent = e.serial;
+    var pill = $('redeem-status-pill');
+    pill.textContent = statusLabel(e.status);
+    pill.className = 'pill pill-' + e.status;
+    $('redeem-recipient').textContent = (e.recipient || 'No recipient') + (e.sender ? ' · From ' + e.sender : '') + ' · ' + e.business;
+    $('redeem-face').textContent = Render.formatMoney2(e.amount);
+    $('redeem-balance').textContent = Render.formatMoney2(e.balance);
+    $('redeem-expiry').textContent = e.expiry ? Render.formatDate(e.expiry) : 'None';
+    $('redeem-issued').textContent = Render.formatDate(e.issued);
+    var canRedeem = (e.status === 'active' || e.status === 'partial') && e.balance > 0;
+    $('redeem-form').hidden = !canRedeem;
+    var note = $('redeem-closed-note');
+    if (e.status === 'redeemed') { note.hidden = false; note.textContent = 'This voucher has been fully redeemed. Balance is $0.00.'; }
+    else if (e.status === 'void') { note.hidden = false; note.textContent = 'This voucher is void and cannot be redeemed. Reactivate it below if it was voided by mistake.'; }
+    else note.hidden = true;
+
+    var h = '';
+    h += '<li><span class="h-date">' + escHtml(e.issued) + '</span><span>Issued</span><span class="h-amt">' + Render.formatMoney2(e.amount) + '</span></li>';
+    e.history.forEach(function (r) {
+      h += '<li><span class="h-date">' + escHtml(r.date) + '</span><span>Redeemed</span><span class="h-amt">-' + Render.formatMoney2(r.amount) + '</span>' + (r.note ? '<span class="h-note">' + escHtml(r.note) + '</span>' : '') + '</li>';
+    });
+    if (e.status === 'void' && e.voidedAt) {
+      h += '<li><span class="h-date">' + escHtml(e.voidedAt) + '</span><span>Voided</span>' + (e.voidReason ? '<span class="h-note">' + escHtml(e.voidReason) + '</span>' : '') + '</li>';
+    }
+    if (e.history.length === 0 && e.status !== 'void') {
+      h += '<li class="history-empty" style="background:transparent">No redemptions recorded yet.</li>';
+    }
+    $('redeem-history').innerHTML = h;
+
+    var vi = $('redeem-voidinfo');
+    if (e.status === 'void') {
+      vi.hidden = false;
+      vi.textContent = 'Voided' + (e.voidedAt ? ' on ' + e.voidedAt : '') + (e.voidReason ? ' — ' + e.voidReason : '') + '. Void vouchers are excluded from totals.';
+    } else vi.hidden = true;
+
+    $('btn-void').hidden = !(e.status === 'active' || e.status === 'partial');
+    $('btn-reactivate').hidden = e.status !== 'void';
+    $('redeem-amount').placeholder = e.balance.toFixed(2);
+    window.__redeemInfo = { serial: e.serial, status: e.status, amount: e.amount, balance: e.balance, historyCount: e.history.length };
+  }
+  function submitRedeem() {
+    var e = activeVoucherId ? findEntry(activeVoucherId) : null;
+    if (!e) return;
+    var st = $('redeem-status');
+    if (!(e.status === 'active' || e.status === 'partial') || e.balance <= 0) {
+      st.className = 'lic-status err'; st.textContent = 'This voucher cannot be redeemed.'; return;
+    }
+    var val = parseMoney($('redeem-amount').value);
+    if (!isFinite(val) || val <= 0) { st.className = 'lic-status err'; st.textContent = 'Enter an amount greater than zero.'; return; }
+    if (val > e.balance + 1e-9) { st.className = 'lic-status err'; st.textContent = 'That is more than the remaining balance (' + Render.formatMoney2(e.balance) + ').'; return; }
+    var note = String($('redeem-note').value || '').trim().slice(0, 70);
+    e.balance = round2(e.balance - val);
+    if (e.balance < 0.005) e.balance = 0;
+    e.history.push({ id: newId('h'), date: todayIso(), amount: round2(val), note: note });
+    e.status = e.balance <= 0 ? 'redeemed' : 'partial';
+    saveState();
+    $('redeem-amount').value = '';
+    $('redeem-note').value = '';
+    renderRedeemModal();
+    renderLedger();
+    renderPickList();
+    refreshPrintUI();
+    if (state.tab === 'print') schedulePrintPreview();
+    st = $('redeem-status');
+    if (!$('redeem-form').hidden) {
+      st.className = 'lic-status ok';
+      st.textContent = 'Recorded ' + Render.formatMoney2(val) + ' — ' + Render.formatMoney2(e.balance) + ' remaining (status: Partially Used).';
+    }
+    toast(e.status === 'redeemed'
+      ? 'Voucher ' + e.serial + ' fully redeemed — balance $0.00.'
+      : 'Redeemed ' + Render.formatMoney2(val) + ' — ' + Render.formatMoney2(e.balance) + ' remaining.');
+  }
+  function voidActive() {
+    var e = activeVoucherId ? findEntry(activeVoucherId) : null;
+    if (!e || (e.status !== 'active' && e.status !== 'partial')) return;
+    e.status = 'void';
+    e.voidedAt = todayIso();
+    e.voidReason = String($('redeem-note').value || '').trim().slice(0, 70);
+    $('redeem-note').value = '';
+    saveState();
+    renderRedeemModal();
+    renderLedger();
+    renderPickList();
+    refreshPrintUI();
+    if (state.tab === 'print') schedulePrintPreview();
+    toast('Voucher ' + e.serial + ' voided.');
+  }
+  function reactivateActive() {
+    var e = activeVoucherId ? findEntry(activeVoucherId) : null;
+    if (!e || e.status !== 'void') return;
+    e.status = e.balance <= 0 ? 'redeemed' : (e.balance < e.amount ? 'partial' : 'active');
+    e.voidedAt = ''; e.voidReason = '';
+    saveState();
+    renderRedeemModal();
+    renderLedger();
+    renderPickList();
+    refreshPrintUI();
+    if (state.tab === 'print') schedulePrintPreview();
+    toast('Voucher ' + e.serial + ' reactivated — status ' + statusLabel(e.status) + '.');
+  }
+  function loadEntryIntoStudio() {
+    var e = activeVoucherId ? findEntry(activeVoucherId) : null;
+    if (!e) return;
+    var d = state.draft;
+    var prevSerial = d.serial;
+    d.business = e.business; d.tagline = e.tagline; d.theme = e.theme; d.accent = e.accent; d.logo = e.logo;
+    d.amount = String(e.amount); d.recipient = e.recipient; d.sender = e.sender; d.expiry = e.expiry;
+    d.message = e.message; d.terms = e.terms;
+    var switched = '';
+    if (!isPro() && THEMES[d.theme] && THEMES[d.theme].pro) { switched = THEMES[d.theme].name; d.theme = 'elegant'; }
+    d.serial = generateSerial(prevSerial);
+    logoImg = null; logoToken++;
+    closeRedeem();
+    setTab('studio');
+    syncInputs(); refreshThemeUI(); saveState(); renderPreview();
+    if (d.logo) loadDraftLogo(d.logo);
+    toast(switched
+      ? 'Design loaded on a new serial — Pro unlocks the ' + switched + ' template, so Elegant Classic was used.'
+      : 'Design loaded into the studio with a new serial number.');
+  }
+
+  /* ---------------- verify code ---------------- */
+  function runVerify() {
+    var res = parsePayload($('verify-input').value);
+    var box = $('verify-result');
+    box.hidden = false;
+    if (!res.ok) {
+      box.className = 'verify-result err';
+      box.innerHTML = '<strong>Code not verified</strong>' + escHtml(res.error);
+      window.__verifyInfo = { ok: false, error: res.error };
+      return;
+    }
+    var e = findEntry(res.serial);
+    var lines = '';
+    lines += '<div class="vr-line"><span>Serial</span><code>' + escHtml(res.serial) + '</code></div>';
+    lines += '<div class="vr-line"><span>Face value</span><strong>' + Render.formatMoney2(res.amount) + '</strong><span>· Expires ' + (res.expiry ? escHtml(Render.formatDate(res.expiry)) : 'never') + '</span></div>';
+    if (e) {
+      lines += '<div class="vr-line"><span>Ledger status</span><span class="pill pill-' + e.status + '">' + statusLabel(e.status) + '</span></div>';
+      lines += '<div class="vr-line"><span>Current balance</span><strong>' + Render.formatMoney2(e.balance) + '</strong>' + (e.recipient ? '<span>· ' + escHtml(e.recipient) + '</span>' : '') + '</div>';
+      box.className = 'verify-result ok';
+      box.innerHTML = '<strong>✓ Valid code — signature OK, found in ledger</strong>' + lines;
+      window.__verifyInfo = { ok: true, serial: res.serial, amount: res.amount, balance: e.balance, status: e.status, found: true };
+    } else {
+      lines += '<div class="vr-line">This serial is not in this device&rsquo;s ledger. The code signature is valid — check the device or ledger that issued it.</div>';
+      box.className = 'verify-result ok';
+      box.innerHTML = '<strong>✓ Valid code signature — serial not in this ledger</strong>' + lines;
+      window.__verifyInfo = { ok: true, serial: res.serial, amount: res.amount, found: false };
+    }
+  }
+
+  /* ---------------- logo upload ---------------- */
+  function processLogoFile(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var dataUrl = String(reader.result || '');
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var w = img.naturalWidth || img.width || 0, h = img.naturalHeight || img.height || 0;
+            if (!w || !h) { resolve(dataUrl); return; }
+            var maxDim = 300;
+            var k = Math.min(1, maxDim / Math.max(w, h));
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+            var cx = c.getContext('2d');
+            cx.drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/png'));
+          } catch (err) { resolve(dataUrl); }
+        };
+        img.onerror = function () { reject(new Error('unreadable image')); };
+        img.src = dataUrl;
+      };
+      reader.onerror = function () { reject(new Error('read error')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ---------------- downloads (PNG / CSV / JSON) ---------------- */
+  function downloadBlob(blob, filename) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 2000);
+    } catch (e) { toast('Your browser blocked the download.', true); }
+  }
+
+  function exportPNG() {
+    var canvas = $('voucher-canvas');
+    var name = 'moatools-voucher-' + (state.draft.serial || 'draft') + '.png';
+    canvas.toBlob(function (blob) {
+      if (!blob) { toast('Could not create the PNG file.', true); return; }
+      downloadBlob(blob, name);
+      window.__lastPng = { name: name, width: canvas.width, height: canvas.height, size: blob.size };
+      toast('PNG downloaded — 2100 × 1200 px.');
+    }, 'image/png');
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function buildCSV() {
+    var rows = [['Serial', 'Status', 'Face Value', 'Balance', 'Redeemed', 'Currency', 'Recipient', 'Sender', 'Issued', 'Expiry', 'Business', 'Template', 'Redemption History']];
+    state.ledger.forEach(function (e) {
+      var used = round2(e.amount - e.balance);
+      var hist = e.history.map(function (h) { return h.date + ': $' + h.amount.toFixed(2) + (h.note ? ' (' + h.note + ')' : ''); }).join(' | ');
+      rows.push([
+        e.serial, statusLabel(e.status), e.amount.toFixed(2), e.balance.toFixed(2), used.toFixed(2), 'USD',
+        e.recipient, e.sender, e.issued, e.expiry || '', e.business, (THEMES[e.theme] || THEMES.elegant).name, hist
+      ]);
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+  function exportCSV() {
+    if (!isPro()) { openProModal(); return; }
+    var csv = buildCSV();
+    var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+    var name = 'moatools-gift-voucher-ledger-' + todayIso() + '.csv';
+    downloadBlob(blob, name);
+    window.__lastCsv = { name: name, size: blob.size, rows: state.ledger.length, text: csv };
+    toast('CSV exported — ' + state.ledger.length + ' vouchers.');
+  }
+
+  function backupJSON() {
+    var payload = {
+      app: APP_NAME, format: 'moatools-gift-studio-backup', version: 1,
+      exportedAt: new Date().toISOString(),
+      data: { draft: state.draft, ledger: state.ledger, brandPresets: state.brandPresets, print: state.print }
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var name = 'moatools-gift-voucher-backup-' + todayIso() + '.json';
+    downloadBlob(blob, name);
+    window.__lastBackup = { name: name, size: blob.size, vouchers: state.ledger.length };
+    toast('Backup saved — ' + state.ledger.length + ' vouchers and your current design.');
+  }
+
+  function restoreFromText(text) {
+    var obj;
+    try { obj = JSON.parse(String(text || '')); }
+    catch (e) { toast('That file is not valid JSON — backup not restored.', true); return false; }
+    var data = obj && obj.data && typeof obj.data === 'object' ? obj.data : obj;
+    if (!data || !Array.isArray(data.ledger)) { toast('That file is not a MoaTools Gift Studio backup.', true); return false; }
+    var ledger = [];
+    var seen = {};
+    data.ledger.forEach(function (e) {
+      var s = sanitizeEntry(e);
+      if (s && !seen[s.serial]) { seen[s.serial] = true; ledger.push(s); }
+    });
+    if (data.ledger.length && !ledger.length) { toast('No valid vouchers were found in that backup.', true); return false; }
+    state.ledger = ledger;
+    if (data.draft && typeof data.draft === 'object') {
+      var def = defaultDraft();
+      var merged = {};
+      Object.keys(def).forEach(function (k) {
+        var v = data.draft[k];
+        merged[k] = (v === undefined || v === null) ? def[k] : (typeof def[k] === 'string' ? String(v) : v);
+      });
+      if (!THEMES[merged.theme] || (!isPro() && THEMES[merged.theme].pro)) merged.theme = 'elegant';
+      if (!Render.isHexColor(merged.accent)) merged.accent = '';
+      if (merged.logo.indexOf('data:image/') !== 0) merged.logo = '';
+      merged.serial = isSerial(merged.serial) && !seen[merged.serial] ? merged.serial : generateSerial();
+      state.draft = merged;
+    }
+    if (Array.isArray(data.brandPresets)) state.brandPresets = data.brandPresets.map(sanitizePreset).filter(Boolean).slice(0, 12);
+    if (data.print && typeof data.print === 'object') {
+      state.print.source = data.print.source === 'ledger' ? 'ledger' : 'draft';
+      state.print.layout = isPro() && [1, 2, 3].indexOf(Number(data.print.layout)) >= 0 ? Number(data.print.layout) : 1;
+      state.print.paper = data.print.paper === 'a4' ? 'a4' : 'letter';
+      state.print.cutMarks = data.print.cutMarks !== false;
+      if (Array.isArray(data.print.selected)) {
+        state.print.selected = data.print.selected.filter(function (s) { return typeof s === 'string' && (seen[s] || state.ledger.some(function (x) { return x.serial === s; })); });
+      }
+    }
+    logoImg = null; logoToken++;
+    saveState();
+    syncInputs(); refreshThemeUI(); renderPresetChips(); renderLedger(); renderPickList(); refreshPrintUI(); renderPreview();
+    if (state.draft.logo) loadDraftLogo(state.draft.logo);
+    if (state.tab === 'print') renderPrintPreview();
+    toast('Backup restored — ' + state.ledger.length + ' vouchers loaded.');
+    window.__lastRestore = { vouchers: state.ledger.length };
+    return true;
+  }
+
+  /* ---------------- print sheets ---------------- */
+  function paperDims(paper) {
+    return paper === 'a4' ? { w: 210, h: 297, label: 'A4' } : { w: 215.9, h: 279.4, label: 'US Letter' };
+  }
+  function computePrintSlots(layout, paper) {
+    var d = paperDims(paper);
+    layout = layout === 3 ? 3 : (layout === 2 ? 2 : 1);
+    var padX = 12, padY = 12, gap = 8, ratio = Render.W / Render.H;
+    var availW = d.w - padX * 2;
+    var cw = availW, ch = availW / ratio;
+    if (ch * layout + gap * (layout - 1) > d.h - padY * 2) {
+      ch = (d.h - padY * 2 - gap * (layout - 1)) / layout;
+      cw = ch * ratio;
+    }
+    var totalH = ch * layout + gap * (layout - 1);
+    var y0 = (d.h - totalH) / 2;
+    var slots = [];
+    for (var i = 0; i < layout; i++) slots.push({ x: (d.w - cw) / 2, y: y0 + i * (ch + gap), w: cw, h: ch });
+    return { pageW: d.w, pageH: d.h, label: d.label, slots: slots, cardW: cw, cardH: ch };
+  }
+  function r2mm(n) { return Math.round(n * 100) / 100; }
+  function cropMarksSVG(pageW, pageH, slots) {
+    var s = '<svg class="cropmarks" viewBox="0 0 ' + pageW + ' ' + pageH + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#8F8A82" stroke-width="0.25" fill="none">';
+    slots.forEach(function (a) {
+      [[a.x, a.y], [a.x + a.w, a.y], [a.x, a.y + a.h], [a.x + a.w, a.y + a.h]].forEach(function (c) {
+        s += '<line x1="' + r2mm(c[0] - 4) + '" y1="' + r2mm(c[1]) + '" x2="' + r2mm(c[0] + 4) + '" y2="' + r2mm(c[1]) + '"/>';
+        s += '<line x1="' + r2mm(c[0]) + '" y1="' + r2mm(c[1] - 4) + '" x2="' + r2mm(c[0]) + '" y2="' + r2mm(c[1] + 4) + '"/>';
+      });
+    });
+    return s + '</g></svg>';
+  }
+
+  function printPlan(override) {
+    override = override || {};
+    var source = override.source || state.print.source;
+    var layout = override.layout || state.print.layout;
+    var paper = override.paper || state.print.paper;
+    var cutMarks = override.cutMarks != null ? !!override.cutMarks : !!state.print.cutMarks;
+    layout = layout === 3 ? 3 : (layout === 2 ? 2 : 1);
+    var list;
+    if (source !== 'ledger') {
+      list = [draftVoucher()];
+    } else {
+      var sel = {};
+      state.print.selected.forEach(function (s) { sel[s] = true; });
+      list = [];
+      state.ledger.forEach(function (e) {
+        if (sel[e.serial] && e.status !== 'void') list.push(entryVoucher(e));
+      });
+    }
+    var slots = computePrintSlots(layout, paper);
+    var pages = list.length ? Math.ceil(list.length / layout) : 0;
+    return { list: list, layout: layout, paper: paper, cutMarks: cutMarks, slots: slots, pages: pages };
+  }
+
+  function buildPrintHtmlAndRoot(override) {
+    var plan = printPlan(override);
+    var list = plan.list;
+    if (!list.length) return Promise.resolve({ plan: plan, pages: [] });
+    var pro = isPro();
+    var jobs = list.map(function (v) {
+      return getLogoImage(v.logo).then(function (img) {
+        var c = Render.exportCanvas(v, { scale: 2, pro: pro, logoImg: img });
+        return c.toDataURL('image/png');
+      });
+    });
+    return Promise.all(jobs).then(function (urls) {
+      var slots = plan.slots;
+      var pages = [];
+      var pageCount = Math.ceil(urls.length / plan.layout);
+      for (var pi = 0; pi < pageCount; pi++) {
+        var html = '<div class="print-page" data-page="' + (pi + 1) + '" style="width:' + slots.pageW + 'mm;height:' + slots.pageH + 'mm">';
+        for (var s = 0; s < plan.layout; s++) {
+          var idx = pi * plan.layout + s;
+          if (idx >= urls.length) break;
+          var sl = slots.slots[s];
+          html += '<img class="print-slot" alt="" src="' + urls[idx] + '" style="left:' + r2mm(sl.x) + 'mm;top:' + r2mm(sl.y) + 'mm;width:' + r2mm(sl.w) + 'mm;height:' + r2mm(sl.h) + 'mm">';
+        }
+        if (plan.cutMarks) html += cropMarksSVG(slots.pageW, slots.pageH, slots.slots);
+        html += '</div>';
+        pages.push(html);
+      }
+      return { plan: plan, pages: pages };
+    });
+  }
+
+  function buildPrintRoot(override) {
+    return buildPrintHtmlAndRoot(override).then(function (res) {
+      var plan = res.plan;
+      $('print-root').innerHTML = res.pages.join('');
+      $('page-style').textContent = '@page { size: ' + plan.slots.pageW + 'mm ' + plan.slots.pageH + 'mm; margin: 0; }';
+      window.__printInfo = {
+        source: override && override.source ? override.source : state.print.source,
+        layout: plan.layout, paper: plan.paper, cutMarks: plan.cutMarks,
+        voucherCount: plan.list.length, pageCount: res.pages.length,
+        slotsPerPage: plan.layout, pageW: plan.slots.pageW, pageH: plan.slots.pageH,
+        cardW: plan.slots.cardW, cardH: plan.slots.cardH,
+        serials: plan.list.map(function (v) { return v.serial; }),
+        quick: !!(override && (override.source || override.layout))
+      };
+      return window.__printInfo;
+    });
+  }
+
+  function refreshPrintUI() {
+    if (!state) return;
+    var p = state.print;
+    var srcBtns = document.querySelectorAll('#print-source-seg .seg-btn');
+    for (var i = 0; i < srcBtns.length; i++) srcBtns[i].classList.toggle('active', srcBtns[i].getAttribute('data-source') === p.source);
+    $('ledger-pick').hidden = p.source !== 'ledger';
+    $('print-source-hint').textContent = p.source === 'ledger'
+      ? 'Pick vouchers from the ledger to place on the sheet. Void vouchers are skipped.'
+      : 'Prints the voucher shown on the studio screen right now.';
+    var lc = document.querySelectorAll('#layout-grid .layout-card');
+    for (var j = 0; j < lc.length; j++) lc[j].classList.toggle('selected', Number(lc[j].getAttribute('data-layout')) === p.layout);
+    var pb = document.querySelectorAll('#paper-seg .seg-btn');
+    for (var k = 0; k < pb.length; k++) pb[k].classList.toggle('active', pb[k].getAttribute('data-paper') === p.paper);
+    $('print-cutmarks').checked = !!p.cutMarks;
+    var plan = printPlan();
+    var label = p.paper === 'a4' ? 'A4' : 'US Letter';
+    $('print-pages-chip').textContent = plan.pages ? ('Page 1 of ' + plan.pages) : 'No vouchers';
+    $('print-summary').textContent = plan.list.length
+      ? (plan.list.length + (plan.list.length === 1 ? ' voucher' : ' vouchers') + ' · ' + (p.layout === 1 ? '1-up' : p.layout + '-up') + ' · ' + plan.pages + (plan.pages === 1 ? ' page' : ' pages') + ' · ' + label)
+      : 'No vouchers selected · ' + label;
+    window.__printPlan = {
+      voucherCount: plan.list.length, layout: p.layout, paper: p.paper, pages: plan.pages,
+      cardW: plan.slots.cardW, cardH: plan.slots.cardH, pageW: plan.slots.pageW, pageH: plan.slots.pageH,
+      cutMarks: plan.cutMarks
+    };
+  }
+
+  function renderPickList() {
+    var host = $('print-voucher-list');
+    if (!host) return;
+    var sel = {};
+    state.print.selected.forEach(function (s) { sel[s] = true; });
+    var html = '';
+    state.ledger.forEach(function (e) {
+      var isVoid = e.status === 'void';
+      var checked = !!sel[e.serial] && !isVoid;
+      html += '<label class="pick-row' + (isVoid ? ' void' : '') + '" data-serial="' + escAttr(e.serial) + '">' +
+        '<input type="checkbox" class="pick-cb" data-serial="' + escAttr(e.serial) + '"' + (checked ? ' checked' : '') + (isVoid ? ' disabled' : '') + '>' +
+        '<span class="mono">' + escHtml(e.serial) + '</span>' +
+        '<span class="pick-who">' + escHtml(e.recipient || 'No recipient') + ' · ' + statusLabel(e.status) + '</span>' +
+        '<span class="pick-amt">' + Render.formatMoney2(e.balance) + '</span>' +
+        '</label>';
+    });
+    if (!html) html = '<div class="hint" style="padding:6px 4px">No vouchers in the ledger yet — issue one from the studio.</div>';
+    host.innerHTML = html;
+    var count = state.ledger.filter(function (e) { return sel[e.serial] && e.status !== 'void'; }).length;
+    $('pick-count').textContent = count + ' selected';
+  }
+
+  function renderPrintPreview() {
+    var host = $('print-preview');
+    if (!host) return;
+    var token = ++printRenderToken;
+    var snapshot = JSON.parse(JSON.stringify(state.print));
+    buildPrintHtmlAndRoot().then(function (res) {
+      if (token !== printRenderToken) return;
+      var plan = res.plan;
+      if (!res.pages.length) {
+        host.innerHTML = '<div class="print-empty-note">' + (snapshot.source === 'ledger'
+          ? 'Select at least one non-void voucher from the ledger to preview the sheet.'
+          : 'Nothing to preview yet — enter a voucher amount in the studio.') + '</div>';
+        window.__printPreviewInfo = { pages: 0, scale: 0 };
+        return;
+      }
+      var hostW = host.clientWidth || 520;
+      var availW = Math.max(220, Math.min(560, hostW - 36));
+      var pxPerMm = 96 / 25.4;
+      var scale = availW / (plan.slots.pageW * pxPerMm);
+      var frameW = Math.round(plan.slots.pageW * pxPerMm * scale);
+      var frameH = Math.round(plan.slots.pageH * pxPerMm * scale);
+      var html = '';
+      res.pages.forEach(function (pageHtml, i) {
+        html += '<div class="page-preview"><span class="page-label">PAGE ' + (i + 1) + ' OF ' + res.pages.length + ' · ' + escHtml(plan.slots.label) + '</span>' +
+          '<div class="sheet-frame" style="width:' + frameW + 'px;height:' + frameH + 'px">' +
+          '<div class="sheet-scale" style="transform:scale(' + scale + ')">' + pageHtml + '</div></div></div>';
+      });
+      host.innerHTML = html;
+      window.__printPreviewInfo = { pages: res.pages.length, scale: scale, frameW: frameW, frameH: frameH };
+    });
+  }
+  function schedulePrintPreview() {
+    if (printPreviewTimer) clearTimeout(printPreviewTimer);
+    printPreviewTimer = setTimeout(function () {
+      printPreviewTimer = null;
+      if (state && state.tab === 'print') renderPrintPreview();
+    }, 60);
+  }
+
+  function doPrint(override) {
+    var plan = printPlan(override);
+    if (!plan.list.length) {
+      toast((override && override.source ? override.source : state.print.source) === 'ledger'
+        ? 'Select at least one ledger voucher to print.'
+        : 'Enter a voucher amount in the studio first.', true);
+      return Promise.resolve(false);
+    }
+    return buildPrintRoot(override).then(function () {
+      try { window.print(); } catch (e) { /* printing unavailable */ }
+      return true;
+    });
+  }
+
+  /* ---------------- tabs ---------------- */
+  function setTab(tab) {
+    if (tab !== 'ledger' && tab !== 'print') tab = 'studio';
+    state.tab = tab;
+    var tabs = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === tab;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panels = document.querySelectorAll('.tab-panel');
+    for (var p = 0; p < panels.length; p++) panels[p].hidden = panels[p].id !== 'panel-' + tab;
+    if (tab === 'ledger') renderLedger();
+    if (tab === 'print') { refreshPrintUI(); renderPrintPreview(); }
+    saveState();
+  }
+
+  /* ---------------- reset sample ---------------- */
+  function resetSample() {
+    var d = defaultDraft();
+    d.serial = generateSerial(state.draft.serial);
+    state.draft = d;
+    if (!isPro()) state.batch.enabled = false;
+    logoImg = null; logoToken++;
+    syncInputs(); refreshThemeUI(); saveState(); renderPreview();
+    toast('Northbeam Roasters sample restored.');
+  }
+
+  /* ---------------- service worker ---------------- */
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { /* offline support unavailable */ });
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------- boot ---------------- */
+  function boot() {
+    initState();
+    applyPlanUI();
+    syncInputs();
+    refreshThemeUI();
+    renderPresetChips();
+    renderLedger();
+    renderPickList();
+    refreshPrintUI();
+    setTab(state.tab);
+    renderPreview();
+    if (state.draft.logo) loadDraftLogo(state.draft.logo);
+    registerSW();
+
+    // field inputs
+    FIELD_MAP.forEach(function (f) {
+      var el = $(f[0]);
+      if (!el) return;
+      var handler = function () {
+        state.draft[f[1]] = el.value;
+        saveState();
+        scheduleRender();
+      };
+      el.addEventListener('input', handler);
+      el.addEventListener('change', handler);
+    });
+
+    // serial
+    $('btn-new-serial').addEventListener('click', function () {
+      state.draft.serial = generateSerial(state.draft.serial);
+      $('f-serial').value = state.draft.serial;
+      saveState();
+      renderPreview();
+      toast('New serial number ready: ' + state.draft.serial);
+    });
+
+    // batch
+    $('batch-on').addEventListener('change', function (e) {
+      if (!isPro()) {
+        e.target.checked = false;
+        state.batch.enabled = false;
+        openProModal();
+        return;
+      }
+      state.batch.enabled = !!e.target.checked;
+      $('batch-controls').hidden = !state.batch.enabled;
+      saveState();
+      if (state.batch.enabled) toast('Batch issue on — press “Issue voucher” to create ' + state.batch.qty + ' uniquely serialized vouchers.');
+    });
+    var qtyHandler = function (e) {
+      state.batch.qty = clampInt(e.target.value, 1, 25, 5);
+      saveState();
+    };
+    $('batch-qty').addEventListener('input', qtyHandler);
+    $('batch-qty').addEventListener('change', function (e) {
+      state.batch.qty = clampInt(e.target.value, 1, 25, 5);
+      e.target.value = state.batch.qty;
+      saveState();
+    });
+
+    // templates
+    var themeCards = document.querySelectorAll('#theme-grid .theme-card');
+    for (var c = 0; c < themeCards.length; c++) {
+      (function (card) {
+        card.addEventListener('click', function () {
+          var key = card.getAttribute('data-theme');
+          if (!isPro() && THEMES[key] && THEMES[key].pro) { openProModal(); return; }
+          if (!THEMES[key]) return;
+          state.draft.theme = key;
+          refreshThemeUI();
+          saveState();
+          scheduleRender();
+          toast('Template: ' + THEMES[key].name);
+        });
+      })(themeCards[c]);
+    }
+
+    // brand color
+    $('swatch-row').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.swatch') : null;
+      if (!b) return;
+      state.draft.accent = b.getAttribute('data-hex');
+      refreshThemeUI();
+      saveState();
+      scheduleRender();
+    });
+    $('accent-picker').addEventListener('input', function (e) {
+      state.draft.accent = String(e.target.value || '').toLowerCase();
+      refreshThemeUI();
+      saveState();
+      scheduleRender();
+    });
+    $('btn-accent-reset').addEventListener('click', function () {
+      if (!Render.isHexColor(state.draft.accent)) return;
+      state.draft.accent = '';
+      refreshThemeUI();
+      saveState();
+      scheduleRender();
+    });
+
+    // logo
+    $('btn-logo').addEventListener('click', function () { $('logo-file').click(); });
+    $('logo-file').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { toast('Please choose an image file (PNG, JPG, WebP or SVG).', true); e.target.value = ''; return; }
+      if (file.size > 2 * 1024 * 1024) { toast('That image is larger than 2 MB — please choose a smaller logo.', true); e.target.value = ''; return; }
+      processLogoFile(file).then(function (dataUrl) {
+        state.draft.logo = dataUrl;
+        e.target.value = '';
+        return loadDraftLogo(dataUrl).then(function (img) {
+          refreshThemeUI();
+          saveState();
+          renderPreview();
+          if (img) toast('Logo added — stored on this device only.');
+          else toast('That logo image could not be read.', true);
+        });
+      }).catch(function () { toast('That logo image could not be read.', true); e.target.value = ''; });
+    });
+    $('btn-logo-remove').addEventListener('click', function () {
+      state.draft.logo = '';
+      logoImg = null;
+      logoToken++;
+      refreshThemeUI();
+      saveState();
+      renderPreview();
+      toast('Logo removed — using the monogram seal.');
+    });
+
+    // brand presets
+    $('btn-preset-save').addEventListener('click', function () {
+      if (!isPro()) { openProModal(); return; }
+      var name = String($('preset-name').value || '').trim().slice(0, 28);
+      if (!name) name = 'Preset ' + (state.brandPresets.length + 1);
+      state.brandPresets = state.brandPresets.filter(function (p) { return p.name.toLowerCase() !== name.toLowerCase(); });
+      var d = state.draft;
+      state.brandPresets.unshift({
+        id: newId('p'), name: name, business: d.business, tagline: d.tagline, logo: d.logo,
+        theme: d.theme, accent: d.accent, terms: d.terms, message: d.message
+      });
+      state.brandPresets = state.brandPresets.slice(0, 12);
+      $('preset-name').value = '';
+      saveState();
+      renderPresetChips();
+      toast('Brand preset saved: ' + name);
+    });
+    $('preset-chips').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-id');
+      if (!isPro()) { openProModal(); return; }
+      if (btn.classList.contains('preset-remove')) {
+        state.brandPresets = state.brandPresets.filter(function (p) { return p.id !== id; });
+        saveState();
+        renderPresetChips();
+        toast('Preset removed.');
+        return;
+      }
+      if (btn.classList.contains('preset-apply')) {
+        var p = state.brandPresets.filter(function (x) { return x.id === id; })[0];
+        if (!p) return;
+        var d = state.draft;
+        d.business = p.business; d.tagline = p.tagline; d.logo = p.logo; d.theme = p.theme;
+        d.accent = p.accent; d.terms = p.terms; d.message = p.message;
+        logoImg = null; logoToken++;
+        syncInputs(); refreshThemeUI(); saveState(); renderPreview();
+        if (d.logo) loadDraftLogo(d.logo);
+        toast('Brand preset applied: ' + p.name);
+      }
+    });
+
+    // reset sample
+    $('btn-reset-sample').addEventListener('click', resetSample);
+
+    // studio actions
+    $('btn-issue').addEventListener('click', issueVouchers);
+    $('btn-png').addEventListener('click', exportPNG);
+    $('btn-top-png').addEventListener('click', exportPNG);
+    $('btn-print').addEventListener('click', function () { doPrint({ source: 'draft', layout: 1 }); });
+    $('btn-top-print').addEventListener('click', function () {
+      if (state.tab === 'print') doPrint();
+      else doPrint({ source: 'draft', layout: 1 });
+    });
+    $('btn-print-sheet').addEventListener('click', function () { doPrint(); });
+
+    // tabs
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    for (var t = 0; t < tabBtns.length; t++) {
+      (function (b) {
+        b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+      })(tabBtns[t]);
+    }
+
+    // pro modal
+    $('btn-upgrade').addEventListener('click', openProModal);
+    $('btn-pro-close').addEventListener('click', closeProModal);
+    $('pro-backdrop').addEventListener('click', closeProModal);
+    $('btn-pro-done').addEventListener('click', closeProModal);
+    $('btn-activate').addEventListener('click', tryActivate);
+    $('license-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryActivate(); } });
+    $('btn-deactivate').addEventListener('click', deactivateLicense);
+
+    // ledger
+    $('ledger-search').addEventListener('input', function (e) { searchQuery = e.target.value; renderLedger(); });
+    $('filter-chips').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.filter-chip') : null;
+      if (!b) return;
+      filterStatus = b.getAttribute('data-filter') || 'all';
+      renderLedger();
+    });
+    $('ledger-body').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-manage]') : null;
+      if (btn) { openRedeem(btn.getAttribute('data-manage')); return; }
+      var tr = e.target.closest ? e.target.closest('tr[data-serial]') : null;
+      if (tr) openRedeem(tr.getAttribute('data-serial'));
+    });
+    $('btn-csv').addEventListener('click', exportCSV);
+    $('btn-backup').addEventListener('click', backupJSON);
+    $('btn-restore').addEventListener('click', function () { $('restore-file').click(); });
+    $('restore-file').addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () { restoreFromText(String(reader.result || '')); e.target.value = ''; };
+      reader.onerror = function () { toast('That file could not be read.', true); e.target.value = ''; };
+      reader.readAsText(file);
+    });
+    $('btn-verify').addEventListener('click', runVerify);
+
+    // redeem / manage modal
+    $('btn-redeem-close').addEventListener('click', closeRedeem);
+    $('redeem-backdrop').addEventListener('click', closeRedeem);
+    $('btn-redeem-full').addEventListener('click', function () {
+      var e = activeVoucherId ? findEntry(activeVoucherId) : null;
+      if (e) $('redeem-amount').value = e.balance.toFixed(2);
+    });
+    $('btn-redeem-submit').addEventListener('click', submitRedeem);
+    $('redeem-amount').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitRedeem(); } });
+    $('btn-load-studio').addEventListener('click', loadEntryIntoStudio);
+    $('btn-print-one').addEventListener('click', function () {
+      var e = activeVoucherId ? findEntry(activeVoucherId) : null;
+      if (!e) return;
+      state.print.source = 'ledger';
+      state.print.selected = [e.serial];
+      state.print.layout = 1;
+      saveState();
+      closeRedeem();
+      setTab('print');
+      refreshPrintUI();
+      renderPrintPreview();
+    });
+    $('btn-void').addEventListener('click', voidActive);
+    $('btn-reactivate').addEventListener('click', reactivateActive);
+
+    // print sheet controls
+    document.querySelectorAll('#print-source-seg .seg-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.print.source = b.getAttribute('data-source') === 'ledger' ? 'ledger' : 'draft';
+        saveState();
+        refreshPrintUI();
+        schedulePrintPreview();
+      });
+    });
+    document.querySelectorAll('#layout-grid .layout-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var l = Number(card.getAttribute('data-layout'));
+        if (l > 1 && !isPro()) { openProModal(); return; }
+        state.print.layout = l === 2 || l === 3 ? l : 1;
+        saveState();
+        refreshPrintUI();
+        schedulePrintPreview();
+      });
+    });
+    document.querySelectorAll('#paper-seg .seg-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.print.paper = b.getAttribute('data-paper') === 'a4' ? 'a4' : 'letter';
+        saveState();
+        refreshPrintUI();
+        schedulePrintPreview();
+      });
+    });
+    $('print-cutmarks').addEventListener('change', function (e) {
+      state.print.cutMarks = !!e.target.checked;
+      saveState();
+      refreshPrintUI();
+      schedulePrintPreview();
+    });
+    $('print-voucher-list').addEventListener('change', function (e) {
+      var cb = e.target;
+      if (!cb || !cb.classList.contains('pick-cb')) return;
+      var serial = cb.getAttribute('data-serial');
+      var sel = state.print.selected.filter(function (s) { return s !== serial; });
+      if (cb.checked) sel.push(serial);
+      state.print.selected = sel;
+      saveState();
+      renderPickList();
+      refreshPrintUI();
+      schedulePrintPreview();
+    });
+    $('btn-pick-all').addEventListener('click', function () {
+      state.print.selected = state.ledger.filter(function (e) { return e.status !== 'void'; }).map(function (e) { return e.serial; });
+      saveState();
+      renderPickList();
+      refreshPrintUI();
+      schedulePrintPreview();
+    });
+    $('btn-pick-none').addEventListener('click', function () {
+      state.print.selected = [];
+      saveState();
+      renderPickList();
+      refreshPrintUI();
+      schedulePrintPreview();
+    });
+
+    // escape & resize
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!$('modal-redeem').hidden) closeRedeem();
+      else if (!$('modal-pro').hidden) closeProModal();
+    });
+    window.addEventListener('resize', function () {
+      if (state && state.tab === 'print') schedulePrintPreview();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  /* ---------------- test / debug surface ---------------- */
+  window.__studio = {
+    getState: function () { return JSON.parse(JSON.stringify(state)); },
+    getLicense: function () { return license ? Object.assign({}, license) : null; },
+    isPro: isPro,
+    setTab: setTab,
+    renderPreview: renderPreview,
+    buildPrintRoot: buildPrintRoot,
+    renderPrintPreview: renderPrintPreview,
+    doPrint: doPrint,
+    exportPNG: exportPNG,
+    exportCSV: exportCSV,
+    buildCSV: buildCSV,
+    backupJSON: backupJSON,
+    restoreFromText: restoreFromText,
+    openRedeem: openRedeem,
+    closeRedeem: closeRedeem,
+    openProModal: openProModal,
+    closeProModal: closeProModal,
+    resetSample: resetSample,
+    issueVouchers: issueVouchers,
+    computePrintSlots: computePrintSlots,
+    buildPayload: buildPayload,
+    parsePayload: parsePayload,
+    offlineKeyChecksum: offlineKeyChecksum,
+    licenseConfig: LICENSE_CONFIG,
+    THEMES: THEMES
+  };
+})();
+
+</script>
+</body>
+</html>
