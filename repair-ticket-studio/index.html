@@ -1,0 +1,3410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoaTools Repair Ticket, Warranty &amp; Service Intake Studio — Offline Repair Intake PWA</title>
+<meta name="description" content="Offline repair shop intake studio: repair tickets, status pipeline, warranty tracking, printable intake tickets and completion receipts with on-device QR codes, JSON backup and CSV export. 100% local data, zero server calls.">
+<meta name="theme-color" content="#10242E">
+<meta name="application-name" content="MoaTools Repair Studio">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Repair Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E6F7A'/%3E%3Crect x='10' y='18' width='44' height='28' rx='5' fill='%23ffffff'/%3E%3Ccircle cx='10' cy='32' r='5' fill='%230E6F7A'/%3E%3Ccircle cx='54' cy='32' r='5' fill='%230E6F7A'/%3E%3Cpath d='M36 24l8 8-4 4-3-3-6 6 3 3-4 4-8-8 4-4 3 3 6-6-3-3z' fill='%230E6F7A'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+/* =====================================================================
+ * MoaTools Repair Ticket, Warranty & Service Intake Studio — styles
+ * 100% self-contained: no external fonts, images, or URLs.
+ * ===================================================================== */
+:root {
+  --bg: #EDF2F1;
+  --panel: #FFFFFF;
+  --panel-2: #F7FAFA;
+  --ink: #11212B;
+  --ink-2: #3A4D5C;
+  --muted: #6C7E8B;
+  --line: #D7E0E2;
+  --line-2: #E7EEEF;
+  --teal: #0E6F7A;
+  --teal-dark: #0A515A;
+  --teal-soft: #E1F1F2;
+  --amber: #E08E0B;
+  --amber-dark: #9A5F00;
+  --amber-soft: #FFF1D6;
+  --green: #1E8E5A;
+  --green-soft: #E0F4E9;
+  --blue: #2563A8;
+  --blue-soft: #E5EEF9;
+  --red: #BE3A2B;
+  --red-soft: #FBEAE7;
+  --slate-soft: #ECF0F4;
+  --slate-ink: #44546A;
+  --shadow: 0 10px 30px rgba(16, 38, 48, 0.10);
+  --shadow-sm: 0 2px 8px rgba(16, 38, 48, 0.08);
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Liberation Sans", Arial, "DejaVu Sans", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", "DejaVu Sans Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+h1, h2, h3, h4 { margin: 0; }
+p { margin: 0; }
+
+/* ---------------- top bar ---------------- */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: #10242E;
+  color: #F2F7F8;
+  padding: 10px 22px;
+  box-shadow: 0 2px 14px rgba(8, 22, 30, 0.35);
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  display: grid; place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(160deg, #14A3B1, #0B5B66);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14);
+}
+.brand-mark svg { width: 24px; height: 24px; display: block; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-name { font-weight: 800; letter-spacing: 0.08em; font-size: 15px; white-space: nowrap; }
+.brand-name em { font-style: normal; color: #F4B740; }
+.brand-sub { font-size: 11.5px; color: #9FB6C0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.search-wrap { position: relative; }
+.search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; opacity: 0.6; }
+#search-input {
+  width: 290px; padding: 8px 12px 8px 32px;
+  border-radius: 9px; border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.08); color: #F2F7F8;
+  outline: none;
+}
+#search-input::placeholder { color: #93AAB4; }
+#search-input:focus { border-color: #F4B740; background: rgba(255,255,255,0.12); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 9px; border: 1px solid transparent;
+  padding: 8px 13px; font-weight: 650; font-size: 13px;
+  background: #FFFFFF; color: var(--ink);
+  transition: transform 0.05s ease, background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: #F4B740; color: #2A1D00; }
+.btn.primary:hover { background: #FFC758; }
+.btn.ghost { background: rgba(255,255,255,0.07); color: #E7F0F2; border-color: rgba(255,255,255,0.16); }
+.btn.ghost:hover { background: rgba(255,255,255,0.14); }
+.btn.outline { background: #fff; border-color: var(--line); color: var(--ink); }
+.btn.outline:hover { border-color: var(--teal); color: var(--teal-dark); }
+.btn.teal { background: var(--teal); color: #fff; }
+.btn.teal:hover { background: var(--teal-dark); }
+.btn.danger { background: var(--red-soft); color: var(--red); border-color: #F1C9C3; }
+.btn.danger:hover { background: #F6D6D2; }
+.btn.small { padding: 5px 9px; font-size: 12px; border-radius: 7px; }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+
+#btn-pro { position: relative; background: #1C3542; color: #F4B740; border-color: #385463; }
+#btn-pro:hover { background: #24404F; }
+#btn-pro.is-pro { background: linear-gradient(160deg, #16935F, #0E6F7A); color: #fff; border-color: transparent; }
+.plan-pill { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; padding: 1px 5px; border-radius: 5px; background: #F4B740; color: #2A1D00; }
+#btn-pro.is-pro .plan-pill { background: rgba(255,255,255,0.22); color: #fff; }
+
+/* ---------------- main ---------------- */
+main { max-width: 1480px; margin: 0 auto; padding: 20px 22px 40px; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+.kpi {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 2px;
+  box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+}
+.kpi::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--teal); opacity: 0.85; }
+.kpi.kpi-ready::after { background: var(--green); }
+.kpi.kpi-balance::after { background: var(--amber); }
+.kpi.kpi-warranty::after { background: var(--blue); }
+.kpi-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.07em; font-weight: 700; color: var(--muted); }
+.kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap; margin-bottom: 14px;
+}
+.status-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.status-tab {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink-2);
+  padding: 7px 12px; border-radius: 999px; font-weight: 650; font-size: 12.5px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.status-tab .cnt { font-size: 11px; background: var(--slate-soft); color: var(--slate-ink); padding: 0 6px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.status-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.status-tab.active .cnt { background: rgba(255,255,255,0.18); color: #fff; }
+
+.view-switch { display: flex; align-items: center; gap: 6px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: transparent; padding: 7px 13px; font-weight: 650; font-size: 12.5px; color: var(--ink-2); }
+.seg button.active { background: var(--teal); color: #fff; }
+.pro-lock {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px dashed #C9A24B; background: var(--amber-soft); color: var(--amber-dark);
+  padding: 7px 11px; border-radius: 9px; font-weight: 700; font-size: 12.5px;
+}
+.pro-lock .pill { font-size: 9.5px; letter-spacing: 0.07em; background: #E08E0B; color: #fff; padding: 1px 5px; border-radius: 4px; }
+.pro-lock.unlocked { border-style: solid; background: var(--green-soft); border-color: #9FD5B9; color: #146B43; }
+.pro-lock.unlocked .pill { background: var(--green); }
+.pro-lock .lock-ico { font-size: 11px; opacity: 0.85; }
+
+/* ---------------- board ---------------- */
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.board.single { grid-template-columns: minmax(0, 1fr); }
+.col { background: #E3EAEA; border: 1px solid #D2DDDE; border-radius: var(--radius); padding: 10px; min-width: 0; }
+.col-head { display: flex; align-items: center; gap: 7px; font-weight: 750; font-size: 12.5px; letter-spacing: 0.02em; padding: 2px 3px 9px; color: var(--ink-2); }
+.col-head .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; background: var(--teal); }
+.dot.received { background: #7C8CA0; }
+.dot.diagnosing { background: var(--blue); }
+.dot.waiting { background: var(--amber); }
+.dot.ready { background: var(--green); }
+.dot.picked_up { background: #56616B; }
+.col-count { margin-left: auto; font-size: 11px; background: #fff; color: var(--ink-2); padding: 0 7px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.col-body { display: flex; flex-direction: column; gap: 9px; min-height: 54px; }
+.col-empty { color: var(--muted); font-size: 12px; text-align: center; padding: 16px 6px; border: 1px dashed #BFCBCE; border-radius: 10px; }
+
+.tcard {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 11px; box-shadow: var(--shadow-sm); cursor: pointer;
+  display: flex; flex-direction: column; gap: 4px;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.tcard:hover { border-color: var(--teal); box-shadow: 0 6px 18px rgba(16, 38, 48, 0.12); }
+.tcard-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tid { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--teal-dark); letter-spacing: 0.01em; }
+.due { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.due.overdue { color: var(--red); font-weight: 700; }
+.tcard-name { font-weight: 750; font-size: 14px; }
+.tcard-device { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.tcard-issue { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; min-height: 16px; }
+.tcard-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; padding-top: 7px; border-top: 1px dashed var(--line); }
+.bal { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bal.due { color: var(--amber-dark); }
+.bal.paid { color: var(--green); }
+.tcard-actions { display: flex; align-items: center; gap: 4px; }
+.mini {
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2);
+  border-radius: 7px; padding: 3px 7px; font-size: 10.5px; font-weight: 700; white-space: nowrap;
+}
+.mini:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
+.mini.next { background: var(--ink); border-color: var(--ink); color: #fff; }
+.mini.next:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+.mini.print { background: var(--teal-soft); border-color: #B7DADC; color: var(--teal-dark); }
+.warranty-chip { font-size: 10px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 1px 6px; border-radius: 999px; }
+.warranty-chip.expired { color: var(--red); background: var(--red-soft); }
+
+/* ---------------- table ---------------- */
+.table-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow-x: auto; }
+table.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.grid th {
+  text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); padding: 11px 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  background: var(--panel-2);
+}
+table.grid td { padding: 10px 12px; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
+table.grid tr:last-child td { border-bottom: 0; }
+table.grid tbody tr:hover { background: #FAFDFD; }
+table.grid .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.grid .tid { font-size: 12px; }
+.row-actions { display: flex; gap: 4px; white-space: nowrap; }
+.empty-row td { text-align: center; color: var(--muted); padding: 30px !important; }
+
+.status-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 750; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  background: var(--slate-soft); color: var(--slate-ink);
+}
+.status-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status-badge.received { background: var(--slate-soft); color: var(--slate-ink); }
+.status-badge.diagnosing { background: var(--blue-soft); color: var(--blue); }
+.status-badge.waiting { background: var(--amber-soft); color: var(--amber-dark); }
+.status-badge.ready { background: var(--green-soft); color: #146B43; }
+.status-badge.picked_up { background: #E8EBED; color: #4A5560; }
+
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; color: var(--muted); font-size: 12px; }
+.foot-actions { display: flex; gap: 6px; }
+
+/* ---------------- modals ---------------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(9, 24, 32, 0.55);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 26px 16px; overflow-y: auto;
+  backdrop-filter: blur(2px);
+}
+.modal {
+  width: 100%; max-width: 720px; background: var(--panel);
+  border-radius: 18px; box-shadow: 0 30px 70px rgba(5, 18, 26, 0.4);
+  overflow: hidden; animation: modalIn 0.14s ease-out;
+}
+.modal.wide { max-width: 1000px; }
+.modal.narrow { max-width: 470px; }
+@keyframes modalIn { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: none; } }
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 20px; border-bottom: 1px solid var(--line-2);
+  background: linear-gradient(180deg, #FBFDFD, #F4F8F8);
+}
+.modal-head h2 { font-size: 17px; letter-spacing: -0.01em; }
+.modal-head .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.x-btn { border: 0; background: transparent; font-size: 22px; line-height: 1; color: var(--muted); padding: 2px 6px; border-radius: 8px; }
+.x-btn:hover { background: var(--line-2); color: var(--ink); }
+.modal-body { padding: 18px 20px; }
+.modal-foot { padding: 14px 20px; border-top: 1px solid var(--line-2); display: flex; align-items: center; justify-content: flex-end; gap: 8px; background: #FAFDFD; flex-wrap: wrap; }
+.modal-foot .left { margin-right: auto; display: flex; gap: 8px; }
+
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label, .lbl { font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.field input, .field select, .field textarea, .inp {
+  border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #fff; outline: none;
+  width: 100%; min-width: 0;
+}
+.field input:focus, .field select:focus, .field textarea:focus, .inp:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14, 111, 122, 0.12); }
+.field textarea { resize: vertical; min-height: 62px; }
+.field input[readonly] { background: var(--panel-2); color: var(--ink-2); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.section-title { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); margin: 18px 0 9px; display: flex; align-items: center; gap: 8px; }
+.section-title:first-child { margin-top: 0; }
+.section-title::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
+
+/* line items editor */
+.items-table { width: 100%; border-collapse: collapse; }
+.items-table th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 6px 5px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.items-table td { padding: 5px 4px; vertical-align: middle; }
+.items-table input, .items-table select { border: 1px solid var(--line); border-radius: 7px; padding: 6px 7px; width: 100%; min-width: 0; background: #fff; }
+.items-table .num input { text-align: right; }
+.items-table .it-total { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; padding-right: 8px; white-space: nowrap; }
+.item-remove { border: 0; background: var(--red-soft); color: var(--red); width: 26px; height: 26px; border-radius: 7px; font-weight: 800; }
+.item-remove:hover { background: #F5D2CD; }
+.col-qty { width: 62px; }
+.col-price { width: 96px; }
+.col-kind { width: 96px; }
+.col-tax { width: 44px; text-align: center; }
+.col-rm { width: 32px; }
+
+.totals-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+.totals-box { width: 320px; max-width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.totals-box .trow { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.totals-box .trow.big { font-size: 16px; font-weight: 800; color: var(--ink); border-top: 1px solid var(--line); padding-top: 7px; margin-top: 2px; }
+.totals-box .trow.balance { font-size: 17px; font-weight: 800; color: var(--amber-dark); background: var(--amber-soft); margin: 0 -8px -6px; padding: 7px 8px; border-radius: 8px; }
+.totals-box .trow.balance.paid { color: var(--green); background: var(--green-soft); }
+
+/* ---------------- pro modal ---------------- */
+.pro-hero { background: linear-gradient(150deg, #10242E, #14424B); color: #F2F8F9; padding: 20px 22px; }
+.pro-hero .kick { font-size: 11px; letter-spacing: 0.14em; font-weight: 800; color: #F4B740; text-transform: uppercase; }
+.pro-hero h2 { font-size: 22px; margin-top: 4px; letter-spacing: -0.01em; }
+.pro-hero p { color: #B8CCD3; margin-top: 6px; font-size: 13px; }
+.pro-price { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
+.pro-price .amt { font-size: 34px; font-weight: 850; color: #F4B740; }
+.pro-price .once { font-size: 12.5px; color: #B8CCD3; }
+.pro-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.pro-list li { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; color: var(--ink-2); }
+.pro-list li .tick { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; background: var(--green-soft); color: var(--green); display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.pro-list li b { color: var(--ink); }
+.key-row { display: flex; gap: 8px; margin-top: 6px; }
+.key-row input { flex: 1; text-transform: uppercase; letter-spacing: 0.04em; font-family: var(--mono); }
+.demo-hint { margin-top: 10px; background: var(--amber-soft); border: 1px dashed #D9AE62; border-radius: 10px; padding: 9px 11px; font-size: 12px; color: #6E4800; }
+.demo-hint code { font-family: var(--mono); font-weight: 800; background: #fff; padding: 1px 5px; border-radius: 4px; }
+.pro-error { color: var(--red); font-size: 12px; font-weight: 650; margin-top: 6px; min-height: 16px; }
+.pro-link { display: inline-block; margin-top: 10px; color: var(--teal); font-weight: 700; font-size: 12.5px; text-decoration: none; border-bottom: 1px dotted var(--teal); }
+.gumroad-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-2); flex-wrap: wrap; }
+
+/* ---------------- branding modal ---------------- */
+.logo-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.logo-preview { width: 74px; height: 74px; border-radius: 12px; border: 1px dashed var(--line); background: var(--panel-2); display: grid; place-items: center; overflow: hidden; }
+.logo-preview img { max-width: 100%; max-height: 100%; display: block; }
+.logo-preview .ph { font-size: 10px; color: var(--muted); text-align: center; padding: 4px; }
+.lock-flag { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; background: var(--amber); color: #fff; border-radius: 4px; padding: 1px 5px; margin-left: 6px; }
+.lock-flag.on { background: var(--green); }
+.loc-row { display: grid; grid-template-columns: 1fr 1fr 0.8fr auto; gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: var(--panel-2); }
+.loc-row.active-loc { border-color: var(--teal); background: var(--teal-soft); }
+.loc-row .loc-active-btn { border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 5px 8px; font-size: 11px; font-weight: 750; white-space: nowrap; }
+.loc-row.active-loc .loc-active-btn { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+/* ---------------- print panel ---------------- */
+#print-panel {
+  position: fixed; inset: 0; z-index: 70; background: #33434C;
+  display: flex; flex-direction: column;
+}
+.print-toolbar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: #10242E; color: #EAF2F4; padding: 10px 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.print-toolbar .pt-title { font-weight: 800; letter-spacing: 0.04em; font-size: 13px; color: #F4B740; margin-right: 4px; }
+.print-toolbar label { font-size: 11px; color: #9FB6C0; display: flex; flex-direction: column; gap: 2px; }
+.print-toolbar select {
+  background: #1C3542; color: #F2F7F8; border: 1px solid #385463; border-radius: 8px; padding: 6px 8px; font-size: 12.5px;
+}
+.print-toolbar .seg { background: #1C3542; border-color: #385463; }
+.print-toolbar .seg button { color: #C7D8DE; padding: 6px 11px; font-size: 12px; }
+.print-toolbar .seg button.active { background: #F4B740; color: #2A1D00; }
+.print-toolbar .spacer { flex: 1; }
+#print-stage { flex: 1; overflow: auto; padding: 26px 18px 50px; display: flex; justify-content: flex-start; align-items: flex-start; }
+#print-stage.center { justify-content: center; }
+#print-root { margin: 0 auto; }
+
+/* ---------------- paper sheets ---------------- */
+.sheet { background: #FFFFFF; color: #14202A; font-family: var(--font); box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
+.sheet-letter { width: 8.5in; min-height: 11in; padding: 0.55in 0.6in; font-size: 12.5px; }
+.sheet-80 { width: 80mm; min-height: 190mm; padding: 5mm 4mm; font-family: "Courier New", Courier, monospace; font-size: 10.5px; line-height: 1.38; }
+
+.sh-head { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+.sh-shop { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+.sh-logo { width: 0.68in; height: 0.68in; object-fit: contain; border-radius: 8px; border: 1px solid #DCE3E5; background: #fff; flex: 0 0 auto; }
+.sh-shopname { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+.sh-shopmeta { font-size: 11px; color: #51626F; margin-top: 2px; }
+.sh-docbox { text-align: right; flex: 0 0 auto; }
+.sh-doctitle { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--teal-dark); text-transform: uppercase; }
+.sh-tid { font-family: var(--mono); font-size: 19px; font-weight: 800; margin-top: 1px; }
+.sh-qr { margin-top: 6px; margin-left: auto; width: 1.08in; height: 1.08in; }
+.sh-qr svg { width: 100%; height: 100%; display: block; }
+.sh-qrcap { font-size: 8.5px; color: #5E707C; margin-top: 2px; }
+.sh-rule { height: 3px; background: var(--teal); border-radius: 2px; margin: 12px 0 12px; }
+.sh-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.sh-block .lbl { font-size: 9px; letter-spacing: 0.09em; color: #5E707C; }
+.sh-val { font-size: 12px; font-weight: 600; margin-top: 1px; word-break: break-word; }
+.sh-val.small { font-weight: 400; color: #3A4A57; }
+.sh-block { margin-top: 11px; }
+.sh-block p { margin-top: 2px; font-size: 12px; color: #26333D; white-space: pre-wrap; }
+.sh-items { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.sh-items th { text-align: left; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E707C; padding: 5px 6px; border-bottom: 2px solid #14202A; }
+.sh-items td { padding: 6px 6px; border-bottom: 1px solid #DCE3E5; font-size: 11.5px; }
+.sh-items .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sh-totals { display: flex; justify-content: flex-end; margin-top: 10px; }
+.sh-totals-box { width: 2.9in; display: flex; flex-direction: column; gap: 3px; }
+.sh-trow { display: flex; justify-content: space-between; font-size: 11.5px; color: #33434F; font-variant-numeric: tabular-nums; }
+.sh-trow.big { font-size: 14px; font-weight: 800; color: #14202A; border-top: 1.5px solid #14202A; padding-top: 4px; margin-top: 2px; }
+.sh-trow.due { font-size: 14px; font-weight: 800; color: #8A5200; background: #FFF1D6; padding: 4px 6px; border-radius: 5px; margin-top: 2px; }
+.sh-trow.due.paid { color: #146B43; background: #E0F4E9; }
+.sh-warranty { margin-top: 12px; border: 1.5px solid #14202A; border-radius: 8px; padding: 9px 12px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.sh-warranty .wt { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); }
+.sh-warranty .wmain { font-size: 13.5px; font-weight: 800; }
+.sh-warranty .wsub { font-size: 10px; color: #51626F; margin-top: 1px; }
+.sh-warranty .wexp { font-family: var(--mono); font-size: 15px; font-weight: 800; white-space: nowrap; }
+.sh-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 26px; }
+.sh-sign .sline { border-top: 1px solid #14202A; padding-top: 4px; font-size: 9.5px; color: #5E707C; letter-spacing: 0.05em; text-transform: uppercase; }
+.sh-foot { margin-top: 16px; padding-top: 8px; border-top: 1px solid #DCE3E5; font-size: 9px; color: #6A7A86; display: flex; justify-content: space-between; gap: 10px; }
+
+/* warranty report sheet */
+.sh-rep-title { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; margin-top: 12px; }
+.sh-rep-sub { font-size: 11.5px; color: #51626F; margin-top: 2px; }
+.sh-rep-table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+.sh-rep-table th { text-align: left; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E707C; padding: 6px 6px; border-bottom: 2px solid #14202A; }
+.sh-rep-table td { padding: 6px 6px; border-bottom: 1px solid #DCE3E5; font-size: 11px; }
+.sh-rep-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.sh-rep-table .st.exp { color: #BE3A2B; font-weight: 800; }
+.sh-rep-table .st.act { color: #146B43; font-weight: 700; }
+.sh-rep-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.sh-rep-summary .box { border: 1px solid #DCE3E5; border-radius: 8px; padding: 8px 10px; }
+.sh-rep-summary .k { font-size: 9px; text-transform: uppercase; letter-spacing: 0.07em; color: #5E707C; }
+.sh-rep-summary .v { font-size: 17px; font-weight: 800; }
+
+/* 80mm thermal */
+.t80-center { text-align: center; }
+.t80-shop { font-size: 15px; font-weight: 800; letter-spacing: 0.02em; }
+.t80-title { font-weight: 800; letter-spacing: 0.08em; font-size: 12px; margin: 3px 0; }
+.t80-sep { border-top: 1px dashed #000; margin: 6px 0; }
+.t80-row { display: flex; justify-content: space-between; gap: 8px; }
+.t80-row b { font-weight: 800; }
+.t80-small { font-size: 9px; color: #333; }
+.t80-block { margin-top: 5px; }
+.t80-lbl { font-weight: 800; letter-spacing: 0.05em; font-size: 9px; }
+.t80-item { padding: 3px 0; border-bottom: 1px dotted #999; }
+.t80-tot { display: flex; justify-content: space-between; padding: 1px 0; }
+.t80-tot.big { font-weight: 800; font-size: 13px; border-top: 1px solid #000; margin-top: 3px; padding-top: 4px; }
+.t80-tot.due { font-weight: 800; font-size: 12.5px; }
+.t80-qr { width: 32mm; height: 32mm; margin: 6px auto 2px; }
+.t80-qr svg { width: 100%; height: 100%; display: block; }
+.t80-thanks { margin-top: 6px; font-size: 9.5px; }
+.t80-logo { max-width: 26mm; max-height: 16mm; display: block; margin: 0 auto 4px; }
+
+/* ---------------- toast ---------------- */
+#toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+  background: #10242E; color: #F2F7F8; padding: 10px 16px; border-radius: 11px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3); font-size: 13px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; z-index: 90;
+  display: flex; align-items: center; gap: 10px;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+#toast .undo { border: 0; background: #F4B740; color: #2A1D00; font-weight: 800; border-radius: 6px; padding: 3px 9px; font-size: 12px; }
+
+/* ---------------- responsive ---------------- */
+@media (max-width: 1080px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #search-input { width: 190px; }
+  .brand-sub { max-width: 240px; }
+}
+@media (max-width: 760px) {
+  .topbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 14px; }
+  .top-actions { display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 7px; overflow: visible; }
+  .top-actions .btn { padding: 8px 6px; font-size: 11.5px; }
+  .search-wrap { grid-column: 1 / 3; grid-row: 2; }
+  .search-wrap svg { left: 11px; }
+  #search-input { width: 100%; font-size: 13px; }
+  #btn-pro { grid-column: 3 / 4; grid-row: 2; padding: 8px 4px; font-size: 11px; gap: 4px; }
+  #btn-pro .plan-pill { font-size: 9px; padding: 1px 4px; }
+  main { padding: 14px 12px 30px; }
+  .kpis { gap: 9px; }
+  .kpi { padding: 11px 12px; }
+  .kpi-value { font-size: 21px; }
+  .board { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .board .col { flex: 0 0 84%; scroll-snap-align: start; }
+  .board.single { display: flex; }
+  .board.single .col { flex: 1 1 100%; }
+  .toolbar { flex-direction: column; align-items: stretch; gap: 9px; }
+  .status-tabs { gap: 5px; }
+  .status-tab { padding: 6px 10px; font-size: 12px; }
+  .view-switch { flex-wrap: wrap; }
+  .view-switch .seg { flex: 1 1 100%; }
+  .view-switch .seg button { flex: 1; padding: 8px 10px; }
+  .pro-lock { flex: 1 1 40%; justify-content: center; padding: 8px 8px; font-size: 12px; }
+  .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+  .loc-row { grid-template-columns: 1fr; }
+  .modal-backdrop { padding: 10px 8px; }
+  .modal-body { padding: 14px 14px; }
+  .modal-head, .modal-foot { padding: 12px 14px; }
+  .items-table .col-kind, .items-table .col-tax { display: none; }
+  .sheet-letter { width: 100%; min-height: 0; padding: 22px 18px; }
+  #print-stage { padding: 14px 8px 40px; }
+}
+
+/* ---------------- print ---------------- */
+@page sheet { size: letter; margin: 0; }
+@page thermal { size: 80mm 297mm; margin: 0; }
+@media print {
+  html, body { background: #fff !important; }
+  #app, .modal-backdrop, #toast { display: none !important; }
+  #print-panel {
+    position: static !important; inset: auto !important; background: #fff !important; display: block !important;
+  }
+  .print-toolbar { display: none !important; }
+  #print-stage { padding: 0 !important; overflow: visible !important; display: block !important; }
+  #print-root { margin: 0 !important; }
+  .sheet { box-shadow: none !important; margin: 0 !important; }
+  .sheet-letter { page: sheet; width: 8.5in; min-height: auto; }
+  .sheet-80 { page: thermal; width: 80mm; min-height: auto; }
+  .sheet-80:not(.active-sheet) { display: none !important; }
+  .sheet-letter:not(.active-sheet) { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 7.5C3 6.4 3.9 5.5 5 5.5H19C20.1 5.5 21 6.4 21 7.5V10L19.4 12L21 14V16.5C21 17.6 20.1 18.5 19 18.5H5C3.9 18.5 3 17.6 3 16.5V14L4.6 12L3 10V7.5Z" fill="#ffffff"/>
+          <path d="M14 8.2L16.6 10.8L14.9 12.5L13.8 11.4L10.9 14.3L12.2 15.6L10.5 17.3L7.9 14.7L9.6 13L10.7 14.1L13.6 11.2L12.3 9.9L14 8.2Z" fill="#0E6F7A"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">MOATOOLS <em>REPAIR STUDIO</em></span>
+        <span class="brand-sub" id="shop-line">Northside Phone &amp; Bike Repair · 555-0142</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20L16.2 16.2"/></svg>
+        <input id="search-input" type="search" placeholder="Search tickets, customers, devices..." autocomplete="off" aria-label="Search tickets">
+      </div>
+      <button id="btn-new-ticket" class="btn primary" type="button">+ New Ticket</button>
+      <button id="btn-branding" class="btn ghost" type="button">Branding</button>
+      <button id="btn-backup" class="btn ghost" type="button">Backup</button>
+      <button id="btn-pro" class="btn" type="button" title="MoaTools Repair Studio Pro">
+        <span class="plan-pill" id="plan-badge">FREE</span><span id="pro-btn-label">Pro · $19</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" aria-label="Key figures">
+      <div class="kpi kpi-open">
+        <span class="kpi-label">Open Tickets</span>
+        <span class="kpi-value" id="kpi-open-val">0</span>
+        <span class="kpi-sub" id="kpi-open-sub">in the workshop</span>
+      </div>
+      <div class="kpi kpi-ready">
+        <span class="kpi-label">Ready for Pickup</span>
+        <span class="kpi-value" id="kpi-ready-val">0</span>
+        <span class="kpi-sub" id="kpi-ready-sub">waiting on customers</span>
+      </div>
+      <div class="kpi kpi-balance">
+        <span class="kpi-label">Balance Due</span>
+        <span class="kpi-value" id="kpi-balance-val">$0.00</span>
+        <span class="kpi-sub" id="kpi-balance-sub">unpaid across all tickets</span>
+      </div>
+      <div class="kpi kpi-warranty">
+        <span class="kpi-label">Warranty Active</span>
+        <span class="kpi-value" id="kpi-warranty-val">0</span>
+        <span class="kpi-sub" id="kpi-warranty-sub">picked-up repairs covered</span>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="status-tabs" id="status-tabs" role="tablist" aria-label="Filter by status"></div>
+      <div class="view-switch">
+        <div class="seg" role="group" aria-label="View">
+          <button id="view-board" type="button" class="active">Board</button>
+          <button id="view-table" type="button">Tickets</button>
+        </div>
+        <button id="btn-csv" class="pro-lock" type="button" title="Bulk CSV export (Pro)">
+          <span class="lock-ico" aria-hidden="true">&#9660;</span>CSV Export <span class="pill">PRO</span>
+        </button>
+        <button id="btn-warranty-report" class="pro-lock" type="button" title="Warranty expiration report (Pro)">
+          <span class="lock-ico" aria-hidden="true">&#9678;</span>Warranty Report <span class="pill">PRO</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="board-view">
+      <div id="board" class="board"></div>
+    </section>
+
+    <section id="table-view" hidden>
+      <div class="table-wrap">
+        <table class="grid" id="ticket-table">
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Customer</th>
+              <th>Device</th>
+              <th>Status</th>
+              <th>Promised</th>
+              <th>Total</th>
+              <th>Deposit</th>
+              <th>Balance</th>
+              <th>Warranty</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span id="storage-note">100% local workspace · saved in this browser only · zero server calls</span>
+      <div class="foot-actions">
+        <button id="btn-reset-demo" class="btn outline small" type="button">Reset Demo</button>
+        <button id="btn-clear-demo" class="btn outline small" type="button">Clear Demo Data</button>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- ============ Ticket editor modal ============ -->
+<div class="modal-backdrop" id="ticket-modal" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="ticket-modal-title">New Repair Ticket</h2>
+        <div class="sub" id="ticket-modal-sub">Intake details, line items, warranty and pickup</div>
+      </div>
+      <button class="x-btn" id="btn-close-ticket" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="t-id" value="">
+      <div class="section-title">Customer &amp; Device</div>
+      <div class="grid3">
+        <div class="field">
+          <label for="t-name">Customer Name *</label>
+          <input id="t-name" type="text" placeholder="e.g. Maya Lin" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="t-phone">Phone *</label>
+          <input id="t-phone" type="text" placeholder="e.g. 555-0101" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="t-email">Email (optional)</label>
+          <input id="t-email" type="email" placeholder="customer@example.com" autocomplete="off">
+        </div>
+      </div>
+      <div class="grid4" style="margin-top:12px">
+        <div class="field">
+          <label for="t-devtype">Device / Item Type</label>
+          <select id="t-devtype">
+            <option value="Phone">Phone</option>
+            <option value="Tablet">Tablet</option>
+            <option value="Laptop">Laptop</option>
+            <option value="Desktop">Desktop</option>
+            <option value="Bike">Bike</option>
+            <option value="E-bike">E-bike</option>
+            <option value="Camera">Camera</option>
+            <option value="Console">Console</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="t-brand">Brand</label>
+          <input id="t-brand" type="text" placeholder="e.g. Apple" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="t-model">Model</label>
+          <input id="t-model" type="text" placeholder="e.g. iPhone 13" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="t-serial">Serial / IMEI (optional)</label>
+          <input id="t-serial" type="text" placeholder="e.g. SN-4821-A" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="section-title">Intake Notes</div>
+      <div class="grid2">
+        <div class="field">
+          <label for="t-issue">Reported Issue / Symptoms</label>
+          <textarea id="t-issue" placeholder="Describe what the customer reported..."></textarea>
+        </div>
+        <div class="field">
+          <label for="t-condition">Intake Condition Notes</label>
+          <textarea id="t-condition" placeholder="Scratches, dents, accessories included, power state..."></textarea>
+        </div>
+      </div>
+
+      <div class="section-title">Service &amp; Warranty</div>
+      <div class="grid4">
+        <div class="field">
+          <label for="t-status">Status</label>
+          <select id="t-status">
+            <option value="received">Received</option>
+            <option value="diagnosing">Diagnosing</option>
+            <option value="waiting">Waiting Parts</option>
+            <option value="ready">Ready</option>
+            <option value="picked_up">Picked Up</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="t-promised">Promised Pickup Date</label>
+          <input id="t-promised" type="date">
+        </div>
+        <div class="field" id="pickedup-wrap">
+          <label for="t-pickedup">Picked Up Date</label>
+          <input id="t-pickedup" type="date">
+        </div>
+        <div class="field">
+          <label for="t-tech">Assigned Technician Note</label>
+          <input id="t-tech" type="text" placeholder="e.g. Bench 2 · M. Torres" autocomplete="off">
+        </div>
+      </div>
+      <div class="grid4" style="margin-top:12px">
+        <div class="field">
+          <label for="t-warranty">Warranty Period</label>
+          <select id="t-warranty">
+            <option value="0">None</option>
+            <option value="30">30 Days</option>
+            <option value="60">60 Days</option>
+            <option value="90">90 Days</option>
+            <option value="365">1 Year</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="field" id="custom-warranty-wrap" hidden>
+          <label for="t-warranty-custom">Custom Days</label>
+          <input id="t-warranty-custom" type="number" min="1" max="3650" step="1" value="120">
+        </div>
+        <div class="field">
+          <label>Warranty Expiry (auto on pickup)</label>
+          <input id="t-warranty-expiry" type="text" readonly value="—">
+        </div>
+        <div class="field">
+          <label for="t-location">Shop Location</label>
+          <select id="t-location"></select>
+        </div>
+        <div class="field">
+          <label for="t-deposit">Deposit Paid ($)</label>
+          <input id="t-deposit" type="number" min="0" step="0.01" value="0">
+        </div>
+        <div class="field">
+          <label for="t-taxrate">Sales Tax Rate (%)</label>
+          <input id="t-taxrate" type="number" min="0" max="30" step="0.01" value="8.25">
+        </div>
+      </div>
+
+      <div class="section-title">Parts &amp; Labor Line Items</div>
+      <div style="overflow-x:auto">
+        <table class="items-table" id="items-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th class="col-kind">Type</th>
+              <th class="col-qty num">Qty</th>
+              <th class="col-price num">Unit Price</th>
+              <th class="col-tax">Taxable</th>
+              <th class="num">Line Total</th>
+              <th class="col-rm"></th>
+            </tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:8px">
+        <button id="btn-add-item" class="btn outline small" type="button">+ Add Line Item</button>
+      </div>
+
+      <div class="totals-row">
+        <div class="totals-box">
+          <div class="trow"><span>Subtotal</span><span id="sum-subtotal">$0.00</span></div>
+          <div class="trow"><span>Taxable Subtotal</span><span id="sum-taxable">$0.00</span></div>
+          <div class="trow"><span>Sales Tax (<span id="sum-taxlabel">8.25</span>%)</span><span id="sum-tax">$0.00</span></div>
+          <div class="trow big"><span>Total</span><span id="sum-total">$0.00</span></div>
+          <div class="trow"><span>Deposit Paid</span><span id="sum-deposit">$0.00</span></div>
+          <div class="trow balance" id="sum-balance-row"><span>Balance Due</span><span id="sum-balance">$0.00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="left">
+        <button id="btn-delete-ticket" class="btn danger small" type="button">Delete</button>
+        <button id="btn-dup-ticket" class="btn outline small" type="button">Duplicate</button>
+      </div>
+      <button id="btn-cancel-ticket" class="btn outline" type="button">Cancel</button>
+      <button id="btn-save-ticket" class="btn teal" type="button">Save Ticket</button>
+      <button id="btn-save-print" class="btn primary" type="button">Save &amp; Print</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Branding / settings modal ============ -->
+<div class="modal-backdrop" id="branding-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="branding-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="branding-title">Shop Branding</h2>
+        <div class="sub">Shown on printed intake tickets and completion receipts</div>
+      </div>
+      <button class="x-btn" id="btn-close-branding" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-title">Primary Location</div>
+      <div class="grid2">
+        <div class="field">
+          <label for="b-name">Shop Name</label>
+          <input id="b-name" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="b-phone">Phone</label>
+          <input id="b-phone" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="b-email">Email</label>
+          <input id="b-email" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="b-address">Address</label>
+          <input id="b-address" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="b-hours">Hours</label>
+          <input id="b-hours" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="b-taxrate">Default Tax Rate (%)</label>
+          <input id="b-taxrate" type="number" min="0" max="30" step="0.01">
+        </div>
+      </div>
+
+      <div class="section-title">Custom Logo <span class="lock-flag" id="logo-lock-flag">PRO</span></div>
+      <div class="logo-box">
+        <div class="logo-preview" id="logo-preview"><span class="ph">No logo</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="btn-logo-upload" class="btn outline small" type="button">Upload Logo (PNG / JPG / SVG)</button>
+            <button id="btn-logo-remove" class="btn outline small" type="button">Remove Logo</button>
+          </div>
+          <span style="font-size:11.5px;color:var(--muted)" id="logo-hint">Stored locally as a data URL. Never uploaded anywhere.</span>
+          <input id="logo-input" type="file" accept="image/png,image/jpeg,image/svg+xml" hidden>
+        </div>
+      </div>
+
+      <div class="section-title">Multi-Location Branding <span class="lock-flag" id="loc-lock-flag">PRO</span></div>
+      <div class="field" style="margin-bottom:10px;max-width:420px">
+        <label for="active-location-select">Active Location for New Tickets &amp; Receipts</label>
+        <select id="active-location-select"></select>
+      </div>
+      <div id="locations-list"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button id="btn-add-location" class="btn outline small" type="button">+ Add Location</button>
+        <span style="font-size:11.5px;color:var(--muted)">The active location stamps new tickets and receipts. Switch per ticket in the editor.</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button id="btn-cancel-branding" class="btn outline" type="button">Cancel</button>
+      <button id="btn-save-branding" class="btn teal" type="button">Save Branding</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Backup modal ============ -->
+<div class="modal-backdrop" id="backup-modal" hidden>
+  <div class="modal narrow" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="backup-title">Backup &amp; Restore</h2>
+        <div class="sub">Full workspace JSON — tickets, branding, locations</div>
+      </div>
+      <button class="x-btn" id="btn-close-backup" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="section-title">Export</div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-bottom:9px">Download everything as one JSON file you can keep or move to another device.</p>
+      <button id="btn-export-json" class="btn teal" type="button">Export Workspace JSON</button>
+
+      <div class="section-title" style="margin-top:20px">Restore</div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin-bottom:9px">Choose a previously exported JSON file. You will see a preview before anything is replaced.</p>
+      <button id="btn-pick-import" class="btn outline" type="button">Choose JSON File...</button>
+      <input id="file-import-input" type="file" accept="application/json,.json" hidden>
+      <div id="import-result" style="margin-top:8px;font-size:12px;color:var(--muted)"></div>
+    </div>
+    <div class="modal-foot">
+      <button id="btn-close-backup-2" class="btn outline" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Import confirm modal ============ -->
+<div class="modal-backdrop" id="import-modal" hidden>
+  <div class="modal narrow" role="dialog" aria-modal="true" aria-labelledby="import-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="import-title">Confirm Restore</h2>
+        <div class="sub">Review the backup before replacing your workspace</div>
+      </div>
+      <button class="x-btn" id="btn-close-import" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="import-summary"></div>
+    <div class="modal-foot">
+      <button id="btn-cancel-import" class="btn outline" type="button">Cancel</button>
+      <button id="btn-confirm-import" class="btn teal" type="button">Replace Workspace</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Pro modal ============ -->
+<div class="modal-backdrop" id="pro-modal" hidden>
+  <div class="modal narrow" role="dialog" aria-modal="true" aria-labelledby="pro-title" style="max-width:520px">
+    <div class="pro-hero">
+      <div class="kick">MoaTools Repair Studio</div>
+      <h2 id="pro-title">Unlock Repair Studio Pro</h2>
+      <p>One-time purchase. Offline license key. No account, no subscription, no cloud.</p>
+      <div class="pro-price"><span class="amt">$19</span><span class="once">one-time · lifetime license</span></div>
+    </div>
+    <div class="modal-body" id="pro-locked-view">
+      <ul class="pro-list">
+        <li><span class="tick">&#10003;</span><span><b>Multi-location branding &amp; custom logo</b> — add locations and upload your shop logo, printed on every ticket and receipt.</span></li>
+        <li><span class="tick">&#10003;</span><span><b>Bulk CSV export</b> — download every ticket and every line item as spreadsheet-ready CSV.</span></li>
+        <li><span class="tick">&#10003;</span><span><b>Warranty expiration report</b> — see what expires in 30 / 60 / 90 days or has already expired, with a printable summary.</span></li>
+      </ul>
+      <div class="section-title" style="margin-top:18px">Enter License Key</div>
+      <div class="key-row">
+        <input id="pro-key-input" type="text" placeholder="MOAT-RTS-XXXX-XXXX" autocomplete="off" spellcheck="false" aria-label="License key">
+        <button id="btn-unlock-pro" class="btn teal" type="button">Unlock Pro</button>
+      </div>
+      <div class="pro-error" id="pro-error" role="alert"></div>
+      <div class="demo-hint">
+        <b>Prototype demo key:</b> <code>MOAT-RTS-PRO-DEMO</code> — this build unlocks locally with the demo key for testing.
+        <button id="btn-use-demo-key" class="btn outline small" type="button" style="margin-left:6px">Use demo key</button>
+      </div>
+      <div class="gumroad-row">
+        <a id="pro-gumroad-link" class="pro-link" href="https://blacklabel00.gumroad.com/l/repair-ticket-studio" target="_blank" rel="noopener">Get Pro on Gumroad — $19</a>
+        <button id="btn-close-pro" class="btn outline small" type="button">Not now</button>
+      </div>
+    </div>
+    <div class="modal-body" id="pro-unlocked-view" hidden>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:20px;font-weight:800">&#10003;</div>
+        <div>
+          <div style="font-weight:800;font-size:15px">Pro is active on this device</div>
+          <div style="font-size:12px;color:var(--muted)">Key: <span id="pro-active-key" style="font-family:var(--mono)"></span></div>
+        </div>
+      </div>
+      <ul class="pro-list">
+        <li><span class="tick">&#10003;</span><span>Multi-location branding &amp; custom logo — open <b>Branding</b></span></li>
+        <li><span class="tick">&#10003;</span><span>Bulk CSV export — use <b>CSV Export</b> above the board</span></li>
+        <li><span class="tick">&#10003;</span><span>Warranty expiration report — use <b>Warranty Report</b> above the board</span></li>
+      </ul>
+      <div class="gumroad-row">
+        <button id="btn-remove-pro" class="btn outline small" type="button">Deactivate on this device</button>
+        <button id="btn-close-pro-2" class="btn teal small" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CSV modal ============ -->
+<div class="modal-backdrop" id="csv-modal" hidden>
+  <div class="modal narrow" role="dialog" aria-modal="true" aria-labelledby="csv-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="csv-title">Bulk CSV Export</h2>
+        <div class="sub">Every ticket and line item, ready for Excel or Google Sheets</div>
+      </div>
+      <button class="x-btn" id="btn-close-csv" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12.5px;color:var(--ink-2);margin-bottom:12px">Files are generated on this device and download directly. Nothing leaves your browser.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button id="btn-csv-tickets" class="btn teal" type="button">Download Tickets CSV</button>
+        <button id="btn-csv-items" class="btn outline" type="button">Download Line Items CSV</button>
+        <button id="btn-csv-both" class="btn primary" type="button">Download Both Files</button>
+      </div>
+      <div id="csv-note" style="margin-top:10px;font-size:12px;color:var(--muted)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Warranty report modal ============ -->
+<div class="modal-backdrop" id="warranty-modal" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="warranty-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="warranty-title">Warranty Expiration Report</h2>
+        <div class="sub" id="warranty-sub">Picked-up repairs with a warranty window</div>
+      </div>
+      <button class="x-btn" id="btn-close-warranty" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="warranty-filters">
+        <button class="status-tab active" data-w="active" type="button">All Active</button>
+        <button class="status-tab" data-w="30" type="button">Expiring &le; 30 Days</button>
+        <button class="status-tab" data-w="60" type="button">Expiring &le; 60 Days</button>
+        <button class="status-tab" data-w="90" type="button">Expiring &le; 90 Days</button>
+        <button class="status-tab" data-w="expired" type="button">Expired</button>
+        <button class="status-tab" data-w="all" type="button">All With Warranty</button>
+      </div>
+      <div class="table-wrap">
+        <table class="grid" id="warranty-table">
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Customer</th>
+              <th>Device</th>
+              <th>Picked Up</th>
+              <th>Warranty Period</th>
+              <th>Expires</th>
+              <th>Days Left</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="warranty-body"></tbody>
+        </table>
+      </div>
+      <div id="warranty-count" style="margin-top:10px;font-size:12.5px;color:var(--muted)"></div>
+    </div>
+    <div class="modal-foot">
+      <button id="btn-print-warranty" class="btn primary" type="button">Print Summary</button>
+      <button id="btn-close-warranty-2" class="btn outline" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Print panel ============ -->
+<section id="print-panel" hidden aria-label="Print preview">
+  <div class="print-toolbar">
+    <span class="pt-title">PRINT PREVIEW</span>
+    <label>Ticket
+      <select id="pv-ticket"></select>
+    </label>
+    <label>Document
+      <select id="pv-doc">
+        <option value="intake">Intake Ticket</option>
+        <option value="receipt">Completion Receipt</option>
+        <option value="warranty">Warranty Report (Pro)</option>
+      </select>
+    </label>
+    <div class="seg" role="group" aria-label="Paper format">
+      <button type="button" class="pv-format active" data-fmt="letter">Letter / A4</button>
+      <button type="button" class="pv-format" data-fmt="80mm">80mm Thermal</button>
+    </div>
+    <span class="spacer"></span>
+    <button id="btn-do-print" class="btn primary" type="button">Print</button>
+    <button id="btn-close-print" class="btn ghost" type="button">Close</button>
+  </div>
+  <div id="print-stage">
+    <div id="print-root"></div>
+  </div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---- built-in QR encoder (pure JS, no external libraries) ---- */
+/* =====================================================================
+ * MoaTools Repair Ticket Studio — built-in QR Code encoder (pure JavaScript)
+ * ---------------------------------------------------------------------
+ * No external libraries, no CDN, no network calls. Implements ISO/IEC 18004
+ * QR Code Model 2:
+ *   - Byte mode (UTF-8) with automatic version selection (1–40)
+ *   - Error correction levels L / M / Q / H (Reed-Solomon over GF(256))
+ *   - Block interleaving, function patterns, alignment & version patterns
+ *   - All 8 data masks with the standard penalty scoring (auto or forced)
+ *   - Output as a boolean module matrix, vector SVG, or Canvas drawing
+ * ===================================================================== */
+(function (global) {
+  'use strict';
+
+  var ECC_LEVELS = { L: 0, M: 1, Q: 2, H: 3 };
+  var FORMAT_BITS = [1, 0, 3, 2]; // format info value for L, M, Q, H
+
+  // Error correction codewords per block, indexed [eccLevel][version]
+  var ECC_PER_BLOCK = [
+    [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+    [-1, 13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30, 28, 30, 30, 30, 30, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28, 30, 24, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+  ];
+
+  // Number of error correction blocks, indexed [eccLevel][version]
+  var NUM_BLOCKS = [
+    [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25],
+    [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49],
+    [-1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20, 23, 23, 25, 27, 29, 34, 34, 35, 38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68],
+    [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81]
+  ];
+
+  /* ---------------- Reed-Solomon over GF(256), poly 0x11D ---------------- */
+  var GF_EXP = new Uint8Array(512);
+  var GF_LOG = new Uint8Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) GF_EXP[j] = GF_EXP[j - 255];
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGenerator(degree) {
+    var poly = [1];
+    for (var i = 0; i < degree; i++) {
+      var next = new Array(poly.length + 1);
+      for (var k = 0; k < next.length; k++) next[k] = 0;
+      var root = GF_EXP[i];
+      for (var j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], root);
+      }
+      poly = next;
+    }
+    return poly; // length degree+1, poly[0] === 1
+  }
+
+  function rsRemainder(data, degree) {
+    var gen = rsGenerator(degree);
+    var rem = new Array(degree);
+    for (var i = 0; i < degree; i++) rem[i] = 0;
+    for (var d = 0; d < data.length; d++) {
+      var factor = data[d] ^ rem[0];
+      rem.shift();
+      rem.push(0);
+      if (factor !== 0) {
+        for (var j = 0; j < degree; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return rem;
+  }
+
+  /* ---------------- Capacity helpers ---------------- */
+  function rawDataModules(ver) {
+    var result = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      var numAlign = Math.floor(ver / 7) + 2;
+      result -= (25 * numAlign - 10) * numAlign - 55;
+      if (ver >= 7) result -= 36;
+    }
+    return result;
+  }
+
+  function totalCodewords(ver) {
+    return Math.floor(rawDataModules(ver) / 8);
+  }
+
+  function dataCodewords(ver, eccIdx) {
+    return totalCodewords(ver) - ECC_PER_BLOCK[eccIdx][ver] * NUM_BLOCKS[eccIdx][ver];
+  }
+
+  function byteCapacity(ver, eccName) {
+    var eccIdx = ECC_LEVELS[String(eccName || 'M').toUpperCase()];
+    if (eccIdx === undefined) eccIdx = 1;
+    var bits = dataCodewords(ver, eccIdx) * 8;
+    return Math.floor((bits - 4 - (ver <= 9 ? 8 : 16)) / 8);
+  }
+
+  function alignmentPositions(ver) {
+    if (ver === 1) return [];
+    var numAlign = Math.floor(ver / 7) + 2;
+    var step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (numAlign * 2 - 2)) * 2;
+    var result = [6];
+    for (var pos = ver * 4 + 10; result.length < numAlign; pos -= step) result.splice(1, 0, pos);
+    return result;
+  }
+
+  function getBit(x, i) {
+    return ((x >>> i) & 1) !== 0;
+  }
+
+  function utf8Bytes(text) {
+    if (typeof TextEncoder !== 'undefined') return Array.prototype.slice.call(new TextEncoder().encode(text));
+    var out = [];
+    var s = unescape(encodeURIComponent(text));
+    for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i) & 0xff);
+    return out;
+  }
+
+  /* ---------------- Encoding ---------------- */
+  function encode(text, eccName, maskChoice) {
+    text = String(text == null ? '' : text);
+    var eccKey = String(eccName || 'M').toUpperCase();
+    var eccIdx = ECC_LEVELS[eccKey];
+    if (eccIdx === undefined) { eccKey = 'M'; eccIdx = 1; }
+    var bytes = utf8Bytes(text);
+
+    // 1. Pick the smallest version that fits (byte mode, 4-bit mode + count + data)
+    var version = 0;
+    for (var v = 1; v <= 40; v++) {
+      var cap = dataCodewords(v, eccIdx) * 8;
+      var countBits = v <= 9 ? 8 : 16;
+      if (4 + countBits + bytes.length * 8 <= cap) { version = v; break; }
+    }
+    if (!version) throw new Error('QR payload is too long (max ' + byteCapacity(40, eccKey) + ' bytes at level ' + eccKey + ')');
+
+    // 2. Build the data bit stream
+    var bits = [];
+    function push(val, len) {
+      for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    }
+    push(4, 4); // byte mode indicator 0100
+    push(bytes.length, version <= 9 ? 8 : 16);
+    for (var b = 0; b < bytes.length; b++) push(bytes[b], 8);
+
+    var capBits = dataCodewords(version, eccIdx) * 8;
+    for (var t = 0; t < 4 && bits.length < capBits; t++) bits.push(0); // terminator
+    while (bits.length % 8 !== 0) bits.push(0);
+    var pad = [0xec, 0x11];
+    var pi = 0;
+    while (bits.length < capBits) { push(pad[pi & 1], 8); pi++; }
+
+    var dataBytes = [];
+    for (var i = 0; i < bits.length; i += 8) {
+      var w = 0;
+      for (var j = 0; j < 8; j++) w = (w << 1) | bits[i + j];
+      dataBytes.push(w);
+    }
+
+    // 3. Split into blocks, compute Reed-Solomon ECC, interleave
+    var numBlocks = NUM_BLOCKS[eccIdx][version];
+    var eccLen = ECC_PER_BLOCK[eccIdx][version];
+    var rawCw = totalCodewords(version);
+    var numShort = numBlocks - (rawCw % numBlocks);
+    var shortBlockLen = Math.floor(rawCw / numBlocks);
+    var shortDataLen = shortBlockLen - eccLen;
+    var dataBlocks = [];
+    var eccBlocks = [];
+    var off = 0;
+    for (var blk = 0; blk < numBlocks; blk++) {
+      var len = shortDataLen + (blk < numShort ? 0 : 1);
+      var d = dataBytes.slice(off, off + len);
+      off += len;
+      dataBlocks.push(d);
+      eccBlocks.push(rsRemainder(d, eccLen));
+    }
+    var codewords = [];
+    for (var ci = 0; ci <= shortDataLen; ci++) {
+      for (var cj = 0; cj < numBlocks; cj++) {
+        if (ci < dataBlocks[cj].length) codewords.push(dataBlocks[cj][ci]);
+      }
+    }
+    for (var ei = 0; ei < eccLen; ei++) {
+      for (var ej = 0; ej < numBlocks; ej++) codewords.push(eccBlocks[ej][ei]);
+    }
+
+    // 4. Build the module matrix
+    var size = version * 4 + 17;
+    var modules = [];
+    var isFunc = [];
+    for (var y = 0; y < size; y++) {
+      modules.push(new Array(size).fill(false));
+      isFunc.push(new Array(size).fill(false));
+    }
+
+    function setFunc(x, yy, dark) {
+      if (x < 0 || yy < 0 || x >= size || yy >= size) return;
+      modules[yy][x] = dark;
+      isFunc[yy][x] = true;
+    }
+
+    // Finder patterns + separators
+    function drawFinder(cx, cy) {
+      for (var dy = -1; dy <= 7; dy++) {
+        for (var dx = -1; dx <= 7; dx++) {
+          var dist = Math.max(Math.abs(dx - 3), Math.abs(dy - 3));
+          setFunc(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+        }
+      }
+    }
+    drawFinder(0, 0);
+    drawFinder(size - 7, 0);
+    drawFinder(0, size - 7);
+
+    // Timing patterns
+    for (var ti = 8; ti < size - 8; ti++) {
+      var dark = ti % 2 === 0;
+      setFunc(ti, 6, dark);
+      setFunc(6, ti, dark);
+    }
+
+    // Alignment patterns
+    var apos = alignmentPositions(version);
+    for (var ai = 0; ai < apos.length; ai++) {
+      for (var aj = 0; aj < apos.length; aj++) {
+        var last = apos.length - 1;
+        if ((ai === 0 && aj === 0) || (ai === 0 && aj === last) || (ai === last && aj === 0)) continue;
+        var ax = apos[ai];
+        var ay = apos[aj];
+        for (var ady = -2; ady <= 2; ady++) {
+          for (var adx = -2; adx <= 2; adx++) {
+            setFunc(ax + adx, ay + ady, Math.max(Math.abs(adx), Math.abs(ady)) !== 1);
+          }
+        }
+      }
+    }
+
+    // Format info (reserved with a dummy mask first, written for real later)
+    var formatBitsFor = function (mask) {
+      var data = (FORMAT_BITS[eccIdx] << 3) | mask;
+      var rem = data;
+      for (var r = 0; r < 10; r++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      return ((data << 10) | rem) ^ 0x5412; // 15 bits
+    };
+    function placeFormat(target, mask) {
+      var fbits = formatBitsFor(mask);
+      var i;
+      for (i = 0; i <= 5; i++) target[i][8] = getBit(fbits, i);
+      target[7][8] = getBit(fbits, 6);
+      target[8][8] = getBit(fbits, 7);
+      target[8][7] = getBit(fbits, 8);
+      for (i = 9; i < 15; i++) target[8][14 - i] = getBit(fbits, i);
+      for (i = 0; i < 8; i++) target[8][size - 1 - i] = getBit(fbits, i);
+      for (i = 8; i < 15; i++) target[size - 15 + i][8] = getBit(fbits, i);
+      target[size - 8][8] = true; // fixed dark module
+    }
+    // Reserve format cells as function modules
+    (function reserveFormat() {
+      var fbits = formatBitsFor(0);
+      function mark(x, y, dark) { modules[y][x] = dark; isFunc[y][x] = true; }
+      var i;
+      for (i = 0; i <= 5; i++) mark(8, i, getBit(fbits, i));
+      mark(8, 7, getBit(fbits, 6));
+      mark(8, 8, getBit(fbits, 7));
+      mark(7, 8, getBit(fbits, 8));
+      for (i = 9; i < 15; i++) mark(14 - i, 8, getBit(fbits, i));
+      for (i = 0; i < 8; i++) mark(size - 1 - i, 8, getBit(fbits, i));
+      for (i = 8; i < 15; i++) mark(8, size - 15 + i, getBit(fbits, i));
+      mark(8, size - 8, true);
+    })();
+
+    // Version info (version >= 7)
+    if (version >= 7) {
+      var vrem = version;
+      for (var vi = 0; vi < 12; vi++) vrem = (vrem << 1) ^ ((vrem >>> 11) * 0x1f25);
+      var vbits = (version << 12) | vrem;
+      for (var vb = 0; vb < 18; vb++) {
+        var bit = getBit(vbits, vb);
+        var a = size - 11 + (vb % 3);
+        var bb = Math.floor(vb / 3);
+        modules[bb][a] = bit; isFunc[bb][a] = true;
+        modules[a][bb] = bit; isFunc[a][bb] = true;
+      }
+    }
+
+    // 5. Place data bits in the zigzag pattern
+    var bitIndex = 0;
+    var totalDataBits = codewords.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var jj = 0; jj < 2; jj++) {
+          var xx = right - jj;
+          var upward = ((right + 1) & 2) === 0;
+          var yy = upward ? size - 1 - vert : vert;
+          if (!isFunc[yy][xx] && bitIndex < totalDataBits) {
+            var cw = codewords[bitIndex >>> 3];
+            modules[yy][xx] = ((cw >>> (7 - (bitIndex & 7))) & 1) !== 0;
+            bitIndex++;
+          }
+        }
+      }
+    }
+
+    // 6. Mask selection
+    function maskApplies(mask, x, yy) {
+      switch (mask) {
+        case 0: return (x + yy) % 2 === 0;
+        case 1: return yy % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + yy) % 3 === 0;
+        case 4: return (Math.floor(yy / 2) + Math.floor(x / 3)) % 2 === 0;
+        case 5: return (x * yy) % 2 + (x * yy) % 3 === 0;
+        case 6: return ((x * yy) % 2 + (x * yy) % 3) % 2 === 0;
+        case 7: return ((x + yy) % 2 + (x * yy) % 3) % 2 === 0;
+      }
+      return false;
+    }
+
+    function maskedCopy(mask) {
+      var out = [];
+      for (var my = 0; my < size; my++) {
+        var row = new Array(size);
+        for (var mx = 0; mx < size; mx++) {
+          var val = modules[my][mx];
+          if (!isFunc[my][mx] && maskApplies(mask, mx, my)) val = !val;
+          row[mx] = val;
+        }
+        out.push(row);
+      }
+      placeFormat(out, mask);
+      return out;
+    }
+
+    function penalty(mat) {
+      var score = 0;
+      var n = size;
+      var x, yy, run, color, runLen;
+      // N1: runs of 5+ in rows and columns
+      for (yy = 0; yy < n; yy++) {
+        runLen = 1;
+        for (x = 1; x <= n; x++) {
+          if (x < n && mat[yy][x] === mat[yy][x - 1]) {
+            runLen++;
+          } else {
+            if (runLen >= 5) score += 3 + (runLen - 5);
+            runLen = 1;
+          }
+        }
+      }
+      for (x = 0; x < n; x++) {
+        runLen = 1;
+        for (yy = 1; yy <= n; yy++) {
+          if (yy < n && mat[yy][x] === mat[yy - 1][x]) {
+            runLen++;
+          } else {
+            if (runLen >= 5) score += 3 + (runLen - 5);
+            runLen = 1;
+          }
+        }
+      }
+      // N2: 2x2 blocks of the same color
+      for (yy = 0; yy < n - 1; yy++) {
+        for (x = 0; x < n - 1; x++) {
+          var c = mat[yy][x];
+          if (c === mat[yy][x + 1] && c === mat[yy + 1][x] && c === mat[yy + 1][x + 1]) score += 3;
+        }
+      }
+      // N3: finder-like 1:1:3:1:1 patterns with 4 light modules on either side
+      var P1 = [true, false, true, true, true, false, true, false, false, false, false];
+      var P2 = [false, false, false, false, true, false, true, true, true, false, true];
+      function matches(get, start) {
+        var ok1 = true, ok2 = true;
+        for (var k = 0; k < 11; k++) {
+          var vv = get(start + k);
+          if (vv !== P1[k]) ok1 = false;
+          if (vv !== P2[k]) ok2 = false;
+        }
+        return ok1 || ok2;
+      }
+      for (yy = 0; yy < n; yy++) {
+        (function (row) {
+          for (var s = 0; s <= n - 11; s++) if (matches(function (i) { return row[i]; }, s)) score += 40;
+        })(mat[yy]);
+      }
+      for (x = 0; x < n; x++) {
+        (function (col) {
+          for (var s = 0; s <= n - 11; s++) if (matches(function (i) { return col[i]; }, s)) score += 40;
+        })(function (i) { return mat[i][x]; });
+      }
+      // N4: balance of dark and light
+      var darkCount = 0;
+      for (yy = 0; yy < n; yy++) for (x = 0; x < n; x++) if (mat[yy][x]) darkCount++;
+      var total = n * n;
+      var k = Math.floor(Math.abs(darkCount * 100 / total - 50) / 5);
+      score += k * 10;
+      return score;
+    }
+
+    var bestMask = -1;
+    var bestScore = Infinity;
+    var bestMatrix = null;
+    if (maskChoice !== undefined && maskChoice !== null && maskChoice >= 0 && maskChoice <= 7) {
+      bestMask = maskChoice | 0;
+      bestMatrix = maskedCopy(bestMask);
+    } else {
+      for (var m = 0; m < 8; m++) {
+        var cand = maskedCopy(m);
+        var sc = penalty(cand);
+        if (sc < bestScore) { bestScore = sc; bestMatrix = cand; bestMask = m; }
+      }
+    }
+
+    return {
+      text: text,
+      ecc: eccKey,
+      version: version,
+      size: size,
+      mask: bestMask,
+      maskScore: bestScore === Infinity ? null : bestScore,
+      bytes: bytes.length,
+      capacityBytes: byteCapacity(version, eccKey),
+      dataCodewords: dataCodewords(version, eccIdx),
+      eccCodewords: eccLen * numBlocks,
+      blocks: numBlocks,
+      modules: bestMatrix
+    };
+  }
+
+  /* ---------------- SVG output ---------------- */
+  function xmlEscape(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function toSVG(qr, opts) {
+    opts = opts || {};
+    var border = opts.border == null ? 4 : opts.border;
+    var dark = opts.dark || '#0b0b0b';
+    var light = opts.light || '#ffffff';
+    var n = qr.size;
+    var total = n + border * 2;
+    var d = '';
+    for (var y = 0; y < n; y++) {
+      var x = 0;
+      while (x < n) {
+        if (qr.modules[y][x]) {
+          var run = 1;
+          while (x + run < n && qr.modules[y][x + run]) run++;
+          d += 'M' + (x + border) + ' ' + (y + border) + 'h' + run + 'v1h-' + run + 'z';
+          x += run;
+        } else {
+          x++;
+        }
+      }
+    }
+    var label = opts.title ? '<title>' + xmlEscape(opts.title) + '</title>' : '';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" role="img"' +
+      (opts.title ? ' aria-label="' + xmlEscape(opts.title) + '"' : '') +
+      ' shape-rendering="crispEdges" data-qr-version="' + qr.version + '" data-qr-size="' + n + '" data-qr-mask="' + qr.mask + '">' +
+      label +
+      '<rect width="' + total + '" height="' + total + '" fill="' + light + '"/>' +
+      '<path d="' + d + '" fill="' + dark + '"/>' +
+      '</svg>';
+  }
+
+  /* ---------------- Canvas drawing ---------------- */
+  function drawToCanvas(ctx, qr, x, y, size, opts) {
+    opts = opts || {};
+    var border = opts.border == null ? 0 : opts.border;
+    var dark = opts.dark || '#0b0b0b';
+    var light = opts.light || '#ffffff';
+    var n = qr.size;
+    var total = n + border * 2;
+    var cell = size / total;
+    if (light) {
+      ctx.fillStyle = light;
+      ctx.fillRect(x, y, size, size);
+    }
+    ctx.fillStyle = dark;
+    var ox = x + border * cell;
+    var oy = y + border * cell;
+    for (var row = 0; row < n; row++) {
+      var col = 0;
+      while (col < n) {
+        if (qr.modules[row][col]) {
+          var run = 1;
+          while (col + run < n && qr.modules[row][col + run]) run++;
+          ctx.fillRect(ox + col * cell, oy + row * cell, run * cell + 0.02, cell + 0.02);
+          col += run;
+        } else {
+          col++;
+        }
+      }
+    }
+  }
+
+  global.QR = {
+    encode: encode,
+    toSVG: toSVG,
+    drawToCanvas: drawToCanvas,
+    byteCapacity: byteCapacity,
+    dataCodewords: dataCodewords,
+    totalCodewords: totalCodewords,
+    alignmentPositions: alignmentPositions,
+    ECC_LEVELS: ['L', 'M', 'Q', 'H']
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+
+<script>
+/* =====================================================================
+ * MoaTools Repair Ticket, Warranty & Service Intake Studio
+ * ---------------------------------------------------------------------
+ * 100% offline PWA. All data lives in this browser's localStorage.
+ * No network requests, no XHR, no analytics, no third-party origins.
+ * IndexedDB-free by design: a single JSON document keeps backup simple.
+ * ===================================================================== */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'moatools_rts_v1';
+  var PRO_KEY = 'moatools_rts_pro_key';
+  var DEMO_PRO_KEY = 'MOAT-RTS-PRO-DEMO';
+  var GUMROAD_URL = 'https://blacklabel00.gumroad.com/l/repair-ticket-studio';
+
+  var STATUSES = [
+    { key: 'received', label: 'Received' },
+    { key: 'diagnosing', label: 'Diagnosing' },
+    { key: 'waiting', label: 'Waiting Parts' },
+    { key: 'ready', label: 'Ready' },
+    { key: 'picked_up', label: 'Picked Up' }
+  ];
+
+  var DEVICE_TYPES = ['Phone', 'Tablet', 'Laptop', 'Desktop', 'Bike', 'E-bike', 'Camera', 'Console', 'Other'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  var DEFAULT_SHOP = {
+    email: 'hello@example.com',
+    hours: 'Mon-Sat 9:00-18:00',
+    taxRate: 8.25,
+    logo: ''
+  };
+  var DEFAULT_LOCATIONS = [
+    { id: 'loc-main', name: 'Northside Phone & Bike Repair', address: '418 Harbor Lane, Riverton', phone: '555-0142' }
+  ];
+
+  /* ---------------------------------------------------------------- */
+  /* helpers                                                          */
+  /* ---------------------------------------------------------------- */
+  function el(id) { return document.getElementById(id); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function toCents(x) {
+    var n = parseFloat(x);
+    if (!isFinite(n)) return 0;
+    return Math.round(n * 100);
+  }
+  function money(amount) {
+    var n = parseFloat(amount) || 0;
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(2).split('.');
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + '$' + s[0] + '.' + s[1];
+  }
+  function fmtDate(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function todayISO() { return fmtDate(new Date()); }
+  function nowISO() { return new Date().toISOString(); }
+  function addDays(iso, days) {
+    var p = String(iso).split('-');
+    var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function daysBetween(fromIso, toIso) {
+    var a = fromIso.split('-'), b = toIso.split('-');
+    var t1 = Date.UTC(parseInt(a[0], 10), parseInt(a[1], 10) - 1, parseInt(a[2], 10));
+    var t2 = Date.UTC(parseInt(b[0], 10), parseInt(b[1], 10) - 1, parseInt(b[2], 10));
+    return Math.round((t2 - t1) / 86400000);
+  }
+  function shortDate(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    var m = MONTHS[parseInt(p[1], 10) - 1] || p[1];
+    var y = String(new Date().getFullYear());
+    return m + ' ' + parseInt(p[2], 10) + (p[0] !== y ? ', ' + p[0] : '');
+  }
+  function statusInfo(key) {
+    for (var i = 0; i < STATUSES.length; i++) if (STATUSES[i].key === key) return STATUSES[i];
+    return STATUSES[0];
+  }
+  function warrantyLabel(days) {
+    days = parseInt(days, 10) || 0;
+    if (days <= 0) return 'None';
+    if (days === 365) return '1 Year';
+    return days + ' Days';
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  /* ---------------------------------------------------------------- */
+  /* state                                                            */
+  /* ---------------------------------------------------------------- */
+  var state = {
+    shop: clone(DEFAULT_SHOP),
+    locations: clone(DEFAULT_LOCATIONS),
+    activeLocationId: 'loc-main',
+    tickets: [],
+    nextSeq: 1001,
+    pro: false,
+    proKey: '',
+    view: 'board',
+    filterStatus: 'all',
+    search: '',
+    print: { ticketId: null, doc: 'intake', format: 'letter' },
+    warrantyFilter: 'active',
+    editingId: null
+  };
+  var itemsDraft = [];
+  var brandDraft = null;
+  var pendingImport = null;
+  var lastDeleted = null;
+  var toastTimer = null;
+
+  /* ---------------------------------------------------------------- */
+  /* seed data (fictional, relative to today)                         */
+  /* ---------------------------------------------------------------- */
+  function item(desc, kind, qty, price, taxable) {
+    return { desc: desc, kind: kind, qty: qty, price: price, taxable: !!taxable };
+  }
+
+  function buildSeedTickets() {
+    var yr = new Date().getFullYear();
+    var t0 = todayISO();
+    var list = [
+      {
+        seq: 1001, status: 'ready', loc: 'loc-main',
+        customer: { name: 'Maya Lin', phone: '555-0101', email: 'maya.lin@example.com' },
+        device: { type: 'Phone', brand: 'Apple', model: 'iPhone 13', serial: 'IMEI-3567-8821-0042' },
+        issue: 'Cracked screen, touch unresponsive in the lower third.',
+        condition: 'Hairline crack on rear glass, no dents. No case or charger included.',
+        techNote: 'OEM-grade display fitted, True Tone preserved. Ready for pickup.',
+        promised: addDays(t0, 1), warrantyDays: 90, deposit: 60, taxRate: 8.25,
+        items: [item('Screen assembly - OLED', 'Part', 1, 129.00, true), item('Screen replacement labor', 'Labor', 1, 59.00, false)],
+        createdDaysAgo: 2
+      },
+      {
+        seq: 1002, status: 'diagnosing', loc: 'loc-main',
+        customer: { name: 'Devon Park', phone: '555-0102', email: 'devon.park@example.com' },
+        device: { type: 'Bike', brand: 'Trek', model: 'FX 2 Disc', serial: 'WTU-2231-K' },
+        issue: 'Annual tune-up; gears slipping on climbs.',
+        condition: 'Light road grime, rear tire worn. No accessories brought in.',
+        techNote: 'Checking rear derailleur hanger alignment on bench 1.',
+        promised: addDays(t0, 2), warrantyDays: 30, deposit: 0, taxRate: 8.25,
+        items: [item('Full tune-up labor', 'Labor', 1, 85.00, false), item('Chain - 9 speed', 'Part', 1, 32.00, true), item('Brake pad set', 'Part', 1, 18.00, true)],
+        createdDaysAgo: 1
+      },
+      {
+        seq: 1003, status: 'waiting', loc: 'loc-main',
+        customer: { name: 'Chris Patel', phone: '555-0103', email: 'chris.patel@example.com' },
+        device: { type: 'E-bike', brand: 'Aventon', model: 'Aventure.2', serial: 'AVT-90210-771' },
+        issue: 'Error 21 on display, pedal assist cuts out under load.',
+        condition: 'Battery charges to 100%. Small scuff on left crank arm.',
+        techNote: 'Controller on order, ETA 3 business days.',
+        promised: addDays(t0, 5), warrantyDays: 30, deposit: 50, taxRate: 8.25,
+        items: [item('Controller board', 'Part', 1, 145.00, true), item('Diagnostic fee', 'Fee', 1, 25.00, true), item('Controller installation labor', 'Labor', 1, 45.00, false)],
+        createdDaysAgo: 3
+      },
+      {
+        seq: 1004, status: 'received', loc: 'loc-main',
+        customer: { name: 'Aisha Rahman', phone: '555-0104', email: 'aisha.rahman@example.com' },
+        device: { type: 'Laptop', brand: 'Apple', model: 'MacBook Air M1', serial: 'C02-8841-M1' },
+        issue: 'Battery drains fast; service recommended warning.',
+        condition: 'Minor lid scuff. Charger included.',
+        techNote: 'Assigned to bench 2 for diagnostics.',
+        promised: addDays(t0, 4), warrantyDays: 90, deposit: 0, taxRate: 8.25,
+        items: [item('Battery assembly', 'Part', 1, 89.00, true), item('Battery service labor', 'Labor', 1, 45.00, false)],
+        createdDaysAgo: 0
+      },
+      {
+        seq: 1005, status: 'picked_up', loc: 'loc-main',
+        customer: { name: 'Tomas Herrera', phone: '555-0105', email: 'tomas.herrera@example.com' },
+        device: { type: 'Phone', brand: 'Samsung', model: 'Galaxy S22', serial: 'IMEI-8801-4472-0911' },
+        issue: 'Charging port loose, slow charging.',
+        condition: 'Screen protector chipped. No charger included.',
+        techNote: 'Charging port replaced and tested at 25W. Complete.',
+        promised: addDays(t0, -46), warrantyDays: 90, pickedUpOffset: -45, taxRate: 8.25,
+        items: [item('USB-C charging port flex', 'Part', 1, 45.00, true), item('Port replacement labor', 'Labor', 1, 55.00, false)],
+        createdDaysAgo: 48, balanceZero: true
+      },
+      {
+        seq: 1006, status: 'picked_up', loc: 'loc-main',
+        customer: { name: 'Elena Novak', phone: '555-0106', email: 'elena.novak@example.com' },
+        device: { type: 'Bike', brand: 'Specialized', model: 'Sirrus 3.0', serial: 'SPZ-552-810' },
+        issue: 'Brake bleed and new rear tire.',
+        condition: 'Brought in with clip-on pedals. Frame paint intact.',
+        techNote: 'Hydraulic brakes bled, rear tire replaced. Road tested.',
+        promised: addDays(t0, -11), warrantyDays: 60, pickedUpOffset: -10, taxRate: 8.25,
+        items: [item('Hydraulic brake bleed', 'Labor', 1, 60.00, false), item('Rear tire 700x32', 'Part', 1, 42.00, true), item('Inner tube', 'Part', 1, 9.00, true)],
+        createdDaysAgo: 13, balanceZero: true
+      },
+      {
+        seq: 1007, status: 'picked_up', loc: 'loc-main',
+        customer: { name: 'Jordan Blake', phone: '555-0107', email: 'jordan.blake@example.com' },
+        device: { type: 'Phone', brand: 'Google', model: 'Pixel 7', serial: 'IMEI-2294-7710-3388' },
+        issue: 'Back glass cracked, camera lens scratched.',
+        condition: 'Front screen in good shape. Case included.',
+        techNote: 'Back glass and camera lens replaced, adhesive cured. Complete.',
+        promised: addDays(t0, -86), warrantyDays: 90, pickedUpOffset: -85, taxRate: 8.25,
+        items: [item('Back glass panel', 'Part', 1, 59.00, true), item('Camera lens assembly', 'Part', 1, 19.00, true), item('Back glass labor', 'Labor', 1, 45.00, false)],
+        createdDaysAgo: 88, balanceZero: true
+      },
+      {
+        seq: 1008, status: 'picked_up', loc: 'loc-main',
+        customer: { name: 'Priya Nair', phone: '555-0108', email: 'priya.nair@example.com' },
+        device: { type: 'Tablet', brand: 'Apple', model: 'iPad Air 4', serial: 'DMP-4410-9KQ' },
+        issue: 'Screen not turning on, no charge.',
+        condition: 'No visible cracks. Charger included.',
+        techNote: 'Charging flex replaced, battery health verified. Complete.',
+        promised: addDays(t0, -101), warrantyDays: 90, pickedUpOffset: -100, taxRate: 8.25,
+        items: [item('Diagnostic fee', 'Fee', 1, 25.00, true), item('Charging flex cable', 'Part', 1, 35.00, true), item('Charging repair labor', 'Labor', 1, 50.00, false)],
+        createdDaysAgo: 103, balanceZero: true
+      },
+      {
+        seq: 1009, status: 'ready', loc: 'loc-main',
+        customer: { name: 'Owen Fischer', phone: '555-0109', email: 'owen.fischer@example.com' },
+        device: { type: 'Bike', brand: 'Cannondale', model: 'Quick 5', serial: 'CDL-7712-Q5' },
+        issue: 'Rear wheel wobble after pothole; gear shifting rough.',
+        condition: 'Rear rim slightly bent. Bell and rack attached.',
+        techNote: 'Wheel true within 1mm, spokes replaced, shifting dialed in.',
+        promised: t0, warrantyDays: 30, deposit: 40, taxRate: 8.25,
+        items: [item('Wheel truing labor', 'Labor', 1, 40.00, false), item('Spoke set', 'Part', 2, 3.50, true), item('Gear adjustment labor', 'Labor', 1, 35.00, false)],
+        createdDaysAgo: 4
+      }
+    ];
+
+    return list.map(function (s) {
+      var t = {
+        id: 'RTS-' + yr + '-' + s.seq,
+        status: s.status,
+        customer: s.customer,
+        device: s.device,
+        issue: s.issue,
+        condition: s.condition,
+        techNote: s.techNote,
+        promisedPickup: s.promised,
+        pickedUpDate: '',
+        warrantyDays: s.warrantyDays,
+        warrantyExpiry: '',
+        deposit: s.deposit || 0,
+        taxRate: s.taxRate,
+        items: s.items,
+        locationId: s.loc,
+        createdAt: addDays(t0, -(s.createdDaysAgo || 0)) + 'T09:00:00.000Z',
+        updatedAt: addDays(t0, -(s.createdDaysAgo || 0)) + 'T09:00:00.000Z'
+      };
+      if (s.status === 'picked_up') {
+        t.pickedUpDate = addDays(t0, s.pickedUpOffset);
+        t.warrantyExpiry = t.warrantyDays > 0 ? addDays(t.pickedUpDate, t.warrantyDays) : '';
+        if (s.balanceZero) t.deposit = computeTotals(t).total;
+      }
+      return t;
+    });
+  }
+
+  function seedWorkspace() {
+    state.shop = clone(DEFAULT_SHOP);
+    state.locations = clone(DEFAULT_LOCATIONS);
+    state.activeLocationId = 'loc-main';
+    state.tickets = buildSeedTickets();
+    state.nextSeq = 1010;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* persistence                                                      */
+  /* ---------------------------------------------------------------- */
+  function normalizeTicket(t) {
+    var out = {
+      id: String(t.id || ''),
+      status: statusInfo(t.status).key,
+      customer: {
+        name: String((t.customer && t.customer.name) || ''),
+        phone: String((t.customer && t.customer.phone) || ''),
+        email: String((t.customer && t.customer.email) || '')
+      },
+      device: {
+        type: String((t.device && t.device.type) || 'Other'),
+        brand: String((t.device && t.device.brand) || ''),
+        model: String((t.device && t.device.model) || ''),
+        serial: String((t.device && t.device.serial) || '')
+      },
+      issue: String(t.issue || ''),
+      condition: String(t.condition || ''),
+      techNote: String(t.techNote || ''),
+      promisedPickup: String(t.promisedPickup || ''),
+      pickedUpDate: String(t.pickedUpDate || ''),
+      warrantyDays: Math.max(0, parseInt(t.warrantyDays, 10) || 0),
+      warrantyExpiry: String(t.warrantyExpiry || ''),
+      deposit: (parseFloat(t.deposit) || 0),
+      taxRate: isFinite(parseFloat(t.taxRate)) ? parseFloat(t.taxRate) : 8.25,
+      items: [],
+      locationId: String(t.locationId || state.activeLocationId || 'loc-main'),
+      createdAt: String(t.createdAt || nowISO()),
+      updatedAt: String(t.updatedAt || nowISO())
+    };
+    if (Array.isArray(t.items)) {
+      out.items = t.items.map(function (it) {
+        return {
+          desc: String(it.desc || ''),
+          kind: ['Part', 'Labor', 'Fee'].indexOf(it.kind) >= 0 ? it.kind : 'Part',
+          qty: Math.max(0, parseFloat(it.qty) || 0),
+          price: Math.max(0, parseFloat(it.price) || 0),
+          taxable: !!it.taxable
+        };
+      });
+    }
+    return out;
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        v: 1,
+        shop: state.shop,
+        locations: state.locations,
+        activeLocationId: state.activeLocationId,
+        tickets: state.tickets,
+        nextSeq: state.nextSeq
+      }));
+    } catch (e) {
+      showToast('Could not save - browser storage may be full');
+    }
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || !Array.isArray(d.tickets) || !d.shop) return false;
+      state.shop = Object.assign({}, DEFAULT_SHOP, d.shop);
+      state.locations = (Array.isArray(d.locations) && d.locations.length) ? d.locations : clone(DEFAULT_LOCATIONS);
+      state.locations.forEach(function (l) { l.id = String(l.id || ('loc-' + Math.random().toString(36).slice(2, 8))); l.name = String(l.name || ''); l.address = String(l.address || ''); l.phone = String(l.phone || ''); });
+      state.activeLocationId = d.activeLocationId && state.locations.some(function (l) { return l.id === d.activeLocationId; }) ? d.activeLocationId : state.locations[0].id;
+      state.tickets = d.tickets.map(normalizeTicket);
+      var maxSeq = 1000;
+      state.tickets.forEach(function (t) {
+        var m = /-(\d{4})$/.exec(t.id);
+        if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+      });
+      state.nextSeq = Math.max(parseInt(d.nextSeq, 10) || 1001, maxSeq + 1);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function loadPro() {
+    try {
+      var k = localStorage.getItem(PRO_KEY);
+      if (k) { state.pro = true; state.proKey = k; }
+    } catch (e) { /* storage unavailable */ }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* domain logic                                                     */
+  /* ---------------------------------------------------------------- */
+  function computeTotals(t) {
+    var subtotal = 0, taxable = 0;
+    (t.items || []).forEach(function (it) {
+      var line = Math.round((parseFloat(it.qty) || 0) * toCents(it.price));
+      subtotal += line;
+      if (it.taxable) taxable += line;
+    });
+    var rate = parseFloat(t.taxRate);
+    if (!isFinite(rate)) rate = 0;
+    var tax = Math.round(taxable * rate / 100);
+    var total = subtotal + tax;
+    var dep = toCents(t.deposit);
+    var bal = Math.max(0, total - dep);
+    return {
+      subtotal: subtotal / 100, taxable: taxable / 100, tax: tax / 100,
+      total: total / 100, deposit: dep / 100, balance: bal / 100
+    };
+  }
+
+  function qrPayload(t) {
+    var tot = computeTotals(t);
+    return 'MOATOOLS-TICKET:' + t.id + '|STATUS:' + String(t.status).toUpperCase() + '|BAL:' + tot.balance.toFixed(2);
+  }
+
+  function getTicket(id) {
+    for (var i = 0; i < state.tickets.length; i++) if (state.tickets[i].id === id) return state.tickets[i];
+    return null;
+  }
+  function getLocation(id) {
+    for (var i = 0; i < state.locations.length; i++) if (state.locations[i].id === id) return state.locations[i];
+    return state.locations[0];
+  }
+  function primaryLocation() { return state.locations[0]; }
+  function deviceSummary(t) {
+    var d = t.device || {};
+    var parts = [];
+    if (d.brand) parts.push(d.brand);
+    if (d.model) parts.push(d.model);
+    if (parts.length === 0) parts.push(d.type || 'Device');
+    return parts.join(' ');
+  }
+  function computeKpis() {
+    var open = 0, ready = 0, balanceCents = 0, warranty = 0;
+    var today = todayISO();
+    state.tickets.forEach(function (t) {
+      if (t.status !== 'picked_up') open++;
+      if (t.status === 'ready') ready++;
+      balanceCents += toCents(computeTotals(t).balance);
+      if (t.warrantyExpiry && t.warrantyDays > 0 && t.warrantyExpiry >= today) warranty++;
+    });
+    return { open: open, ready: ready, balance: balanceCents / 100, warrantyActive: warranty };
+  }
+
+  function filteredTickets() {
+    var q = state.search.trim().toLowerCase();
+    return state.tickets.filter(function (t) {
+      if (state.filterStatus !== 'all' && t.status !== state.filterStatus) return false;
+      if (!q) return true;
+      var hay = [
+        t.id, t.customer.name, t.customer.phone, t.customer.email,
+        t.device.type, t.device.brand, t.device.model, t.device.serial, t.issue
+      ].join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function nextTicketId() {
+    var id = 'RTS-' + new Date().getFullYear() + '-' + state.nextSeq;
+    state.nextSeq += 1;
+    return id;
+  }
+
+  function applyPickupState(t) {
+    if (t.status === 'picked_up') {
+      if (!t.pickedUpDate) t.pickedUpDate = todayISO();
+      t.warrantyExpiry = t.warrantyDays > 0 ? addDays(t.pickedUpDate, t.warrantyDays) : '';
+    } else {
+      t.pickedUpDate = '';
+      t.warrantyExpiry = '';
+    }
+  }
+
+  function warrantyRows(filter) {
+    var today = todayISO();
+    var rows = [];
+    state.tickets.forEach(function (t) {
+      if (!t.pickedUpDate || !(t.warrantyDays > 0) || !t.warrantyExpiry) return;
+      var daysLeft = daysBetween(today, t.warrantyExpiry);
+      var row = { t: t, daysLeft: daysLeft, expired: daysLeft < 0 };
+      if (filter === 'all' || !filter) rows.push(row);
+      else if (filter === 'expired') { if (row.expired) rows.push(row); }
+      else if (filter === 'active') { if (!row.expired) rows.push(row); }
+      else {
+        var n = parseInt(filter, 10);
+        if (!row.expired && daysLeft <= n) rows.push(row);
+      }
+    });
+    rows.sort(function (a, b) { return a.daysLeft - b.daysLeft; });
+    return rows;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* toast                                                            */
+  /* ---------------------------------------------------------------- */
+  function showToast(msg, undoFn) {
+    var t = el('toast');
+    t.innerHTML = '<span>' + esc(msg) + '</span>' + (undoFn ? '<button class="undo" type="button" id="toast-undo">Undo</button>' : '');
+    t.classList.add('show');
+    if (undoFn) {
+      el('toast-undo').addEventListener('click', function () {
+        undoFn();
+        t.classList.remove('show');
+      });
+    }
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, undoFn ? 7000 : 2800);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* render: header, KPIs, tabs, board, table                         */
+  /* ---------------------------------------------------------------- */
+  function renderHeader() {
+    var loc = primaryLocation();
+    el('shop-line').textContent = loc.name + ' \u00b7 ' + loc.phone;
+  }
+
+  function renderKpis() {
+    var k = computeKpis();
+    el('kpi-open-val').textContent = String(k.open);
+    el('kpi-ready-val').textContent = String(k.ready);
+    el('kpi-balance-val').textContent = money(k.balance);
+    el('kpi-warranty-val').textContent = String(k.warrantyActive);
+    el('kpi-open-sub').textContent = k.open === 0 ? 'all caught up' : 'in the workshop';
+    el('kpi-ready-sub').textContent = k.ready === 0 ? 'nothing waiting' : 'waiting on customers';
+  }
+
+  function renderTabs() {
+    var counts = { all: state.tickets.length };
+    STATUSES.forEach(function (s) { counts[s.key] = 0; });
+    state.tickets.forEach(function (t) { counts[t.status] = (counts[t.status] || 0) + 1; });
+    var html = '<button class="status-tab' + (state.filterStatus === 'all' ? ' active' : '') + '" data-status="all" type="button">All <span class="cnt">' + counts.all + '</span></button>';
+    STATUSES.forEach(function (s) {
+      html += '<button class="status-tab' + (state.filterStatus === s.key ? ' active' : '') + '" data-status="' + s.key + '" type="button">' + s.label + ' <span class="cnt">' + (counts[s.key] || 0) + '</span></button>';
+    });
+    el('status-tabs').innerHTML = html;
+  }
+
+  function dueLabel(t) {
+    if (t.status === 'picked_up') {
+      return { text: 'Picked up ' + shortDate(t.pickedUpDate), overdue: false };
+    }
+    if (!t.promisedPickup) return { text: '', overdue: false };
+    var overdue = t.promisedPickup < todayISO();
+    return { text: (overdue ? 'Overdue ' : 'Due ') + shortDate(t.promisedPickup), overdue: overdue };
+  }
+
+  function ticketCardHTML(t) {
+    var tot = computeTotals(t);
+    var idx = STATUSES.indexOf(statusInfo(t.status));
+    var prev = idx > 0 ? STATUSES[idx - 1] : null;
+    var next = idx < STATUSES.length - 1 ? STATUSES[idx + 1] : null;
+    var due = dueLabel(t);
+    var wchip = '';
+    if (t.warrantyExpiry && t.warrantyDays > 0) {
+      var wexpired = t.warrantyExpiry < todayISO();
+      wchip = '<span class="warranty-chip' + (wexpired ? ' expired' : '') + '">' + (wexpired ? 'Warranty expired ' : 'Warranty to ') + shortDate(t.warrantyExpiry) + '</span>';
+    }
+    return '<article class="tcard" data-id="' + esc(t.id) + '" tabindex="0">' +
+      '<div class="tcard-top"><span class="tid">' + esc(t.id) + '</span>' +
+      (due.text ? '<span class="due' + (due.overdue ? ' overdue' : '') + '">' + esc(due.text) + '</span>' : '') +
+      '</div>' +
+      '<div class="tcard-name">' + esc(t.customer.name) + '</div>' +
+      '<div class="tcard-device">' + esc(deviceSummary(t)) + ' <span style="color:var(--muted);font-weight:500">\u00b7 ' + esc(t.device.type) + '</span></div>' +
+      '<div class="tcard-issue">' + esc(t.issue || 'No issue notes') + '</div>' +
+      (wchip ? '<div>' + wchip + '</div>' : '') +
+      '<div class="tcard-bottom">' +
+      '<span class="bal ' + (tot.balance > 0 ? 'due' : 'paid') + '">' + (tot.balance > 0 ? money(tot.balance) + ' due' : 'Paid') + '</span>' +
+      '<div class="tcard-actions">' +
+      (prev ? '<button class="mini" type="button" data-act="prev" data-id="' + esc(t.id) + '" title="Move back to ' + esc(prev.label) + '">\u2190</button>' : '') +
+      (next ? '<button class="mini next" type="button" data-act="next" data-id="' + esc(t.id) + '">' + esc(next.label) + ' \u2192</button>' : '<button class="mini print" type="button" data-act="print" data-id="' + esc(t.id) + '">Print</button>') +
+      '</div></div></article>';
+  }
+
+  function renderBoard() {
+    var list = filteredTickets();
+    var byStatus = {};
+    STATUSES.forEach(function (s) { byStatus[s.key] = []; });
+    list.forEach(function (t) { (byStatus[t.status] || byStatus.received).push(t); });
+    var cols = state.filterStatus === 'all' ? STATUSES : STATUSES.filter(function (s) { return s.key === state.filterStatus; });
+    var board = el('board');
+    board.classList.toggle('single', state.filterStatus !== 'all');
+    board.innerHTML = cols.map(function (s) {
+      var cards = byStatus[s.key].map(ticketCardHTML).join('');
+      return '<div class="col" data-status="' + s.key + '">' +
+        '<div class="col-head"><span class="dot ' + s.key + '"></span><span>' + s.label + '</span><span class="col-count">' + byStatus[s.key].length + '</span></div>' +
+        '<div class="col-body">' + (cards || '<div class="col-empty">No tickets</div>') + '</div></div>';
+    }).join('');
+  }
+
+  function renderTable() {
+    var list = filteredTickets();
+    var body = el('table-body');
+    if (list.length === 0) {
+      body.innerHTML = '<tr class="empty-row"><td colspan="10">No tickets match this filter.</td></tr>';
+      return;
+    }
+    body.innerHTML = list.map(function (t) {
+      var tot = computeTotals(t);
+      var st = statusInfo(t.status);
+      var wtext = t.warrantyExpiry && t.warrantyDays > 0 ? shortDate(t.warrantyExpiry) : '\u2014';
+      return '<tr data-id="' + esc(t.id) + '">' +
+        '<td><span class="tid">' + esc(t.id) + '</span></td>' +
+        '<td><div style="font-weight:700">' + esc(t.customer.name) + '</div><div style="font-size:11.5px;color:var(--muted)">' + esc(t.customer.phone) + '</div></td>' +
+        '<td><div style="font-weight:600">' + esc(deviceSummary(t)) + '</div><div style="font-size:11.5px;color:var(--muted)">' + esc(t.device.type) + '</div></td>' +
+        '<td><span class="status-badge ' + st.key + '">' + st.label + '</span></td>' +
+        '<td>' + (t.promisedPickup ? esc(shortDate(t.promisedPickup)) : '\u2014') + '</td>' +
+        '<td class="num">' + money(tot.total) + '</td>' +
+        '<td class="num">' + money(tot.deposit) + '</td>' +
+        '<td class="num" style="font-weight:700;color:' + (tot.balance > 0 ? 'var(--amber-dark)' : 'var(--green)') + '">' + money(tot.balance) + '</td>' +
+        '<td>' + esc(wtext) + '</td>' +
+        '<td><div class="row-actions">' +
+        '<button class="mini" type="button" data-act="edit" data-id="' + esc(t.id) + '">Edit</button>' +
+        '<button class="mini print" type="button" data-act="print" data-id="' + esc(t.id) + '">Print</button>' +
+        '<button class="mini" type="button" data-act="dup" data-id="' + esc(t.id) + '">Dup</button>' +
+        '<button class="mini" type="button" data-act="del" data-id="' + esc(t.id) + '" style="color:var(--red)">Del</button>' +
+        '</div></td></tr>';
+    }).join('');
+  }
+
+  function renderView() {
+    var boardMode = state.view === 'board';
+    el('board-view').hidden = !boardMode;
+    el('table-view').hidden = boardMode;
+    el('view-board').classList.toggle('active', boardMode);
+    el('view-table').classList.toggle('active', !boardMode);
+  }
+
+  function updateProUI() {
+    el('plan-badge').textContent = state.pro ? 'PRO' : 'FREE';
+    el('btn-pro').classList.toggle('is-pro', state.pro);
+    el('pro-btn-label').textContent = state.pro ? 'Pro Active' : 'Pro \u00b7 $19';
+    ['btn-csv', 'btn-warranty-report'].forEach(function (id) {
+      var b = el(id);
+      b.classList.toggle('unlocked', state.pro);
+      var ico = b.querySelector('.lock-ico');
+      if (ico) ico.textContent = state.pro ? '\u2713' : '\u25BC';
+    });
+    var wopt = el('pv-doc').querySelector('option[value="warranty"]');
+    if (wopt) wopt.disabled = !state.pro;
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderKpis();
+    renderTabs();
+    renderBoard();
+    renderTable();
+    renderView();
+    updateProUI();
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* ticket editor                                                    */
+  /* ---------------------------------------------------------------- */
+  function setVal(id, v) { el(id).value = v == null ? '' : v; }
+  function getVal(id) { return el(id).value; }
+
+  function fillItemRow(it, idx) {
+    var kindOpts = ['Part', 'Labor', 'Fee'].map(function (k) {
+      return '<option value="' + k + '"' + (it.kind === k ? ' selected' : '') + '>' + k + '</option>';
+    }).join('');
+    var line = (parseFloat(it.qty) || 0) * (parseFloat(it.price) || 0);
+    return '<tr data-idx="' + idx + '">' +
+      '<td><input class="it-desc" type="text" placeholder="e.g. Screen assembly" value="' + esc(it.desc) + '" aria-label="Item description"></td>' +
+      '<td class="col-kind"><select class="it-kind" aria-label="Item type">' + kindOpts + '</select></td>' +
+      '<td class="col-qty num"><input class="it-qty" type="number" min="0" step="1" value="' + esc(it.qty) + '" aria-label="Quantity"></td>' +
+      '<td class="col-price num"><input class="it-price" type="number" min="0" step="0.01" value="' + esc(it.price) + '" aria-label="Unit price"></td>' +
+      '<td class="col-tax"><input class="it-taxable" type="checkbox"' + (it.taxable ? ' checked' : '') + ' aria-label="Taxable"></td>' +
+      '<td class="it-total num">' + money(line) + '</td>' +
+      '<td><button class="item-remove" type="button" data-rm="' + idx + '" aria-label="Remove line item">&times;</button></td>' +
+      '</tr>';
+  }
+
+  function renderItems() {
+    var body = el('items-body');
+    if (itemsDraft.length === 0) {
+      body.innerHTML = '<tr><td colspan="7" style="color:var(--muted);padding:12px 4px">No line items yet. Click "Add Line Item" to add parts, labor, or fees.</td></tr>';
+      return;
+    }
+    body.innerHTML = itemsDraft.map(fillItemRow).join('');
+  }
+
+  function readFormTicket() {
+    var wsel = getVal('t-warranty');
+    var wdays = wsel === 'custom' ? Math.max(0, parseInt(getVal('t-warranty-custom'), 10) || 0) : (parseInt(wsel, 10) || 0);
+    var status = getVal('t-status');
+    var picked = getVal('t-pickedup');
+    var expiry = '';
+    if (status === 'picked_up' && wdays > 0) expiry = addDays(picked || todayISO(), wdays);
+    return {
+      id: state.editingId || '',
+      status: status,
+      customer: { name: getVal('t-name').trim(), phone: getVal('t-phone').trim(), email: getVal('t-email').trim() },
+      device: { type: getVal('t-devtype'), brand: getVal('t-brand').trim(), model: getVal('t-model').trim(), serial: getVal('t-serial').trim() },
+      issue: getVal('t-issue').trim(),
+      condition: getVal('t-condition').trim(),
+      techNote: getVal('t-tech').trim(),
+      promisedPickup: getVal('t-promised'),
+      pickedUpDate: status === 'picked_up' ? (picked || todayISO()) : '',
+      warrantyDays: wdays,
+      warrantyExpiry: expiry,
+      deposit: Math.max(0, parseFloat(getVal('t-deposit')) || 0),
+      taxRate: Math.max(0, parseFloat(getVal('t-taxrate')) || 0),
+      items: clone(itemsDraft)
+    };
+  }
+
+  function recalcSummary() {
+    var t = readFormTicket();
+    var tot = computeTotals(t);
+    el('sum-subtotal').textContent = money(tot.subtotal);
+    el('sum-taxable').textContent = money(tot.taxable);
+    el('sum-taxlabel').textContent = String(t.taxRate);
+    el('sum-tax').textContent = money(tot.tax);
+    el('sum-total').textContent = money(tot.total);
+    el('sum-deposit').textContent = money(tot.deposit);
+    el('sum-balance').textContent = money(tot.balance);
+    el('sum-balance-row').classList.toggle('paid', tot.balance <= 0);
+    var wexp = el('t-warranty-expiry');
+    if (t.status === 'picked_up' && t.warrantyDays > 0) {
+      wexp.value = addDays(t.pickedUpDate || todayISO(), t.warrantyDays);
+    } else if (t.status === 'picked_up') {
+      wexp.value = 'No warranty';
+    } else if (t.warrantyDays > 0) {
+      wexp.value = 'Set on pickup (' + warrantyLabel(t.warrantyDays) + ')';
+    } else {
+      wexp.value = 'No warranty';
+    }
+    // refresh line totals in DOM
+    Array.prototype.forEach.call(document.querySelectorAll('#items-body tr[data-idx]'), function (tr) {
+      var idx = parseInt(tr.getAttribute('data-idx'), 10);
+      var it = itemsDraft[idx] || {};
+      var cell = tr.querySelector('.it-total');
+      if (cell) cell.textContent = money((parseFloat(it.qty) || 0) * (parseFloat(it.price) || 0));
+    });
+  }
+
+  function syncWarrantyControls() {
+    var sel = getVal('t-warranty');
+    el('custom-warranty-wrap').hidden = sel !== 'custom';
+  }
+
+  function populateLocationSelect(t) {
+    var sel = el('t-location');
+    var opts = '';
+    state.locations.forEach(function (l) {
+      opts += '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>';
+    });
+    sel.innerHTML = opts;
+    if (t) sel.value = getLocation(t.locationId).id;
+    else sel.value = state.activeLocationId;
+  }
+
+  function openTicketModal(id) {
+    state.editingId = id || null;
+    var t = id ? getTicket(id) : null;
+    el('ticket-modal-title').textContent = t ? 'Edit ' + t.id : 'New Repair Ticket';
+    el('ticket-modal-sub').textContent = t ? 'Last updated ' + (t.updatedAt || '').slice(0, 10) : 'Intake details, line items, warranty and pickup';
+    el('btn-delete-ticket').style.display = t ? '' : 'none';
+    el('btn-dup-ticket').style.display = t ? '' : 'none';
+    el('t-id').value = t ? t.id : '';
+
+    if (t) {
+      setVal('t-status', t.status);
+      setVal('t-name', t.customer.name);
+      setVal('t-phone', t.customer.phone);
+      setVal('t-email', t.customer.email);
+      setVal('t-devtype', DEVICE_TYPES.indexOf(t.device.type) >= 0 ? t.device.type : 'Other');
+      setVal('t-brand', t.device.brand);
+      setVal('t-model', t.device.model);
+      setVal('t-serial', t.device.serial);
+      setVal('t-issue', t.issue);
+      setVal('t-condition', t.condition);
+      setVal('t-tech', t.techNote);
+      setVal('t-promised', t.promisedPickup);
+      setVal('t-pickedup', t.pickedUpDate);
+      setVal('t-deposit', t.deposit);
+      setVal('t-taxrate', t.taxRate);
+      var wsel = [0, 30, 60, 90, 365].indexOf(t.warrantyDays) >= 0 ? String(t.warrantyDays) : 'custom';
+      setVal('t-warranty', wsel);
+      if (wsel === 'custom') setVal('t-warranty-custom', t.warrantyDays || 1);
+      itemsDraft = clone(t.items || []);
+      populateLocationSelect(t);
+    } else {
+      setVal('t-status', 'received');
+      setVal('t-name', ''); setVal('t-phone', ''); setVal('t-email', '');
+      setVal('t-devtype', 'Phone'); setVal('t-brand', ''); setVal('t-model', ''); setVal('t-serial', '');
+      setVal('t-issue', ''); setVal('t-condition', ''); setVal('t-tech', '');
+      setVal('t-promised', addDays(todayISO(), 3));
+      setVal('t-pickedup', '');
+      setVal('t-deposit', 0);
+      setVal('t-taxrate', state.shop.taxRate);
+      setVal('t-warranty', '90');
+      setVal('t-warranty-custom', 120);
+      itemsDraft = [{ desc: '', kind: 'Part', qty: 1, price: 0, taxable: true }];
+      populateLocationSelect(null);
+    }
+    syncWarrantyControls();
+    renderItems();
+    recalcSummary();
+    el('ticket-modal').hidden = false;
+    setTimeout(function () { el('t-name').focus(); }, 30);
+  }
+
+  function closeTicketModal() {
+    el('ticket-modal').hidden = true;
+    state.editingId = null;
+  }
+
+  function saveTicket(opts) {
+    opts = opts || {};
+    var t = readFormTicket();
+    if (!t.customer.name) { showToast('Customer name is required'); el('t-name').focus(); return null; }
+    if (!t.customer.phone) { showToast('Customer phone is required'); el('t-phone').focus(); return null; }
+    t.items = t.items.filter(function (it) { return String(it.desc).trim() !== '' || (parseFloat(it.price) || 0) !== 0; });
+    t.items.forEach(function (it) { it.desc = String(it.desc).trim() || 'Item'; });
+    applyPickupState(t);
+
+    var existing = state.editingId ? getTicket(state.editingId) : null;
+    var saved;
+    if (existing) {
+      existing.status = t.status;
+      existing.customer = t.customer;
+      existing.device = t.device;
+      existing.issue = t.issue;
+      existing.condition = t.condition;
+      existing.techNote = t.techNote;
+      existing.promisedPickup = t.promisedPickup;
+      existing.pickedUpDate = t.pickedUpDate;
+      existing.warrantyDays = t.warrantyDays;
+      existing.warrantyExpiry = t.warrantyExpiry;
+      existing.deposit = t.deposit;
+      existing.taxRate = t.taxRate;
+      existing.items = t.items;
+      existing.locationId = getVal('t-location') || existing.locationId;
+      existing.updatedAt = nowISO();
+      saved = existing;
+    } else {
+      t.id = nextTicketId();
+      t.locationId = getVal('t-location') || state.activeLocationId;
+      t.createdAt = nowISO();
+      t.updatedAt = nowISO();
+      state.tickets.push(t);
+      saved = t;
+    }
+    saveState();
+    closeTicketModal();
+    renderAll();
+    showToast(existing ? 'Ticket ' + saved.id + ' updated' : 'Ticket ' + saved.id + ' created');
+    if (opts.print) {
+      openPrint(saved.id, saved.status === 'picked_up' ? 'receipt' : 'intake', 'letter');
+    }
+    return saved;
+  }
+
+  function deleteTicket(id) {
+    var idx = state.tickets.findIndex(function (t) { return t.id === id; });
+    if (idx < 0) return;
+    var removed = state.tickets.splice(idx, 1)[0];
+    lastDeleted = { ticket: removed, index: idx };
+    saveState();
+    renderAll();
+    showToast('Ticket ' + removed.id + ' deleted', function () {
+      if (!lastDeleted) return;
+      var cur = state.tickets.findIndex(function (t) { return t.id === lastDeleted.ticket.id; });
+      if (cur >= 0) { lastDeleted = null; return; }
+      state.tickets.splice(Math.min(lastDeleted.index, state.tickets.length), 0, lastDeleted.ticket);
+      lastDeleted = null;
+      saveState();
+      renderAll();
+      showToast('Ticket restored');
+    });
+  }
+
+  function duplicateTicket(id) {
+    var src = getTicket(id);
+    if (!src) return;
+    var copy = clone(src);
+    copy.id = nextTicketId();
+    copy.status = 'received';
+    copy.pickedUpDate = '';
+    copy.warrantyExpiry = '';
+    copy.deposit = 0;
+    copy.createdAt = nowISO();
+    copy.updatedAt = nowISO();
+    state.tickets.push(copy);
+    saveState();
+    renderAll();
+    showToast('Duplicated as ' + copy.id);
+    return copy;
+  }
+
+  function setStatus(id, newStatus) {
+    var t = getTicket(id);
+    if (!t) return;
+    t.status = statusInfo(newStatus).key;
+    applyPickupState(t);
+    t.updatedAt = nowISO();
+    saveState();
+    renderAll();
+    var extra = t.status === 'picked_up' && t.warrantyExpiry ? ' \u00b7 warranty until ' + t.warrantyExpiry : '';
+    showToast('Ticket ' + t.id + ' moved to ' + statusInfo(t.status).label + extra);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* pro                                                              */
+  /* ---------------------------------------------------------------- */
+  function openProModal() {
+    el('pro-modal').hidden = false;
+    el('pro-locked-view').hidden = state.pro;
+    el('pro-unlocked-view').hidden = !state.pro;
+    el('pro-error').textContent = '';
+    el('pro-key-input').value = '';
+    if (state.pro) el('pro-active-key').textContent = state.proKey;
+  }
+  function closeProModal() { el('pro-modal').hidden = true; }
+
+  function unlockPro() {
+    var key = (el('pro-key-input').value || '').trim().toUpperCase();
+    if (!key) { el('pro-error').textContent = 'Enter your license key.'; return; }
+    if (key === DEMO_PRO_KEY) {
+      state.pro = true;
+      state.proKey = key;
+      try { localStorage.setItem(PRO_KEY, key); } catch (e) { /* ignore */ }
+      closeProModal();
+      renderAll();
+      renderBrandingIfOpen();
+      showToast('Pro unlocked - all features active');
+    } else {
+      el('pro-error').textContent = 'That key is not valid. Check the key and try again.';
+    }
+  }
+
+  function removePro() {
+    state.pro = false;
+    state.proKey = '';
+    try { localStorage.removeItem(PRO_KEY); } catch (e) { /* ignore */ }
+    closeProModal();
+    renderAll();
+    showToast('Pro deactivated on this device');
+  }
+
+  function requirePro() {
+    if (state.pro) return true;
+    openProModal();
+    return false;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* branding (shop, logo, locations)                                 */
+  /* ---------------------------------------------------------------- */
+  function renderBrandingIfOpen() {
+    if (el('branding-modal').hidden) return;
+    var logoFlag = el('logo-lock-flag');
+    logoFlag.textContent = state.pro ? 'UNLOCKED' : 'PRO';
+    logoFlag.classList.toggle('on', state.pro);
+    var locFlag = el('loc-lock-flag');
+    locFlag.textContent = state.pro ? 'UNLOCKED' : 'PRO';
+    locFlag.classList.toggle('on', state.pro);
+    renderLogoPreview();
+    renderLocations();
+  }
+
+  function openBrandingModal() {
+    brandDraft = {
+      shop: clone(state.shop),
+      locations: clone(state.locations),
+      activeLocationId: state.activeLocationId
+    };
+    var loc = brandDraft.locations[0];
+    setVal('b-name', loc.name);
+    setVal('b-phone', loc.phone);
+    setVal('b-address', loc.address);
+    setVal('b-email', brandDraft.shop.email);
+    setVal('b-hours', brandDraft.shop.hours);
+    setVal('b-taxrate', brandDraft.shop.taxRate);
+    el('branding-modal').hidden = false;
+    renderBrandingIfOpen();
+  }
+
+  function closeBrandingModal() { el('branding-modal').hidden = true; brandDraft = null; }
+
+  function renderLogoPreview() {
+    var wrap = el('logo-preview');
+    var logo = brandDraft && brandDraft.shop.logo;
+    if (logo) wrap.innerHTML = '<img src="' + esc(logo) + '" alt="Shop logo preview">';
+    else wrap.innerHTML = '<span class="ph">' + (state.pro ? 'No logo' : 'Pro feature') + '</span>';
+  }
+
+  function renderLocations() {
+    var sel = el('active-location-select');
+    var list = el('locations-list');
+    if (!brandDraft) return;
+    if (sel) {
+      sel.innerHTML = brandDraft.locations.map(function (l) {
+        return '<option value="' + esc(l.id) + '">' + esc(l.name || 'Unnamed location') + '</option>';
+      }).join('');
+      sel.value = brandDraft.activeLocationId;
+      sel.disabled = !state.pro;
+    }
+    var extra = brandDraft.locations.slice(1);
+    if (!state.pro) {
+      list.innerHTML = '<div style="font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:11px 12px">' +
+        'Add more shop locations with <b>Pro ($19)</b> \u2014 each location carries its own name, address and phone on printed tickets.' +
+        '</div>';
+      el('btn-add-location').classList.add('pro-lock');
+      return;
+    }
+    el('btn-add-location').classList.remove('pro-lock');
+    if (extra.length === 0) {
+      list.innerHTML = '<div style="font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px">No additional locations yet. Use the button below to add one.</div>';
+      return;
+    }
+    list.innerHTML = extra.map(function (l) {
+      var active = brandDraft.activeLocationId === l.id;
+      return '<div class="loc-row' + (active ? ' active-loc' : '') + '" data-loc="' + esc(l.id) + '">' +
+        '<input class="loc-name" type="text" data-field="name" value="' + esc(l.name) + '" placeholder="Location name" aria-label="Location name">' +
+        '<input class="loc-address" type="text" data-field="address" value="' + esc(l.address) + '" placeholder="Address" aria-label="Location address">' +
+        '<input class="loc-phone" type="text" data-field="phone" value="' + esc(l.phone) + '" placeholder="Phone" aria-label="Location phone">' +
+        '<div style="display:flex;gap:5px">' +
+        '<button type="button" class="loc-active-btn" data-loc-act="' + esc(l.id) + '">' + (active ? 'Active' : 'Make active') + '</button>' +
+        '<button type="button" class="item-remove" data-loc-rm="' + esc(l.id) + '" aria-label="Remove location">&times;</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  function saveBranding() {
+    if (!brandDraft) return;
+    var primary = brandDraft.locations[0];
+    primary.name = getVal('b-name').trim() || 'My Repair Shop';
+    primary.phone = getVal('b-phone').trim();
+    primary.address = getVal('b-address').trim();
+    brandDraft.shop.email = getVal('b-email').trim();
+    brandDraft.shop.hours = getVal('b-hours').trim();
+    brandDraft.shop.taxRate = Math.max(0, parseFloat(getVal('b-taxrate')) || 0);
+    if (!state.pro) {
+      brandDraft.shop.logo = '';
+      brandDraft.locations = [primary];
+      brandDraft.activeLocationId = primary.id;
+    }
+    state.shop = brandDraft.shop;
+    state.locations = brandDraft.locations;
+    if (!state.locations.some(function (l) { return l.id === brandDraft.activeLocationId; })) brandDraft.activeLocationId = state.locations[0].id;
+    state.activeLocationId = brandDraft.activeLocationId;
+    saveState();
+    closeBrandingModal();
+    renderAll();
+    showToast('Branding saved');
+  }
+
+  function handleLogoFile(file) {
+    if (!requirePro()) return;
+    if (!file) return;
+    if (file.size > 500000) { showToast('Logo too large (max 500 KB). Choose a smaller image.'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      brandDraft.shop.logo = String(reader.result || '');
+      renderLogoPreview();
+      showToast('Logo loaded - save branding to apply');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* backup / restore                                                 */
+  /* ---------------------------------------------------------------- */
+  function downloadFile(name, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function exportJSON() {
+    var payload = {
+      app: 'MoaTools Repair Ticket Studio',
+      version: 1,
+      exportedAt: nowISO(),
+      shop: state.shop,
+      locations: state.locations,
+      activeLocationId: state.activeLocationId,
+      tickets: state.tickets,
+      nextSeq: state.nextSeq
+    };
+    downloadFile('moatools_repair_studio_backup_' + todayISO() + '.json', JSON.stringify(payload, null, 2), 'application/json');
+    showToast('Workspace JSON exported');
+  }
+
+  function validateBackup(d) {
+    if (!d || typeof d !== 'object') return 'Not a workspace JSON file.';
+    if (!Array.isArray(d.tickets)) return 'Backup is missing the tickets list.';
+    if (d.shop && typeof d.shop !== 'object') return 'Backup has an invalid shop block.';
+    for (var i = 0; i < d.tickets.length; i++) {
+      var t = d.tickets[i];
+      if (!t || typeof t !== 'object' || !t.id || !t.status || !t.customer) return 'Ticket #' + (i + 1) + ' is malformed.';
+    }
+    return '';
+  }
+
+  function handleImportFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var d;
+      try { d = JSON.parse(String(reader.result || '')); }
+      catch (e) { el('import-result').textContent = 'Could not read that file as JSON.'; showToast('Invalid JSON file'); return; }
+      var err = validateBackup(d);
+      if (err) { el('import-result').textContent = err; showToast('Backup validation failed'); return; }
+      var tickets = d.tickets.map(normalizeTicket);
+      var locs = (Array.isArray(d.locations) && d.locations.length) ? d.locations : clone(DEFAULT_LOCATIONS);
+      locs.forEach(function (l) { l.id = String(l.id || ('loc-' + Math.random().toString(36).slice(2, 8))); l.name = String(l.name || ''); l.address = String(l.address || ''); l.phone = String(l.phone || ''); });
+      var maxSeq = 1000;
+      tickets.forEach(function (t) { var m = /-(\d{4})$/.exec(t.id); if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10)); });
+      pendingImport = {
+        shop: Object.assign({}, DEFAULT_SHOP, d.shop || {}),
+        locations: locs,
+        activeLocationId: locs.some(function (l) { return l.id === d.activeLocationId; }) ? d.activeLocationId : locs[0].id,
+        tickets: tickets,
+        nextSeq: Math.max(parseInt(d.nextSeq, 10) || 1001, maxSeq + 1),
+        exportedAt: d.exportedAt || ''
+      };
+      el('import-summary').innerHTML =
+        '<div style="font-size:13px;line-height:1.7">' +
+        '<div><b>Shop:</b> ' + esc(locs[0].name || 'Unnamed') + '</div>' +
+        '<div><b>Tickets:</b> ' + tickets.length + ' (your current workspace has ' + state.tickets.length + ')</div>' +
+        '<div><b>Locations:</b> ' + locs.length + '</div>' +
+        (pendingImport.exportedAt ? '<div><b>Exported:</b> ' + esc(pendingImport.exportedAt.slice(0, 10)) + '</div>' : '') +
+        '</div>' +
+        '<div style="margin-top:12px;background:var(--amber-soft);border:1px solid #E8CC93;border-radius:9px;padding:9px 11px;font-size:12.5px;color:#6E4800">' +
+        'Restoring replaces all current tickets and branding in this browser. Export a backup first if you want to keep them.' +
+        '</div>';
+      el('import-modal').hidden = false;
+    };
+    reader.readAsText(file);
+  }
+
+  function confirmImport() {
+    if (!pendingImport) return;
+    state.shop = pendingImport.shop;
+    state.locations = pendingImport.locations;
+    state.activeLocationId = pendingImport.activeLocationId;
+    state.tickets = pendingImport.tickets;
+    state.nextSeq = pendingImport.nextSeq;
+    pendingImport = null;
+    saveState();
+    el('import-modal').hidden = true;
+    el('backup-modal').hidden = true;
+    el('file-import-input').value = '';
+    el('import-result').textContent = '';
+    if (state.filterStatus !== 'all' && state.filterStatus !== 'received') { /* keep filter */ }
+    renderAll();
+    showToast('Workspace restored from backup');
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* CSV export (Pro)                                                 */
+  /* ---------------------------------------------------------------- */
+  function csvCell(v) {
+    var s = v == null ? '' : String(v);
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function csvRow(arr) { return arr.map(csvCell).join(','); }
+
+  function ticketsCSV() {
+    var header = ['Ticket ID', 'Status', 'Customer', 'Phone', 'Email', 'Device Type', 'Brand', 'Model', 'Serial / IMEI',
+      'Reported Issue', 'Promised Pickup', 'Picked Up', 'Warranty Days', 'Warranty Expiry', 'Technician Note',
+      'Subtotal', 'Tax Rate %', 'Tax', 'Total', 'Deposit', 'Balance', 'Location'];
+    var lines = [csvRow(header)];
+    state.tickets.forEach(function (t) {
+      var tot = computeTotals(t);
+      var loc = getLocation(t.locationId);
+      lines.push(csvRow([
+        t.id, statusInfo(t.status).label, t.customer.name, t.customer.phone, t.customer.email,
+        t.device.type, t.device.brand, t.device.model, t.device.serial, t.issue,
+        t.promisedPickup, t.pickedUpDate, t.warrantyDays, t.warrantyExpiry, t.techNote,
+        tot.subtotal.toFixed(2), t.taxRate, tot.tax.toFixed(2), tot.total.toFixed(2), tot.deposit.toFixed(2), tot.balance.toFixed(2),
+        loc ? loc.name : ''
+      ]));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  function itemsCSV() {
+    var header = ['Ticket ID', 'Customer', 'Status', 'Item Type', 'Description', 'Qty', 'Unit Price', 'Line Total', 'Taxable'];
+    var lines = [csvRow(header)];
+    state.tickets.forEach(function (t) {
+      (t.items || []).forEach(function (it) {
+        var line = Math.round((parseFloat(it.qty) || 0) * toCents(it.price)) / 100;
+        lines.push(csvRow([
+          t.id, t.customer.name, statusInfo(t.status).label, it.kind, it.desc,
+          it.qty, (parseFloat(it.price) || 0).toFixed(2), line.toFixed(2), it.taxable ? 'Yes' : 'No'
+        ]));
+      });
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  function exportTicketsCSV() {
+    downloadFile('moatools_repair_tickets_' + todayISO() + '.csv', ticketsCSV(), 'text/csv;charset=utf-8');
+  }
+  function exportItemsCSV() {
+    downloadFile('moatools_repair_line_items_' + todayISO() + '.csv', itemsCSV(), 'text/csv;charset=utf-8');
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* warranty report (Pro)                                            */
+  /* ---------------------------------------------------------------- */
+  function renderWarrantyReport() {
+    var rows = warrantyRows(state.warrantyFilter);
+    var body = el('warranty-body');
+    if (rows.length === 0) {
+      body.innerHTML = '<tr class="empty-row"><td colspan="8">No warranties in this window.</td></tr>';
+    } else {
+      body.innerHTML = rows.map(function (r) {
+        var t = r.t;
+        var dl = r.expired ? Math.abs(r.daysLeft) + ' days ago' : (r.daysLeft === 0 ? 'Today' : r.daysLeft + ' days');
+        return '<tr data-id="' + esc(t.id) + '">' +
+          '<td><span class="tid">' + esc(t.id) + '</span></td>' +
+          '<td>' + esc(t.customer.name) + '</td>' +
+          '<td>' + esc(deviceSummary(t)) + '</td>' +
+          '<td>' + esc(t.pickedUpDate) + '</td>' +
+          '<td>' + esc(warrantyLabel(t.warrantyDays)) + '</td>' +
+          '<td><b>' + esc(t.warrantyExpiry) + '</b></td>' +
+          '<td>' + esc(dl) + '</td>' +
+          '<td><span class="status-badge ' + (r.expired ? 'waiting' : 'ready') + '">' + (r.expired ? 'Expired' : 'Active') + '</span></td>' +
+          '</tr>';
+      }).join('');
+    }
+    var allWarranty = warrantyRows('all');
+    var active = allWarranty.filter(function (r) { return !r.expired; }).length;
+    var expired = allWarranty.length - active;
+    var exp30 = warrantyRows('30').length;
+    var labels = { active: 'All Active', '30': 'Expiring within 30 days', '60': 'Expiring within 60 days', '90': 'Expiring within 90 days', expired: 'Expired', all: 'All With Warranty' };
+    el('warranty-count').textContent = 'Showing ' + rows.length + ' of ' + allWarranty.length + ' warranties \u00b7 ' + active + ' active \u00b7 ' + expired + ' expired \u00b7 ' + exp30 + ' expiring within 30 days';
+    el('warranty-sub').textContent = labels[state.warrantyFilter] + ' \u00b7 as of ' + todayISO();
+  }
+
+  function openWarrantyModal() {
+    if (!requirePro()) return;
+    el('warranty-modal').hidden = false;
+    Array.prototype.forEach.call(el('warranty-filters').querySelectorAll('.status-tab'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-w') === state.warrantyFilter);
+    });
+    renderWarrantyReport();
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* print                                                            */
+  /* ---------------------------------------------------------------- */
+  function shopMetaHTML(loc) {
+    var shop = state.shop;
+    var parts = [];
+    if (loc.address) parts.push(esc(loc.address));
+    if (loc.phone) parts.push(esc(loc.phone));
+    if (shop.email) parts.push(esc(shop.email));
+    if (shop.hours) parts.push(esc(shop.hours));
+    return parts.join(' \u00b7 ');
+  }
+
+  function itemsRows(t) {
+    return (t.items || []).map(function (it) {
+      var line = Math.round((parseFloat(it.qty) || 0) * toCents(it.price)) / 100;
+      return '<tr>' +
+        '<td><div style="font-weight:600">' + esc(it.desc) + '</div><div style="font-size:9px;color:#6A7A86;text-transform:uppercase;letter-spacing:0.06em">' + esc(it.kind) + (it.taxable ? ' \u00b7 Taxable' : ' \u00b7 Non-taxable') + '</div></td>' +
+        '<td class="num">' + esc(it.qty) + '</td>' +
+        '<td class="num">' + money(it.price) + '</td>' +
+        '<td class="num" style="font-weight:700">' + money(line) + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function warrantyBlockHTML(t) {
+    if (!(t.warrantyDays > 0)) {
+      return '<div class="sh-warranty"><div><div class="wt">Warranty</div><div class="wmain">No warranty included on this ticket</div>' +
+        '<div class="wsub">Ask about our optional protection plans for future repairs.</div></div><div class="wexp">\u2014</div></div>';
+    }
+    var exp = t.warrantyExpiry || (t.status === 'picked_up' ? addDays(t.pickedUpDate || todayISO(), t.warrantyDays) : '');
+    var sub = exp
+      ? 'Coverage ends ' + exp + ' (' + warrantyLabel(t.warrantyDays) + ' from pickup on ' + (t.pickedUpDate || exp) + ')'
+      : warrantyLabel(t.warrantyDays) + ' coverage begins on pickup; the expiry date is printed on your completion receipt.';
+    return '<div class="sh-warranty"><div><div class="wt">Warranty</div><div class="wmain">' + esc(warrantyLabel(t.warrantyDays)) + ' service warranty</div>' +
+      '<div class="wsub">' + esc(sub) + '</div></div><div class="wexp">' + (exp ? 'Expires ' + esc(exp) : 'Starts on pickup') + '</div></div>';
+  }
+
+  function letterSheetHTML(t, doc, svg) {
+    var tot = computeTotals(t);
+    var loc = getLocation(t.locationId);
+    var shop = state.shop;
+    var isReceipt = doc === 'receipt';
+    var title = isReceipt ? 'Completion Receipt' : 'Repair Intake Ticket';
+    var st = statusInfo(t.status);
+    var logo = shop.logo ? '<img class="sh-logo" src="' + esc(shop.logo) + '" alt="Shop logo">' : '';
+    var serialLine = t.device.serial ? '<div class="sh-val small">Serial / IMEI: ' + esc(t.device.serial) + '</div>' : '';
+    var emailLine = t.customer.email ? '<div class="sh-val small">' + esc(t.customer.email) + '</div>' : '';
+    var signLabels = isReceipt
+      ? ['Customer pickup signature', 'Date picked up: ' + esc(t.pickedUpDate || '\u2014')]
+      : ['Customer signature', 'Technician signature'];
+    return '<div class="sheet sheet-letter active-sheet" id="print-sheet" data-doc="' + doc + '">' +
+      '<div class="sh-head">' +
+      '<div class="sh-shop">' + logo + '<div><div class="sh-shopname">' + esc(loc.name) + '</div>' +
+      '<div class="sh-shopmeta">' + shopMetaHTML(loc) + '</div></div></div>' +
+      '<div class="sh-docbox"><div class="sh-doctitle">' + title + '</div><div class="sh-tid">' + esc(t.id) + '</div>' +
+      '<div class="sh-qr" id="print-qr" data-payload="' + esc(qrPayload(t)) + '">' + svg + '</div>' +
+      '<div class="sh-qrcap">Scan to view ticket status</div></div>' +
+      '</div>' +
+      '<div class="sh-rule"></div>' +
+      '<div class="sh-grid3">' +
+      '<div class="sh-block" style="margin-top:0"><div class="lbl">Customer</div><div class="sh-val">' + esc(t.customer.name) + '</div><div class="sh-val small">' + esc(t.customer.phone) + '</div>' + emailLine + '</div>' +
+      '<div class="sh-block" style="margin-top:0"><div class="lbl">Device / Item</div><div class="sh-val">' + esc(deviceSummary(t)) + '</div><div class="sh-val small">' + esc(t.device.type) + '</div>' + serialLine + '</div>' +
+      '<div class="sh-block" style="margin-top:0"><div class="lbl">Service Details</div><div class="sh-val">Status: ' + esc(st.label) + '</div>' +
+      '<div class="sh-val small">Promised pickup: ' + esc(t.promisedPickup || '\u2014') + '</div>' +
+      (t.pickedUpDate ? '<div class="sh-val small">Picked up: ' + esc(t.pickedUpDate) + '</div>' : '') +
+      (t.techNote ? '<div class="sh-val small">Technician: ' + esc(t.techNote) + '</div>' : '') + '</div>' +
+      '</div>' +
+      '<div class="sh-block"><div class="lbl">Reported Issue / Symptoms</div><p>' + esc(t.issue || 'None recorded') + '</p></div>' +
+      '<div class="sh-block"><div class="lbl">Intake Condition Notes</div><p>' + esc(t.condition || 'None recorded') + '</p></div>' +
+      '<table class="sh-items"><thead><tr><th>Description</th><th class="num" style="width:0.45in">Qty</th><th class="num" style="width:0.75in">Unit</th><th class="num" style="width:0.85in">Amount</th></tr></thead>' +
+      '<tbody>' + (itemsRows(t) || '<tr><td colspan="4" style="color:#6A7A86">No line items</td></tr>') + '</tbody></table>' +
+      '<div class="sh-totals"><div class="sh-totals-box">' +
+      '<div class="sh-trow"><span>Subtotal</span><span>' + money(tot.subtotal) + '</span></div>' +
+      '<div class="sh-trow"><span>Sales tax (' + esc(t.taxRate) + '%)</span><span>' + money(tot.tax) + '</span></div>' +
+      '<div class="sh-trow big"><span>Total</span><span>' + money(tot.total) + '</span></div>' +
+      '<div class="sh-trow"><span>Deposit paid</span><span>' + money(tot.deposit) + '</span></div>' +
+      '<div class="sh-trow due' + (tot.balance <= 0 ? ' paid' : '') + '"><span>' + (tot.balance <= 0 ? 'Paid in full' : 'Balance due') + '</span><span>' + money(tot.balance) + '</span></div>' +
+      '</div></div>' +
+      warrantyBlockHTML(t) +
+      '<div class="sh-sign"><div class="sline">' + signLabels[0] + '</div><div class="sline">' + signLabels[1] + '</div></div>' +
+      '<div class="sh-foot"><span>Generated offline with MoaTools Repair Studio \u00b7 no data left this device</span><span>' + esc(t.id) + ' \u00b7 ' + esc(title) + ' \u00b7 ' + esc(todayISO()) + '</span></div>' +
+      '</div>';
+  }
+
+  function thermalSheetHTML(t, doc, svg) {
+    var tot = computeTotals(t);
+    var loc = getLocation(t.locationId);
+    var shop = state.shop;
+    var isReceipt = doc === 'receipt';
+    var title = isReceipt ? 'COMPLETION RECEIPT' : 'REPAIR INTAKE TICKET';
+    var st = statusInfo(t.status);
+    var logo = shop.logo ? '<img class="t80-logo" src="' + esc(shop.logo) + '" alt="Shop logo">' : '';
+    var itemLines = (t.items || []).map(function (it) {
+      var line = Math.round((parseFloat(it.qty) || 0) * toCents(it.price)) / 100;
+      return '<div class="t80-item"><div>' + esc(it.desc) + '</div><div class="t80-row"><span>' + esc(it.qty) + ' x ' + money(it.price) + '</span><span>' + money(line) + '</span></div></div>';
+    }).join('') || '<div class="t80-small">No line items</div>';
+    var warrantyBit = '';
+    if (t.warrantyDays > 0) {
+      var exp = t.warrantyExpiry || (t.status === 'picked_up' ? addDays(t.pickedUpDate || todayISO(), t.warrantyDays) : '');
+      warrantyBit = '<div class="t80-sep"></div><div class="t80-center t80-lbl">WARRANTY: ' + esc(warrantyLabel(t.warrantyDays).toUpperCase()) + '</div>' +
+        '<div class="t80-center">' + (exp ? 'Covered until <b>' + esc(exp) + '</b>' : 'Starts on pickup') + '</div>';
+    } else {
+      warrantyBit = '<div class="t80-sep"></div><div class="t80-center t80-small">No warranty included</div>';
+    }
+    return '<div class="sheet sheet-80 active-sheet" id="print-sheet" data-doc="' + doc + '">' +
+      logo +
+      '<div class="t80-center t80-shop">' + esc(loc.name.toUpperCase()) + '</div>' +
+      '<div class="t80-center t80-small">' + esc(loc.address) + '</div>' +
+      '<div class="t80-center t80-small">' + esc(loc.phone) + (shop.email ? ' \u00b7 ' + esc(shop.email) : '') + '</div>' +
+      '<div class="t80-sep"></div>' +
+      '<div class="t80-center t80-title">' + title + '</div>' +
+      '<div class="t80-row"><span>Ticket</span><b>' + esc(t.id) + '</b></div>' +
+      '<div class="t80-row"><span>Date</span><span>' + esc(todayISO()) + '</span></div>' +
+      '<div class="t80-row"><span>Status</span><span>' + esc(st.label) + '</span></div>' +
+      '<div class="t80-sep"></div>' +
+      '<div class="t80-lbl">CUSTOMER</div>' +
+      '<div>' + esc(t.customer.name) + '</div>' +
+      '<div>' + esc(t.customer.phone) + '</div>' +
+      (t.customer.email ? '<div class="t80-small">' + esc(t.customer.email) + '</div>' : '') +
+      '<div class="t80-block t80-lbl">DEVICE</div>' +
+      '<div>' + esc(deviceSummary(t)) + ' (' + esc(t.device.type) + ')</div>' +
+      (t.device.serial ? '<div class="t80-small">S/N: ' + esc(t.device.serial) + '</div>' : '') +
+      '<div class="t80-block t80-lbl">ISSUE</div>' +
+      '<div>' + esc(t.issue || 'None recorded') + '</div>' +
+      (t.condition ? '<div class="t80-block t80-lbl">CONDITION</div><div class="t80-small">' + esc(t.condition) + '</div>' : '') +
+      '<div class="t80-sep"></div>' +
+      '<div class="t80-lbl">ITEMS</div>' + itemLines +
+      '<div class="t80-sep"></div>' +
+      '<div class="t80-tot"><span>Subtotal</span><span>' + money(tot.subtotal) + '</span></div>' +
+      '<div class="t80-tot"><span>Tax (' + esc(t.taxRate) + '%)</span><span>' + money(tot.tax) + '</span></div>' +
+      '<div class="t80-tot big"><span>TOTAL</span><span>' + money(tot.total) + '</span></div>' +
+      '<div class="t80-tot"><span>Deposit paid</span><span>' + money(tot.deposit) + '</span></div>' +
+      '<div class="t80-tot due"><span>' + (tot.balance <= 0 ? 'PAID IN FULL' : 'BALANCE DUE') + '</span><span>' + money(tot.balance) + '</span></div>' +
+      warrantyBit +
+      (t.pickedUpDate ? '<div class="t80-center t80-small">Picked up ' + esc(t.pickedUpDate) + '</div>' : '') +
+      (t.promisedPickup && !isReceipt ? '<div class="t80-center t80-small">Promised pickup ' + esc(t.promisedPickup) + '</div>' : '') +
+      '<div class="t80-qr" id="print-qr" data-payload="' + esc(qrPayload(t)) + '">' + svg + '</div>' +
+      '<div class="t80-center t80-small">Scan to view ticket status</div>' +
+      '<div class="t80-sep"></div>' +
+      '<div class="t80-center t80-thanks">Thank you for choosing ' + esc(loc.name) + '</div>' +
+      '<div class="t80-center t80-small">Generated offline \u00b7 MoaTools Repair Studio</div>' +
+      '</div>';
+  }
+
+  function warrantySheetHTML() {
+    var loc = state.locations[0];
+    var shop = state.shop;
+    var logo = shop.logo ? '<img class="sh-logo" src="' + esc(shop.logo) + '" alt="Shop logo">' : '';
+    var rows = warrantyRows(state.warrantyFilter);
+    var all = warrantyRows('all');
+    var active = all.filter(function (r) { return !r.expired; }).length;
+    var expired = all.length - active;
+    var exp30 = warrantyRows('30').length;
+    var labels = { active: 'All Active', '30': 'Expiring within 30 days', '60': 'Expiring within 60 days', '90': 'Expiring within 90 days', expired: 'Expired', all: 'All With Warranty' };
+    var body = rows.map(function (r) {
+      var t = r.t;
+      var dl = r.expired ? Math.abs(r.daysLeft) + ' days ago' : (r.daysLeft === 0 ? 'Today' : r.daysLeft + ' days');
+      return '<tr><td><b>' + esc(t.id) + '</b></td><td>' + esc(t.customer.name) + '</td><td>' + esc(deviceSummary(t)) + '</td>' +
+        '<td>' + esc(t.pickedUpDate) + '</td><td>' + esc(warrantyLabel(t.warrantyDays)) + '</td><td>' + esc(t.warrantyExpiry) + '</td>' +
+        '<td class="num">' + esc(dl) + '</td><td class="st ' + (r.expired ? 'exp' : 'act') + '">' + (r.expired ? 'Expired' : 'Active') + '</td></tr>';
+    }).join('') || '<tr><td colspan="8" style="color:#6A7A86">No warranties in this window.</td></tr>';
+    return '<div class="sheet sheet-letter active-sheet" id="print-sheet" data-doc="warranty">' +
+      '<div class="sh-head"><div class="sh-shop">' + logo + '<div><div class="sh-shopname">' + esc(loc.name) + '</div><div class="sh-shopmeta">' + shopMetaHTML(loc) + '</div></div></div>' +
+      '<div class="sh-docbox"><div class="sh-doctitle">Warranty Report</div><div class="sh-tid" style="font-size:12px">' + esc(todayISO()) + '</div></div></div>' +
+      '<div class="sh-rule"></div>' +
+      '<div class="sh-rep-title">Warranty Expiration Report</div>' +
+      '<div class="sh-rep-sub">Filter: ' + esc(labels[state.warrantyFilter] || state.warrantyFilter) + ' \u00b7 ' + rows.length + ' ticket(s) listed</div>' +
+      '<table class="sh-rep-table"><thead><tr><th>Ticket</th><th>Customer</th><th>Device</th><th>Picked Up</th><th>Period</th><th>Expires</th><th class="num">Days Left</th><th>Status</th></tr></thead>' +
+      '<tbody>' + body + '</tbody></table>' +
+      '<div class="sh-rep-summary">' +
+      '<div class="box"><div class="k">Active</div><div class="v">' + active + '</div></div>' +
+      '<div class="box"><div class="k">Expiring &le; 30 days</div><div class="v">' + exp30 + '</div></div>' +
+      '<div class="box"><div class="k">Expired</div><div class="v">' + expired + '</div></div>' +
+      '<div class="box"><div class="k">Total with warranty</div><div class="v">' + all.length + '</div></div>' +
+      '</div>' +
+      '<div class="sh-foot"><span>Generated offline with MoaTools Repair Studio \u00b7 no data left this device</span><span>Warranty Report \u00b7 ' + esc(todayISO()) + '</span></div>' +
+      '</div>';
+  }
+
+  function renderPrintSheet() {
+    var root = el('print-root');
+    var doc = state.print.doc;
+    var fmt = state.print.format;
+    if (doc === 'warranty') {
+      root.innerHTML = warrantySheetHTML();
+      el('print-stage').classList.add('center');
+      return;
+    }
+    var t = getTicket(state.print.ticketId) || state.tickets[0];
+    if (!t) {
+      root.innerHTML = '<div style="padding:40px;color:#fff;font-size:14px">No tickets to print yet.</div>';
+      return;
+    }
+    state.print.ticketId = t.id;
+    el('pv-ticket').value = t.id;
+    var payload = qrPayload(t);
+    var svg = QR.toSVG(QR.encode(payload, 'M'), { border: 4, dark: '#000000', light: '#ffffff', title: 'Ticket ' + t.id });
+    el('print-stage').classList.toggle('center', fmt === 'letter');
+    root.innerHTML = fmt === '80mm' ? thermalSheetHTML(t, doc, svg) : letterSheetHTML(t, doc, svg);
+  }
+
+  function populatePrintTicketSelect() {
+    var sel = el('pv-ticket');
+    sel.innerHTML = state.tickets.map(function (t) {
+      return '<option value="' + esc(t.id) + '">' + esc(t.id) + ' \u2014 ' + esc(t.customer.name) + ' (' + esc(deviceSummary(t)) + ')</option>';
+    }).join('');
+  }
+
+  function openPrint(ticketId, doc, fmt) {
+    populatePrintTicketSelect();
+    if (ticketId && getTicket(ticketId)) state.print.ticketId = ticketId;
+    else if (!state.print.ticketId || !getTicket(state.print.ticketId)) state.print.ticketId = state.tickets.length ? state.tickets[0].id : null;
+    state.print.doc = doc || (getTicket(state.print.ticketId) && getTicket(state.print.ticketId).status === 'picked_up' ? 'receipt' : 'intake');
+    state.print.format = fmt || 'letter';
+    el('pv-doc').value = state.print.doc;
+    Array.prototype.forEach.call(document.querySelectorAll('.pv-format'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-fmt') === state.print.format);
+    });
+    el('print-panel').hidden = false;
+    renderPrintSheet();
+  }
+
+  function closePrint() { el('print-panel').hidden = true; }
+
+  /* ---------------------------------------------------------------- */
+  /* event wiring                                                     */
+  /* ---------------------------------------------------------------- */
+  function wireEvents() {
+    // header
+    el('search-input').addEventListener('input', function () {
+      state.search = el('search-input').value;
+      renderBoard();
+      renderTable();
+    });
+    el('btn-new-ticket').addEventListener('click', function () { openTicketModal(null); });
+    el('btn-branding').addEventListener('click', openBrandingModal);
+    el('btn-backup').addEventListener('click', function () {
+      el('import-result').textContent = '';
+      el('backup-modal').hidden = false;
+    });
+    el('btn-pro').addEventListener('click', openProModal);
+
+    // status tabs
+    el('status-tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('.status-tab');
+      if (!b) return;
+      state.filterStatus = b.getAttribute('data-status');
+      renderTabs();
+      renderBoard();
+      renderTable();
+    });
+
+    // view switch
+    el('view-board').addEventListener('click', function () { state.view = 'board'; renderView(); });
+    el('view-table').addEventListener('click', function () { state.view = 'table'; renderView(); });
+
+    el('btn-csv').addEventListener('click', function () {
+      if (!requirePro()) return;
+      el('csv-note').textContent = state.tickets.length + ' tickets \u00b7 ' + state.tickets.reduce(function (n, t) { return n + (t.items || []).length; }, 0) + ' line items ready to export';
+      el('csv-modal').hidden = false;
+    });
+    el('btn-warranty-report').addEventListener('click', openWarrantyModal);
+
+    // board interactions
+    el('board').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-act]');
+      if (btn) {
+        e.stopPropagation();
+        var id = btn.getAttribute('data-id');
+        var act = btn.getAttribute('data-act');
+        var t = getTicket(id);
+        if (!t) return;
+        if (act === 'next') {
+          var idx = STATUSES.indexOf(statusInfo(t.status));
+          if (idx < STATUSES.length - 1) setStatus(id, STATUSES[idx + 1].key);
+        } else if (act === 'prev') {
+          var pi = STATUSES.indexOf(statusInfo(t.status));
+          if (pi > 0) setStatus(id, STATUSES[pi - 1].key);
+        } else if (act === 'print') {
+          openPrint(id, 'receipt', 'letter');
+        }
+        return;
+      }
+      var card = e.target.closest('.tcard');
+      if (card) openTicketModal(card.getAttribute('data-id'));
+    });
+    el('board').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.classList.contains('tcard')) openTicketModal(e.target.getAttribute('data-id'));
+    });
+
+    // table interactions
+    el('table-body').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      var id = btn.getAttribute('data-id');
+      var act = btn.getAttribute('data-act');
+      if (act === 'edit') openTicketModal(id);
+      else if (act === 'print') {
+        var t = getTicket(id);
+        openPrint(id, t && t.status === 'picked_up' ? 'receipt' : 'intake', 'letter');
+      } else if (act === 'dup') duplicateTicket(id);
+      else if (act === 'del') deleteTicket(id);
+    });
+
+    // ticket modal
+    el('btn-close-ticket').addEventListener('click', closeTicketModal);
+    el('btn-cancel-ticket').addEventListener('click', closeTicketModal);
+    el('btn-save-ticket').addEventListener('click', function () { saveTicket({ print: false }); });
+    el('btn-save-print').addEventListener('click', function () { saveTicket({ print: true }); });
+    el('btn-delete-ticket').addEventListener('click', function () {
+      if (!state.editingId) return;
+      var id = state.editingId;
+      closeTicketModal();
+      deleteTicket(id);
+    });
+    el('btn-dup-ticket').addEventListener('click', function () {
+      if (!state.editingId) return;
+      var id = state.editingId;
+      var copy = duplicateTicket(id);
+      if (copy) openTicketModal(copy.id);
+    });
+    el('btn-add-item').addEventListener('click', function () {
+      itemsDraft.push({ desc: '', kind: 'Part', qty: 1, price: 0, taxable: true });
+      renderItems();
+      recalcSummary();
+    });
+    el('items-body').addEventListener('input', function (e) {
+      var tr = e.target.closest('tr[data-idx]');
+      if (!tr) return;
+      var idx = parseInt(tr.getAttribute('data-idx'), 10);
+      var it = itemsDraft[idx];
+      if (!it) return;
+      if (e.target.classList.contains('it-desc')) it.desc = e.target.value;
+      else if (e.target.classList.contains('it-qty')) it.qty = parseFloat(e.target.value) || 0;
+      else if (e.target.classList.contains('it-price')) it.price = parseFloat(e.target.value) || 0;
+      else if (e.target.classList.contains('it-taxable')) it.taxable = e.target.checked;
+      recalcSummary();
+    });
+    el('items-body').addEventListener('change', function (e) {
+      var tr = e.target.closest('tr[data-idx]');
+      if (!tr) return;
+      var idx = parseInt(tr.getAttribute('data-idx'), 10);
+      var it = itemsDraft[idx];
+      if (!it) return;
+      if (e.target.classList.contains('it-kind')) it.kind = e.target.value;
+      else if (e.target.classList.contains('it-taxable')) it.taxable = e.target.checked;
+      else if (e.target.classList.contains('it-qty')) it.qty = parseFloat(e.target.value) || 0;
+      else if (e.target.classList.contains('it-price')) it.price = parseFloat(e.target.value) || 0;
+      recalcSummary();
+    });
+    el('items-body').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-rm]');
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute('data-rm'), 10);
+      itemsDraft.splice(idx, 1);
+      renderItems();
+      recalcSummary();
+    });
+    el('t-warranty').addEventListener('change', function () { syncWarrantyControls(); recalcSummary(); });
+    el('t-status').addEventListener('change', function () {
+      if (el('t-status').value === 'picked_up' && !el('t-pickedup').value) el('t-pickedup').value = todayISO();
+      recalcSummary();
+    });
+    el('ticket-modal').addEventListener('input', function (e) {
+      if (e.target.closest('#items-body')) return;
+      recalcSummary();
+    });
+    el('ticket-modal').addEventListener('change', function (e) {
+      if (e.target.closest('#items-body')) return;
+      recalcSummary();
+    });
+    el('ticket-modal').addEventListener('mousedown', function (e) {
+      if (e.target === el('ticket-modal')) closeTicketModal();
+    });
+
+    // branding modal
+    el('btn-close-branding').addEventListener('click', closeBrandingModal);
+    el('btn-cancel-branding').addEventListener('click', closeBrandingModal);
+    el('btn-save-branding').addEventListener('click', saveBranding);
+    el('btn-logo-upload').addEventListener('click', function () {
+      if (!requirePro()) return;
+      el('logo-input').click();
+    });
+    el('logo-input').addEventListener('change', function () {
+      var f = el('logo-input').files && el('logo-input').files[0];
+      handleLogoFile(f);
+      el('logo-input').value = '';
+    });
+    el('btn-logo-remove').addEventListener('click', function () {
+      if (!requirePro()) return;
+      if (brandDraft) { brandDraft.shop.logo = ''; renderLogoPreview(); }
+    });
+    el('btn-add-location').addEventListener('click', function () {
+      if (!requirePro()) return;
+      if (!brandDraft) return;
+      if (brandDraft.locations.length >= 5) { showToast('Up to 5 locations supported'); return; }
+      brandDraft.locations.push({ id: 'loc-' + Date.now().toString(36), name: 'Second Location', address: '', phone: '' });
+      renderLocations();
+    });
+    el('locations-list').addEventListener('input', function (e) {
+      if (!brandDraft) return;
+      var row = e.target.closest('.loc-row');
+      if (!row) return;
+      var id = row.getAttribute('data-loc');
+      var loc = brandDraft.locations.filter(function (l) { return l.id === id; })[0];
+      if (!loc) return;
+      var field = e.target.getAttribute('data-field');
+      if (field) loc[field] = e.target.value;
+    });
+    el('locations-list').addEventListener('click', function (e) {
+      if (!brandDraft) return;
+      var act = e.target.closest('[data-loc-act]');
+      if (act) {
+        if (!requirePro()) return;
+        brandDraft.activeLocationId = act.getAttribute('data-loc-act');
+        renderLocations();
+        return;
+      }
+      var rm = e.target.closest('[data-loc-rm]');
+      if (rm) {
+        if (!requirePro()) return;
+        var id = rm.getAttribute('data-loc-rm');
+        brandDraft.locations = brandDraft.locations.filter(function (l) { return l.id !== id; });
+        if (brandDraft.activeLocationId === id) brandDraft.activeLocationId = brandDraft.locations[0].id;
+        renderLocations();
+      }
+    });
+    var activeSel = el('active-location-select');
+    if (activeSel) {
+      activeSel.addEventListener('change', function () {
+        if (!requirePro()) { activeSel.value = brandDraft.activeLocationId; return; }
+        brandDraft.activeLocationId = activeSel.value;
+        renderLocations();
+      });
+    }
+
+    // backup modal
+    el('btn-close-backup').addEventListener('click', function () { el('backup-modal').hidden = true; });
+    el('btn-close-backup-2').addEventListener('click', function () { el('backup-modal').hidden = true; });
+    el('btn-export-json').addEventListener('click', exportJSON);
+    el('btn-pick-import').addEventListener('click', function () { el('file-import-input').click(); });
+    el('file-import-input').addEventListener('change', function () {
+      var f = el('file-import-input').files && el('file-import-input').files[0];
+      handleImportFile(f);
+    });
+
+    // import confirm
+    el('btn-close-import').addEventListener('click', function () { el('import-modal').hidden = true; });
+    el('btn-cancel-import').addEventListener('click', function () { el('import-modal').hidden = true; pendingImport = null; });
+    el('btn-confirm-import').addEventListener('click', confirmImport);
+
+    // pro modal
+    el('btn-close-pro').addEventListener('click', closeProModal);
+    el('btn-close-pro-2').addEventListener('click', closeProModal);
+    el('btn-unlock-pro').addEventListener('click', unlockPro);
+    el('btn-use-demo-key').addEventListener('click', function () { el('pro-key-input').value = DEMO_PRO_KEY; el('pro-error').textContent = ''; });
+    el('pro-key-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') unlockPro(); });
+    el('btn-remove-pro').addEventListener('click', removePro);
+    el('pro-gumroad-link').setAttribute('href', GUMROAD_URL);
+
+    // csv modal
+    el('btn-close-csv').addEventListener('click', function () { el('csv-modal').hidden = true; });
+    el('btn-csv-tickets').addEventListener('click', exportTicketsCSV);
+    el('btn-csv-items').addEventListener('click', exportItemsCSV);
+    el('btn-csv-both').addEventListener('click', function () {
+      exportTicketsCSV();
+      setTimeout(exportItemsCSV, 350);
+    });
+
+    // warranty modal
+    el('btn-close-warranty').addEventListener('click', function () { el('warranty-modal').hidden = true; });
+    el('btn-close-warranty-2').addEventListener('click', function () { el('warranty-modal').hidden = true; });
+    el('warranty-filters').addEventListener('click', function (e) {
+      var b = e.target.closest('.status-tab');
+      if (!b) return;
+      state.warrantyFilter = b.getAttribute('data-w');
+      Array.prototype.forEach.call(el('warranty-filters').querySelectorAll('.status-tab'), function (x) {
+        x.classList.toggle('active', x === b);
+      });
+      renderWarrantyReport();
+    });
+    el('btn-print-warranty').addEventListener('click', function () {
+      el('warranty-modal').hidden = true;
+      populatePrintTicketSelect();
+      state.print.doc = 'warranty';
+      state.print.format = 'letter';
+      el('pv-doc').value = 'warranty';
+      Array.prototype.forEach.call(document.querySelectorAll('.pv-format'), function (b) {
+        b.classList.toggle('active', b.getAttribute('data-fmt') === 'letter');
+      });
+      el('print-panel').hidden = false;
+      renderPrintSheet();
+    });
+
+    // print panel
+    el('btn-close-print').addEventListener('click', closePrint);
+    el('btn-do-print').addEventListener('click', function () { window.print(); });
+    el('pv-ticket').addEventListener('change', function () {
+      state.print.ticketId = el('pv-ticket').value;
+      renderPrintSheet();
+    });
+    el('pv-doc').addEventListener('change', function () {
+      var v = el('pv-doc').value;
+      if (v === 'warranty' && !requirePro()) { el('pv-doc').value = state.print.doc; return; }
+      state.print.doc = v;
+      renderPrintSheet();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.pv-format'), function (b) {
+      b.addEventListener('click', function () {
+        if (state.print.doc === 'warranty') return;
+        state.print.format = b.getAttribute('data-fmt');
+        Array.prototype.forEach.call(document.querySelectorAll('.pv-format'), function (x) {
+          x.classList.toggle('active', x === b);
+        });
+        renderPrintSheet();
+      });
+    });
+
+    // demo data
+    el('btn-reset-demo').addEventListener('click', function () {
+      seedWorkspace();
+      saveState();
+      state.filterStatus = 'all';
+      state.search = '';
+      el('search-input').value = '';
+      renderAll();
+      showToast('Demo workspace restored');
+    });
+    el('btn-clear-demo').addEventListener('click', function () {
+      state.tickets = [];
+      saveState();
+      renderAll();
+      showToast('All tickets cleared - your branding was kept');
+    });
+
+    // escape closes top modal
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!el('print-panel').hidden) { closePrint(); return; }
+      if (!el('import-modal').hidden) { el('import-modal').hidden = true; return; }
+      if (!el('pro-modal').hidden) { closeProModal(); return; }
+      if (!el('warranty-modal').hidden) { el('warranty-modal').hidden = true; return; }
+      if (!el('csv-modal').hidden) { el('csv-modal').hidden = true; return; }
+      if (!el('backup-modal').hidden) { el('backup-modal').hidden = true; return; }
+      if (!el('branding-modal').hidden) { closeBrandingModal(); return; }
+      if (!el('ticket-modal').hidden) closeTicketModal();
+    });
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* init                                                             */
+  /* ---------------------------------------------------------------- */
+  function init() {
+    loadPro();
+    if (!loadState()) {
+      seedWorkspace();
+      saveState();
+    }
+    wireEvents();
+    renderAll();
+
+    window.__rts = {
+      getState: function () {
+        return clone({
+          shop: state.shop, locations: state.locations, activeLocationId: state.activeLocationId,
+          tickets: state.tickets, nextSeq: state.nextSeq, pro: state.pro, proKey: state.proKey
+        });
+      },
+      totals: function (t) { return computeTotals(t); },
+      qrPayload: qrPayload,
+      kpis: computeKpis,
+      warrantyRows: function (f) {
+        return warrantyRows(f || state.warrantyFilter).map(function (r) { return { id: r.t.id, daysLeft: r.daysLeft, expired: r.expired }; });
+      },
+      printInfo: function () {
+        var t = getTicket(state.print.ticketId);
+        return { ticketId: state.print.ticketId, doc: state.print.doc, format: state.print.format, payload: t ? qrPayload(t) : '', open: !el('print-panel').hidden };
+      }
+    };
+    window.__rtsReady = true;
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+
+<script>
+(function () {
+  'use strict';
+  if (!('serviceWorker' in navigator)) return;
+  var host = location.hostname;
+  var secure = location.protocol === 'https:' || host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  if (!secure) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () { /* offline shell is optional */ });
+  });
+})();
+</script>
+</body>
+</html>
