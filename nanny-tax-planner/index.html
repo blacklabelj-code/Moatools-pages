@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F766E">
+<title>Nanny Tax Planner 2026 &amp; 2027 — Free Household Employer Calculator | MoaTools</title>
+<meta name="description" content="Free US nanny tax calculator for 2026 and 2027: annual employer cost, employee take-home pay, Social Security and Medicare, Federal and State Unemployment, quarterly reserves, and a Schedule H summary preview.">
+<style>
+  :root{
+    --ink:#0B1220; --ink2:#1E293B; --muted:#5B6B82; --muted2:#8292A8;
+    --line:#E3E9F1; --line2:#EEF2F7; --bg:#F5F7FB; --card:#FFFFFF;
+    --teal:#0F766E; --teal-d:#0B5D56; --teal-l:#E6F5F2; --teal-b:#BFE3DC;
+    --indigo:#4F46E5; --indigo-l:#EEEDFD;
+    --violet:#7C3AED; --amber:#D97706; --amber-l:#FDF3E3; --rose:#E11D48; --rose-l:#FDECEF;
+    --green:#0B7A53; --green-l:#E9F7F1;
+    --radius:18px; --shadow:0 1px 2px rgba(11,18,32,.04), 0 8px 24px rgba(11,18,32,.05);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+  h1,h2,h3,p{margin:0}
+  .num,.k-big,.k-mid,.k-num,.val,.dc-val,.r{font-variant-numeric:tabular-nums}
+
+  /* ---------- top bar ---------- */
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand .div{width:1px;height:20px;background:var(--line);margin:0 4px}
+  .brand .sub{font-weight:600;color:var(--muted);font-size:14px}
+  .top-sp{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal-d);background:var(--teal-l);border:1px solid var(--teal-b);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+  @media(max-width:640px){.top-in{padding:10px 16px}.brand .sub,.top .pill.secondary{display:none}}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1280px;margin:0 auto;padding:26px 24px 96px}
+  .hero{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap}
+  .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+  .hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:850;max-width:680px}
+  .hero p.lead{color:var(--muted);font-size:15.5px;max-width:600px;margin-top:10px}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .presets .plabel{font-size:12px;color:var(--muted);font-weight:600;margin-right:2px}
+  .preset{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:650;color:var(--ink2);cursor:pointer;transition:.15s}
+  .preset:hover{border-color:var(--teal-b);background:var(--teal-l);color:var(--teal-d)}
+  .layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:1020px){.layout{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .inputs{padding:20px 20px 8px;position:sticky;top:70px}
+  @media(max-width:1020px){.inputs{position:static}}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+  .eyebrow-sm{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:var(--muted2);text-transform:uppercase}
+  .panel-head h2{font-size:19px;letter-spacing:-.02em;font-weight:800;margin-top:2px}
+  .ghost{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:650;color:var(--muted);cursor:pointer}
+  .ghost:hover{color:var(--ink);border-color:#CBD5E1}
+
+  .group{padding:14px 0;border-top:1px solid var(--line2)}
+  .group:first-of-type{border-top:0}
+  .group-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.01em;margin-bottom:10px;color:var(--ink)}
+  .group-title .num{display:inline-flex;width:20px;height:20px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);font-size:11px;align-items:center;justify-content:center;font-weight:800}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#F1F5F9;border-radius:11px;padding:4px}
+  .seg button{border:0;background:transparent;border-radius:8px;padding:8px 6px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,18,32,.12),0 0 0 1px rgba(11,18,32,.04)}
+
+  .field{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+  .flabel{font-size:12px;font-weight:650;color:var(--muted)}
+  .inp{position:relative;display:flex;align-items:center}
+  .inp .pre{position:absolute;left:11px;color:var(--muted2);font-weight:700;font-size:13px;pointer-events:none}
+  .inp .suf{position:absolute;right:11px;color:var(--muted2);font-weight:700;font-size:12px;pointer-events:none}
+  .inp input, .inp select, select.plain{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 11px;background:#fff;font-weight:650;font-size:14.5px;outline:none;transition:.15s;appearance:none}
+  .inp.with-pre input{padding-left:25px}
+  .inp.with-suf input{padding-right:30px}
+  .inp input:focus, .inp select:focus, select.plain:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  .inp select, select.plain{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 17px,calc(100% - 11px) 17px;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+
+  .switch{display:flex;align-items:flex-start;gap:10px;margin-top:12px;cursor:pointer;position:relative}
+  .switch input{position:absolute;left:0;top:3px;width:38px;height:22px;margin:0;opacity:0;cursor:pointer;z-index:2}
+  .switch .track{flex:none;width:38px;height:22px;border-radius:999px;background:#CBD5E1;position:relative;transition:.18s;margin-top:1px}
+  .switch .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:.18s}
+  .switch input:checked + .track{background:var(--teal)}
+  .switch input:checked + .track .knob{transform:translateX(16px)}
+  .switch input:focus-visible + .track{box-shadow:0 0 0 3px rgba(15,118,110,.25)}
+  .sw-text{display:flex;flex-direction:column;line-height:1.3}
+  .sw-text b{font-size:13px;font-weight:700}
+  .sw-text small{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .hidden{display:none !important}
+
+  /* ---------- results ---------- */
+  .results{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+  .results > *, .kpis > *, .kpi-row > *, .two-col > *{min-width:0}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .kpis{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  .kpi-hero{padding:20px 22px;background:linear-gradient(145deg,#0B1220 0%,#12283A 60%,#0F3D3A 100%);color:#fff;border-color:#0B1220}
+  .kpi-hero .k-label{color:#9FB3C8;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .kpi-hero .k-big{font-size:clamp(32px,4vw,46px);font-weight:850;letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+  .kpi-hero .k-sub{color:#B9C8D8;font-size:12.5px;margin-top:6px}
+  .kpi-side{padding:20px 22px}
+  .k-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .k-mid{font-size:clamp(24px,2.6vw,32px);font-weight:850;letter-spacing:-.025em;margin-top:6px}
+  .k-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .kpi-sm{padding:16px 18px}
+  .k-num{font-size:23px;font-weight:820;letter-spacing:-.02em;margin-top:5px}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr}.kpi-row{grid-template-columns:1fr}}
+
+  .card-pad{padding:20px 22px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 22px 0}
+  .card-head h3{font-size:16px;font-weight:800;letter-spacing:-.015em}
+  .card-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--teal-l);color:var(--teal-d);border:1px solid var(--teal-b);white-space:nowrap}
+  .badge.soft{background:#F1F5F9;color:var(--muted);border-color:var(--line)}
+
+  .chart-wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:center;padding:14px 22px 20px}
+  .donut-box{position:relative;width:220px;height:220px}
+  .donut-box svg{width:220px;height:220px;display:block}
+  .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+  .dc-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .dc-val{font-size:22px;font-weight:850;letter-spacing:-.02em;margin-top:2px}
+  .legend{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .legend li{display:flex;align-items:center;gap:10px;font-size:13px}
+  .legend .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .legend .ll{flex:1;color:var(--ink2);font-weight:600;min-width:0}
+  .legend .lv{font-weight:800;white-space:nowrap}
+  .legend .lp{width:46px;text-align:right;color:var(--muted);font-size:12px;white-space:nowrap}
+  @media(max-width:640px){.chart-wrap{grid-template-columns:1fr;justify-items:center}.legend{width:100%}}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:1180px){.two-col{grid-template-columns:1fr}}
+  .two-col .tbl th, .two-col .tbl td{padding-left:16px;padding-right:16px}
+  .two-col .tbl td{font-size:12.5px}
+  .two-col .tbl td .sub{font-size:11px}
+  .two-col .tbl tr.total td{font-size:13px}
+  .tbl{width:100%;border-collapse:collapse;margin-top:10px}
+  .tbl th{font-size:11px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:8px 22px;border-bottom:1px solid var(--line);background:#FAFBFD}
+  .tbl td{padding:8px 22px;border-bottom:1px solid var(--line2);font-size:13px;vertical-align:middle}
+  @media(max-width:640px){.tbl th{padding-left:14px;padding-right:14px}.tbl td{padding-left:14px;padding-right:14px}}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl .r{text-align:right;white-space:nowrap;font-weight:650}
+  .tbl th.r{text-align:right}
+  .tbl td.name{font-weight:600;color:var(--ink2)}
+  .tbl td .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+  .tbl tr.total td{border-top:2px solid var(--ink);font-weight:800;font-size:13.5px;background:#FAFBFD}
+  .tbl tr.total td.name{color:var(--ink)}
+  .tbl tr.neg td.r{color:var(--muted)}
+  .tbl td.muted{color:var(--muted)}
+
+  .qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 22px 6px}
+  .q{border:1px solid var(--line);border-radius:12px;padding:12px 12px 11px;background:#FAFBFD}
+  .q .qn{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;color:var(--teal-d)}
+  .q .qn span{font-weight:650;color:var(--muted)}
+  .q .qa{font-size:19px;font-weight:820;letter-spacing:-.02em;margin-top:6px}
+  .q .qd{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .q .qc{font-size:11px;color:var(--muted2);margin-top:2px}
+  .fine{font-size:11.5px;color:var(--muted);padding:8px 22px 18px;line-height:1.45}
+  @media(max-width:760px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  .sch{padding:8px 22px 18px}
+  .sch-part{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d);background:var(--teal-l);border:1px solid var(--teal-b);border-radius:8px;padding:6px 10px;margin-top:14px}
+  .sch-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 2px;border-bottom:1px solid var(--line2);font-size:13px}
+  .sch-row .ln{font-weight:800;color:var(--muted);font-size:12px}
+  .sch-row .lbl{color:var(--ink2);font-weight:550}
+  .sch-row .lbl small{display:block;color:var(--muted);font-size:11.5px;font-weight:500}
+  .sch-row .val{font-weight:750;text-align:right;white-space:nowrap}
+  .sch-row.key{background:#FAFBFD;border-radius:8px;padding-left:6px;padding-right:6px;border-bottom:1px solid var(--line)}
+  .sch-row.key .lbl{font-weight:750}
+  .sch-row.key .val{font-weight:850}
+  .sch-row.flag .val{color:var(--teal-d)}
+
+  .notes{padding:6px 22px 16px}
+  .notes ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  .notes li{display:flex;gap:10px;font-size:12.8px;color:var(--ink2);line-height:1.45}
+  .notes li .ic{flex:none;width:18px;height:18px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-top:1px}
+  .notes li.warn .ic{background:var(--amber-l);color:var(--amber)}
+  .notes li.note-flag .ic{background:var(--rose-l);color:var(--rose)}
+
+  .disc{margin-top:22px;padding:16px 20px;font-size:12px;color:var(--muted);line-height:1.55;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .disc b{color:var(--ink2)}
+  footer{padding:0 24px 30px;max-width:1280px;margin:0 auto;font-size:11.5px;color:var(--muted2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  .mobilebar{display:none}
+  @media(max-width:1020px){
+    .mobilebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,18,32,.96);color:#fff;padding:11px 18px;align-items:center;justify-content:space-between;gap:12px}
+    .mobilebar .mb-l{font-size:11px;color:#9FB3C8;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+    .mobilebar .mb-v{font-size:19px;font-weight:850;letter-spacing:-.02em}
+    .mobilebar a{color:#0B1220;background:#9FE8DC;text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 12px;border-radius:9px;white-space:nowrap}
+    .wrap{padding-bottom:84px}
+  }
+  @media print{
+    .top,.inputs,.mobilebar,.presets,.ghost{display:none !important}
+    body{background:#fff}
+    .wrap{padding:0;max-width:none}
+    .layout{display:block}
+    .card{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#0B1220"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M8 22V11l5 6 3-4 8 9" fill="none" stroke="#9FE8DC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="10.5" r="2" fill="#FDE68A"/></svg>
+      <span>MoaTools</span><span class="div"></span><span class="sub">Nanny Tax Planner</span>
+    </div>
+    <div class="top-sp"></div>
+    <span class="pill secondary"><span class="dot"></span>2026 &amp; 2027 IRS figures</span>
+    <span class="pill"><span class="dot"></span>Free · No sign-up</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Household Employer Tax Calculator</div>
+      <h1>Know your nanny's true cost — to the dollar.</h1>
+      <p class="lead">Enter pay, hours and your state's unemployment rate to see the real annual cost of employing a nanny, your employee's take-home pay, quarterly reserves, and a clean Schedule H preview for tax years 2026 and 2027.</p>
+    </div>
+    <div class="presets" id="presets">
+      <span class="plabel">Try a scenario:</span>
+      <button type="button" class="preset" data-preset="typical">Typical · $25/hr</button>
+      <button type="button" class="preset" data-preset="overtime">Overtime · 45 hrs</button>
+      <button type="button" class="preset" data-preset="parttime">Part-time</button>
+      <button type="button" class="preset" data-preset="highwage">High wage · 2027</button>
+      <button type="button" class="preset" data-preset="coverfica">Employer covers FICA</button>
+    </div>
+  </section>
+
+  <div class="layout">
+    <!-- ================= INPUTS ================= -->
+    <aside class="card inputs" aria-label="Calculator inputs">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow-sm">Your household</div>
+          <h2>Pay &amp; tax inputs</h2>
+        </div>
+        <button type="button" class="ghost" id="resetDemo">Reset</button>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">1</span> Tax year</div>
+        <div class="seg" id="segYear" role="group" aria-label="Tax year">
+          <button type="button" data-year="2026" class="on" aria-pressed="true">2026</button>
+          <button type="button" data-year="2027" aria-pressed="false">2027</button>
+        </div>
+        <div class="hint" id="yearHint">2026: $3,000 FICA wage test · $184,500 Social Security wage base</div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">2</span> Pay</div>
+        <div class="seg" id="segMode" role="group" aria-label="Pay mode">
+          <button type="button" data-paymode="hourly" class="on" aria-pressed="true">Hourly</button>
+          <button type="button" data-paymode="salary" aria-pressed="false">Weekly salary</button>
+        </div>
+        <label class="field">
+          <span class="flabel" id="rateLabel">Hourly rate</span>
+          <div class="inp with-pre"><span class="pre">$</span><input id="rate" type="number" min="0" step="0.01" value="25" inputmode="decimal"></div>
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">3</span> Schedule</div>
+        <div class="two">
+          <label class="field">
+            <span class="flabel">Regular hrs / week</span>
+            <div class="inp"><input id="regHours" type="number" min="0" max="168" step="0.5" value="40" inputmode="decimal"></div>
+          </label>
+          <label class="field">
+            <span class="flabel">Overtime hrs / week</span>
+            <div class="inp"><input id="otHours" type="number" min="0" max="80" step="0.5" value="0" inputmode="decimal"></div>
+          </label>
+          <label class="field">
+            <span class="flabel">Weeks worked / year</span>
+            <div class="inp"><input id="weeks" type="number" min="0" max="52" step="1" value="52" inputmode="decimal"></div>
+          </label>
+          <label class="field">
+            <span class="flabel">Pay frequency</span>
+            <div class="inp">
+              <select id="payFreq">
+                <option value="weekly">Weekly · 52</option>
+                <option value="biweekly" selected>Biweekly · 26</option>
+                <option value="semimonthly">Semi-monthly · 24</option>
+                <option value="monthly">Monthly · 12</option>
+              </select>
+            </div>
+          </label>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="otOn" checked>
+          <span class="track"><span class="knob"></span></span>
+          <span class="sw-text"><b>Pay overtime at 1.5×</b><small>Time-and-a-half for hours over 40 in a week. Turn off for straight-time only.</small></span>
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">4</span> Unemployment taxes</div>
+        <div class="two">
+          <label class="field">
+            <span class="flabel">State rate</span>
+            <div class="inp with-suf"><input id="stateRate" type="number" min="0" max="20" step="0.01" value="2.7" inputmode="decimal"><span class="suf">%</span></div>
+          </label>
+          <label class="field">
+            <span class="flabel">State wage base</span>
+            <div class="inp with-pre"><span class="pre">$</span><input id="stateBase" type="number" min="0" step="100" value="7000" inputmode="decimal"></div>
+          </label>
+        </div>
+        <label class="field">
+          <span class="flabel">Federal Unemployment effective rate</span>
+          <div class="inp with-suf"><input id="fedRate" type="number" min="0" max="10" step="0.01" value="0.6" inputmode="decimal"><span class="suf">%</span></div>
+        </label>
+        <div class="hint">Default 0.6% = 6.0% statutory less the 5.4% state credit (first $7,000 per employee). Raise it for a credit-reduction state (2026: California) or late state payments. State rate and base vary — enter yours.</div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">5</span> Voluntary federal income tax withholding</div>
+        <div class="inp">
+          <select id="ftMode" class="plain">
+            <option value="none" selected>None — not withheld</option>
+            <option value="percent">Percent of gross wages</option>
+            <option value="flat">Flat $ per paycheck</option>
+          </select>
+        </div>
+        <label class="field hidden" id="ftValueWrap">
+          <span class="flabel" id="ftValueLabel">Percent of gross wages</span>
+          <div class="inp with-suf" id="ftValueInp"><input id="ftValue" type="number" min="0" step="0.1" value="10" inputmode="decimal"><span class="suf" id="ftValueSuf">%</span></div>
+        </label>
+        <div class="hint">Withholding is optional for household employees. It requires a completed Form W-4 from your employee.</div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">6</span> Employer-paid share</div>
+        <label class="switch">
+          <input type="checkbox" id="coverFica">
+          <span class="track"><span class="knob"></span></span>
+          <span class="sw-text"><b>Employer covers employee's 7.65% FICA share</b><small>Adds the employee's Social Security + Medicare share to your cost instead of deducting it. A gross-up warning and W-2 note appear below.</small></span>
+        </label>
+      </div>
+    </aside>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="results" aria-live="polite">
+      <div class="kpis">
+        <div class="card kpi-hero">
+          <div class="k-label">Total employer annual cost</div>
+          <div class="k-big" id="kpiTotalCost">$56,209</div>
+          <div class="k-sub" id="kpiTotalCostSub">$4,209 in employer taxes · 8.1% of cash wages</div>
+        </div>
+        <div class="card kpi-side">
+          <div class="k-label">Employee estimated take-home</div>
+          <div class="k-mid" id="kpiTakeHome">$48,022</div>
+          <div class="k-sub" id="kpiTakeHomeSub">$1,847 per paycheck · 26 paychecks</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="card kpi-sm">
+          <div class="k-label">Annual gross cash wages</div>
+          <div class="k-num" id="kpiGross">$52,000</div>
+          <div class="k-sub" id="kpiGrossSub">$1,000.00 / week · 40 hrs</div>
+        </div>
+        <div class="card kpi-sm">
+          <div class="k-label">Employer taxes &amp; unemployment</div>
+          <div class="k-num" id="kpiEmployerTax">$4,209</div>
+          <div class="k-sub" id="kpiEmployerTaxSub">FICA $3,978 · State $189 · Federal $42</div>
+        </div>
+        <div class="card kpi-sm">
+          <div class="k-label">Schedule H line 26</div>
+          <div class="k-num" id="kpiScheduleH">$7,998</div>
+          <div class="k-sub" id="kpiScheduleHSub">Household employment taxes · 2026</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Where your money goes</h3>
+            <p class="card-sub" id="chartSub">Annual cost split — tax year 2026</p>
+          </div>
+          <span class="badge" id="yearBadge">Tax year 2026</span>
+        </div>
+        <div class="chart-wrap">
+          <div class="donut-box">
+            <svg id="chartDonut" viewBox="0 0 220 220" role="img" aria-label="Total employer cost breakdown"></svg>
+            <div class="donut-center">
+              <span class="dc-label">Total cost</span>
+              <span class="dc-val" id="donutTotal">$56,209</span>
+            </div>
+          </div>
+          <ul class="legend" id="chartLegend"></ul>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Paycheck breakdown</h3>
+              <p class="card-sub" id="paycheckSub">Biweekly · 26 paychecks per year</p>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+          <table class="tbl" id="paycheckTable">
+            <thead><tr><th>Item</th><th class="r">Per paycheck</th><th class="r">Annual</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Tax detail</h3>
+              <p class="card-sub">Who pays what, and on which base</p>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+          <table class="tbl" id="taxTable">
+            <thead><tr><th>Tax · rate &amp; base</th><th class="r">Employee</th><th class="r">Employer</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Quarterly estimated payment schedule</h3>
+            <p class="card-sub">Reserve one quarter of (Schedule H line 26 + state unemployment) for each Form 1040-ES due date</p>
+          </div>
+          <span class="badge soft" id="quarterBadge">2026 · $2,046.75 / quarter</span>
+        </div>
+        <div class="qgrid" id="quarterGrid"></div>
+        <p class="fine" id="quarterNote">Even pay is assumed. If wages are seasonal or uneven, reserve as wages are paid. Household employment taxes are reported on Schedule H (Form 1040) and carried to Schedule 2 (Form 1040), line 17a.</p>
+      </div>
+
+      <div class="card" id="schedule-h">
+        <div class="card-head">
+          <div>
+            <h3>Schedule H summary preview</h3>
+            <p class="card-sub">Form 1040 · Household Employment Taxes — your numbers mapped to the line numbers</p>
+          </div>
+          <span class="badge soft" id="schYearBadge">Tax year 2026</span>
+        </div>
+        <div class="sch">
+          <div class="sch-part">Part I — Social Security, Medicare, and Federal Income Taxes</div>
+          <div class="sch-row"><span class="ln">A</span><span class="lbl">Did you pay any one household employee $3,000 or more in cash wages?</span><span class="val flag" id="shA">Yes</span></div>
+          <div class="sch-row"><span class="ln">1</span><span class="lbl">Total cash wages subject to social security tax</span><span class="val" id="sh1">$52,000.00</span></div>
+          <div class="sch-row"><span class="ln">2</span><span class="lbl">Social security tax <small>Line 1 × 12.4% (employee + employer)</small></span><span class="val" id="sh2">$6,448.00</span></div>
+          <div class="sch-row"><span class="ln">3</span><span class="lbl">Total cash wages subject to Medicare tax <small>No wage cap</small></span><span class="val" id="sh3">$52,000.00</span></div>
+          <div class="sch-row"><span class="ln">4</span><span class="lbl">Medicare tax <small>Line 3 × 2.9% (employee + employer)</small></span><span class="val" id="sh4">$1,508.00</span></div>
+          <div class="sch-row"><span class="ln">5</span><span class="lbl">Total cash wages subject to Additional Medicare Tax withholding <small>Wages over $200,000</small></span><span class="val" id="sh5">$0.00</span></div>
+          <div class="sch-row"><span class="ln">6</span><span class="lbl">Additional Medicare Tax withholding <small>Line 5 × 0.9% (employee only)</small></span><span class="val" id="sh6">$0.00</span></div>
+          <div class="sch-row"><span class="ln">7</span><span class="lbl">Federal income tax withheld <small>Voluntary · Form W-4</small></span><span class="val" id="sh7">$0.00</span></div>
+          <div class="sch-row key"><span class="ln">8</span><span class="lbl">Total social security, Medicare, and federal income taxes <small>Add lines 2, 4, 6, and 7</small></span><span class="val" id="sh8">$7,956.00</span></div>
+          <div class="sch-row"><span class="ln">9</span><span class="lbl">Did you pay total cash wages of $1,000 or more in any calendar quarter? <small>Yes → complete Part II</small></span><span class="val flag" id="sh9">Yes</span></div>
+
+          <div class="sch-part">Part II — Federal Unemployment Tax (Section A)</div>
+          <div class="sch-row"><span class="ln">15</span><span class="lbl">Total cash wages subject to Federal Unemployment tax <small>First $7,000 per employee</small></span><span class="val" id="sh15">$7,000.00</span></div>
+          <div class="sch-row"><span class="ln">16</span><span class="lbl">Federal Unemployment tax <small>Line 15 × effective rate (0.6%)</small></span><span class="val" id="sh16">$42.00</span></div>
+
+          <div class="sch-part">Part III — Total Household Employment Taxes</div>
+          <div class="sch-row"><span class="ln">25</span><span class="lbl">Enter the amount from line 8</span><span class="val" id="sh25">$7,956.00</span></div>
+          <div class="sch-row key"><span class="ln">26</span><span class="lbl">Add line 16 (or line 24) and line 25 <small>Total household employment taxes</small></span><span class="val" id="sh26">$7,998.00</span></div>
+          <div class="sch-row"><span class="ln">27</span><span class="lbl">Are you required to file Form 1040? <small>Yes → enter the amount on Schedule 2 (Form 1040), line 17a</small></span><span class="val flag" id="sh27">Schedule 2, line 17a</span></div>
+        </div>
+      </div>
+
+      <div class="card notes">
+        <div class="card-head" style="padding-left:0;padding-right:0">
+          <div>
+            <h3>What to know about your numbers</h3>
+            <p class="card-sub">Rules triggered by the inputs above</p>
+          </div>
+        </div>
+        <ul id="notesList"></ul>
+      </div>
+
+      <div class="disc">
+        <b>Estimate only — not tax, legal, or payroll advice.</b> MoaTools Nanny Tax Planner applies the 2026 and 2027 figures published in IRS Publication 926 and the Instructions for Schedule H (Form 1040): the $3,000 / $3,100 FICA wage test, $184,500 / $192,300 Social Security wage base, 6.2% and 1.45% rates, 0.9% Additional Medicare Tax over $200,000, the $1,000 quarterly Federal Unemployment test, $7,000 wage base and 0.6% net rate. State unemployment rates, wage bases and tests vary by state, and the Additional Medicare Tax applies to the employee's total wages from all employers. Confirm current rules or consult a qualified tax professional before filing.
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="mobilebar" id="mobileBar">
+  <div>
+    <div class="mb-l">Total employer annual cost</div>
+    <div class="mb-v" id="mobileBarTotal">$56,209</div>
+  </div>
+  <a href="#schedule-h">Schedule H preview</a>
+</div>
+
+<footer>
+  <span>MoaTools · Nanny Tax Planner 2026–2027 · Free web tool</span>
+  <span>Runs entirely in your browser — no data leaves this page.</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var PARAMS = {
+    2026: { year:2026, fica_threshold:3000, ss_rate_ee:0.062, ss_rate_er:0.062, ss_wage_base:184500,
+            med_rate_ee:0.0145, med_rate_er:0.0145, addl_rate:0.009, addl_threshold:200000,
+            fed_unemp_qtest:1000, fed_unemp_wage_base:7000 },
+    2027: { year:2027, fica_threshold:3100, ss_rate_ee:0.062, ss_rate_er:0.062, ss_wage_base:192300,
+            med_rate_ee:0.0145, med_rate_er:0.0145, addl_rate:0.009, addl_threshold:200000,
+            fed_unemp_qtest:1000, fed_unemp_wage_base:7000 }
+  };
+  var PERIODS = { weekly:52, biweekly:26, semimonthly:24, monthly:12 };
+  var FREQ_LABEL = { weekly:"Weekly", biweekly:"Biweekly", semimonthly:"Semi-monthly", monthly:"Monthly" };
+  var QUARTERS = {
+    2026: [
+      { q:"Q1", period:"Jan 1 – Mar 31", due:"Apr 15, 2026" },
+      { q:"Q2", period:"Apr 1 – May 31", due:"Jun 15, 2026" },
+      { q:"Q3", period:"Jun 1 – Aug 31", due:"Sep 15, 2026" },
+      { q:"Q4", period:"Sep 1 – Dec 31", due:"Jan 15, 2027" }
+    ],
+    2027: [
+      { q:"Q1", period:"Jan 1 – Mar 31", due:"Apr 15, 2027" },
+      { q:"Q2", period:"Apr 1 – May 31", due:"Jun 15, 2027" },
+      { q:"Q3", period:"Jun 1 – Aug 31", due:"Sep 15, 2027" },
+      { q:"Q4", period:"Sep 1 – Dec 31", due:"Jan 18, 2028" }
+    ]
+  };
+  var PRESETS = {
+    typical:  { year:2026, pay_mode:"hourly", rate:25, reg_hours:40, ot_hours:0, ot_on:true, weeks:52, pay_freq:"biweekly", state_rate_pct:2.7, state_wage_base:7000, fed_rate_pct:0.6, cover_fica:false, ft_mode:"none", ft_value:0 },
+    overtime: { year:2026, pay_mode:"hourly", rate:25, reg_hours:40, ot_hours:5, ot_on:true, weeks:52, pay_freq:"biweekly", state_rate_pct:2.7, state_wage_base:7000, fed_rate_pct:0.6, cover_fica:false, ft_mode:"none", ft_value:0 },
+    parttime: { year:2026, pay_mode:"hourly", rate:15, reg_hours:4, ot_hours:0, ot_on:true, weeks:48, pay_freq:"weekly", state_rate_pct:2.7, state_wage_base:7000, fed_rate_pct:0.6, cover_fica:false, ft_mode:"none", ft_value:0 },
+    highwage: { year:2027, pay_mode:"hourly", rate:95, reg_hours:40, ot_hours:0, ot_on:true, weeks:52, pay_freq:"biweekly", state_rate_pct:2.7, state_wage_base:7000, fed_rate_pct:0.6, cover_fica:false, ft_mode:"none", ft_value:0 },
+    coverfica:{ year:2026, pay_mode:"hourly", rate:25, reg_hours:40, ot_hours:0, ot_on:true, weeks:52, pay_freq:"biweekly", state_rate_pct:2.7, state_wage_base:7000, fed_rate_pct:0.6, cover_fica:true, ft_mode:"percent", ft_value:10 }
+  };
+  var DEMO = PRESETS.typical;
+
+  function r2(x){
+    x = Number(x) || 0;
+    var a = Math.abs(x);
+    var v = Math.floor(a * 100 + 0.5 + 1e-7) / 100;
+    return x < 0 ? -v : v;
+  }
+
+  function compute(s){
+    var P = PARAMS[s.year] || PARAMS[2026];
+    var otMult = s.ot_on ? 1.5 : 1.0;
+    var effHourly, weeklyRegular;
+    if (s.pay_mode === "salary"){
+      effHourly = s.reg_hours > 0 ? s.rate / s.reg_hours : 0;
+      weeklyRegular = r2(s.rate);
+    } else {
+      effHourly = s.rate;
+      weeklyRegular = r2(s.rate * s.reg_hours);
+    }
+    var weeklyOt = r2(s.ot_hours * effHourly * otMult);
+    var weeklyGross = r2(weeklyRegular + weeklyOt);
+    var annualGross = r2(weeklyGross * s.weeks);
+    var periods = PERIODS[s.pay_freq] || 52;
+    var grossPerCheck = periods ? r2(annualGross / periods) : 0;
+
+    var ficaApplies = annualGross >= P.fica_threshold && annualGross > 0;
+    var ssWages = 0, medWages = 0, addlWages = 0;
+    if (ficaApplies){
+      ssWages = r2(Math.min(annualGross, P.ss_wage_base));
+      medWages = r2(annualGross);
+      addlWages = r2(Math.max(0, annualGross - P.addl_threshold));
+    }
+    var eeSs = r2(ssWages * P.ss_rate_ee);
+    var eeMed = r2(medWages * P.med_rate_ee);
+    var eeAddl = r2(addlWages * P.addl_rate);
+    var erSs = r2(ssWages * P.ss_rate_er);
+    var erMed = r2(medWages * P.med_rate_er);
+    var eeFica765 = r2(eeSs + eeMed);
+    var eeFicaTotal = r2(eeSs + eeMed + eeAddl);
+    var erFicaTotal = r2(erSs + erMed);
+    var employerPaid = s.cover_fica ? eeFica765 : 0;
+
+    var fedTest = annualGross / 4 >= P.fed_unemp_qtest && annualGross > 0;
+    var fedTaxable = fedTest ? r2(Math.min(annualGross, P.fed_unemp_wage_base)) : 0;
+    var fedTax = r2(fedTaxable * s.fed_rate_pct / 100);
+
+    var stateTaxable = s.state_wage_base > 0 ? r2(Math.min(annualGross, s.state_wage_base)) : 0;
+    var stateTax = r2(stateTaxable * s.state_rate_pct / 100);
+
+    var fedIncomeTax = 0;
+    if (s.ft_mode === "percent") fedIncomeTax = r2(annualGross * s.ft_value / 100);
+    else if (s.ft_mode === "flat") fedIncomeTax = r2(s.ft_value * periods);
+
+    var eeFicaWithheld = s.cover_fica ? 0 : eeFica765;
+    var eeWithholding = r2(eeFicaWithheld + eeAddl + fedIncomeTax);
+    var netAnnual = r2(annualGross - eeWithholding);
+    var netPerCheck = periods ? r2(netAnnual / periods) : 0;
+    var withholdingPerCheck = periods ? r2(eeWithholding / periods) : 0;
+
+    var erPayrollTaxes = r2(erFicaTotal + employerPaid + fedTax + stateTax);
+    var totalEmployerCost = r2(annualGross + erPayrollTaxes);
+    var totalCostPerCheck = periods ? r2(totalEmployerCost / periods) : 0;
+    var costLoadPct = annualGross > 0 ? erPayrollTaxes / annualGross : 0;
+
+    var line1 = ssWages, line2 = r2(eeSs + erSs), line3 = medWages, line4 = r2(eeMed + erMed),
+        line5 = addlWages, line6 = eeAddl, line7 = fedIncomeTax,
+        line8 = r2(line2 + line4 + line6 + line7), line15 = fedTaxable, line16 = fedTax,
+        line25 = line8, line26 = r2(line16 + line25);
+    var totalTaxAndState = r2(line26 + stateTax);
+    var q1 = r2(totalTaxAndState / 4), q2 = q1, q3 = q1, q4 = r2(totalTaxAndState - 3 * q1);
+
+    return {
+      year: P.year, pay_mode: s.pay_mode, pay_freq: s.pay_freq, periods: periods,
+      ot_on: s.ot_on, cover_fica: s.cover_fica, ft_mode: s.ft_mode, ft_value: s.ft_value,
+      rate: s.rate, reg_hours: s.reg_hours, ot_hours: s.ot_hours, weeks: s.weeks,
+      state_rate_pct: s.state_rate_pct, state_wage_base: s.state_wage_base, fed_rate_pct: s.fed_rate_pct,
+      eff_hourly: effHourly, weekly_regular: weeklyRegular, weekly_ot: weeklyOt, weekly_gross: weeklyGross,
+      annual_gross: annualGross, gross_per_check: grossPerCheck,
+      fica_threshold: P.fica_threshold, ss_wage_base: P.ss_wage_base, addl_threshold: P.addl_threshold,
+      fed_unemp_wage_base: P.fed_unemp_wage_base,
+      fica_applies: !!ficaApplies, ss_wages: ssWages, med_wages: medWages, addl_wages: addlWages,
+      ee_ss: eeSs, ee_med: eeMed, ee_addl: eeAddl, ee_fica_765: eeFica765, ee_fica_total: eeFicaTotal,
+      er_ss: erSs, er_med: erMed, er_fica_total: erFicaTotal, employer_paid_ee_fica: employerPaid,
+      fed_unemp_test: !!fedTest, fed_unemp_taxable: fedTaxable, fed_unemp_tax: fedTax,
+      state_taxable: stateTaxable, state_unemp_tax: stateTax,
+      fed_income_tax: fedIncomeTax, ee_fica_withheld: eeFicaWithheld, ee_withholding_total: eeWithholding,
+      net_annual: netAnnual, net_per_check: netPerCheck, withholding_per_check: withholdingPerCheck,
+      er_payroll_taxes: erPayrollTaxes, total_employer_cost: totalEmployerCost,
+      total_cost_per_check: totalCostPerCheck, cost_load_pct: costLoadPct,
+      line1: line1, line2: line2, line3: line3, line4: line4, line5: line5, line6: line6,
+      line7: line7, line8: line8, line9_yes: !!fedTest, line15: line15, line16: line16,
+      line25: line25, line26: line26, total_tax_and_state: totalTaxAndState,
+      quarterly_total: totalTaxAndState, q1: q1, q2: q2, q3: q3, q4: q4,
+      q_cum1: q1, q_cum2: r2(q1 + q2), q_cum3: r2(q1 + q2 + q3), q_cum4: totalTaxAndState,
+      ss_cap_reached: annualGross > P.ss_wage_base, addl_medicare_applies: addlWages > 0,
+      w2_box1: r2(annualGross + employerPaid),
+      w2_box3: ssWages, w2_box4: r2(eeSs + (s.cover_fica ? eeSs : 0)),
+      w2_box5: medWages, w2_box6: r2(eeMed + (s.cover_fica ? eeMed : 0))
+    };
+  }
+
+  // ------------------------------------------------------------ DOM helpers
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  function fmt0(v){ var n = Math.round(v); return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US"); }
+  function fmt2(v){
+    var a = Math.abs(r2(v));
+    var s = a.toLocaleString("en-US", { minimumFractionDigits:2, maximumFractionDigits:2 });
+    return (v < 0 ? "-$" : "$") + s;
+  }
+  function pct1(v){ return (v * 100).toFixed(1) + "%"; }
+  function num(id, dflt){
+    var el = document.getElementById(id);
+    if (!el) return dflt || 0;
+    var v = parseFloat(el.value);
+    if (!isFinite(v)) return dflt || 0;
+    return v;
+  }
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  var ui = { year:2026, pay_mode:"hourly" };
+
+  function readState(){
+    return {
+      year: ui.year,
+      pay_mode: ui.pay_mode,
+      rate: Math.max(0, num("rate", 0)),
+      reg_hours: clamp(num("regHours", 0), 0, 168),
+      ot_hours: clamp(num("otHours", 0), 0, 80),
+      ot_on: document.getElementById("otOn").checked,
+      weeks: clamp(num("weeks", 0), 0, 52),
+      pay_freq: document.getElementById("payFreq").value,
+      state_rate_pct: clamp(num("stateRate", 0), 0, 20),
+      state_wage_base: Math.max(0, num("stateBase", 0)),
+      fed_rate_pct: clamp(num("fedRate", 0), 0, 10),
+      cover_fica: document.getElementById("coverFica").checked,
+      ft_mode: document.getElementById("ftMode").value,
+      ft_value: Math.max(0, num("ftValue", 0))
+    };
+  }
+
+  function setInputs(s){
+    ui.year = s.year; ui.pay_mode = s.pay_mode;
+    $$("#segYear button").forEach(function(b){
+      var on = Number(b.dataset.year) === s.year;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $$("#segMode button").forEach(function(b){
+      var on = b.dataset.paymode === s.pay_mode;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.getElementById("rate").value = s.rate;
+    document.getElementById("rateLabel").textContent = s.pay_mode === "salary" ? "Weekly salary" : "Hourly rate";
+    document.getElementById("regHours").value = s.reg_hours;
+    document.getElementById("otHours").value = s.ot_hours;
+    document.getElementById("otOn").checked = !!s.ot_on;
+    document.getElementById("weeks").value = s.weeks;
+    document.getElementById("payFreq").value = s.pay_freq;
+    document.getElementById("stateRate").value = s.state_rate_pct;
+    document.getElementById("stateBase").value = s.state_wage_base;
+    document.getElementById("fedRate").value = s.fed_rate_pct;
+    document.getElementById("coverFica").checked = !!s.cover_fica;
+    document.getElementById("ftMode").value = s.ft_mode;
+    document.getElementById("ftValue").value = s.ft_value;
+    syncFt();
+    syncYearHint();
+  }
+
+  function syncFt(){
+    var mode = document.getElementById("ftMode").value;
+    var wrap = document.getElementById("ftValueWrap");
+    var label = document.getElementById("ftValueLabel");
+    var suf = document.getElementById("ftValueSuf");
+    if (mode === "none"){ wrap.classList.add("hidden"); return; }
+    wrap.classList.remove("hidden");
+    if (mode === "percent"){
+      label.textContent = "Withholding percent of gross wages";
+      suf.textContent = "%"; suf.classList.remove("hidden");
+    } else {
+      label.textContent = "Withholding flat amount per paycheck";
+      suf.textContent = "$"; 
+    }
+  }
+
+  function syncYearHint(){
+    var h = document.getElementById("yearHint");
+    h.textContent = ui.year === 2026
+      ? "2026: $3,000 FICA wage test · $184,500 Social Security wage base · $3,100 in 2027"
+      : "2027: $3,100 FICA wage test · $192,300 Social Security wage base · $3,000 in 2026";
+  }
+
+  // ------------------------------------------------------------ render
+  function render(r){
+    var periods = r.periods;
+    var freq = FREQ_LABEL[r.pay_freq];
+
+    document.getElementById("kpiTotalCost").textContent = fmt0(r.total_employer_cost);
+    document.getElementById("kpiTotalCostSub").textContent =
+      fmt0(r.er_payroll_taxes) + " in employer taxes & unemployment · " + pct1(r.cost_load_pct) + " of cash wages";
+    document.getElementById("kpiTakeHome").textContent = fmt0(r.net_annual);
+    document.getElementById("kpiTakeHomeSub").textContent =
+      fmt2(r.net_per_check) + " per paycheck · " + periods + " paychecks";
+    document.getElementById("kpiGross").textContent = fmt0(r.annual_gross);
+    document.getElementById("kpiGrossSub").textContent =
+      fmt2(r.weekly_gross) + " / week · " + (r.ot_on && r.ot_hours > 0 ? "incl. overtime" : r.reg_hours + " hrs/wk");
+    document.getElementById("kpiEmployerTax").textContent = fmt0(r.er_payroll_taxes);
+    document.getElementById("kpiEmployerTaxSub").textContent =
+      "FICA " + fmt0(r.er_fica_total + r.employer_paid_ee_fica) + " · State " + fmt0(r.state_unemp_tax) +
+      " · Federal " + fmt0(r.fed_unemp_tax);
+    document.getElementById("kpiScheduleH").textContent = fmt0(r.line26);
+    document.getElementById("kpiScheduleHSub").textContent =
+      "Household employment taxes · tax year " + r.year;
+    document.getElementById("donutTotal").textContent = fmt0(r.total_employer_cost);
+    document.getElementById("yearBadge").textContent = "Tax year " + r.year;
+    document.getElementById("schYearBadge").textContent = "Tax year " + r.year;
+    document.getElementById("chartSub").textContent = "Annual cost split — tax year " + r.year + " (total " + fmt2(r.total_employer_cost) + ")";
+    document.getElementById("mobileBarTotal").textContent = fmt0(r.total_employer_cost);
+
+    renderDonut(r);
+    renderPaycheck(r, freq);
+    renderTaxTable(r);
+    renderQuarters(r);
+    renderScheduleH(r);
+    renderNotes(r);
+    window.__moatools = r;
+  }
+
+  var CHART_PARTS = [
+    { key:"wages",  label:"Cash wages",                 color:"#0F766E", val:function(r){ return r.annual_gross; } },
+    { key:"erfica", label:"Employer Social Security & Medicare", color:"#4F46E5", val:function(r){ return r.er_fica_total; } },
+    { key:"cover",  label:"Employer-paid employee FICA (7.65%)", color:"#7C3AED", val:function(r){ return r.employer_paid_ee_fica; }, hideZero:true },
+    { key:"state",  label:"State unemployment",         color:"#D97706", val:function(r){ return r.state_unemp_tax; } },
+    { key:"fed",    label:"Federal Unemployment",       color:"#E11D48", val:function(r){ return r.fed_unemp_tax; } }
+  ];
+
+  function renderDonut(r){
+    var svg = document.getElementById("chartDonut");
+    var NS = "http://www.w3.org/2000/svg";
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var cx = 110, cy = 110, rad = 82, C = 2 * Math.PI * rad, sw = 26;
+
+    var ring = document.createElementNS(NS, "circle");
+    ring.setAttribute("cx", cx); ring.setAttribute("cy", cy); ring.setAttribute("r", rad);
+    ring.setAttribute("fill", "none"); ring.setAttribute("stroke", "#E9EEF5"); ring.setAttribute("stroke-width", sw);
+    svg.appendChild(ring);
+
+    var total = r.total_employer_cost;
+    var parts = CHART_PARTS.map(function(p){ return { label:p.label, color:p.color, v: Math.max(0, p.val(r)), hideZero:p.hideZero }; })
+      .filter(function(p){ return !(p.hideZero && p.v <= 0); });
+    var sum = parts.reduce(function(a, p){ return a + p.v; }, 0);
+
+    if (sum > 0){
+      var cum = 0;
+      parts.forEach(function(p){
+        if (p.v <= 0) return;
+        var frac = p.v / sum;
+        var seg = document.createElementNS(NS, "circle");
+        seg.setAttribute("cx", cx); seg.setAttribute("cy", cy); seg.setAttribute("r", rad);
+        seg.setAttribute("fill", "none"); seg.setAttribute("stroke", p.color);
+        seg.setAttribute("stroke-width", sw);
+        seg.setAttribute("stroke-dasharray", (frac * C).toFixed(3) + " " + (C - frac * C + 0.01).toFixed(3));
+        seg.setAttribute("stroke-dashoffset", (-cum * C).toFixed(3));
+        seg.setAttribute("transform", "rotate(-90 " + cx + " " + cy + ")");
+        svg.appendChild(seg);
+        cum += frac;
+      });
+    }
+
+    var legend = document.getElementById("chartLegend");
+    legend.innerHTML = "";
+    var allParts = CHART_PARTS.map(function(p){ return { label:p.label, color:p.color, v: Math.max(0, p.val(r)), hideZero:p.hideZero }; })
+      .filter(function(p){ return !(p.hideZero && p.v <= 0); });
+    allParts.forEach(function(p){
+      var li = document.createElement("li");
+      var lp = total > 0 ? p.v / total : 0;
+      li.innerHTML = '<span class="dot" style="background:' + p.color + '"></span>' +
+        '<span class="ll">' + p.label + '</span>' +
+        '<span class="lv">' + fmt0(p.v) + '</span>' +
+        '<span class="lp">' + (lp * 100).toFixed(1) + '%</span>';
+      legend.appendChild(li);
+    });
+  }
+
+  function row(cells, cls){
+    var tr = document.createElement("tr");
+    if (cls) tr.className = cls;
+    cells.forEach(function(c){
+      var td = document.createElement("td");
+      if (c && typeof c === "object"){ td.className = c.cls || ""; td.innerHTML = c.html; }
+      else td.innerHTML = c;
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  function renderPaycheck(r, freq){
+    document.getElementById("paycheckSub").textContent = freq + " · " + r.periods + " paychecks per year";
+    var tb = document.querySelector("#paycheckTable tbody");
+    tb.innerHTML = "";
+    tb.appendChild(row([{ cls:"name", html:"Gross cash wages" }, { cls:"r", html:fmt2(r.gross_per_check) }, { cls:"r", html:fmt2(r.annual_gross) }]));
+    tb.appendChild(row([{ cls:"name", html:"Employee Social Security (6.2%)" + (r.fica_applies ? "" : " — not withheld") }, { cls:"r", html:fmt2(r.ee_ss / r.periods) }, { cls:"r", html:fmt2(r.ee_ss) }]));
+    tb.appendChild(row([{ cls:"name", html:"Employee Medicare (1.45%)" + (r.fica_applies ? "" : " — not withheld") }, { cls:"r", html:fmt2(r.ee_med / r.periods) }, { cls:"r", html:fmt2(r.ee_med) }]));
+    if (r.ee_addl > 0)
+      tb.appendChild(row([{ cls:"name", html:"Additional Medicare (0.9%)" }, { cls:"r", html:fmt2(r.ee_addl / r.periods) }, { cls:"r", html:fmt2(r.ee_addl) }]));
+    if (r.fed_income_tax > 0)
+      tb.appendChild(row([{ cls:"name", html:"Federal income tax withheld" }, { cls:"r", html:fmt2(r.fed_income_tax / r.periods) }, { cls:"r", html:fmt2(r.fed_income_tax) }]));
+    if (r.cover_fica)
+      tb.appendChild(row([{ cls:"name", html:"Employee 7.65% FICA share — covered by employer" }, { cls:"r", html:"$0.00" }, { cls:"r", html:"$0.00" }]));
+    tb.appendChild(row([{ cls:"name", html:"Total employee deductions" }, { cls:"r", html:fmt2(r.withholding_per_check) }, { cls:"r", html:fmt2(r.ee_withholding_total) }]));
+    tb.appendChild(row([{ cls:"name", html:"<b>Estimated net take-home</b>" }, { cls:"r", html:"<b>" + fmt2(r.net_per_check) + "</b>" }, { cls:"r", html:"<b>" + fmt2(r.net_annual) + "</b>" }], "total"));
+    tb.appendChild(row([{ cls:"name muted", html:"Employer cost per paycheck (not deducted from pay)" }, { cls:"r muted", html:fmt2(r.total_cost_per_check) }, { cls:"r muted", html:fmt2(r.total_employer_cost) }]));
+  }
+
+  function renderTaxTable(r){
+    var tb = document.querySelector("#taxTable tbody");
+    tb.innerHTML = "";
+    function add(name, base, ee, er, sub){
+      var line = base + (sub ? " · " + sub : "");
+      tb.appendChild(row([
+        { cls:"name", html: name + '<span class="sub">' + line + '</span>' },
+        { cls:"r", html: ee === null ? "—" : fmt2(ee) },
+        { cls:"r", html: er === null ? "—" : fmt2(er) }
+      ]));
+    }
+    add("Social Security", r.fica_applies ? "6.2% on " + fmt0(r.ss_wages) : "Not applied — below the $" + r.fica_threshold.toLocaleString("en-US") + " wage test", r.ee_ss, r.er_ss, null);
+    add("Medicare", "1.45% on " + fmt0(r.med_wages), r.ee_med, r.er_med, null);
+    add("Additional Medicare", "0.9% on " + fmt0(r.addl_wages), r.ee_addl, 0, "Employee only · wages over $200,000");
+    add("Federal income tax withheld", r.ft_mode === "none" ? "Not withheld" : (r.ft_mode === "percent" ? r.ft_value + "% of gross" : fmt2(r.ft_value) + " / paycheck"), r.fed_income_tax, null, "Voluntary · Form W-4");
+    add("Employer-paid employee FICA", r.cover_fica ? "7.65% of " + fmt0(r.med_wages) : "Not enabled", null, r.employer_paid_ee_fica, "Extra income-tax wages (W-2 box 1), not FICA or Federal Unemployment wages");
+    add("Federal Unemployment", r.fed_rate_pct.toFixed(2) + "% on " + fmt0(r.fed_unemp_taxable), null, r.fed_unemp_tax, "First $7,000 per employee · $1,000 quarterly test");
+    add("State Unemployment", r.state_rate_pct.toFixed(2) + "% on " + fmt0(r.state_taxable), null, r.state_unemp_tax, "Rate and wage base are your inputs");
+    tb.appendChild(row([
+      { cls:"name", html:"<b>Total</b>" },
+      { cls:"r", html:"<b>" + fmt2(r.ee_fica_total + r.fed_income_tax) + "</b>" },
+      { cls:"r", html:"<b>" + fmt2(r.er_payroll_taxes) + "</b>" }
+    ], "total"));
+  }
+
+  function renderQuarters(r){
+    var grid = document.getElementById("quarterGrid");
+    grid.innerHTML = "";
+    var qs = QUARTERS[r.year] || QUARTERS[2026];
+    var amts = [r.q1, r.q2, r.q3, r.q4];
+    var cums = [r.q_cum1, r.q_cum2, r.q_cum3, r.q_cum4];
+    qs.forEach(function(q, i){
+      var d = document.createElement("div");
+      d.className = "q";
+      d.innerHTML = '<div class="qn">' + q.q + ' <span>' + q.period + '</span></div>' +
+        '<div class="qa">' + fmt2(amts[i]) + '</div>' +
+        '<div class="qd">Due ' + q.due + '</div>' +
+        '<div class="qc">Cumulative ' + fmt2(cums[i]) + '</div>';
+      grid.appendChild(d);
+    });
+    document.getElementById("quarterBadge").textContent = r.year + " · " + fmt2(r.q1) + " / quarter";
+    document.getElementById("quarterNote").textContent =
+      "Quarterly reserve = (Schedule H line 26 " + fmt2(r.line26) + " + state unemployment " + fmt2(r.state_unemp_tax) +
+      ") ÷ 4 = " + fmt2(r.quarterly_total) + " per year. Even pay is assumed — if wages are seasonal or uneven, reserve as wages are paid. " +
+      "Household employment taxes are reported on Schedule H (Form 1040) and carried to Schedule 2 (Form 1040), line 17a, due April 15 of the following year.";
+  }
+
+  function renderScheduleH(r){
+    document.getElementById("shA").textContent = r.fica_applies ? "Yes" : "No";
+    document.getElementById("sh1").textContent = fmt2(r.line1);
+    document.getElementById("sh2").textContent = fmt2(r.line2);
+    document.getElementById("sh3").textContent = fmt2(r.line3);
+    document.getElementById("sh4").textContent = fmt2(r.line4);
+    document.getElementById("sh5").textContent = fmt2(r.line5);
+    document.getElementById("sh6").textContent = fmt2(r.line6);
+    document.getElementById("sh7").textContent = fmt2(r.line7);
+    document.getElementById("sh8").textContent = fmt2(r.line8);
+    document.getElementById("sh9").textContent = r.line9_yes ? "Yes" : "No";
+    document.getElementById("sh15").textContent = fmt2(r.line15);
+    document.getElementById("sh16").textContent = fmt2(r.line16);
+    document.getElementById("sh25").textContent = fmt2(r.line25);
+    document.getElementById("sh26").textContent = fmt2(r.line26);
+    document.getElementById("sh27").textContent = "Schedule 2, line 17a";
+  }
+
+  function renderNotes(r){
+    var ul = document.getElementById("notesList");
+    ul.innerHTML = "";
+    var items = [];
+    var th = "$" + r.fica_threshold.toLocaleString("en-US");
+
+    if (r.annual_gross <= 0){
+      items.push({ cls:"warn", ic:"!", text:"Enter pay and hours to see your estimate. At $0 wages no household employment tax applies." });
+    } else if (!r.fica_applies){
+      items.push({ cls:"warn", ic:"!", text:"Annual cash wages of " + fmt0(r.annual_gross) + " are below the " + r.year + " " + th + " FICA wage test, so no Social Security or Medicare tax applies. At " + th + " or more, FICA applies to all cash wages — including the first " + th + "." });
+    } else {
+      items.push({ cls:"", ic:"✓", text:"Cash wages of " + fmt0(r.annual_gross) + " meet the " + r.year + " " + th + " FICA wage test — Social Security and Medicare apply to all cash wages from dollar one." });
+    }
+
+    if (r.ss_cap_reached){
+      items.push({ cls:"note-flag", ic:"!", text:"Wages exceed the " + r.year + " Social Security wage base of " + fmt0(r.ss_wage_base) + ". Social Security stops at that cap (" + fmt2(r.ee_ss) + " employee and " + fmt2(r.er_ss) + " employer); Medicare continues on every dollar." });
+    }
+    if (r.addl_medicare_applies){
+      items.push({ cls:"note-flag", ic:"!", text:"Wages exceed $200,000: withhold 0.9% Additional Medicare Tax of " + fmt2(r.ee_addl) + " from the employee. There is no employer match. The threshold applies to the employee's total wages from all employers." });
+    }
+    if (r.fed_unemp_test){
+      items.push({ cls:"", ic:"✓", text:"Quarterly wages reach the $1,000 Federal Unemployment test: pay " + r.fed_rate_pct.toFixed(2) + "% on the first $7,000 per employee (" + fmt2(r.fed_unemp_taxable) + " × rate = " + fmt2(r.fed_unemp_tax) + "; $42 maximum at 0.6%)." });
+    } else if (r.annual_gross > 0){
+      items.push({ cls:"warn", ic:"!", text:"Under the $1,000-per-calendar-quarter Federal Unemployment test at about " + fmt2(r.annual_gross / 4) + " per quarter: no Federal Unemployment tax is due at this pay level. A single quarter of $1,000 or more would trigger it." });
+    }
+    if (r.cover_fica){
+      items.push({ cls:"note-flag", ic:"!", text:"You are covering the employee's 7.65% share (" + fmt2(r.employer_paid_ee_fica) + "). Gross-up note: per the Schedule H instructions, the employer-paid employee share is extra wages for federal income tax (Form W-2 box 1) but is not Social Security/Medicare wages (boxes 3 and 5) and not Federal Unemployment wages. Report it in boxes 4 and 6 and keep it out of boxes 3 and 5." });
+    }
+    if (Math.abs(r.fed_rate_pct - 0.6) > 1e-9){
+      items.push({ cls:"warn", ic:"!", text:"Federal Unemployment effective rate is set to " + r.fed_rate_pct.toFixed(2) + "% instead of the standard 0.6%. That is appropriate for a credit-reduction state (2026: California) or if state contributions were paid late." });
+    }
+    items.push({ cls:"", ic:"i", text:"State unemployment is estimated at " + r.state_rate_pct.toFixed(2) + "% on the first " + fmt0(r.state_wage_base) + " (" + fmt2(r.state_unemp_tax) + "). State rates, wage bases and new-employer rules vary — replace these with your state's figures." });
+    items.push({ cls:"", ic:"i", text:"Estimated take-home is before any state income tax withholding and assumes the employee's 7.65% FICA share is withheld from pay. Employee FICA is " + fmt2(r.ee_fica_total) + " and total employer taxes are " + fmt2(r.er_payroll_taxes) + "." });
+
+    items.forEach(function(it){
+      var li = document.createElement("li");
+      if (it.cls) li.className = it.cls;
+      li.innerHTML = '<span class="ic">' + it.ic + '</span><span>' + it.text + '</span>';
+      ul.appendChild(li);
+    });
+  }
+
+  function update(){
+    var s = readState();
+    var r = compute(s);
+    render(r);
+  }
+
+  // ------------------------------------------------------------ events
+  $$("#segYear button").forEach(function(b){
+    b.addEventListener("click", function(){
+      ui.year = Number(b.dataset.year);
+      $$("#segYear button").forEach(function(x){
+        var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      syncYearHint(); update();
+    });
+  });
+  $$("#segMode button").forEach(function(b){
+    b.addEventListener("click", function(){
+      ui.pay_mode = b.dataset.paymode;
+      $$("#segMode button").forEach(function(x){
+        var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      document.getElementById("rateLabel").textContent = ui.pay_mode === "salary" ? "Weekly salary" : "Hourly rate";
+      update();
+    });
+  });
+  ["rate","regHours","otHours","weeks","payFreq","stateRate","stateBase","fedRate","ftValue"].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("input", update);
+    el.addEventListener("change", update);
+  });
+  ["otOn","coverFica"].forEach(function(id){
+    document.getElementById(id).addEventListener("change", update);
+  });
+  document.getElementById("ftMode").addEventListener("change", function(){ syncFt(); update(); });
+
+  $$(".preset").forEach(function(b){
+    b.addEventListener("click", function(){
+      var s = PRESETS[b.dataset.preset];
+      if (s){ setInputs(s); update(); }
+    });
+  });
+  document.getElementById("resetDemo").addEventListener("click", function(){
+    setInputs(DEMO); update();
+  });
+
+  window.__moatoolsCalc = compute;
+  window.__moatoolsSet = function(s){ setInputs(s); update(); return window.__moatools; };
+
+  // initial render
+  setInputs(DEMO);
+  update();
+})();
+</script>
+</body>
+</html>
