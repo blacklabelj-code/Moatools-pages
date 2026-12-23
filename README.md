@@ -24,3 +24,4 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - Repair Ticket, Warranty & Service Intake Studio (PWA) — `/repair-ticket-studio/`
 - US 2026/2027 Household Employer (Nanny Tax · Schedule H) Calculator & Toolkit — `/nanny-tax-planner/`
 - Lost & Found, Package Locker & Visitor Log Studio (PWA) — `/visitor-locker-studio/`
+- US 2026/2027 529 Plan to Roth IRA Rollover ($35,000 Cap) & State Tax Deduction Simulator — `/529-roth-planner/`
