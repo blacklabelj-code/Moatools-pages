@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MoaTools 529-to-Roth IRA Rollover ($35,000 cap) & State Tax Deduction Simulator for 2026/2027: 15-year rule, 5-year lookback, annual IRA limits, multi-year schedule, state tax savings and non-qualified withdrawal penalty comparison.">
+<title>529 Plan to Roth IRA Rollover Simulator (2026 / 2027) — MoaTools</title>
+<style>
+  :root{
+    --navy:#0f1b2d; --navy2:#16273f; --navy3:#1e3452;
+    --teal:#0f766e; --teal-d:#0b5d56; --teal-l:#e6f5f2; --teal-m:#b9e3db;
+    --amber:#b45309; --amber-l:#fdf3e3; --amber-b:#e8c98a;
+    --red:#b42318; --red-l:#fdecea; --green:#0b7a53; --green-l:#e9f7f1;
+    --violet:#6d28d9; --violet-l:#f1ebfd; --blue:#1d4ed8; --blue-l:#eaf0fd;
+    --ink:#0b1220; --muted:#5b6b82; --muted2:#7d8ba1; --line:#dbe3ee; --line2:#e9eef5;
+    --bg:#f3f6fa; --surface:#ffffff; --surface2:#f8fafc;
+    --radius:14px; --shadow:0 1px 2px rgba(15,27,45,.05), 0 8px 24px rgba(15,27,45,.06);
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+  button,input,select{font:inherit}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  /* ---------- header ---------- */
+  header.hero{background:
+      radial-gradient(900px 380px at 88% -10%, rgba(20,184,166,.28), transparent 60%),
+      radial-gradient(700px 320px at 8% 120%, rgba(245,158,11,.14), transparent 60%),
+      linear-gradient(160deg, #0b1524 0%, #12233a 55%, #16304d 100%);
+    color:#fff;padding:26px 0 30px;border-bottom:1px solid #0a1320}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;font-size:17px}
+  .brand .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(150deg,#2dd4bf,#0f766e);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .brand .mark svg{width:19px;height:19px;display:block}
+  .edition{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a7f3d0;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.35);padding:5px 10px;border-radius:999px}
+  .cta-top{display:inline-flex;align-items:center;gap:8px;background:#f59e0b;color:#1b1203;text-decoration:none;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:10px;box-shadow:0 6px 18px rgba(245,158,11,.28);transition:transform .12s ease, box-shadow .12s ease;white-space:nowrap}
+  .cta-top:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(245,158,11,.36)}
+  h1{margin:22px 0 8px;font-size:clamp(25px,4.2vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:850}
+  h1 .accent{color:#5eead4}
+  .sub{max-width:820px;color:#c7d6e8;font-size:clamp(13.5px,1.6vw,16px);margin:0}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .pill{font-size:12px;font-weight:700;color:#dff7f1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:5px 10px;border-radius:999px}
+  .hero-note{margin-top:12px;font-size:12px;color:#9fb3cc}
+  /* ---------- preset bar ---------- */
+  .presetbar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(15,27,45,.05)}
+  .presetbar .wrap{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:thin}
+  @media (min-width:1024px){.presetbar .wrap{flex-wrap:wrap;overflow-x:visible;row-gap:6px}}
+  @media (min-width:1024px){.presetbar .chip.reset{margin-left:auto}}
+  .presetbar .lbl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;margin-right:2px}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:650;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .12s ease}
+  .chip:hover{border-color:var(--teal);color:var(--teal-d);background:var(--teal-l)}
+  .chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .chip.reset{margin-left:auto;border-style:dashed;color:var(--muted)}
+  /* ---------- sections & cards ---------- */
+  main{padding:22px 0 40px}
+  section{margin:0 0 22px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+  .sec-num{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--teal-d);background:var(--teal-l);border:1px solid var(--teal-m);border-radius:999px;padding:2px 8px}
+  .sec-head h2{margin:0;font-size:19px;letter-spacing:-.01em}
+  .sec-head .hint{font-size:12.5px;color:var(--muted)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .card.flat{box-shadow:none}
+  .card h3{margin:0 0 4px;font-size:14px;letter-spacing:.02em}
+  .card .kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .grid2 > *{min-width:0}
+  .card{min-width:0}
+  .kpis > *,.mini-kpis > *{min-width:0}
+  section{min-width:0}
+  .tbl-scroll{max-width:100%}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid2.wide-left{grid-template-columns:1.08fr .92fr}
+  @media (max-width:920px){.grid2,.grid2.wide-left{grid-template-columns:1fr}}
+  /* ---------- inputs ---------- */
+  .input-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px}
+  @media (max-width:980px){.input-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:720px){.input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:420px){.input-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .field label{font-size:12px;font-weight:700;color:#2b3a4f;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+  .field label small{font-weight:600;color:var(--muted2);font-size:11px}
+  .field .hint{font-size:11px;color:var(--muted);line-height:1.35}
+  .inp{position:relative;display:flex;align-items:center}
+  .inp .pfx,.inp .sfx{position:absolute;font-size:12.5px;color:var(--muted);font-weight:650;pointer-events:none}
+  .inp .pfx{left:10px}.inp .sfx{right:10px}
+  input[type=number], input[type=text], select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);outline:none;transition:border-color .12s ease, box-shadow .12s ease;min-height:38px}
+  .inp.has-pfx input{padding-left:22px}
+  .inp.has-sfx input{padding-right:26px}
+  input[type=number]{font-variant-numeric:tabular-nums;font-weight:650}
+  input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 16px,calc(100% - 10px) 16px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px;font-weight:650}
+  .segs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface2);width:100%}
+  .segs button{flex:1;border:0;background:transparent;padding:8px 10px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;transition:all .12s ease}
+  .segs button.active{background:var(--teal);color:#fff}
+  .checkline{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:8px 10px;min-height:38px;cursor:pointer;font-size:13px;font-weight:650}
+  .checkline input{width:16px;height:16px;accent-color:var(--teal);margin:0}
+  .checkline small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+  .custom-panel{margin-top:12px;padding:12px;border:1px dashed var(--amber-b);border-radius:12px;background:var(--amber-l)}
+  .custom-panel[hidden]{display:none}
+  .custom-panel .cp-title{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+  .lookback-row{grid-column:span 2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px;border:1px solid var(--line2);border-radius:12px;background:var(--surface2)}
+  @media (max-width:720px){.lookback-row{grid-column:span 2}}
+  @media (max-width:520px){.lookback-row{grid-template-columns:repeat(2,minmax(0,1fr));grid-column:span 1}}
+  .lookback-row .lb-title{grid-column:1/-1;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .lookback-row .lb-title span{font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted2)}
+  .span2{grid-column:span 2}
+  @media (max-width:720px){.span2{grid-column:span 2}}
+  @media (max-width:420px){.span2{grid-column:span 1}}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:9px;cursor:pointer;transition:all .12s ease}
+  .btn:hover{border-color:var(--teal);color:var(--teal-d);background:var(--teal-l)}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.primary:hover{background:var(--navy3);color:#fff}
+  .btn.file{position:relative;overflow:hidden}
+  .btn.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:100px}
+  .toolbar .note{font-size:11.5px;color:var(--muted);margin-left:auto}
+  /* ---------- KPI ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  @media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:480px){.kpis{grid-template-columns:1fr}}
+  .kpi{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 13px;box-shadow:var(--shadow);overflow:hidden}
+  .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+  .kpi.hero-kpi{background:linear-gradient(155deg,#0f766e 0%,#0b5d56 100%);border-color:#0b5d56;color:#fff}
+  .kpi.hero-kpi:before{background:#5eead4}
+  .kpi .k-label{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .kpi.hero-kpi .k-label{color:#c9f3ea}
+  .kpi .k-val{font-size:clamp(22px,2.7vw,30px);font-weight:850;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .kpi .k-sub{font-size:12px;color:var(--muted);line-height:1.35}
+  .kpi.hero-kpi .k-sub{color:#d5f5ef}
+  .kpi.teal:before{background:var(--teal)} .kpi.amber:before{background:#d97706}
+  .kpi.violet:before{background:var(--violet)} .kpi.red:before{background:var(--red)}
+  .kpi.blue:before{background:var(--blue)} .kpi.green:before{background:var(--green)}
+  .mini-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+  @media (max-width:980px){.mini-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:480px){.mini-kpis{grid-template-columns:1fr}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:1px}
+  .mini .m-label{font-size:11px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .mini .m-val{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+  .mini .m-sub{font-size:11px;color:var(--muted2)}
+  /* ---------- capacity bars & checklist ---------- */
+  .cap-bars{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+  .caprow{display:grid;grid-template-columns:150px 1fr 92px;gap:9px;align-items:center;font-size:12.5px}
+  @media (max-width:520px){.caprow{grid-template-columns:110px 1fr 80px;font-size:11.5px}}
+  .caprow .cl{font-weight:650;color:#2b3a4f}
+  .caprow .ct{height:12px;background:#eef2f7;border-radius:999px;overflow:hidden;position:relative}
+  .caprow .cf{height:100%;border-radius:999px;background:linear-gradient(90deg,#14b8a6,#0f766e);transition:width .25s ease}
+  .caprow.result .cf{background:linear-gradient(90deg,#f59e0b,#b45309)}
+  .caprow .cv{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+  .binding{margin-top:12px;font-size:12.5px;background:var(--amber-l);border:1px solid var(--amber-b);color:#7c3a06;border-radius:10px;padding:9px 11px;display:flex;gap:8px;align-items:baseline}
+  .binding b{font-weight:800}
+  .checklist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .chk{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid var(--line2);border-radius:9px;font-size:12.5px;background:var(--surface2)}
+  .chk .st{font-size:10.5px;font-weight:850;letter-spacing:.05em;padding:2px 7px;border-radius:999px;min-width:46px;text-align:center}
+  .chk .st.pass{background:var(--green-l);color:var(--green);border:1px solid #bfe8d6}
+  .chk .st.fail{background:var(--red-l);color:var(--red);border:1px solid #f4c7c3}
+  .chk .cname{font-weight:650}
+  .chk .cdetail{margin-left:auto;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums;text-align:right}
+  .overall{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:11px;padding:10px 12px;font-weight:800;font-size:13.5px;background:var(--teal-l);color:var(--teal-d);border:1px solid var(--teal-m)}
+  .overall.no{background:var(--amber-l);color:#7c3a06;border-color:var(--amber-b)}
+  /* ---------- state card ---------- */
+  .state-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+  .state-name{font-size:20px;font-weight:850;letter-spacing:-.01em}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid transparent}
+  .badge.deduction{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal-m)}
+  .badge.credit{background:var(--violet-l);color:var(--violet);border-color:#d9c8f8}
+  .badge.none{background:#eef2f7;color:var(--muted);border-color:var(--line)}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  @media (max-width:520px){.stat-grid{grid-template-columns:1fr}}
+  .stat{border:1px solid var(--line2);border-radius:10px;padding:9px 11px;background:var(--surface2)}
+  .stat .sl{font-size:11px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .stat .sv{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+  .stat .ss{font-size:11px;color:var(--muted2)}
+  .stat.savings{background:var(--teal-l);border-color:var(--teal-m)}
+  .stat.savings .sv{color:var(--teal-d)}
+  .note-box{margin-top:10px;font-size:12px;line-height:1.45;color:#3b4a5f;background:#f6f8fb;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:8px 10px}
+  .note-box b{font-weight:750}
+  /* ---------- schedule ---------- */
+  .chips-row{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+  .chipstat{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12px;font-weight:650;color:var(--muted)}
+  .chipstat b{color:var(--ink);font-size:13.5px;margin-left:4px;font-variant-numeric:tabular-nums}
+  .chart-wrap{border:1px solid var(--line2);border-radius:12px;background:var(--surface2);padding:8px 8px 4px;overflow:hidden}
+  #schedChart{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:4px 6px 6px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .tbl-scroll{overflow-x:auto;border:1px solid var(--line2);border-radius:12px;margin-top:12px}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
+  table.data th{position:sticky;top:0;background:var(--navy2);color:#fff;text-align:right;font-weight:750;padding:8px 9px;font-size:11px;letter-spacing:.04em;white-space:nowrap}
+  table.data th:first-child,table.data td:first-child{text-align:left}
+  table.data td{padding:7px 9px;text-align:right;border-top:1px solid var(--line2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data tbody tr:nth-child(even){background:var(--surface2)}
+  table.data tr.done td{color:var(--muted)}
+  table.data tr.zero td{color:var(--muted2)}
+  table.data tr.hl td{background:#fff8ea;font-weight:750}
+  table.data td.pillcell span{font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;background:var(--green-l);color:var(--green)}
+  table.data td.pillcell span.no{background:var(--red-l);color:var(--red)}
+  table.compare{min-width:560px}
+  table.compare td:first-child{font-weight:600}
+  /* ---------- compare & magi ---------- */
+  .cmp-pos{color:var(--red);font-weight:750}
+  .cmp-zero{color:var(--green);font-weight:750}
+  .cmp-total td{font-weight:800;background:var(--red-l)!important;color:var(--red)}
+  .cmp-roll td{background:var(--teal-l)!important;color:var(--teal-d);font-weight:750}
+  .magi-bar{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+  .magi-row{display:grid;grid-template-columns:160px 1fr 96px;gap:9px;align-items:center;font-size:12.5px}
+  @media (max-width:520px){.magi-row{grid-template-columns:110px 1fr 84px;font-size:11.5px}}
+  .magi-row .mt{height:12px;background:#eef2f7;border-radius:999px;overflow:hidden}
+  .magi-row .mf{height:100%;border-radius:999px}
+  .magi-row .mf.direct{background:linear-gradient(90deg,#93c5fd,#1d4ed8)}
+  .magi-row .mf.roll{background:linear-gradient(90deg,#5eead4,#0f766e)}
+  .status-banner{margin-top:12px;font-size:12.5px;font-weight:700;border-radius:10px;padding:9px 11px;background:var(--blue-l);color:#1e3a8a;border:1px solid #c7d9fb}
+  .status-banner.good{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal-m)}
+  /* ---------- toolkit CTA ---------- */
+  .toolkit{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;align-items:center;background:linear-gradient(150deg,#0f1b2d,#18304c);border:0;color:#fff}
+  @media (max-width:820px){.toolkit{grid-template-columns:1fr}}
+  .toolkit h3{font-size:20px;letter-spacing:-.01em;color:#fff;margin:0 0 6px}
+  .toolkit p{color:#c7d6e8;font-size:13.5px;margin:0 0 10px}
+  .toolkit ul{margin:0;padding-left:18px;color:#c7d6e8;font-size:12.5px;columns:2;column-gap:22px}
+  @media (max-width:520px){.toolkit ul{columns:1}}
+  .toolkit .buy{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+  .cta-big{display:inline-flex;justify-content:center;align-items:center;gap:9px;background:#f59e0b;color:#1b1203;text-decoration:none;font-weight:850;font-size:15px;padding:13px 16px;border-radius:12px;box-shadow:0 8px 22px rgba(245,158,11,.3)}
+  .cta-big small{display:block;font-weight:600;font-size:11px;opacity:.8}
+  .cta-sec{font-size:11.5px;color:#9fb3cc;text-align:center}
+  /* ---------- footer & toast ---------- */
+  footer{border-top:1px solid var(--line);background:#fff;padding:22px 0 30px;color:var(--muted);font-size:12px;line-height:1.55}
+  footer h4{margin:0 0 5px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}
+  footer ul{margin:0 0 12px;padding-left:17px}
+  .foot-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+  @media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#0f1b2d;color:#fff;padding:10px 15px;border-radius:10px;font-size:13px;font-weight:650;box-shadow:0 10px 30px rgba(15,27,45,.35);opacity:0;pointer-events:none;transition:all .2s ease;z-index:99;max-width:90vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  @media print{
+    .presetbar,.toolbar,.btn,.cta-top,.cta-big,#toast,.chip{display:none!important}
+    header.hero{background:#0f1b2d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff}
+    .card,.kpi,.mini{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V10l5 3 3-6 3 6 5-3v8"/><path d="M4 21h16"/></svg>
+        </span>
+        <span>MoaTools</span>
+        <span class="edition">2026 / 2027 Edition</span>
+      </div>
+      <a class="cta-top" href="https://blacklabel00.gumroad.com/l/529-roth-planner" target="_blank" rel="noopener">Get the $24 Excel Toolkit →</a>
+    </div>
+    <h1>529 Plan → <span class="accent">Roth IRA</span> Rollover Simulator</h1>
+    <p class="sub">Can your leftover 529 balance move tax-free into the beneficiary's Roth IRA? Model the SECURE 2.0 <b>$35,000 lifetime cap</b>, the <b>15-year account rule</b>, the <b>5-year contribution lookback</b>, annual IRA limits, earned income, your <b>state 529 tax benefit</b>, and the true cost of a non-qualified withdrawal — for 2026 or 2027.</p>
+    <div class="pills">
+      <span class="pill">$35,000 lifetime / beneficiary</span>
+      <span class="pill">15-year account rule</span>
+      <span class="pill">5-year lookback (contributions + earnings)</span>
+      <span class="pill">MAGI limit waived</span>
+      <span class="pill">15 states + custom</span>
+    </div>
+    <p class="hero-note">Educational estimator only — not tax advice. Runs entirely in your browser; no data leaves this page.</p>
+  </div>
+</header>
+
+<div class="presetbar" role="navigation" aria-label="Example presets">
+  <div class="wrap" id="presetBar">
+    <span class="lbl">Try a scenario</span>
+    <button class="chip" data-preset="default">Sample · Alex Rivera · NY 2026</button>
+    <button class="chip" data-preset="age50">Age 50+ · 2027</button>
+    <button class="chip" data-preset="not15">15-year fail (2015)</button>
+    <button class="chip" data-preset="lowearned">Low earned income</button>
+    <button class="chip" data-preset="ca">California</button>
+    <button class="chip" data-preset="in">Indiana credit</button>
+    <button class="chip" data-preset="custom">Custom 5%</button>
+    <button class="chip" data-preset="capfull">$35K cap used</button>
+    <button class="chip reset" id="resetDemo">↺ Reset</button>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- ============ 01 INPUTS ============ -->
+    <section id="inputs">
+      <div class="sec-head"><span class="sec-num">01</span><h2>Your 529 &amp; beneficiary</h2><span class="hint">Yellow-tinted fields follow the same schema as the Excel workbook (JSON/CSV export below).</span></div>
+      <div class="card">
+        <div class="input-grid">
+          <div class="field">
+            <label for="segYear">Tax year <small>IRS limit year</small></label>
+            <div class="segs" id="segYear" role="group" aria-label="Tax year">
+              <button type="button" data-year="2026" class="active">2026</button>
+              <button type="button" data-year="2027">2027</button>
+            </div>
+            <span class="hint" id="yearHint">IRS Notice 2025-67 · IRA limit $7,500</span>
+          </div>
+          <div class="field">
+            <label for="filing">Filing status</label>
+            <select id="filing">
+              <option value="single">Single (incl. Head of Household)</option>
+              <option value="mfj">Married Filing Jointly (incl. QSS)</option>
+              <option value="mfs">Married Filing Separately</option>
+            </select>
+            <span class="hint">Sets the state cap and the direct-Roth MAGI range.</span>
+          </div>
+          <div class="field">
+            <label for="state">State (529 benefit)</label>
+            <select id="state"></select>
+            <span class="hint" id="stateHint">2026 published caps · verify with your state.</span>
+          </div>
+          <div class="field">
+            <label for="age50">Beneficiary age</label>
+            <label class="checkline" for="age50" style="margin:0;flex:1">
+              <input type="checkbox" id="age50">
+              <span>Age 50 or older <small>adds $1,100 catch-up → $8,600 annual limit</small></span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="openYear">529 account opening year <small>15-year rule</small></label>
+            <div class="inp"><input type="number" id="openYear" inputmode="numeric" min="1980" max="2040" step="1"></div>
+            <span class="hint" id="openHint"></span>
+          </div>
+          <div class="field">
+            <label for="balance">529 account balance <small>before rollover</small></label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="balance" inputmode="decimal" min="0" step="100"></div>
+          </div>
+          <div class="field">
+            <label for="older">Contributions made &gt; 5 years ago <small>seasoned</small></label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="older" inputmode="decimal" min="0" step="100"></div>
+          </div>
+          <div class="field">
+            <label for="priorRoll">Prior 529→Roth rollovers <small>lifetime used</small></label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="priorRoll" inputmode="decimal" min="0" step="1000"></div>
+            <span class="hint">$35,000 lifetime cap per beneficiary.</span>
+          </div>
+
+          <div class="lookback-row">
+            <div class="lb-title">Contributions during the 5-year lookback window <span id="lbWindowLabel"></span></div>
+            <div class="field"><label for="lb1" class="lbYear">Year − 4</label><div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="lb1" inputmode="decimal" min="0" step="100"></div></div>
+            <div class="field"><label for="lb2" class="lbYear">Year − 3</label><div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="lb2" inputmode="decimal" min="0" step="100"></div></div>
+            <div class="field"><label for="lb3" class="lbYear">Year − 2</label><div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="lb3" inputmode="decimal" min="0" step="100"></div></div>
+            <div class="field"><label for="lb4" class="lbYear">Year − 1</label><div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="lb4" inputmode="decimal" min="0" step="100"></div></div>
+            <div class="field"><label for="lb5" class="lbYear">Year (current)</label><div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="lb5" inputmode="decimal" min="0" step="100"></div></div>
+          </div>
+
+          <div class="field">
+            <label for="earned">Beneficiary earned income <small>taxable compensation</small></label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="earned" inputmode="decimal" min="0" step="500"></div>
+          </div>
+          <div class="field">
+            <label for="existingIRA">Other IRA contributions this year <small>Traditional + Roth</small></label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="existingIRA" inputmode="decimal" min="0" step="100"></div>
+          </div>
+          <div class="field">
+            <label for="fedRate">Federal marginal tax rate <small>non-qualified comparison</small></label>
+            <div class="inp has-sfx"><input type="number" id="fedRate" inputmode="decimal" min="0" max="60" step="1"><span class="sfx">%</span></div>
+          </div>
+          <div class="field">
+            <label for="magi">Modified AGI <small>direct Roth comparison</small></label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="magi" inputmode="decimal" min="0" step="1000"></div>
+            <span class="hint">MAGI is ignored for 529→Roth rollovers.</span>
+          </div>
+
+          <div class="field">
+            <label for="withdrawal">Non-qualified withdrawal to compare</label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="withdrawal" inputmode="decimal" min="0" step="500"></div>
+          </div>
+          <div class="field">
+            <label for="priorBenefit">Prior state benefit claimed <small>$ deducted or credit received</small></label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="priorBenefit" inputmode="decimal" min="0" step="1000"></div>
+            <span class="hint">Used for the pro-rata state recapture estimate.</span>
+          </div>
+          <div class="field">
+            <label for="stateOverride">State rate override <small>0 = state default</small></label>
+            <div class="inp has-sfx"><input type="number" id="stateOverride" inputmode="decimal" min="0" max="20" step="0.01"><span class="sfx">%</span></div>
+            <span class="hint" id="overrideHint"></span>
+          </div>
+          <div class="field">
+            <label for="recapture">State recapture on non-qualified withdrawal</label>
+            <label class="checkline" for="recapture" style="margin:0;flex:1">
+              <input type="checkbox" id="recapture">
+              <span>Recapture applies <small>preset default per state; edit if needed</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="custom-panel" id="customPanel" hidden>
+          <div class="cp-title">Custom state details</div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="custType">Benefit type</label>
+              <select id="custType"><option value="Deduction">Deduction</option><option value="Credit">Credit</option><option value="None">None</option></select>
+            </div>
+            <div class="field">
+              <label for="custCapS">Annual cap — Single / MFS</label>
+              <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="custCapS" inputmode="decimal" min="0" step="500"></div>
+            </div>
+            <div class="field">
+              <label for="custCapJ">Annual cap — MFJ</label>
+              <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="custCapJ" inputmode="decimal" min="0" step="500"></div>
+            </div>
+            <div class="field">
+              <label for="custCreditRate">Credit rate</label>
+              <div class="inp has-sfx"><input type="number" id="custCreditRate" inputmode="decimal" min="0" max="100" step="1"><span class="sfx">%</span></div>
+            </div>
+            <div class="field">
+              <label for="custCreditMax">Credit maximum</label>
+              <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="custCreditMax" inputmode="decimal" min="0" step="100"></div>
+            </div>
+            <div class="field">
+              <label for="custCarry">Carryforward</label>
+              <label class="checkline" for="custCarry" style="margin:0;flex:1"><input type="checkbox" id="custCarry"><span>Excess carries forward</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn" id="btnJson" type="button">⬇ Download JSON</button>
+          <button class="btn" id="btnCsv" type="button">⬇ Download CSV</button>
+          <button class="btn" id="btnSchedCsv" type="button">⬇ Schedule CSV</button>
+          <label class="btn file">⬆ Import JSON / CSV<input type="file" id="importFile" accept=".json,.csv,application/json,text/csv"></label>
+          <span class="note">Same field schema as <b>Inputs</b> in the $24 Excel workbook.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 RESULTS ============ -->
+    <section id="results">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Your rollover at a glance</h2><span class="hint" id="resultYearHint"></span></div>
+      <div class="kpis">
+        <div class="kpi hero-kpi">
+          <div class="k-label">Max 529→Roth rollover this year</div>
+          <div class="k-val" id="kpiMax">$0</div>
+          <div class="k-sub" id="kpiMaxSub"></div>
+        </div>
+        <div class="kpi teal">
+          <div class="k-label">15-year account rule</div>
+          <div class="k-val" id="kpiRule">—</div>
+          <div class="k-sub" id="kpiRuleSub"></div>
+        </div>
+        <div class="kpi blue">
+          <div class="k-label">Lifetime $35,000 cap remaining</div>
+          <div class="k-val" id="kpiLifetime">$0</div>
+          <div class="k-sub" id="kpiLifetimeSub"></div>
+        </div>
+        <div class="kpi amber">
+          <div class="k-label">State 529 tax savings this year</div>
+          <div class="k-val" id="kpiState">$0</div>
+          <div class="k-sub" id="kpiStateSub"></div>
+        </div>
+      </div>
+      <div class="mini-kpis">
+        <div class="mini"><span class="m-label">Seasoned eligible amount</span><span class="m-val" id="kpiSeasoned">$0</span><span class="m-sub" id="kpiSeasonedSub"></span></div>
+        <div class="mini"><span class="m-label">Annual rollover limit</span><span class="m-val" id="kpiAnnual">$0</span><span class="m-sub" id="kpiAnnualSub"></span></div>
+        <div class="mini"><span class="m-label">Non-qualified withdrawal cost</span><span class="m-val" id="kpiPenalty">$0</span><span class="m-sub" id="kpiPenaltySub"></span></div>
+        <div class="mini"><span class="m-label">Direct Roth allowed (MAGI)</span><span class="m-val" id="kpiDirect">$0</span><span class="m-sub" id="kpiDirectSub"></span></div>
+      </div>
+
+      <div class="grid2" style="margin-top:16px">
+        <div class="card">
+          <div class="kicker">Capacity funnel</div>
+          <h3>What limits this year's rollover?</h3>
+          <div class="cap-bars" id="capBars">
+            <div class="caprow"><span class="cl">Lifetime cap remaining</span><div class="ct"><div class="cf" id="barLife"></div></div><span class="cv" id="valLife">$0</span></div>
+            <div class="caprow"><span class="cl">Seasoned account amount</span><div class="ct"><div class="cf" id="barSeasoned"></div></div><span class="cv" id="valSeasoned">$0</span></div>
+            <div class="caprow"><span class="cl">Annual rollover limit</span><div class="ct"><div class="cf" id="barAnnual"></div></div><span class="cv" id="valAnnual">$0</span></div>
+            <div class="caprow result"><span class="cl"><b>This year's rollover</b></span><div class="ct"><div class="cf" id="barMax"></div></div><span class="cv" id="valMax">$0</span></div>
+          </div>
+          <div class="binding"><span>Binding constraint:</span><b id="binding">—</b></div>
+          <div class="checklist" id="checklist">
+            <div class="chk"><span class="st" id="chk15">—</span><span class="cname">Account open at least 15 years</span><span class="cdetail" id="chk15d"></span></div>
+            <div class="chk"><span class="st" id="chkSeasoned">—</span><span class="cname">Seasoned balance (older than 5 years)</span><span class="cdetail" id="chkSeasonedd"></span></div>
+            <div class="chk"><span class="st" id="chkLifetime">—</span><span class="cname">Lifetime $35,000 cap remaining</span><span class="cdetail" id="chkLifetimed"></span></div>
+            <div class="chk"><span class="st" id="chkAnnual">—</span><span class="cname">Annual IRA limit room</span><span class="cdetail" id="chkAnnuald"></span></div>
+            <div class="chk"><span class="st" id="chkEarned">—</span><span class="cname">Beneficiary earned-income room</span><span class="cdetail" id="chkEarnedd"></span></div>
+            <div class="chk"><span class="st pass" id="chkMagi">PASS</span><span class="cname">Roth MAGI limit does not apply to 529→Roth rollovers</span><span class="cdetail">IRC §529(c)(3)(E)</span></div>
+          </div>
+          <div class="overall" id="overallBox"><span id="chkOverall">—</span><span id="chkOverallDetail"></span></div>
+        </div>
+
+        <div class="card">
+          <div class="kicker">State 529 tax benefit</div>
+          <div class="state-head">
+            <div class="state-name" id="stateName">—</div>
+            <span class="badge deduction" id="stateType">—</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat savings"><div class="sl">Estimated state tax savings this year</div><div class="sv" id="stateSavings">$0</div><div class="ss" id="stateSavingsSub"></div></div>
+            <div class="stat"><div class="sl">Annual cap for your filing status</div><div class="sv" id="stateCap">$0</div><div class="ss" id="stateCapSub"></div></div>
+            <div class="stat"><div class="sl">Effective state marginal rate</div><div class="sv" id="stateRate">0%</div><div class="ss" id="stateRateSub"></div></div>
+            <div class="stat"><div class="sl">This year's 529 contribution</div><div class="sv" id="stateContrib">$0</div><div class="ss" id="stateContribSub"></div></div>
+            <div class="stat"><div class="sl" id="stateDedLabel">Deductible contribution</div><div class="sv" id="stateDeductible">$0</div><div class="ss" id="stateDeductibleSub"></div></div>
+            <div class="stat"><div class="sl">Carryforward / excess</div><div class="sv" id="stateCarry">$0</div><div class="ss" id="stateCarrySub"></div></div>
+          </div>
+          <div class="note-box" id="stateNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 SCHEDULE ============ -->
+    <section id="schedule">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Multi-year $35,000 rollover schedule</h2><span class="hint">Assumes no new 529 contributions, same earned income, no other IRA contributions in future years.</span></div>
+      <div class="card">
+        <div class="chips-row">
+          <span class="chipstat">15-year total<b id="schedTotal">$0</b></span>
+          <span class="chipstat">Active rollover years<b id="schedYears">0</b></span>
+          <span class="chipstat">$35,000 cap reached<b id="schedCompletion">—</b></span>
+          <span class="chipstat">First year rollover<b id="schedFirst">—</b></span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="schedChart" viewBox="0 0 780 270" role="img" aria-label="Rollover amount by year with cumulative rollover line"></svg>
+        </div>
+        <div class="legend"><span><i style="background:#0f766e"></i>Annual rollover (left axis)</span><span><i style="background:#f59e0b;border-radius:999px"></i>Cumulative rollover</span><span><i style="background:#cbd5e1"></i>$35,000 cap reference</span></div>
+        <div class="tbl-scroll">
+          <table class="data" id="schedTable">
+            <thead><tr><th>Plan year</th><th>Calendar year</th><th>Lookback excluded</th><th>Seasoned before</th><th>Lifetime cap before</th><th>Annual capacity</th><th>15-yr met</th><th>Rollover</th><th>Cumulative</th><th>Lifetime cap after</th><th>Balance after</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 COMPARISON ============ -->
+    <section id="compare">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Non-qualified withdrawal vs. 529→Roth rollover</h2><span class="hint">Only the earnings portion of a non-qualified withdrawal is taxed and penalized — plus possible state recapture.</span></div>
+      <div class="grid2 wide-left">
+        <div class="card">
+          <div class="kicker">True cost comparison</div>
+          <h3>What a non-qualified withdrawal really costs</h3>
+          <div class="tbl-scroll" style="margin-top:8px">
+            <table class="data compare" id="compareTable">
+              <thead><tr><th>Item</th><th>Non-qualified withdrawal</th><th>529→Roth rollover</th></tr></thead>
+              <tbody>
+                <tr><td>Amount</td><td id="nqAmount">$0</td><td id="rollAmount" class="cmp-zero">$0</td></tr>
+                <tr><td>Earnings portion</td><td id="nqEarnings">$0</td><td>—</td></tr>
+                <tr><td>Contribution (basis) portion</td><td id="nqBasis">$0</td><td>—</td></tr>
+                <tr><td>Federal income tax on earnings</td><td id="nqFed" class="cmp-pos">$0</td><td id="rollFed" class="cmp-zero">$0</td></tr>
+                <tr><td>10% federal additional tax (penalty)</td><td id="nqPenalty" class="cmp-pos">$0</td><td id="rollPenalty" class="cmp-zero">$0</td></tr>
+                <tr><td>State income tax on earnings</td><td id="nqStateTax" class="cmp-pos">$0</td><td>$0</td></tr>
+                <tr><td>Extra state penalty (e.g., CA 2.5%)</td><td id="nqExtra" class="cmp-pos">$0</td><td>$0</td></tr>
+                <tr><td>State recapture estimate</td><td id="nqRecap" class="cmp-pos">$0</td><td>$0</td></tr>
+                <tr class="cmp-total"><td>Total tax &amp; penalty cost</td><td id="nqTotal">$0</td><td id="rollCost">$0</td></tr>
+                <tr class="cmp-roll"><td>Net amount after taxes</td><td id="nqNet">$0</td><td id="rollNet">$0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box"><b>Effective cost <span id="nqEffCost">0%</span> of the withdrawal</b> · <span id="nqPer1000">$0</span> per $1,000 withdrawn. Rollover tax cost: <b>$0</b> when the SECURE 2.0 rules are met — and the money keeps growing tax-free in the Roth IRA. State rules can still differ (see state note).</div>
+        </div>
+
+        <div class="card">
+          <div class="kicker">MAGI check</div>
+          <h3>Direct Roth vs. 529→Roth rollover</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:4px 0 0">Direct Roth contributions are limited by MAGI. SECURE 2.0 529→Roth rollovers are <b>not</b> subject to the MAGI limit.</p>
+          <div class="magi-bar">
+            <div class="magi-row"><span style="font-weight:650">Direct Roth allowed</span><div class="mt"><div class="mf direct" id="magiBarDirect" style="width:0%"></div></div><span style="text-align:right;font-weight:750" id="directRoth">$0</span></div>
+            <div class="magi-row"><span style="font-weight:650">529→Roth rollover</span><div class="mt"><div class="mf roll" id="magiBarRoll" style="width:0%"></div></div><span style="text-align:right;font-weight:750" id="rolloverAllowed">$0</span></div>
+          </div>
+          <div class="status-banner" id="directStatus">—</div>
+          <div class="stat-grid" style="margin-top:10px">
+            <div class="stat"><div class="sl">Your MAGI</div><div class="sv" id="magiShown">$0</div><div class="ss" id="phaseRange">—</div></div>
+            <div class="stat"><div class="sl">Phase-out factor</div><div class="sv" id="magiFactor">0.00</div><div class="ss">1 = full · 0 = phased out</div></div>
+            <div class="stat"><div class="sl">Annual IRA limit</div><div class="sv" id="magiLimit">$0</div><div class="ss" id="magiLimitSub"></div></div>
+            <div class="stat"><div class="sl">Rollover advantage</div><div class="sv" id="magiAdvantage">$0</div><div class="ss">529→Roth minus direct Roth</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 TOOLKIT ============ -->
+    <section id="toolkit">
+      <div class="card toolkit">
+        <div>
+          <div class="kicker" style="color:#5eead4">MoaTools 529-to-Roth Rollover &amp; State Tax Toolkit · $24</div>
+          <h3>Take the full model to Excel &amp; Google Sheets</h3>
+          <p>Formula-driven workbook (no macros), a plain-English execution guide, a printable 15-Year Rule &amp; Annual IRA Cap tracker, and JSON/CSV templates that match this page field-for-field.</p>
+          <ul>
+            <li>7-tab workbook: Dashboard, Inputs, Eligibility, 15-yr Schedule, State &amp; Penalty, Lookback Ledger, Reference Tables</li>
+            <li>IRS 2026/2027 limits built in</li>
+            <li>15-state 529 benefit table + Custom state mode</li>
+            <li>Multi-year $35K schedule with chart</li>
+            <li>Non-qualified withdrawal &amp; recapture comparison</li>
+            <li>Direct Roth MAGI comparison</li>
+            <li>JSON / CSV round-trip templates</li>
+            <li>PDF guide &amp; printable tracker</li>
+          </ul>
+        </div>
+        <div class="buy">
+          <a class="cta-big" href="https://blacklabel00.gumroad.com/l/529-roth-planner" target="_blank" rel="noopener">Buy the Excel Toolkit — $24 →</a>
+          <div class="cta-sec">Instant download · Excel 2016+ &amp; Google Sheets · One-time purchase</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Official figures &amp; sources</h4>
+        <ul>
+          <li><b>2026:</b> IRS Notice 2025-67 — IRA annual limit $7,500; age 50+ catch-up +$1,100 ($8,600); Roth direct MAGI phase-out Single/HoH $153,000–$168,000, MFJ/QSS $242,000–$252,000, MFS $0–$10,000.</li>
+          <li><b>2027:</b> IRS Notice 2026-66 / IR-2026-136 — IRA annual limit $7,500; age 50+ catch-up +$1,100 ($8,600); Roth direct MAGI phase-out Single/HoH $158,000–$173,000, MFJ/QSS $250,000–$260,000, MFS $0–$10,000.</li>
+          <li><b>SECURE 2.0 §126 / IRC §529(c)(3)(E):</b> $35,000 lifetime per beneficiary; 15-year account; 5-year contribution lookback (contributions + attributed earnings); annual IRA limit reduced by other IRA contributions; beneficiary earned income required; direct trustee-to-trustee transfer; Roth MAGI limit waived; 10% additional tax on earnings for non-qualified withdrawals.</li>
+          <li><b>State benefits (2026 guides):</b> Nuveen 2026 state tax deduction guide, Scholar's Edge (Jan 2026), J.P. Morgan 2026 state tax map, ICI 2025/2026 Section 529 survey, and state tax authority pages. Verify every state figure with your state tax authority.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Important disclaimer</h4>
+        <p>This free simulator is an educational planning tool, not tax, legal or investment advice. State deduction caps, credit rules, recapture rules and 529-to-Roth conformity change frequently and depend on your income and filing status. Some states do not conform to the federal 529-to-Roth rollover (for example, California taxes the earnings and adds a 2.5% additional tax; Colorado treats a Roth rollover as a non-qualifying distribution; Indiana may recapture its credit). Confirm with your plan administrator, tax advisor and state tax authority before rolling over or filing.</p>
+        <p><b>Assumptions:</b> no prior 529 withdrawals, all contributions remain in the account, earnings are attributed pro-rata to contributions, and future plan years assume the same earned income, no new 529 contributions and no other IRA contributions. Illustrative state marginal rates are editable.</p>
+        <p style="margin-top:10px">© 2026 MoaTools · <a href="https://blacklabel00.gumroad.com/l/529-roth-planner" target="_blank" rel="noopener" style="color:var(--teal-d);font-weight:700">Excel Toolkit ($24)</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* =====================================================================
+   DATA — must match build/data.py exactly
+   ===================================================================== */
+const CAP_LIFETIME = 35000;
+const YEARS_RULE = 15;
+const LOOKBACK_YEARS = 5;
+const SCHEDULE_YEARS = 15;
+const PENALTY_RATE_PCT = 10;
+const IRA_BASE = {2026: 7500, 2027: 7500};
+const IRA_CATCHUP = {2026: 1100, 2027: 1100};
+const ROTH_PHASEOUT = {
+  2026: {single: [153000, 168000], mfj: [242000, 252000], mfs: [0, 10000]},
+  2027: {single: [158000, 173000], mfj: [250000, 260000], mfs: [0, 10000]}
+};
+
+const STATES = [
+  {code:"NY", name:"New York", type:"Deduction", cap_single:5000, cap_joint:10000, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:true, extra_penalty_pct:0, default_rate_pct:6.85,
+   note:"NY 529 only; $5,000 Single/MFS, $10,000 MFJ. Prior deductions recaptured on non-qualified withdrawals; confirm Roth rollover treatment with NY DTF."},
+  {code:"CA", name:"California", type:"None", cap_single:0, cap_joint:0, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:false, extra_penalty_pct:2.5, default_rate_pct:9.30,
+   note:"No 529 deduction. CA does not conform to 529-to-Roth rollovers: earnings are taxable in CA plus a 2.5% additional tax; non-qualified withdrawals also face the 2.5% tax."},
+  {code:"IL", name:"Illinois", type:"Deduction", cap_single:10000, cap_joint:20000, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:true, extra_penalty_pct:0, default_rate_pct:4.95,
+   note:"$10,000 Single/MFS, $20,000 MFJ. Deducted contributions are added back on non-qualified withdrawals; confirm Roth rollover treatment."},
+  {code:"PA", name:"Pennsylvania", type:"Deduction", cap_single:19000, cap_joint:38000, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:true, extra_penalty_pct:0, default_rate_pct:3.07,
+   note:"Tax parity: any state's 529 qualifies. $19,000 Single, $38,000 MFJ per beneficiary. Deducted principal is taxable again on non-qualified withdrawals."},
+  {code:"VA", name:"Virginia", type:"Deduction", cap_single:4000, cap_joint:4000, credit_rate_pct:0, credit_max:0, carryforward:true, recapture:true, extra_penalty_pct:0, default_rate_pct:5.75,
+   note:"$4,000 per account per year with unlimited carryforward (fully deductible at age 70+). Prior deductions recaptured on non-qualified withdrawals."},
+  {code:"OH", name:"Ohio", type:"Deduction", cap_single:4000, cap_joint:4000, credit_rate_pct:0, credit_max:0, carryforward:true, recapture:true, extra_penalty_pct:0, default_rate_pct:3.50,
+   note:"$4,000 per beneficiary (Single or MFJ) with unlimited carryforward; tax parity. Prior deductions added back on non-qualified withdrawals."},
+  {code:"NJ", name:"New Jersey", type:"Deduction", cap_single:10000, cap_joint:10000, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:true, extra_penalty_pct:0, default_rate_pct:6.37,
+   note:"NJBEST only; up to $10,000 per taxpayer, gross income must be $200,000 or less. Prior deducted contributions are added back on non-qualified distributions."},
+  {code:"CO", name:"Colorado", type:"Deduction", cap_single:26200, cap_joint:39200, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:true, extra_penalty_pct:0, default_rate_pct:4.40,
+   note:"CollegeInvest only; 2026 cap $26,200 Single / $39,200 MFJ per beneficiary. Colorado treats a 529-to-Roth rollover as non-qualifying: add back prior subtraction."},
+  {code:"MA", name:"Massachusetts", type:"Deduction", cap_single:1000, cap_joint:2000, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:true, extra_penalty_pct:0, default_rate_pct:5.00,
+   note:"$1,000 Single / $2,000 MFJ. Deduction recaptured on non-qualified withdrawals (exceptions: death, disability, scholarship)."},
+  {code:"MI", name:"Michigan", type:"Deduction", cap_single:5000, cap_joint:10000, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:true, extra_penalty_pct:0, default_rate_pct:4.25,
+   note:"MESP only; $5,000 Single / $10,000 MFJ. Deduction is reduced by qualified withdrawals during the year; non-qualified earnings are taxable."},
+  {code:"IN", name:"Indiana", type:"Credit", cap_single:0, cap_joint:0, credit_rate_pct:20, credit_max:1500, carryforward:false, recapture:true, extra_penalty_pct:0, default_rate_pct:3.00,
+   note:"20% credit on contributions up to $7,500 ($1,500 max; $750 MFS). Credit is recaptured on non-qualified withdrawals, and Indiana treats Roth rollovers as recapture events — confirm."},
+  {code:"GA", name:"Georgia", type:"Deduction", cap_single:4000, cap_joint:8000, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:true, extra_penalty_pct:0, default_rate_pct:5.19,
+   note:"$4,000 per beneficiary Single / $8,000 MFJ. Prior deductions recaptured on non-qualified withdrawals and outbound rollovers — confirm."},
+  {code:"TX", name:"Texas", type:"None", cap_single:0, cap_joint:0, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:false, extra_penalty_pct:0, default_rate_pct:0,
+   note:"No state income tax — no state 529 deduction or credit. Federal rules apply."},
+  {code:"FL", name:"Florida", type:"None", cap_single:0, cap_joint:0, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:false, extra_penalty_pct:0, default_rate_pct:0,
+   note:"No state income tax — no state 529 deduction or credit. Federal rules apply."},
+  {code:"WA", name:"Washington", type:"None", cap_single:0, cap_joint:0, credit_rate_pct:0, credit_max:0, carryforward:false, recapture:false, extra_penalty_pct:0, default_rate_pct:0,
+   note:"No state income tax — no state 529 deduction or credit. Federal rules apply."}
+];
+const STATE_BY_CODE = {};
+STATES.forEach(function(s){ STATE_BY_CODE[s.code] = s; });
+
+const CUSTOM_DEFAULT = {benefit_type:"Deduction", cap_single:0, cap_joint:0, credit_rate_pct:0, credit_max:0, carryforward:false};
+
+const PERSONA = {account_owner:"Jordan Rivera", beneficiary:"Alex Rivera"};
+
+const DEMO = {
+  schema: "moatools-529-roth-v1",
+  persona: PERSONA,
+  tax_year: 2026, age_50_plus: false, filing_status: "single",
+  account_opening_year: 2011, account_balance: 62000,
+  contrib_older_than_5y: 32000,
+  contrib_lookback_years: [3000, 3000, 4000, 4000, 5000],
+  prior_rollovers: 0, earned_income: 18000, existing_ira_contrib: 2500,
+  fed_marginal_rate_pct: 22, state: "NY", state_rate_override_pct: 0,
+  recapture_applies: true, prior_state_benefit: 12000, nonqual_withdrawal: 10000,
+  magi: 180000,
+  custom_state: {benefit_type:"Deduction", cap_single:0, cap_joint:0, credit_rate_pct:0, credit_max:0, carryforward:false}
+};
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function mk(over){
+  const s = clone(DEMO);
+  for (const k in over) s[k] = over[k];
+  return s;
+}
+const PRESETS = {
+  default: clone(DEMO),
+  age50: mk({tax_year:2027, age_50_plus:true, account_opening_year:2010, account_balance:48000,
+    contrib_older_than_5y:26000, contrib_lookback_years:[2000,2500,2500,3000,3000], prior_rollovers:20000,
+    earned_income:32000, existing_ira_contrib:1000, state:"NY", magi:160000, prior_state_benefit:9000, nonqual_withdrawal:12000}),
+  not15: mk({account_opening_year:2015}),
+  lowearned: mk({earned_income:4000, existing_ira_contrib:500}),
+  ca: mk({state:"CA", prior_state_benefit:0, recapture_applies:false, magi:180000}),
+  in: mk({state:"IN", prior_state_benefit:1500, recapture_applies:true}),
+  custom: mk({state:"CUSTOM", state_rate_override_pct:5, recapture_applies:true, prior_state_benefit:8000,
+    custom_state:{benefit_type:"Deduction", cap_single:8000, cap_joint:16000, credit_rate_pct:0, credit_max:0, carryforward:true}}),
+  capfull: mk({prior_rollovers:35000})
+};
+
+/* =====================================================================
+   ENGINE — mirrors build/engine.py step for step
+   ===================================================================== */
+function r2(x){ return Math.floor(x * 100 + 0.5) / 100; }
+function r0(x){ return Math.floor(x + 0.5); }
+function pctRate(p){ return Number((p / 100).toPrecision(12)); }
+function num(v, d){ const n = parseFloat(v); return isFinite(n) ? n : (d === undefined ? 0 : d); }
+function truthy(v){ if (v === true || v === 1) return true; if (typeof v === "string") { const t = v.trim().toLowerCase(); return t === "yes" || t === "true" || t === "1" || t === "on"; } return false; }
+function normFiling(v){ const f = String(v || "single").toLowerCase(); if (f === "mfj" || f === "joint" || f === "married filing jointly") return "mfj"; if (f === "mfs" || f === "married filing separately") return "mfs"; return "single"; }
+
+function resolveState(s){
+  const code = String(s.state || "NY").toUpperCase();
+  if (code === "CUSTOM") {
+    const c = s.custom_state || {};
+    return {
+      code:"CUSTOM", name:"Custom State", type:String(c.benefit_type || "Deduction"),
+      cap_single: Math.max(0, num(c.cap_single, 0)), cap_joint: Math.max(0, num(c.cap_joint, 0)),
+      credit_rate_pct: Math.max(0, num(c.credit_rate_pct, 0)), credit_max: Math.max(0, num(c.credit_max, 0)),
+      carryforward: truthy(c.carryforward), default_rate_pct: 0, extra_penalty_pct: 0,
+      note:"Custom state: verify the state's deduction/credit cap, recapture rule and 529-to-Roth rollover treatment with the state tax authority."
+    };
+  }
+  return STATE_BY_CODE[code] || STATE_BY_CODE["NY"];
+}
+
+function compute(s){
+  let year = Math.round(num(s.tax_year, 2026)); if (year !== 2026 && year !== 2027) year = 2026;
+  const age50 = truthy(s.age_50_plus);
+  const filing = normFiling(s.filing_status);
+  const opening_year = Math.round(num(s.account_opening_year, year - 15));
+  const balance = Math.max(0, num(s.account_balance));
+  const contrib_older = Math.max(0, num(s.contrib_older_than_5y));
+  const raw_lb = Array.isArray(s.contrib_lookback_years) ? s.contrib_lookback_years : [0,0,0,0,0];
+  const lookback = [];
+  for (let i = 0; i < 5; i++) lookback.push(Math.max(0, num(raw_lb[i], 0)));
+  const prior_rollovers = Math.max(0, num(s.prior_rollovers));
+  const earned_income = Math.max(0, num(s.earned_income));
+  const existing_ira = Math.max(0, num(s.existing_ira_contrib));
+  const fed_rate_pct = Math.max(0, num(s.fed_marginal_rate_pct, 22));
+  const magi = Math.max(0, num(s.magi));
+  const withdrawal_input = Math.max(0, num(s.nonqual_withdrawal));
+  const prior_state_benefit = Math.max(0, num(s.prior_state_benefit));
+  const recapture = truthy(s.recapture_applies);
+  const override_pct = Math.max(0, num(s.state_rate_override_pct));
+
+  const annual_base = IRA_BASE[year];
+  const catchup = age50 ? IRA_CATCHUP[year] : 0;
+  const annual_limit = r2(annual_base + catchup);
+
+  const years_open = year - opening_year;
+  const rule_15_met = years_open >= YEARS_RULE;
+  const earliest_eligible_year = opening_year + YEARS_RULE;
+
+  const lookback_years = [year - 4, year - 3, year - 2, year - 1, year];
+  let sum_lb = 0; for (let i = 0; i < 5; i++) sum_lb += lookback[i];
+  const contrib_recent = r2(sum_lb);
+  const total_contrib = r2(contrib_older + contrib_recent);
+  const account_earnings = r2(Math.max(0, balance - total_contrib));
+  const earnings_ratio = total_contrib > 0 ? (account_earnings / total_contrib) : 0;
+  const attr_by_year = lookback.map(function(c){ return r2(c * earnings_ratio); });
+  let sum_attr = 0; for (let i = 0; i < 5; i++) sum_attr += attr_by_year[i];
+  const attr_recent = r2(sum_attr);
+  const ineligible_recent = r2(contrib_recent + attr_recent);
+  const seasoned_eligible = r2(Math.max(0, balance - ineligible_recent));
+  const per_year_ineligible = [];
+  for (let i = 0; i < 5; i++) per_year_ineligible.push(r2(lookback[i] + attr_by_year[i]));
+
+  const annual_room = r2(Math.max(0, annual_limit - existing_ira));
+  const earned_room = r2(Math.max(0, earned_income - existing_ira));
+  const annual_rollover_limit = Math.min(annual_room, earned_room);
+  const lifetime_remaining = r2(Math.max(0, CAP_LIFETIME - prior_rollovers));
+
+  let max_rollover = 0;
+  if (rule_15_met) max_rollover = r2(Math.min(annual_rollover_limit, lifetime_remaining, seasoned_eligible));
+
+  let binding;
+  if (!rule_15_met) binding = "15-year rule not met";
+  else if (lifetime_remaining <= annual_rollover_limit && lifetime_remaining <= seasoned_eligible) binding = "Lifetime $35,000 cap";
+  else if (annual_rollover_limit <= seasoned_eligible) binding = "Annual IRA limit & earned income";
+  else binding = "Seasoned account balance";
+
+  const lifetime_after = r2(lifetime_remaining - max_rollover);
+  const unused_annual_room = r2(annual_rollover_limit - max_rollover);
+  const rollover_pct_of_seasoned = seasoned_eligible > 0 ? (max_rollover / seasoned_eligible) : 0;
+
+  // multi-year schedule
+  const schedule = [];
+  let prev_cum = 0;
+  for (let k = 1; k <= SCHEDULE_YEARS; k++) {
+    const cal_year = year + k - 1;
+    let inelig_k = 0;
+    if (k <= 5) { let t = 0; for (let j = k - 1; j < 5; j++) t += per_year_ineligible[j]; inelig_k = r2(t); }
+    const balance_before = r2(balance - prev_cum);
+    const seasoned_before = r2(Math.max(0, balance_before - inelig_k));
+    const lifetime_before = r2(Math.max(0, lifetime_remaining - prev_cum));
+    const other_ira_k = (k === 1) ? existing_ira : 0;
+    const earned_room_k = r2(Math.max(0, earned_income - other_ira_k));
+    const annual_room_k = r2(Math.max(0, annual_limit - other_ira_k));
+    const annual_capacity = Math.min(annual_room_k, earned_room_k);
+    const years_open_k = cal_year - opening_year;
+    const met15_k = years_open_k >= YEARS_RULE;
+    const rollover_k = met15_k ? r2(Math.min(seasoned_before, lifetime_before, annual_capacity)) : 0;
+    const cum_k = r2(prev_cum + rollover_k);
+    schedule.push({
+      plan_year: k, calendar_year: cal_year, ineligible_recent: inelig_k, balance_before: balance_before,
+      seasoned_before: seasoned_before, lifetime_before: lifetime_before, annual_limit: annual_limit,
+      other_ira: other_ira_k, earned_room: earned_room_k, annual_room: annual_room_k,
+      annual_capacity: annual_capacity, years_open: years_open_k, met15: met15_k,
+      rollover: rollover_k, cumulative: cum_k, lifetime_after: r2(lifetime_before - rollover_k),
+      balance_after: r2(balance_before - rollover_k)
+    });
+    prev_cum = cum_k;
+  }
+  const schedule_total = schedule[schedule.length - 1].cumulative;
+  let cap_reached_plan_year = null;
+  if (lifetime_remaining <= 0) cap_reached_plan_year = 0;
+  else {
+    for (let i = 0; i < schedule.length; i++) {
+      if (schedule[i].cumulative >= lifetime_remaining - 0.005) { cap_reached_plan_year = schedule[i].plan_year; break; }
+    }
+  }
+  const cap_reached = cap_reached_plan_year !== null;
+  const completion_calendar_year = cap_reached_plan_year ? (year + cap_reached_plan_year - 1) : null;
+  let schedule_years_used = 0; schedule.forEach(function(row){ if (row.rollover > 0) schedule_years_used++; });
+
+  // state
+  const st = resolveState(s);
+  const state_rate_pct = override_pct > 0 ? override_pct : st.default_rate_pct;
+  const state_rate = pctRate(state_rate_pct);
+  const state_name = st.name, state_type = st.type;
+  const cap_single = st.cap_single, cap_joint = st.cap_joint;
+  const credit_rate = pctRate(st.credit_rate_pct);
+  const credit_max = st.credit_max;
+  const carryforward = !!st.carryforward;
+  const extra_penalty_rate = pctRate(st.extra_penalty_pct);
+  const cap_for_filing = filing === "mfj" ? cap_joint : cap_single;
+  const current_contrib = lookback[4];
+
+  let state_deductible = 0, state_credit = 0, state_savings = 0, state_excess = 0;
+  if (state_type === "Deduction") {
+    state_deductible = r2(Math.min(current_contrib, cap_for_filing));
+    state_savings = r2(state_deductible * state_rate);
+    state_excess = r2(Math.max(0, current_contrib - cap_for_filing));
+  } else if (state_type === "Credit") {
+    state_credit = r2(Math.min(current_contrib * credit_rate, credit_max));
+    state_savings = state_credit;
+  }
+  const state_carryforward = (state_type === "Deduction" && carryforward) ? state_excess : 0;
+  const state_forfeited = carryforward ? 0 : state_excess;
+
+  // non-qualified withdrawal
+  const withdrawal_effective = balance > 0 ? Math.min(withdrawal_input, balance) : 0;
+  const wd_ratio = balance > 0 ? (account_earnings / balance) : 0;
+  const wd_earnings = r2(withdrawal_effective * wd_ratio);
+  const wd_basis = r2(withdrawal_effective - wd_earnings);
+  const fed_tax = r2(wd_earnings * pctRate(fed_rate_pct));
+  const penalty = r2(wd_earnings * (PENALTY_RATE_PCT / 100));
+  const state_tax_earnings = r2(wd_earnings * state_rate);
+  const state_penalty = r2(wd_earnings * extra_penalty_rate);
+  let recapture_base = 0;
+  if (recapture && balance > 0) recapture_base = r2(prior_state_benefit * Math.min(1, withdrawal_effective / balance));
+  let state_recapture = 0;
+  if (recapture && state_type === "Credit") state_recapture = recapture_base;
+  else if (recapture && state_type === "Deduction") state_recapture = r2(recapture_base * state_rate);
+  const total_cost = r2(fed_tax + penalty + state_tax_earnings + state_penalty + state_recapture);
+  const net_kept = r2(withdrawal_effective - total_cost);
+  const effective_cost_pct = withdrawal_effective > 0 ? (total_cost / withdrawal_effective) : 0;
+  const cost_per_1000 = withdrawal_effective > 0 ? (total_cost / withdrawal_effective * 1000) : 0;
+  const rollover_tax_cost = 0;
+
+  // MAGI comparison
+  const po = ROTH_PHASEOUT[year][filing];
+  const lo = po[0], hi = po[1];
+  let factor;
+  if (hi > lo) { factor = (hi - magi) / (hi - lo); factor = Math.max(0, Math.min(1, factor)); }
+  else factor = magi <= lo ? 1 : 0;
+  const direct_roth_max = r0(annual_limit * factor);
+  let direct_roth_status;
+  if (direct_roth_max >= annual_limit - 0.005) direct_roth_status = "Full direct Roth allowed";
+  else if (direct_roth_max > 0) direct_roth_status = "Partial direct Roth allowed";
+  else direct_roth_status = "Direct Roth phased out — 529-to-Roth still available";
+  const rollover_advantage = r2(max_rollover - direct_roth_max);
+
+  const checks = {
+    chk_15_year: rule_15_met ? "PASS" : "FAIL",
+    chk_seasoned: seasoned_eligible > 0 ? "PASS" : "FAIL",
+    chk_lifetime: lifetime_remaining > 0 ? "PASS" : "FAIL",
+    chk_annual_room: annual_room > 0 ? "PASS" : "FAIL",
+    chk_earned: earned_room > 0 ? "PASS" : "FAIL",
+    chk_magi: "PASS",
+    overall: max_rollover > 0 ? "ELIGIBLE NOW" : "NOT ELIGIBLE NOW"
+  };
+
+  return {
+    tax_year: year, age_50_plus: age50, filing_status: filing, account_opening_year: opening_year,
+    annual_ira_base: annual_base, catchup: catchup, annual_ira_limit: annual_limit,
+    years_open: years_open, rule_15_met: rule_15_met, earliest_eligible_year: earliest_eligible_year,
+    lookback_years: lookback_years, contrib_recent: contrib_recent, total_contrib: total_contrib,
+    account_earnings: account_earnings, earnings_ratio: earnings_ratio, attr_by_year: attr_by_year,
+    attr_recent: attr_recent, ineligible_recent: ineligible_recent, seasoned_eligible: seasoned_eligible,
+    per_year_ineligible: per_year_ineligible,
+    annual_room: annual_room, earned_room: earned_room, annual_rollover_limit: annual_rollover_limit,
+    lifetime_remaining: lifetime_remaining, max_rollover: max_rollover, binding: binding,
+    lifetime_after: lifetime_after, unused_annual_room: unused_annual_room,
+    rollover_pct_of_seasoned: rollover_pct_of_seasoned,
+    schedule: schedule, schedule_total: schedule_total, cap_reached: cap_reached,
+    cap_reached_plan_year: cap_reached_plan_year, completion_calendar_year: completion_calendar_year,
+    schedule_years_used: schedule_years_used,
+    state_code: st.code, state_name: state_name, state_type: state_type,
+    state_cap_single: cap_single, state_cap_joint: cap_joint, state_cap_for_filing: cap_for_filing,
+    state_credit_rate_pct: st.credit_rate_pct, state_credit_max: credit_max, state_carryforward: carryforward,
+    state_default_rate_pct: st.default_rate_pct, state_override_pct: override_pct,
+    state_rate_pct: state_rate_pct, state_rate: state_rate, state_extra_penalty_pct: st.extra_penalty_pct,
+    state_note: st.note, current_contrib: current_contrib, state_deductible: state_deductible,
+    state_credit: state_credit, state_savings: state_savings, state_excess: state_excess,
+    state_carryforward_available: state_carryforward, state_forfeited: state_forfeited,
+    recapture_applies: recapture,
+    withdrawal_effective: withdrawal_effective, wd_ratio: wd_ratio, wd_earnings: wd_earnings,
+    wd_basis: wd_basis, fed_tax: fed_tax, penalty: penalty, state_tax_earnings: state_tax_earnings,
+    state_penalty: state_penalty, recapture_base: recapture_base, state_recapture: state_recapture,
+    total_cost: total_cost, net_kept: net_kept, effective_cost_pct: effective_cost_pct,
+    cost_per_1000: cost_per_1000, rollover_tax_cost: rollover_tax_cost,
+    phaseout_lower: lo, phaseout_upper: hi, phaseout_factor: factor, direct_roth_max: direct_roth_max,
+    direct_roth_status: direct_roth_status, rollover_advantage: rollover_advantage,
+    chk_15_year: checks.chk_15_year, chk_seasoned: checks.chk_seasoned, chk_lifetime: checks.chk_lifetime,
+    chk_annual_room: checks.chk_annual_room, chk_earned: checks.chk_earned, chk_magi: checks.chk_magi,
+    overall: checks.overall
+  };
+}
+
+/* =====================================================================
+   FORMATTERS
+   ===================================================================== */
+function fmt0(v){ const n = Math.round(Number(v) || 0); return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US"); }
+function fmt2(v){ const x = Number(v) || 0; const r = Math.round(x * 100) / 100; const s = Math.abs(r).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}); return (r < 0 ? "-$" : "$") + s; }
+function fmtPct(v, d){ return ((Number(v) || 0) * 100).toFixed(d === undefined ? 2 : d) + "%"; }
+function el(id){ return document.getElementById(id); }
+function setText(id, t){ const e = el(id); if (e) e.textContent = t; }
+
+/* =====================================================================
+   DOM <-> scenario
+   ===================================================================== */
+const FILING_LABEL = {single:"Single", mfj:"MFJ", mfs:"MFS"};
+let currentPreset = "default";
+
+function populateStateSelect(){
+  const sel = el("state");
+  sel.innerHTML = "";
+  STATES.forEach(function(s){
+    const o = document.createElement("option");
+    o.value = s.code; o.textContent = s.code + " — " + s.name + " (" + s.type + ")";
+    sel.appendChild(o);
+  });
+  const oc = document.createElement("option");
+  oc.value = "CUSTOM"; oc.textContent = "CUSTOM — Custom state";
+  sel.appendChild(oc);
+}
+
+function setSegYear(year){
+  document.querySelectorAll("#segYear button").forEach(function(b){
+    b.classList.toggle("active", Number(b.dataset.year) === Number(year));
+  });
+}
+
+function readInputs(){
+  const lb = [num(el("lb1").value), num(el("lb2").value), num(el("lb3").value), num(el("lb4").value), num(el("lb5").value)];
+  const year = Number(document.querySelector("#segYear button.active").dataset.year);
+  return {
+    schema: "moatools-529-roth-v1",
+    persona: PERSONA,
+    tax_year: year,
+    age_50_plus: el("age50").checked,
+    filing_status: el("filing").value,
+    account_opening_year: Math.round(num(el("openYear").value, year - 15)),
+    account_balance: num(el("balance").value),
+    contrib_older_than_5y: num(el("older").value),
+    contrib_lookback_years: lb,
+    prior_rollovers: num(el("priorRoll").value),
+    earned_income: num(el("earned").value),
+    existing_ira_contrib: num(el("existingIRA").value),
+    fed_marginal_rate_pct: num(el("fedRate").value),
+    state: el("state").value,
+    state_rate_override_pct: num(el("stateOverride").value),
+    recapture_applies: el("recapture").checked,
+    prior_state_benefit: num(el("priorBenefit").value),
+    nonqual_withdrawal: num(el("withdrawal").value),
+    magi: num(el("magi").value),
+    custom_state: {
+      benefit_type: el("custType").value,
+      cap_single: num(el("custCapS").value), cap_joint: num(el("custCapJ").value),
+      credit_rate_pct: num(el("custCreditRate").value), credit_max: num(el("custCreditMax").value),
+      carryforward: el("custCarry").checked
+    }
+  };
+}
+
+function writeInputs(s){
+  const c = Object.assign({}, CUSTOM_DEFAULT, s.custom_state || {});
+  setSegYear(s.tax_year || 2026);
+  el("age50").checked = truthy(s.age_50_plus);
+  el("filing").value = normFiling(s.filing_status);
+  const stateCode = String(s.state || "NY").toUpperCase();
+  el("state").value = STATE_BY_CODE[stateCode] || stateCode === "CUSTOM" ? stateCode : "NY";
+  el("openYear").value = s.account_opening_year;
+  el("balance").value = s.account_balance;
+  el("older").value = s.contrib_older_than_5y;
+  const lb = s.contrib_lookback_years || [0,0,0,0,0];
+  for (let i = 0; i < 5; i++) el("lb" + (i + 1)).value = lb[i];
+  el("priorRoll").value = s.prior_rollovers;
+  el("earned").value = s.earned_income;
+  el("existingIRA").value = s.existing_ira_contrib;
+  el("fedRate").value = s.fed_marginal_rate_pct;
+  el("magi").value = s.magi;
+  el("stateOverride").value = s.state_rate_override_pct || 0;
+  el("recapture").checked = truthy(s.recapture_applies);
+  el("priorBenefit").value = s.prior_state_benefit;
+  el("withdrawal").value = s.nonqual_withdrawal;
+  el("custType").value = c.benefit_type;
+  el("custCapS").value = c.cap_single;
+  el("custCapJ").value = c.cap_joint;
+  el("custCreditRate").value = c.credit_rate_pct;
+  el("custCreditMax").value = c.credit_max;
+  el("custCarry").checked = !!c.carryforward;
+  syncStateUi();
+  render();
+}
+
+function syncStateUi(){
+  const code = el("state").value;
+  const isCustom = code === "CUSTOM";
+  el("customPanel").hidden = !isCustom;
+  const st = STATE_BY_CODE[code];
+  if (isCustom) {
+    el("stateHint").textContent = "Custom state — enter benefit type, caps and rate below.";
+    el("overrideHint").textContent = "Enter your state's marginal rate (required for custom).";
+  } else if (st) {
+    el("stateHint").textContent = st.type === "None" ? "No state income tax / no state 529 benefit." : "2026 published caps · verify with your state.";
+    el("overrideHint").textContent = "State default: " + st.default_rate_pct.toFixed(2) + "% (enter 0 to use it).";
+  }
+}
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+function badgeClass(type){ return type === "Deduction" ? "deduction" : type === "Credit" ? "credit" : "none"; }
+
+function render(){
+  const s = readInputs();
+  const r = compute(s);
+  window.__moatools = r;
+  window.__moatoolsScenario = s;
+  renderInputsHints(r);
+  renderKpis(r);
+  renderCapacity(r);
+  renderChecklist(r);
+  renderStateCard(r, s);
+  renderSchedule(r, s);
+  renderCompare(r);
+  renderMagi(r, s);
+  updatePresetHighlight();
+}
+
+function renderInputsHints(r){
+  const yr = r.tax_year;
+  const lim = r.annual_ira_limit;
+  setText("yearHint", yr === 2026 ? "IRS Notice 2025-67 · IRA limit " + fmt0(iraBase(yr)) : "IRS Notice 2026-66 / IR-2026-136 · IRA limit " + fmt0(iraBase(yr)));
+  document.querySelectorAll(".lbYear").forEach(function(lbl, i){ lbl.textContent = String(r.lookback_years[i]) + (i === 4 ? " (current)" : ""); });
+  setText("lbWindowLabel", r.lookback_years[0] + "–" + r.lookback_years[4] + " · excluded with attributed earnings");
+  const openHint = el("openHint");
+  if (r.rule_15_met) { openHint.textContent = r.years_open + " years open · 15-year rule met ✓"; openHint.style.color = "var(--green)"; }
+  else { openHint.textContent = r.years_open + " years open · eligible starting " + r.earliest_eligible_year + " (" + (15 - r.years_open) + " more years)"; openHint.style.color = "var(--amber)"; }
+  setText("resultYearHint", "Tax year " + yr + " · " + r.state_name + " · " + FILING_LABEL[r.filing_status] + " · Annual IRA limit " + fmt0(lim));
+}
+function iraBase(yr){ return IRA_BASE[yr]; }
+
+function renderKpis(r){
+  setText("kpiMax", fmt2(r.max_rollover));
+  setText("kpiMaxSub", r.rule_15_met
+    ? (r.max_rollover > 0 ? "Tax-free direct trustee-to-trustee rollover · " + r.tax_year : "Eligible, but no capacity this year — see binding constraint")
+    : "15-year rule not met — $0 rollover this year");
+
+  el("kpiRule").textContent = r.rule_15_met ? "MET" : "NOT MET";
+  el("kpiRule").style.color = r.rule_15_met ? "var(--green)" : "var(--red)";
+  setText("kpiRuleSub", r.rule_15_met ? (r.years_open + " years open (opened " + r.account_opening_year + ")") : (r.years_open + " years open · wait until " + r.earliest_eligible_year));
+
+  setText("kpiLifetime", fmt0(r.lifetime_remaining));
+  setText("kpiLifetimeSub", "After this year: " + fmt0(r.lifetime_after) + " · $35,000 lifetime per beneficiary");
+
+  setText("kpiState", fmt2(r.state_savings));
+  if (r.state_type === "Deduction") setText("kpiStateSub", r.state_name + " · " + fmt0(r.state_deductible) + " deductible × " + r.state_rate_pct.toFixed(2) + "%");
+  else if (r.state_type === "Credit") setText("kpiStateSub", r.state_name + " · " + r.state_credit_rate_pct.toFixed(0) + "% credit (max " + fmt0(r.state_credit_max) + ")");
+  else setText("kpiStateSub", r.state_name + " · no state 529 deduction or credit");
+
+  setText("kpiSeasoned", fmt2(r.seasoned_eligible));
+  setText("kpiSeasonedSub", "Balance " + fmt0(num(el("balance").value)) + " − excluded " + fmt2(r.ineligible_recent));
+  setText("kpiAnnual", fmt2(r.annual_rollover_limit));
+  setText("kpiAnnualSub", "Limit " + fmt0(r.annual_ira_limit) + " − other IRA " + fmt0(num(el("existingIRA").value)) + " · earned income room " + fmt2(r.earned_room));
+  setText("kpiPenalty", fmt2(r.total_cost));
+  setText("kpiPenaltySub", "On a " + fmt0(r.withdrawal_effective) + " non-qualified withdrawal (" + fmtPct(r.effective_cost_pct, 1) + ")");
+  setText("kpiDirect", fmt0(r.direct_roth_max));
+  setText("kpiDirectSub", r.direct_roth_max >= r.annual_ira_limit ? "Full direct Roth allowed (MAGI " + fmt0(num(el("magi").value)) + ")" : (r.direct_roth_max > 0 ? "Partial direct Roth · rollover ignores MAGI" : "Phased out by MAGI · rollover ignores MAGI"));
+}
+
+function renderCapacity(r){
+  const vals = [r.lifetime_remaining, r.seasoned_eligible, r.annual_rollover_limit, r.max_rollover];
+  const scale = Math.max.apply(null, vals.concat([1]));
+  const ids = ["barLife", "barSeasoned", "barAnnual", "barMax"];
+  const vids = ["valLife", "valSeasoned", "valAnnual", "valMax"];
+  for (let i = 0; i < 4; i++) {
+    el(ids[i]).style.width = Math.round(vals[i] / scale * 100) + "%";
+    setText(vids[i], fmt2(vals[i]));
+  }
+  setText("binding", r.binding);
+}
+
+function setChk(id, status){
+  const e = el(id);
+  e.textContent = status;
+  e.className = "st " + (status === "PASS" ? "pass" : "fail");
+}
+function renderChecklist(r){
+  setChk("chk15", r.chk_15_year); setText("chk15d", r.years_open + " of 15 years");
+  setChk("chkSeasoned", r.chk_seasoned); setText("chkSeasonedd", fmt2(r.seasoned_eligible));
+  setChk("chkLifetime", r.chk_lifetime); setText("chkLifetimed", fmt0(r.lifetime_remaining) + " left");
+  setChk("chkAnnual", r.chk_annual_room); setText("chkAnnuald", fmt2(r.annual_room) + " of " + fmt0(r.annual_ira_limit));
+  setChk("chkEarned", r.chk_earned); setText("chkEarnedd", fmt2(r.earned_room));
+  setChk("chkMagi", "PASS");
+  const box = el("overallBox");
+  box.classList.toggle("no", r.max_rollover <= 0);
+  setText("chkOverall", r.overall);
+  setText("chkOverallDetail", r.max_rollover > 0 ? (fmt2(r.max_rollover) + " rollover this year") : (r.binding));
+}
+
+function renderStateCard(r, s){
+  setText("stateName", r.state_name);
+  const bt = el("stateType");
+  bt.textContent = r.state_type;
+  bt.className = "badge " + badgeClass(r.state_type);
+  el("stateType").id = "stateType";
+
+  setText("stateSavings", fmt2(r.state_savings));
+  if (r.state_type === "Deduction") setText("stateSavingsSub", fmt2(r.state_deductible) + " × " + r.state_rate_pct.toFixed(2) + "%");
+  else if (r.state_type === "Credit") setText("stateSavingsSub", "Credit on " + fmt2(r.current_contrib) + " at " + r.state_credit_rate_pct.toFixed(0) + "% (max " + fmt0(r.state_credit_max) + ")");
+  else setText("stateSavingsSub", "No state 529 benefit");
+
+  setText("stateCap", r.state_type === "Credit" ? fmt0(r.state_credit_max) : fmt0(r.state_cap_for_filing));
+  setText("stateCapSub", r.state_type === "Credit" ? "Maximum credit (" + r.state_credit_rate_pct.toFixed(0) + "% rate)" : (r.filing_status === "mfj" ? "MFJ cap" : "Single / MFS cap"));
+
+  setText("stateRate", r.state_rate_pct.toFixed(2) + "%");
+  setText("stateRateSub", r.state_override_pct > 0 ? "Override" : ("Illustrative default · " + (r.state_code === "CUSTOM" ? "custom" : "editable")));
+
+  setText("stateContrib", fmt2(r.current_contrib));
+  setText("stateContribSub", "Lookback year " + r.lookback_years[4] + " contribution");
+
+  if (r.state_type === "Credit") {
+    setText("stateDedLabel", "State credit earned");
+    setText("stateDeductible", fmt2(r.state_credit));
+    setText("stateDeductibleSub", fmt2(r.current_contrib) + " × " + r.state_credit_rate_pct.toFixed(0) + "% capped at " + fmt0(r.state_credit_max));
+  } else {
+    setText("stateDedLabel", "Deductible contribution");
+    setText("stateDeductible", fmt2(r.state_deductible));
+    setText("stateDeductibleSub", r.state_type === "Deduction" ? fmt2(Math.min(r.current_contrib, r.state_cap_for_filing)) + " of " + fmt2(r.current_contrib) + " (cap applied)" : "No deduction in this state");
+  }
+  setText("stateCarry", fmt2(r.state_excess));
+  if (r.state_type === "Deduction" && r.state_excess > 0) setText("stateCarrySub", r.state_carryforward ? "Carries forward (allowed)" : "Forfeited (no carryforward)");
+  else setText("stateCarrySub", r.state_type === "Credit" ? "Credits do not carry forward" : "Above the annual cap");
+
+  let note = r.state_note;
+  if (r.recapture_applies && r.state_recapture > 0) note += " Pro-rata recapture estimate on a " + fmt0(r.withdrawal_effective) + " withdrawal: " + fmt2(r.state_recapture) + ".";
+  if (r.state_extra_penalty_pct > 0 && r.state_penalty > 0) note += " Extra " + r.state_extra_penalty_pct + "% state penalty on non-qualified earnings: " + fmt2(r.state_penalty) + ".";
+  el("stateNote").innerHTML = "<b>State watch-out:</b> " + escapeHtml(note);
+}
+
+function escapeHtml(t){ return String(t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function renderSchedule(r, s){
+  setText("schedTotal", fmt2(r.schedule_total));
+  setText("schedYears", String(r.schedule_years_used) + (r.schedule_years_used === 1 ? " year" : " years"));
+  let comp;
+  if (r.lifetime_remaining <= 0) comp = "Already at cap";
+  else if (r.completion_calendar_year) comp = String(r.completion_calendar_year) + " (year " + r.cap_reached_plan_year + ")";
+  else comp = "Beyond 15 years";
+  setText("schedCompletion", comp);
+  let firstYr = "—";
+  for (let i = 0; i < r.schedule.length; i++) { if (r.schedule[i].rollover > 0) { firstYr = String(r.schedule[i].calendar_year); break; } }
+  setText("schedFirst", firstYr);
+
+  const tbody = document.querySelector("#schedTable tbody");
+  let html = "";
+  r.schedule.forEach(function(row, idx){
+    let cls = "";
+    if (row.rollover === 0) cls = "zero";
+    else if (row.cumulative >= r.lifetime_remaining - 0.005 && r.cap_reached_plan_year === row.plan_year) cls = "hl";
+    html += '<tr class="' + cls + '">' +
+      '<td>' + row.plan_year + '</td>' +
+      '<td>' + row.calendar_year + '</td>' +
+      '<td>' + fmt2(row.ineligible_recent) + '</td>' +
+      '<td>' + fmt2(row.seasoned_before) + '</td>' +
+      '<td>' + fmt2(row.lifetime_before) + '</td>' +
+      '<td>' + fmt2(row.annual_capacity) + '</td>' +
+      '<td class="pillcell"><span class="' + (row.met15 ? "" : "no") + '">' + (row.met15 ? "YES" : "NO") + '</span></td>' +
+      '<td><b>' + fmt2(row.rollover) + '</b></td>' +
+      '<td>' + fmt2(row.cumulative) + '</td>' +
+      '<td>' + fmt2(row.lifetime_after) + '</td>' +
+      '<td>' + fmt2(row.balance_after) + '</td>' +
+      '</tr>';
+  });
+  tbody.innerHTML = html;
+
+  drawScheduleChart(r);
+}
+
+function niceCeil(v){
+  if (v <= 0) return 1000;
+  const step = v > 20000 ? 5000 : (v > 5000 ? 1000 : 500);
+  return Math.ceil(v / step) * step;
+}
+
+function drawScheduleChart(r){
+  const svg = el("schedChart");
+  const W = 780, H = 270, ml = 58, mr = 16, mt = 16, mb = 34;
+  const iw = W - ml - mr, ih = H - mt - mb;
+  const capRef = Math.max(r.lifetime_remaining, 35000);
+  const maxVal = niceCeil(Math.max(capRef, r.schedule_total, r.lifetime_remaining));
+  const n = r.schedule.length;
+  const slot = iw / n;
+  const bw = Math.max(10, slot * 0.6);
+  let out = "";
+  // gridlines
+  const steps = 4;
+  for (let g = 0; g <= steps; g++) {
+    const val = maxVal * g / steps;
+    const y = mt + ih - (val / maxVal) * ih;
+    out += '<line x1="' + ml + '" y1="' + y.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + y.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1"/>';
+    out += '<text x="' + (ml - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748b">$' + Math.round(val).toLocaleString("en-US") + '</text>';
+  }
+  // reference line at 35000 (if scale allows)
+  if (r.lifetime_remaining > 0) {
+    const yRef = mt + ih - (r.lifetime_remaining / maxVal) * ih;
+    out += '<line x1="' + ml + '" y1="' + yRef.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + yRef.toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  }
+  // bars
+  r.schedule.forEach(function(row, i){
+    const x = ml + i * slot + (slot - bw) / 2;
+    const h = (row.rollover / maxVal) * ih;
+    const y = mt + ih - h;
+    if (row.rollover > 0) {
+      out += '<rect class="bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.5, h).toFixed(1) + '" rx="2.5" fill="' + (row.cumulative >= r.lifetime_remaining && r.lifetime_remaining > 0 ? "#0b5d56" : "#0f766e") + '"/>';
+      if (row.rollover >= maxVal * 0.075) {
+        out += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0b5d56">' + Math.round(row.rollover).toLocaleString("en-US") + '</text>';
+      }
+    }
+    if (i % 1 === 0) {
+      out += '<text x="' + (ml + i * slot + slot / 2).toFixed(1) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="9" fill="#64748b">' + String(row.calendar_year).slice(-4) + '</text>';
+    }
+  });
+  // cumulative line
+  let pts = [];
+  r.schedule.forEach(function(row, i){
+    const cx = ml + i * slot + slot / 2;
+    const cy = mt + ih - (row.cumulative / maxVal) * ih;
+    pts.push(cx.toFixed(1) + "," + cy.toFixed(1));
+  });
+  out += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+  r.schedule.forEach(function(row, i){
+    const cx = ml + i * slot + slot / 2;
+    const cy = mt + ih - (row.cumulative / maxVal) * ih;
+    if (row.rollover > 0 || i === 0) out += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="3" fill="#fff" stroke="#f59e0b" stroke-width="2"/>';
+  });
+  out += '';
+  svg.innerHTML = out;
+}
+
+function renderCompare(r){
+  setText("nqAmount", fmt2(r.withdrawal_effective));
+  setText("nqEarnings", fmt2(r.wd_earnings));
+  setText("nqBasis", fmt2(r.wd_basis));
+  setText("nqFed", fmt2(r.fed_tax));
+  setText("nqPenalty", fmt2(r.penalty));
+  setText("nqStateTax", fmt2(r.state_tax_earnings));
+  setText("nqExtra", fmt2(r.state_penalty));
+  setText("nqRecap", fmt2(r.state_recapture));
+  setText("nqTotal", fmt2(r.total_cost));
+  setText("nqNet", fmt2(r.net_kept));
+  setText("nqEffCost", fmtPct(r.effective_cost_pct, 1));
+  setText("nqPer1000", fmt2(r.cost_per_1000));
+  setText("rollAmount", fmt2(r.max_rollover));
+  setText("rollFed", "$0.00");
+  setText("rollPenalty", "$0.00");
+  setText("rollCost", "$0.00");
+  setText("rollNet", fmt2(r.max_rollover));
+}
+
+function renderMagi(r, s){
+  setText("directRoth", fmt0(r.direct_roth_max));
+  setText("rolloverAllowed", fmt2(r.max_rollover));
+  setText("magiShown", fmt0(num(el("magi").value)));
+  setText("phaseRange", "Phase-out " + fmt0(r.phaseout_lower) + " – " + fmt0(r.phaseout_upper));
+  setText("magiFactor", r.phaseout_factor.toFixed(2));
+  setText("magiLimit", fmt0(r.annual_ira_limit));
+  setText("magiLimitSub", r.catchup > 0 ? "Includes $1,100 catch-up" : "Age under 50");
+  setText("magiAdvantage", fmt2(r.rollover_advantage));
+  const maxScale = Math.max(r.annual_ira_limit, r.max_rollover, 1);
+  el("magiBarDirect").style.width = Math.max(0, Math.min(100, r.direct_roth_max / maxScale * 100)) + "%";
+  el("magiBarRoll").style.width = Math.max(0, Math.min(100, r.max_rollover / maxScale * 100)) + "%";
+  const b = el("directStatus");
+  b.textContent = r.direct_roth_status + " · 529→Roth rollover: " + fmt2(r.max_rollover) + " (MAGI ignored)";
+  b.classList.toggle("good", r.max_rollover > 0);
+}
+
+function updatePresetHighlight(){
+  document.querySelectorAll("#presetBar .chip[data-preset]").forEach(function(b){
+    b.classList.toggle("active", b.dataset.preset === currentPreset);
+  });
+}
+
+/* =====================================================================
+   EXPORT / IMPORT
+   ===================================================================== */
+function download(filename, text, mime){
+  const blob = new Blob([text], {type: mime || "text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.style.display = "none";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+}
+function csvCell(v){
+  const s = String(v === null || v === undefined ? "" : v);
+  if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function scenarioToCsv(s){
+  const head = ["schema","tax_year","age_50_plus","filing_status","account_opening_year","account_balance","contrib_older_than_5y",
+    "contrib_lookback_1","contrib_lookback_2","contrib_lookback_3","contrib_lookback_4","contrib_lookback_5","prior_rollovers",
+    "earned_income","existing_ira_contrib","fed_marginal_rate_pct","state","state_rate_override_pct","recapture_applies",
+    "prior_state_benefit","nonqual_withdrawal","magi","custom_benefit_type","custom_cap_single","custom_cap_joint",
+    "custom_credit_rate_pct","custom_credit_max","custom_carryforward"];
+  const c = Object.assign({}, CUSTOM_DEFAULT, s.custom_state || {});
+  const lb = s.contrib_lookback_years || [0,0,0,0,0];
+  const row = ["moatools-529-roth-v1", s.tax_year, s.age_50_plus ? "Yes" : "No", FILING_LABEL[normFiling(s.filing_status)],
+    s.account_opening_year, s.account_balance, s.contrib_older_than_5y, lb[0], lb[1], lb[2], lb[3], lb[4], s.prior_rollovers,
+    s.earned_income, s.existing_ira_contrib, s.fed_marginal_rate_pct, s.state, s.state_rate_override_pct,
+    s.recapture_applies ? "Yes" : "No", s.prior_state_benefit, s.nonqual_withdrawal, s.magi, c.benefit_type,
+    c.cap_single, c.cap_joint, c.credit_rate_pct, c.credit_max, c.carryforward ? "Yes" : "No"];
+  return head.join(",") + "\n" + row.map(csvCell).join(",") + "\n";
+}
+function parseCsvLine(line){
+  const out = []; let cur = ""; let q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) {
+      if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += ch;
+    } else {
+      if (ch === '"') q = true;
+      else if (ch === ",") { out.push(cur); cur = ""; }
+      else cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+function scenarioFromCsv(text){
+  const lines = text.replace(/\r/g, "").split("\n").filter(function(l){ return l.trim().length > 0; });
+  if (lines.length < 2) throw new Error("CSV needs a header row and one data row");
+  const head = parseCsvLine(lines[0]).map(function(h){ return h.trim().toLowerCase(); });
+  const row = parseCsvLine(lines[1]);
+  const m = {};
+  head.forEach(function(h, i){ m[h] = row[i] === undefined ? "" : row[i].trim(); });
+  function n(k, d){ const v = parseFloat(m[k]); return isFinite(v) ? v : d; }
+  const filing = String(m.filing_status || "single").toLowerCase();
+  return {
+    schema: "moatools-529-roth-v1", persona: PERSONA,
+    tax_year: n("tax_year", 2026), age_50_plus: truthy(m.age_50_plus), filing_status: normFiling(filing),
+    account_opening_year: n("account_opening_year", 2011), account_balance: n("account_balance", 0),
+    contrib_older_than_5y: n("contrib_older_than_5y", 0),
+    contrib_lookback_years: [n("contrib_lookback_1", 0), n("contrib_lookback_2", 0), n("contrib_lookback_3", 0), n("contrib_lookback_4", 0), n("contrib_lookback_5", 0)],
+    prior_rollovers: n("prior_rollovers", 0), earned_income: n("earned_income", 0), existing_ira_contrib: n("existing_ira_contrib", 0),
+    fed_marginal_rate_pct: n("fed_marginal_rate_pct", 22), state: String(m.state || "NY").toUpperCase(),
+    state_rate_override_pct: n("state_rate_override_pct", 0), recapture_applies: truthy(m.recapture_applies),
+    prior_state_benefit: n("prior_state_benefit", 0), nonqual_withdrawal: n("nonqual_withdrawal", 0), magi: n("magi", 0),
+    custom_state: {benefit_type: m.custom_benefit_type || "Deduction", cap_single: n("custom_cap_single", 0),
+      cap_joint: n("custom_cap_joint", 0), credit_rate_pct: n("custom_credit_rate_pct", 0), credit_max: n("custom_credit_max", 0),
+      carryforward: truthy(m.custom_carryforward)}
+  };
+}
+function normalizeScenario(o){
+  if (!o || typeof o !== "object") throw new Error("Not a valid scenario file");
+  const s = clone(DEMO);
+  function pick(key){ if (o[key] !== undefined) s[key] = o[key]; }
+  ["tax_year","age_50_plus","filing_status","account_opening_year","account_balance","contrib_older_than_5y",
+   "prior_rollovers","earned_income","existing_ira_contrib","fed_marginal_rate_pct","state","state_rate_override_pct",
+   "recapture_applies","prior_state_benefit","nonqual_withdrawal","magi"].forEach(pick);
+  if (Array.isArray(o.contrib_lookback_years)) s.contrib_lookback_years = o.contrib_lookback_years.slice(0, 5).map(Number);
+  if (o.custom_state && typeof o.custom_state === "object") s.custom_state = Object.assign({}, CUSTOM_DEFAULT, o.custom_state);
+  s.filing_status = normFiling(s.filing_status);
+  s.state = String(s.state || "NY").toUpperCase();
+  return s;
+}
+function scheduleToCsv(r){
+  const head = ["plan_year","calendar_year","ineligible_recent","balance_before","seasoned_eligible_before","lifetime_cap_remaining_before",
+    "annual_ira_limit","other_ira_contributions","earned_income_room","annual_rollover_capacity","years_open","rule_15_met",
+    "rollover_amount","cumulative_rollover","lifetime_cap_after","balance_after"];
+  const lines = [head.join(",")];
+  r.schedule.forEach(function(row){
+    lines.push([row.plan_year, row.calendar_year, row.ineligible_recent, row.balance_before, row.seasoned_before, row.lifetime_before,
+      row.annual_limit, row.other_ira, row.earned_room, row.annual_capacity, row.years_open, row.met15 ? "Yes" : "No",
+      row.rollover, row.cumulative, row.lifetime_after, row.balance_after].join(","));
+  });
+  return lines.join("\n") + "\n";
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+let toastTimer = null;
+function toast(msg){
+  const t = el("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+function init(){
+  populateStateSelect();
+  const defaultRate = {};
+  STATES.forEach(function(s){ defaultRate[s.code] = s.default_rate_pct; });
+
+  document.querySelectorAll("#segYear button").forEach(function(b){
+    b.addEventListener("click", function(){ setSegYear(Number(b.dataset.year)); render(); });
+  });
+  el("state").addEventListener("change", function(){
+    const code = el("state").value;
+    el("stateOverride").value = 0;
+    if (STATE_BY_CODE[code]) el("recapture").checked = !!STATE_BY_CODE[code].recapture;
+    syncStateUi();
+    render();
+  });
+  document.querySelectorAll(".chip[data-preset]").forEach(function(b){
+    b.addEventListener("click", function(){
+      currentPreset = b.dataset.preset;
+      writeInputs(clone(PRESETS[currentPreset]));
+    });
+  });
+  el("resetDemo").addEventListener("click", function(){
+    currentPreset = "default";
+    writeInputs(clone(DEMO));
+    toast("Reset to the sample household (Alex Rivera, NY 2026).");
+  });
+  ["openYear","balance","older","lb1","lb2","lb3","lb4","lb5","priorRoll","earned","existingIRA","fedRate","magi",
+   "withdrawal","priorBenefit","stateOverride","custType","custCapS","custCapJ","custCreditRate","custCreditMax","filing","age50","recapture","custCarry"].forEach(function(id){
+    const e = el(id);
+    if (e) { e.addEventListener("input", function(){ currentPreset = ""; render(); }); e.addEventListener("change", function(){ currentPreset = ""; render(); }); }
+  });
+
+  el("btnJson").addEventListener("click", function(){
+    const s = Object.assign({}, window.__moatoolsScenario || readInputs(), {schema:"moatools-529-roth-v1", persona: PERSONA});
+    download("MoaTools_529_Roth_Scenario_" + s.tax_year + ".json", JSON.stringify(s, null, 2) + "\n", "application/json");
+    toast("Downloaded JSON scenario.");
+  });
+  el("btnCsv").addEventListener("click", function(){
+    const s = window.__moatoolsScenario || readInputs();
+    download("MoaTools_529_Roth_Scenario_" + s.tax_year + ".csv", scenarioToCsv(s), "text/csv;charset=utf-8");
+    toast("Downloaded CSV scenario.");
+  });
+  el("btnSchedCsv").addEventListener("click", function(){
+    const r = window.__moatools;
+    if (r) { download("MoaTools_529_Roth_Schedule_" + r.tax_year + ".csv", scheduleToCsv(r), "text/csv;charset=utf-8"); toast("Downloaded 15-year schedule CSV."); }
+  });
+  el("importFile").addEventListener("change", function(ev){
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = function(){
+      try {
+        const text = String(reader.result || "");
+        const s = /\.json$/i.test(f.name) || text.trim().charAt(0) === "{" ? normalizeScenario(JSON.parse(text)) : scenarioFromCsv(text);
+        currentPreset = "";
+        writeInputs(s);
+        toast("Imported " + f.name + " — recalculated.");
+      } catch (err) {
+        toast("Import failed: " + (err && err.message ? err.message : "invalid file"));
+      }
+      ev.target.value = "";
+    };
+    reader.readAsText(f);
+  });
+
+  writeInputs(clone(DEMO));
+  window.__moatoolsCompute = compute;
+  window.__moatoolsSelection = {};
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+})();
+</script>
+</body>
+</html>
