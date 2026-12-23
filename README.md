@@ -22,3 +22,4 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - US 2026/2027 Inherited IRA (10-Year Rule) & Beneficiary RMD Tax Planner — `/inherited-ira-planner/`
 - Gift Certificate & Store Voucher Studio (PWA) — `/gift-voucher-studio/`
 - Repair Ticket, Warranty & Service Intake Studio (PWA) — `/repair-ticket-studio/`
+- US 2026/2027 Household Employer (Nanny Tax · Schedule H) Calculator & Toolkit — `/nanny-tax-planner/`
