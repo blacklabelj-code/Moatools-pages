@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F766E">
+<title>DCFSA vs Form 2441 Optimizer 2026 &amp; 2027 — Dependent Care FSA ($7,500 OBBBA Limit) vs Child &amp; Dependent Care Credit | MoaTools</title>
+<meta name="description" content="Free US dependent care calculator for 2026 and 2027: compare a $7,500 Dependent Care FSA (OBBBA limit) with the Form 2441 child and dependent care tax credit (50% down to 20%), find the optimal DCFSA contribution, and see the Form 2441 lines.">
+<style>
+  :root{
+    --ink:#0B1220; --ink2:#1E293B; --muted:#5B6B82; --muted2:#8292A8;
+    --line:#E3E9F1; --line2:#EEF2F7; --bg:#F5F7FB; --card:#FFFFFF;
+    --teal:#0F766E; --teal-d:#0B5D56; --teal-l:#E6F5F2; --teal-b:#BFE3DC;
+    --indigo:#4F46E5; --indigo-l:#EEEDFD;
+    --violet:#7C3AED; --amber:#D97706; --amber-l:#FDF3E3; --rose:#E11D48; --rose-l:#FDECEF;
+    --green:#0B7A53; --green-l:#E9F7F1;
+    --radius:18px; --shadow:0 1px 2px rgba(11,18,32,.04), 0 8px 24px rgba(11,18,32,.05);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+  h1,h2,h3,p{margin:0}
+  .num,.k-big,.k-mid,.k-num,.val,.r{font-variant-numeric:tabular-nums}
+
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand .div{width:1px;height:20px;background:var(--line);margin:0 4px}
+  .brand .sub{font-weight:600;color:var(--muted);font-size:14px}
+  .top-sp{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal-d);background:var(--teal-l);border:1px solid var(--teal-b);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+  @media(max-width:700px){.top-in{padding:10px 16px}.brand .sub,.top .pill.secondary{display:none}}
+  @media(max-width:480px){.top .pill{display:none}.brand{font-size:16px}}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:26px 24px 96px}
+  .hero{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap}
+  .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+  .hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:850;max-width:700px}
+  .hero p.lead{color:var(--muted);font-size:15.5px;max-width:640px;margin-top:10px}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .presets .plabel{font-size:12px;color:var(--muted);font-weight:600;margin-right:2px}
+  .preset{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:650;color:var(--ink2);cursor:pointer;transition:.15s}
+  .preset:hover{border-color:var(--teal-b);background:var(--teal-l);color:var(--teal-d)}
+  .layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:1020px){.layout{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .inputs{padding:20px 20px 8px;position:sticky;top:70px}
+  @media(max-width:1020px){.inputs{position:static}}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+  .eyebrow-sm{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:var(--muted2);text-transform:uppercase}
+  .panel-head h2{font-size:19px;letter-spacing:-.02em;font-weight:800;margin-top:2px}
+  .ghost{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:650;color:var(--muted);cursor:pointer}
+  .ghost:hover{color:var(--ink);border-color:#CBD5E1}
+
+  .group{padding:14px 0;border-top:1px solid var(--line2)}
+  .group:first-of-type{border-top:0}
+  .group-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.01em;margin-bottom:10px;color:var(--ink)}
+  .group-title .num{display:inline-flex;width:20px;height:20px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);font-size:11px;align-items:center;justify-content:center;font-weight:800}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#F1F5F9;border-radius:11px;padding:4px}
+  .seg button{border:0;background:transparent;border-radius:8px;padding:8px 4px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,18,32,.12),0 0 0 1px rgba(11,18,32,.04)}
+
+  .field{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+  .flabel{font-size:12px;font-weight:650;color:var(--muted)}
+  .inp{position:relative;display:flex;align-items:center}
+  .inp .pre{position:absolute;left:11px;color:var(--muted2);font-weight:700;font-size:13px;pointer-events:none}
+  .inp .suf{position:absolute;right:11px;color:var(--muted2);font-weight:700;font-size:12px;pointer-events:none}
+  .inp input, .inp select{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 11px;background:#fff;font-weight:650;font-size:14.5px;outline:none;transition:.15s}
+  .inp.with-pre input{padding-left:25px}
+  .inp.with-suf input{padding-right:30px}
+  .inp input:focus, .inp select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  .inp input:disabled{background:#F8FAFC;color:var(--muted2)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+
+  .switch{display:flex;align-items:flex-start;gap:10px;margin-top:12px;cursor:pointer;position:relative}
+  .switch input{position:absolute;left:0;top:3px;width:38px;height:22px;margin:0;opacity:0;cursor:pointer;z-index:2}
+  .switch .track{flex:none;width:38px;height:22px;border-radius:999px;background:#CBD5E1;position:relative;transition:.18s;margin-top:1px}
+  .switch .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:.18s}
+  .switch input:checked + .track{background:var(--teal)}
+  .switch input:checked + .track .knob{transform:translateX(16px)}
+  .switch input:focus-visible + .track{box-shadow:0 0 0 3px rgba(15,118,110,.25)}
+  .sw-text{display:flex;flex-direction:column;line-height:1.3}
+  .sw-text b{font-size:13px;font-weight:700}
+  .sw-text small{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .hidden{display:none !important}
+
+  .results{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+  .results > *,.kpis > *,.kpi-row > *,.two-col > *{min-width:0}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .kpis{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  .kpi-hero{padding:20px 22px;background:linear-gradient(145deg,#0B1220 0%,#12283A 60%,#0F3D3A 100%);color:#fff;border-color:#0B1220}
+  .kpi-hero .k-label{color:#9FB3C8;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .kpi-hero .k-big{font-size:clamp(30px,3.6vw,42px);font-weight:850;letter-spacing:-.03em;line-height:1.06;margin-top:6px}
+  .kpi-hero .k-sub{color:#B9C8D8;font-size:12.5px;margin-top:6px}
+  .kpi-side{padding:20px 22px}
+  .k-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .k-mid{font-size:clamp(24px,2.6vw,32px);font-weight:850;letter-spacing:-.025em;margin-top:6px}
+  .k-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .kpi-sm{padding:16px 18px}
+  .k-num{font-size:23px;font-weight:820;letter-spacing:-.02em;margin-top:5px}
+  .kpi-sm .tag{display:inline-flex;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);margin-bottom:6px}
+  .kpi-sm.b .tag{background:var(--indigo-l);color:var(--indigo)}
+  .kpi-sm.a .tag{background:#F1F5F9;color:var(--muted)}
+  .kpi-sm .sm-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr}.kpi-row{grid-template-columns:1fr}}
+
+  .card-pad{padding:20px 22px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 22px 0;flex-wrap:wrap}
+  .card-head h3{font-size:16px;font-weight:800;letter-spacing:-.015em}
+  .card-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--teal-l);color:var(--teal-d);border:1px solid var(--teal-b);white-space:nowrap}
+  .badge.soft{background:#F1F5F9;color:var(--muted);border-color:var(--line)}
+
+  .tbl{width:100%;border-collapse:collapse;margin-top:10px}
+  .tbl th{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .tbl th:first-child{text-align:left}
+  .tbl td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13px;text-align:right}
+  .tbl td:first-child{text-align:left;color:var(--ink2);font-weight:600}
+  .tbl td .sub{display:block;font-size:11px;color:var(--muted2);font-weight:500}
+  .tbl tr.total td{font-weight:800;font-size:14px;border-top:1.5px solid var(--ink);border-bottom:0;padding-top:10px}
+  .tbl tr.total td:first-child{color:var(--ink)}
+  .tbl tr.gain td{font-weight:800;color:var(--green)}
+  .tbl td.best{background:var(--teal-l)}
+  .tbl th.best{color:var(--teal-d)}
+  .tbl td.neg{color:var(--rose)}
+  .tbl tr.sec td{background:#F8FAFC;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);font-weight:800;border-bottom:1px solid var(--line)}
+  .tbl .muted{color:var(--muted);font-weight:500}
+
+  .chart-box{padding:10px 18px 18px}
+  .chart-box svg{width:100%;height:auto;display:block}
+  .chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:0 4px 4px}
+  .chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .chart-note{font-size:11.5px;color:var(--muted);padding:0 4px 2px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:1180px){.two-col{grid-template-columns:1fr}}
+
+  .ws{padding:6px 0 16px}
+  .ws .part{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted2);padding:14px 22px 4px}
+  .ws .tbl{margin-top:0}
+  .ws .tbl th,.ws .tbl td{padding-left:22px;padding-right:22px}
+  .ws .tbl td:nth-child(2),.ws .tbl th:nth-child(2),.ws .tbl td.ln,.ws .tbl th:first-child{text-align:left}
+  .ws .tbl td:first-child{font-weight:700;white-space:nowrap}
+  .ws .tbl td .sub{font-weight:500;white-space:normal}
+  .ws .tbl td.ln{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--teal-d);width:54px}
+  .scroll-x{overflow-x:auto}
+  .scroll-y{max-height:340px;overflow-y:auto}
+  .scroll-y thead th{position:sticky;top:0;background:#fff;z-index:1;box-shadow:0 1px 0 var(--line)}
+  .mini{font-size:12px;color:var(--muted);line-height:1.5}
+  .note-list{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .note-list li{margin-bottom:4px}
+  .chg td:first-child{font-weight:650}
+  .chg td.old{color:var(--muted)}
+  .chg td.new{color:var(--teal-d);font-weight:750}
+  footer{margin-top:28px;font-size:11.5px;color:var(--muted2);line-height:1.6}
+  .warn{background:var(--amber-l);border:1px solid #F1D9AE;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#7A4B0B;line-height:1.5}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0F766E"/><path d="M10 27.5V13.6l6.8 7.6 4-4.8L30 27.5" fill="none" stroke="#E6F5F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="12.2" r="2.8" fill="#FDE68A"/></svg>
+      <span>MoaTools</span><span class="div"></span><span class="sub">DCFSA vs Form 2441 Optimizer</span>
+    </div>
+    <div class="top-sp"></div>
+    <span class="pill"><span class="dot"></span>2026 &amp; 2027 · OBBBA rules</span>
+    <span class="pill secondary">Free calculator · no sign-up</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Child &amp; dependent care · 2026 – 2027</div>
+      <h1>DCFSA or the Form 2441 credit? Keep the bigger benefit.</h1>
+      <p class="lead">The 2026 OBBBA rules raised the dependent care FSA limit to $7,500 and lifted the credit to 50%. Enter your household and see which mix of DCFSA contribution and Form 2441 credit leaves you with the most money.</p>
+    </div>
+    <div class="presets" id="presets">
+      <span class="plabel">Try:</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section class="card inputs" aria-label="Your household">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow-sm">Your household</div>
+          <h2>Inputs</h2>
+        </div>
+        <button class="ghost" id="btnReset" type="button">Reset</button>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">1</span>Tax year &amp; filing status</div>
+        <div class="seg" id="segYear">
+          <button type="button" data-year="2026" class="on">2026</button>
+          <button type="button" data-year="2027">2027</button>
+        </div>
+        <div class="seg" id="segFiling" style="margin-top:8px">
+          <button type="button" data-filing="MFJ" class="on">Married filing jointly</button>
+          <button type="button" data-filing="Single">Single</button>
+          <button type="button" data-filing="HoH">Head of household</button>
+          <button type="button" data-filing="MFS">Married filing separately</button>
+        </div>
+        <div class="field">
+          <div class="flabel">Qualifying persons (children under 13 or a disabled dependent)</div>
+          <div class="seg" id="segPersons">
+            <button type="button" data-persons="1">1 person · $3,000 cap</button>
+            <button type="button" data-persons="2" class="on">2 or more · $6,000 cap</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">2</span>Care costs &amp; DCFSA plan</div>
+        <div class="field">
+          <div class="flabel">Total qualified care expenses paid this year</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="expenses" type="number" min="0" step="100" value="12000" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <div class="flabel">Employer DCFSA plan limit</div>
+          <div class="seg" id="segPlan">
+            <button type="button" data-plan="7500" class="on">$7,500 · OBBBA</button>
+            <button type="button" data-plan="5000">$5,000 · legacy plan</button>
+          </div>
+          <div class="hint">Your employer must have amended the plan for $7,500. Married filing separately: half of the plan limit ($3,750 / $2,500).</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">3</span>Income</div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Your earned income</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="yourEi" type="number" min="0" step="1000" value="110000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Spouse's earned income</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="spouseEi" type="number" min="0" step="1000" value="65000" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Other income in AGI</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="otherIncome" type="number" min="0" step="500" value="0" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">State income tax rate</div>
+            <div class="inp with-suf"><input id="stateRate" type="number" min="0" max="15" step="0.1" value="5" inputmode="decimal"><span class="suf">%</span></div>
+          </div>
+        </div>
+        <label class="switch" for="ficaOn">
+          <input type="checkbox" id="ficaOn" checked>
+          <span class="track"><span class="knob"></span></span>
+          <span class="sw-text"><b>Count FICA savings (6.2% + 1.45%)</b><small>Social Security stops once your wages pass $184,500 (2026) / $192,300 (2027). The DCFSA is assumed to come out of your salary.</small></span>
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">4</span>Optional details</div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Sweep step</div>
+            <div class="seg" id="segStep">
+              <button type="button" data-step="250" class="on">$250</button>
+              <button type="button" data-step="500">$500</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="flabel">Line 10 limit (0 = no limit)</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="taxLimit" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="hint">The Form 2441 credit is non-refundable: it cannot exceed your tax liability (line 10 from the Credit Limit Worksheet). Leave 0 unless that limit is smaller than the credit shown.</div>
+      </div>
+
+      <div class="group">
+        <div class="hint" style="margin-top:0">Assumes W-2 wages, a calendar-year plan, no grace-period carryover or forfeiture, no Additional Medicare Tax (0.9%), and a flat state income tax. Estimate only — not tax advice.</div>
+      </div>
+    </section>
+
+    <section class="results" aria-live="polite">
+      <div class="kpis">
+        <div class="card kpi-hero">
+          <div class="k-label">Recommended strategy</div>
+          <div class="k-big" id="kpiHeadline">—</div>
+          <div class="k-sub" id="kpiSub">—</div>
+        </div>
+        <div class="card kpi-side">
+          <div class="k-label">Net gain vs. no DCFSA</div>
+          <div class="k-mid" id="kpiNet">—</div>
+          <div class="k-sub" id="kpiNetSub">—</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="card kpi-sm a">
+          <span class="tag">A · NO DCFSA</span>
+          <div class="k-num" id="cardA">—</div>
+          <div class="sm-sub" id="cardASub">—</div>
+        </div>
+        <div class="card kpi-sm b">
+          <span class="tag">B · DCFSA AT PLAN MAX</span>
+          <div class="k-num" id="cardB">—</div>
+          <div class="sm-sub" id="cardBSub">—</div>
+        </div>
+        <div class="card kpi-sm">
+          <span class="tag">C · OPTIMAL MIX</span>
+          <div class="k-num" id="cardC">—</div>
+          <div class="sm-sub" id="cardCSub">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Side-by-side: what each strategy is worth</h3>
+            <div class="card-sub">Total annual benefit = Form 2441 credit + federal income tax, FICA and state tax saved by the DCFSA exclusion.</div>
+          </div>
+          <span class="badge" id="cmpBadge">—</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="cmpTable">
+            <thead>
+              <tr><th>Line</th><th>A · No DCFSA</th><th>B · DCFSA at max</th><th>C · Optimal mix</th></tr>
+            </thead>
+            <tbody id="cmpBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Optimization sweep — total benefit by DCFSA contribution</h3>
+            <div class="card-sub" id="sweepSub">—</div>
+          </div>
+          <span class="badge soft" id="sweepBestBadge">—</span>
+        </div>
+        <div class="chart-box">
+          <div class="chart-legend">
+            <span><i style="background:#0F766E"></i>Total annual benefit (credit + tax saved)</span>
+            <span><i style="background:#94A3B8"></i>Credit only (A)</span>
+            <span><i style="background:#D97706"></i>Optimal contribution</span>
+          </div>
+          <div id="sweepChart"></div>
+          <div class="chart-note" id="sweepNote">—</div>
+        </div>
+        <div class="tbl-wrap scroll-y">
+          <table class="tbl" id="sweepTable">
+            <thead>
+              <tr>
+                <th>DCFSA</th><th>Excluded</th><th>Form 2441 credit</th><th>Federal saved</th>
+                <th>FICA saved</th><th>State saved</th><th>Total benefit</th><th>vs. A</th>
+              </tr>
+            </thead>
+            <tbody id="sweepBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>1 qualifying person vs. 2 or more</h3>
+              <div class="card-sub">Same household, only the Form 2441 expense cap changes ($3,000 vs. $6,000).</div>
+            </div>
+          </div>
+          <div class="tbl-wrap" style="padding:0 0 14px">
+            <table class="tbl" id="oneVsTwo">
+              <thead><tr><th>Measure</th><th>1 person</th><th>2 or more</th></tr></thead>
+              <tbody id="oneVsTwoBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>What changed for 2026 &amp; 2027 (OBBBA, P.L. 119-21)</h3>
+              <div class="card-sub">The 2025 numbers are shown for reference. 2027 follows the same structure unless the law changes.</div>
+            </div>
+          </div>
+          <div class="tbl-wrap" style="padding:0 0 14px">
+            <table class="tbl chg" id="chgTable">
+              <thead><tr><th>Item</th><th>2025</th><th>2026 &amp; 2027</th></tr></thead>
+              <tbody>
+                <tr><td>Top credit percentage (AGI ≤ $15,000)</td><td class="old">35%</td><td class="new">50%</td></tr>
+                <tr><td>Phase-down above $15,000</td><td class="old">−1 pt per $2,000 down to $43,000</td><td class="new">−1 pt per $2,000 down to 36% at $43,000</td></tr>
+                <tr><td>35% flat band</td><td class="old">none</td><td class="new">MFJ $43,000–$150,000 · others $43,000–$75,000</td></tr>
+                <tr><td>Second phase-down</td><td class="old">—</td><td class="new">MFJ −1 pt per $4,000 to $206,000 · others per $2,000 to $103,000</td></tr>
+                <tr><td>20% floor starts above</td><td class="old">$43,000</td><td class="new">MFJ $206,000 · others $103,000</td></tr>
+                <tr><td>DCFSA maximum exclusion</td><td class="old">$5,000</td><td class="new">$7,500</td></tr>
+                <tr><td>MFS DCFSA maximum</td><td class="old">$2,500</td><td class="new">$3,750</td></tr>
+                <tr><td>Credit expense cap</td><td class="old">$3,000 / $6,000</td><td class="new">$3,000 / $6,000 (unchanged)</td></tr>
+                <tr><td>Refundable?</td><td class="old">No</td><td class="new">No — limited by line 10 tax liability</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card ws">
+        <div class="card-head">
+          <div>
+            <h3>Form 2441 worksheet preview</h3>
+            <div class="card-sub">Part III lines 12–31 and Part II lines 3–11 for the recommended strategy. Part III is completed first; line 31 carries to line 3.</div>
+          </div>
+          <span class="badge soft" id="wsBadge">Form 2441 (2026)</span>
+        </div>
+        <div class="part">PART III · DEPENDENT CARE BENEFITS</div>
+        <div class="scroll-x">
+          <table class="tbl" id="wsPartIII">
+            <thead><tr><th>Line</th><th>Description</th><th>Recommended (C)</th><th>A · No DCFSA</th><th>B · At max</th></tr></thead>
+            <tbody id="wsPartIIIBody"></tbody>
+          </table>
+        </div>
+        <div class="part">PART II · CREDIT FOR CHILD AND DEPENDENT CARE EXPENSES</div>
+        <div class="scroll-x">
+          <table class="tbl" id="wsPartII">
+            <thead><tr><th>Line</th><th>Description</th><th>Recommended (C)</th><th>A · No DCFSA</th><th>B · At max</th></tr></thead>
+            <tbody id="wsPartIIBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <h3 style="font-size:16px;font-weight:800;letter-spacing:-.015em">How the two benefits interact</h3>
+        <ul class="note-list">
+          <li><b>You cannot use the same dollar twice.</b> Amounts excluded through a DCFSA are subtracted from the $3,000 / $6,000 Form 2441 expense limit (lines 27–31). With two or more qualifying persons, excluding $6,000 or more leaves no room for the credit.</li>
+          <li><b>The DCFSA is usually worth more.</b> Each dollar excluded saves your marginal federal rate plus 7.65% FICA (up to the Social Security wage base) plus state tax, while the credit is only 20%–50% of the expense. The credit wins at lower incomes where its percentage is high and the marginal rate is low.</li>
+          <li><b>Working the boundary.</b> A DCFSA contribution lowers your AGI, which can move you into a higher credit percentage bracket for the part of the credit that remains — the sweep finds any partial amount that beats both endpoints.</li>
+          <li><b>Earned income limit.</b> The exclusion and the credit are both limited by the smaller spouse's earned income on a joint return (line 19 / line 5).</li>
+          <li><b>Married filing separately.</b> The credit is computed with the "other filing status" schedule, the exclusion is capped at $3,750 ($2,500 legacy), and the credit can be claimed only if you are treated as unmarried (e.g. lived apart for the last 6 months of the year). If not, only the exclusion applies.</li>
+          <li><b>Non-refundable.</b> The credit cannot exceed your tax liability (line 10). Enter that limit above if it is smaller than the credit.</li>
+        </ul>
+        <div class="warn" style="margin-top:12px">Estimator only, not tax advice. It uses the IRS 2026 Instructions for Form 2441 (line 8 phaseout schedule, lines 27–31), the 2026 and 2027 rate schedules and standard deductions (Rev. Proc. 2025-32 and Rev. Proc. 2026-35), the OBBBA $7,500 dependent care limit, and the 2026/2027 Social Security wage base ($184,500 / $192,300). It ignores the Additional Medicare Tax, tax credits other than Form 2441, state-specific rules, and mid-year plan changes.</div>
+      </div>
+
+      <footer>
+        MoaTools · DCFSA vs Form 2441 Optimizer 2026–2027 · Sample household and names are fictional. Runs entirely in your browser — no data leaves this page.
+      </footer>
+    </section>
+  </div>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* ------------------------------------------------------------------ *
+ *  Reference parameters (identical to build/data.py)                 *
+ * ------------------------------------------------------------------ */
+var P = {
+  std: {
+    2026: {MFJ:32200, HoH:24150, Single:16100, MFS:16100},
+    2027: {MFJ:33200, HoH:24925, Single:16600, MFS:16600}
+  },
+  br: {
+    2026: {
+      MFJ:    [[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[null,.37]],
+      HoH:    [[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[null,.37]],
+      Single: [[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[null,.37]],
+      MFS:    [[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[384350,.35],[null,.37]]
+    },
+    2027: {
+      MFJ:    [[25600,.10],[104050,.12],[218250,.22],[416650,.24],[529100,.32],[793650,.35],[null,.37]],
+      HoH:    [[18250,.10],[69650,.12],[109100,.22],[208300,.24],[264550,.32],[661350,.35],[null,.37]],
+      Single: [[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[null,.37]],
+      MFS:    [[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[396825,.35],[null,.37]]
+    }
+  },
+  ssBase: {2026:184500, 2027:192300},
+  ssRate: 0.062, medRate: 0.0145,
+  top: 0.50, flat: 0.35, floor: 0.20,
+  firstThr: 15000, firstStep: 2000, flatStart: 43000,
+  flatEndMFJ: 150000, flatEndOther: 75000,
+  step2MFJ: 4000, step2Other: 2000,
+  cap1: 3000, cap2: 6000,
+  sweepPoints: 31
+};
+
+/* ------------------------------------------------------------------ *
+ *  Engine (mirrors build/engine.py)                                  *
+ * ------------------------------------------------------------------ */
+function r2(x){
+  x = Number(x);
+  if (x >= 0) return Math.floor(x*100 + 0.5 + 1e-7)/100;
+  return -Math.floor(-x*100 + 0.5 + 1e-7)/100;
+}
+function round4(x){ return Math.round(Number(x)*10000)/10000; }
+
+function creditRate(agi, filing){
+  agi = Number(agi);
+  var isMfj = filing === "MFJ";
+  var flatEnd = isMfj ? P.flatEndMFJ : P.flatEndOther;
+  var step2 = isMfj ? P.step2MFJ : P.step2Other;
+  if (agi <= P.firstThr) return P.top;
+  if (agi <= P.flatStart){
+    var s1 = Math.ceil((agi - P.firstThr)/P.firstStep - 1e-9);
+    return round4(Math.max(P.floor, P.top - 0.01*s1));
+  }
+  if (agi <= flatEnd) return P.flat;
+  var s2 = Math.ceil((agi - flatEnd)/step2 - 1e-9);
+  return round4(Math.max(P.floor, P.flat - 0.01*s2));
+}
+function marginalRate(agi, filing, year){
+  var taxable = Math.max(0, Number(agi) - P.std[year][filing]);
+  var arr = P.br[year][filing];
+  for (var i=0;i<arr.length;i++){
+    if (arr[i][0] === null || taxable <= arr[i][0]) return round4(arr[i][1]);
+  }
+  return round4(arr[arr.length-1][1]);
+}
+function fedTax(agi, filing, year){
+  var taxable = Math.max(0, Number(agi) - P.std[year][filing]);
+  var arr = P.br[year][filing], tax = 0, lower = 0;
+  for (var i=0;i<arr.length;i++){
+    if (taxable <= lower) break;
+    var upper = arr[i][0], rate = arr[i][1];
+    var top = (upper === null) ? taxable : Math.min(taxable, upper);
+    tax += (top - lower)*rate;
+    if (upper === null) break;
+    lower = upper;
+  }
+  return r2(tax);
+}
+
+function norm(p){
+  var persons = p.persons;
+  if (typeof persons === "string") persons = (persons.trim() === "1" || persons.trim() === "one") ? 1 : 2;
+  else persons = (Number(persons) <= 1) ? 1 : 2;
+  return {
+    year: Number(p.year), filing: String(p.filing), persons: persons,
+    expenses: Math.max(0, Number(p.expenses||0)),
+    plan_limit: Number(p.plan_limit == null ? 7500 : p.plan_limit),
+    your_ei: Math.max(0, Number(p.your_ei||0)),
+    spouse_ei: Math.max(0, Number(p.spouse_ei||0)),
+    other_income: Math.max(0, Number(p.other_income||0)),
+    state_rate: Number(p.state_rate||0),
+    include_fica: !!p.include_fica,
+    step: Number(p.step||250),
+    tax_limit: Number(p.tax_limit||0)
+  };
+}
+
+function context(p){
+  var n = norm(p), year = n.year, filing = n.filing;
+  var isMfj = filing === "MFJ", isMfs = filing === "MFS";
+  var planMax = isMfs ? n.plan_limit/2 : n.plan_limit;
+  var cap = n.persons === 1 ? P.cap1 : P.cap2;
+  var agi0, cLim, eLim;
+  if (isMfj){
+    agi0 = n.your_ei + n.spouse_ei + n.other_income;
+    cLim = Math.min(n.your_ei, n.spouse_ei);
+    eLim = Math.min(n.your_ei, n.spouse_ei);
+  } else if (isMfs){
+    agi0 = n.your_ei + n.other_income;
+    cLim = n.your_ei;
+    eLim = Math.min(n.your_ei, n.spouse_ei);
+  } else {
+    agi0 = n.your_ei + n.other_income;
+    cLim = n.your_ei;
+    eLim = n.your_ei;
+  }
+  return {n:n, year:year, filing:filing, is_mfj:isMfj, is_mfs:isMfs, plan_max:planMax, cap:cap,
+          agi0:agi0, credit_earn_limit:cLim, excl_earn_limit:eLim,
+          std:P.std[year][filing], ss_base:P.ssBase[year]};
+}
+
+function at(ctx, x){
+  var n = ctx.n, year = ctx.year, filing = ctx.filing;
+  x = Math.max(0, Number(x));
+  var line12 = r2(x), line13 = 0, line14 = 0;
+  var line15 = r2(Math.max(0, line12 + line13 - line14));
+  var line16 = r2(n.expenses);
+  var line17 = Math.min(line15, line16);
+  var line18 = r2(n.your_ei);
+  var line19 = r2((ctx.is_mfj || ctx.is_mfs) ? n.spouse_ei : n.your_ei);
+  var line20 = Math.min(line17, line18, line19);
+  var line21 = r2(ctx.plan_max);
+  var line22 = 0;
+  var line23 = r2(Math.max(0, line15 - line22));
+  var line24 = Math.min(line20, line21, line22);
+  var line25 = Math.min(line20, line21);
+  if (line22 > 0) line25 = Math.max(0, line25 - line24);
+  line25 = r2(Math.max(0, line25));
+  var line26 = r2(Math.max(0, line23 - line25));
+  var line27 = r2(ctx.cap);
+  var line28 = r2(line24 + line25);
+  var line29 = r2(Math.max(0, line27 - line28));
+  var line30 = r2(Math.max(0, line16 - line28));
+  var line31 = r2(Math.min(line29, line30));
+  var line3 = line31;
+  var line4 = r2(n.your_ei);
+  var line5 = r2(ctx.is_mfj ? n.spouse_ei : n.your_ei);
+  var line6 = r2(Math.min(line3, line4, line5));
+  var line7 = r2(Math.max(0, ctx.agi0 - line25));
+  var line8 = creditRate(line7, filing);
+  var line9a = r2(line6 * line8);
+  var line9b = 0;
+  var line9c = r2(line9a + line9b);
+  var tax10 = n.tax_limit;
+  var line10 = tax10 > 0 ? r2(tax10) : null;
+  var line11 = tax10 <= 0 ? line9c : Math.min(line9c, r2(tax10));
+  var fedBefore = fedTax(ctx.agi0, filing, year);
+  var fedAfter = fedTax(line7, filing, year);
+  var fedSaving = r2(fedBefore - fedAfter);
+  var ssSaving = 0, medSaving = 0;
+  if (n.include_fica){
+    var wagesLeft = Math.max(0, ctx.ss_base - n.your_ei);
+    ssSaving = r2(P.ssRate * Math.min(line25, wagesLeft));
+    medSaving = r2(P.medRate * line25);
+  }
+  var ficaSaving = r2(ssSaving + medSaving);
+  var stateSaving = r2(line25 * n.state_rate);
+  var total = r2(line11 + fedSaving + ficaSaving + stateSaving);
+  return {contrib:line12, excluded:line25,
+          line3:line3, line4:line4, line5:line5, line6:line6, line7:line7, line8:line8,
+          line9a:line9a, line9b:line9b, line9c:line9c, line10:line10, line11:line11,
+          line12:line12, line13:line13, line14:line14, line15:line15, line16:line16,
+          line17:line17, line18:line18, line19:line19, line20:line20, line21:line21,
+          line22:line22, line23:line23, line24:line24, line25:line25, line26:line26,
+          line27:line27, line28:line28, line29:line29, line30:line30, line31:line31,
+          credit:line11, fed_before:fedBefore, fed_after:fedAfter, fed_saving:fedSaving,
+          ss_saving:ssSaving, med_saving:medSaving, fica_saving:ficaSaving,
+          state_saving:stateSaving, total:total};
+}
+
+function linesOf(b){
+  var keys = ["line3","line4","line5","line6","line7","line8","line9a","line9b","line9c","line10",
+              "line11","line12","line13","line14","line15","line16","line17","line18","line19",
+              "line20","line21","line22","line23","line24","line25","line26","line27","line28",
+              "line29","line30","line31","credit"];
+  var o = {};
+  for (var i=0;i<keys.length;i++) o[keys[i]] = b[keys[i]];
+  return o;
+}
+
+function computeCore(p){
+  var ctx = context(p), n = ctx.n;
+  var base = at(ctx, 0);
+  var sweep = [];
+  for (var k=0;k<P.sweepPoints;k++){
+    var x = Math.min(k*n.step, ctx.plan_max);
+    var b = at(ctx, x);
+    b.k = k;
+    b.net = r2(b.total - base.credit);
+    sweep.push(b);
+  }
+  var best = sweep[0];
+  for (var i=1;i<sweep.length;i++){
+    if (sweep[i].total > best.total + 1e-9) best = sweep[i];
+  }
+  var bmax = at(ctx, ctx.plan_max);
+  bmax.net = r2(bmax.total - base.credit);
+  var strategy = (best.contrib <= 0) ? "none" : (best.contrib >= ctx.plan_max - 0.005 ? "max" : "partial");
+  return {
+    year: ctx.year, filing: ctx.filing, persons: n.persons, cap: ctx.cap,
+    expenses: n.expenses, plan_limit: n.plan_limit, plan_max: r2(ctx.plan_max),
+    your_ei: n.your_ei, spouse_ei: n.spouse_ei, other_income: n.other_income,
+    state_rate: n.state_rate, include_fica: n.include_fica, step: n.step, tax_limit: n.tax_limit,
+    std: ctx.std, agi0: r2(ctx.agi0), taxable0: r2(Math.max(0, ctx.agi0 - ctx.std)),
+    fed_tax0: base.fed_before, marginal_rate: marginalRate(ctx.agi0, ctx.filing, ctx.year),
+    credit_rate0: creditRate(ctx.agi0, ctx.filing),
+    credit_earn_limit: r2(ctx.credit_earn_limit), excl_earn_limit: r2(ctx.excl_earn_limit),
+    ss_base: ctx.ss_base, ss_wages_left: r2(Math.max(0, ctx.ss_base - n.your_ei)),
+    a_contrib: 0, a_credit: base.credit, a_total: base.credit, a_rate: base.line8,
+    a_line6: base.line6, a_line31: base.line31,
+    b_contrib: bmax.contrib, b_excluded: bmax.excluded, b_credit: bmax.credit, b_rate: bmax.line8,
+    b_agi: bmax.line7, b_line6: bmax.line6, b_line29: bmax.line29, b_line30: bmax.line30,
+    b_line31: bmax.line31, b_fed_saving: bmax.fed_saving, b_ss_saving: bmax.ss_saving,
+    b_med_saving: bmax.med_saving, b_fica_saving: bmax.fica_saving, b_state_saving: bmax.state_saving,
+    b_total: bmax.total, b_net: bmax.net, b_fed_after: bmax.fed_after,
+    opt_contrib: best.contrib, opt_excluded: best.excluded, opt_credit: best.credit, opt_rate: best.line8,
+    opt_agi: best.line7, opt_line6: best.line6, opt_line27: best.line27, opt_line28: best.line28,
+    opt_line29: best.line29, opt_line30: best.line30, opt_line31: best.line31, opt_line9a: best.line9a,
+    opt_fed_after: best.fed_after, opt_fed_saving: best.fed_saving, opt_ss_saving: best.ss_saving,
+    opt_med_saving: best.med_saving, opt_fica_saving: best.fica_saving, opt_state_saving: best.state_saving,
+    opt_total: best.total, opt_net: best.net, strategy: strategy,
+    sweep: sweep, opt_lines: linesOf(best), a_lines: linesOf(base), b_lines: linesOf(bmax)
+  };
+}
+
+function compute(p){
+  var res = computeCore(p);
+  res.cmp_one = computeCore(Object.assign({}, p, {persons:1}));
+  res.cmp_two = computeCore(Object.assign({}, p, {persons:2}));
+  return res;
+}
+window.__moatoolsCalc = compute;
+
+/* ------------------------------------------------------------------ *
+ *  Formatting helpers                                                *
+ * ------------------------------------------------------------------ */
+function money0(v){ v = Math.round(Number(v)||0); var s = Math.abs(v).toLocaleString("en-US"); return (v<0?"-$":"$")+s; }
+function money2(v){ v = Number(v)||0; var neg = v < -0.0001; var s = Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); return (neg?"-$":"$")+s; }
+function pct1(v){ return (Math.round(Number(v)*1000)/10).toFixed(1)+"%"; }
+function pct0(v){ return (Math.round(Number(v)*1000)/10).toFixed(1).replace(/\.0$/,"")+"%"; }
+
+/* ------------------------------------------------------------------ *
+ *  State                                                             *
+ * ------------------------------------------------------------------ */
+var DEFAULT = {year:2026, filing:"MFJ", persons:2, expenses:12000, plan_limit:7500,
+               your_ei:110000, spouse_ei:65000, other_income:0, state_rate:0.05,
+               include_fica:true, step:250, tax_limit:0};
+var PRESETS = [
+  ["Rivera family · MFJ · 2 kids", {year:2026, filing:"MFJ", persons:2, expenses:12000, plan_limit:7500, your_ei:110000, spouse_ei:65000, other_income:0, state_rate:0.05, include_fica:true, step:250, tax_limit:0}],
+  ["One child · 2027", {year:2027, filing:"MFJ", persons:1, expenses:8500, plan_limit:7500, your_ei:98000, spouse_ei:54000, other_income:1200, state_rate:0.04, include_fica:true, step:250, tax_limit:0}],
+  ["Single parent · HoH", {year:2026, filing:"HoH", persons:2, expenses:10500, plan_limit:7500, your_ei:72000, spouse_ei:0, other_income:0, state_rate:0.05, include_fica:true, step:250, tax_limit:0}],
+  ["High income · 20% floor", {year:2026, filing:"MFJ", persons:2, expenses:18000, plan_limit:7500, your_ei:140000, spouse_ei:90000, other_income:0, state_rate:0.05, include_fica:true, step:250, tax_limit:0}],
+  ["Lower income · credit wins", {year:2026, filing:"MFJ", persons:2, expenses:9000, plan_limit:7500, your_ei:28000, spouse_ei:22000, other_income:0, state_rate:0.0, include_fica:true, step:250, tax_limit:0}]
+];
+var state = Object.assign({}, DEFAULT);
+var lastResult = null;
+
+var $ = function(id){ return document.getElementById(id); };
+
+function setSeg(containerId, attr, value){
+  var el = $(containerId); if (!el) return;
+  var btns = el.querySelectorAll("button");
+  for (var i=0;i<btns.length;i++){
+    var v = btns[i].getAttribute(attr);
+    btns[i].classList.toggle("on", String(v) === String(value));
+  }
+}
+
+function setInputs(s){
+  s = s || {};
+  var p = Object.assign({}, DEFAULT, s);
+  state = Object.assign({}, p);
+  state.state_rate = Number(p.state_rate);
+  setSeg("segYear", "data-year", p.year);
+  setSeg("segFiling", "data-filing", p.filing);
+  setSeg("segPersons", "data-persons", p.persons);
+  setSeg("segPlan", "data-plan", p.plan_limit);
+  setSeg("segStep", "data-step", p.step);
+  $("expenses").value = p.expenses;
+  $("yourEi").value = p.your_ei;
+  $("spouseEi").value = p.spouse_ei;
+  $("otherIncome").value = p.other_income;
+  $("stateRate").value = Math.round(Number(p.state_rate)*10000)/100;
+  $("ficaOn").checked = !!p.include_fica;
+  $("taxLimit").value = p.tax_limit;
+  update();
+}
+
+function readInputs(){
+  return {
+    year: Number(state.year), filing: state.filing, persons: state.persons,
+    expenses: Math.max(0, parseFloat($("expenses").value) || 0),
+    plan_limit: Number(state.plan_limit),
+    your_ei: Math.max(0, parseFloat($("yourEi").value) || 0),
+    spouse_ei: Math.max(0, parseFloat($("spouseEi").value) || 0),
+    other_income: Math.max(0, parseFloat($("otherIncome").value) || 0),
+    state_rate: Math.max(0, parseFloat($("stateRate").value) || 0)/100,
+    include_fica: $("ficaOn").checked,
+    step: Number(state.step),
+    tax_limit: Math.max(0, parseFloat($("taxLimit").value) || 0)
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ *  Rendering                                                         *
+ * ------------------------------------------------------------------ */
+function strategyHeadline(r){
+  var pm = r.plan_max;
+  if (r.strategy === "none") return "Skip the DCFSA — claim the full Form 2441 credit";
+  if (r.strategy === "max") return "Fund the DCFSA to the plan limit (" + money0(pm) + ")";
+  return "Fund a partial DCFSA of " + money0(r.opt_contrib);
+}
+function strategySub(r){
+  var pm = r.plan_max;
+  if (r.strategy === "none"){
+    return "The Form 2441 credit is worth more than the DCFSA tax savings for this household. Credit: " + money0(r.a_credit) + ".";
+  }
+  if (r.strategy === "max"){
+    var extra = (r.opt_credit <= 0.004) ? "Form 2441 credit drops to $0, but the tax savings are larger." : "Keeps a Form 2441 credit of " + money0(r.opt_credit) + ".";
+    return "Excludes " + money0(r.opt_excluded) + " from income. " + extra;
+  }
+  return "Excludes " + money0(r.opt_excluded) + " and keeps a Form 2441 credit of " + money0(r.opt_credit) + ". A partial contribution beats both $0 and the " + money0(pm) + " maximum.";
+}
+
+function render(r){
+  lastResult = r;
+
+  /* KPIs */
+  $("kpiHeadline").textContent = strategyHeadline(r);
+  $("kpiSub").textContent = strategySub(r);
+  $("kpiNet").textContent = (r.opt_net >= 0 ? "+" : "") + money2(r.opt_net);
+  $("kpiNet").style.color = r.opt_net > 0.004 ? "var(--green)" : "var(--ink)";
+  $("kpiNetSub").textContent = "Best total benefit " + money2(r.opt_total) + " vs. " + money2(r.a_total) + " with no DCFSA";
+
+  $("cardA").textContent = money2(r.a_total);
+  $("cardASub").textContent = "Form 2441 credit " + money2(r.a_credit) + " at " + pct0(r.a_rate) + " of " + money0(r.a_line6);
+  $("cardB").textContent = money2(r.b_total);
+  $("cardBSub").textContent = "Exclude " + money0(r.b_excluded) + " · credit " + money2(r.b_credit) + " · net " + (r.b_net>=0?"+":"") + money2(r.b_net);
+  $("cardC").textContent = money2(r.opt_total);
+  $("cardCSub").textContent = "Contribute " + money0(r.opt_contrib) + " · excluded " + money0(r.opt_excluded) + " · credit " + money2(r.opt_credit);
+  $("cmpBadge").textContent = "Optimal: " + money0(r.opt_contrib) + " DCFSA";
+
+  /* Comparison table */
+  var rows = [
+    ["sec", "DCFSA exclusion"],
+    ["DCFSA contribution", r.a_contrib, r.b_contrib, r.opt_contrib, true],
+    ["Excluded from income (line 25)", r.a_lines.line25, r.b_lines.line25, r.opt_lines.line25, true],
+    ["Taxable dependent care benefits (line 26)", 0, r.b_lines.line26, r.opt_lines.line26, true],
+    ["sec", "Tax savings"],
+    ["Federal income tax saved", 0, r.b_fed_saving, r.opt_fed_saving, true],
+    ["Social Security saved (6.2%)", 0, r.b_ss_saving, r.opt_ss_saving, true],
+    ["Medicare saved (1.45%)", 0, r.b_med_saving, r.opt_med_saving, true],
+    ["State income tax saved", 0, r.b_state_saving, r.opt_state_saving, true],
+    ["sec", "Form 2441 credit"],
+    ["Line 29 — cap left after benefits", r.a_lines.line29, r.b_lines.line29, r.opt_lines.line29, true],
+    ["Line 31 — credit expense base", r.a_lines.line31, r.b_lines.line31, r.opt_lines.line31, true],
+    ["Line 6 — smallest of lines 3, 4, 5", r.a_lines.line6, r.b_lines.line6, r.opt_lines.line6, true],
+    ["Line 7 — AGI", r.a_lines.line7, r.b_lines.line7, r.opt_lines.line7, true],
+    ["Line 8 — credit percentage", r.a_lines.line8, r.b_lines.line8, r.opt_lines.line8, false, true],
+    ["Line 9a — credit before limit", r.a_lines.line9a, r.b_lines.line9a, r.opt_lines.line9a, true],
+    ["Line 11 — credit allowed", r.a_lines.line11, r.b_lines.line11, r.opt_lines.line11, true]
+  ];
+  var html = "";
+  for (var i=0;i<rows.length;i++){
+    var row = rows[i];
+    if (row[0] === "sec"){ html += '<tr class="sec"><td colspan="4">'+row[1]+'</td></tr>'; continue; }
+    var isPct = !!row[5];
+    html += "<tr>";
+    html += "<td>"+row[0]+"</td>";
+    for (var c=1;c<=3;c++){
+      var v = row[c];
+      var txt = isPct ? pct0(v) : (row[4] ? money2(v) : money0(v));
+      html += '<td class="num'+(c===3?' best':'')+'">'+txt+"</td>";
+    }
+    html += "</tr>";
+  }
+  html += '<tr class="total"><td>Total annual benefit</td><td class="num">'+money2(r.a_total)+'</td><td class="num">'+money2(r.b_total)+'</td><td class="num best">'+money2(r.opt_total)+"</td></tr>";
+  html += '<tr class="gain"><td>Net gain vs. A · No DCFSA</td><td class="num">$0.00</td><td class="num'+(r.b_net<0?' neg':'')+'">'+(r.b_net>=0&&r.b_net>0.004?'+':'')+money2(r.b_net)+'</td><td class="num best">'+(r.opt_net>0.004?'+':'')+money2(r.opt_net)+"</td></tr>";
+  $("cmpBody").innerHTML = html;
+
+  /* Sweep chart */
+  renderChart(r);
+  $("sweepSub").textContent = "Contribution grid " + money0(r.step) + " apart, " + r.sweep.length + " points from $0 to " + money0(r.plan_max) + ". Each point recalculates the Form 2441 lines and every tax.";
+  $("sweepBestBadge").textContent = "Best: " + money0(r.opt_contrib) + " → " + money2(r.opt_total);
+
+  /* Sweep table */
+  var shtml = "";
+  for (var j=0;j<r.sweep.length;j++){
+    var s = r.sweep[j];
+    var isOpt = (s.contrib === r.opt_contrib && Math.abs(s.total - r.opt_total) < 0.005);
+    shtml += '<tr'+(isOpt?' class="opt"':'')+'>';
+    shtml += '<td class="num'+(isOpt?' best':'')+'">'+money0(s.contrib)+'</td>';
+    shtml += '<td class="num">'+money0(s.excluded)+'</td>';
+    shtml += '<td class="num">'+money2(s.line11)+'</td>';
+    shtml += '<td class="num">'+money2(s.fed_saving)+'</td>';
+    shtml += '<td class="num">'+money2(s.fica_saving)+'</td>';
+    shtml += '<td class="num">'+money2(s.state_saving)+'</td>';
+    shtml += '<td class="num'+(isOpt?' best':'')+'"><b>'+money2(s.total)+'</b></td>';
+    shtml += '<td class="num'+(s.net<0?' neg':'')+'">'+(s.net>0.004?'+':'')+money2(s.net)+'</td>';
+    shtml += "</tr>";
+  }
+  $("sweepBody").innerHTML = shtml;
+
+  /* One vs two */
+  var o = r.cmp_one, t = r.cmp_two;
+  var rows2 = [
+    ["Form 2441 expense cap", money0(o.cap), money0(t.cap), false],
+    ["Credit with no DCFSA (A)", money2(o.a_credit), money2(t.a_credit), false],
+    ["Optimal DCFSA contribution", money0(o.opt_contrib), money0(t.opt_contrib), false],
+    ["Optimal total benefit", money2(o.opt_total), money2(t.opt_total), true],
+    ["Net gain vs. no DCFSA", (o.opt_net>0.004?"+":"")+money2(o.opt_net), (t.opt_net>0.004?"+":"")+money2(t.opt_net), true],
+    ["Recommended strategy", strategyName(o), strategyName(t), false]
+  ];
+  var h2 = "";
+  for (var q=0;q<rows2.length;q++){
+    h2 += "<tr><td>"+rows2[q][0]+"</td><td class=\"num\">"+rows2[q][1]+"</td><td class=\"num"+(rows2[q][3]?' best':'')+"\">"+rows2[q][2]+"</td></tr>";
+  }
+  $("oneVsTwoBody").innerHTML = h2;
+
+  /* Worksheet preview */
+  renderWorksheet(r);
+  $("wsBadge").textContent = "Form 2441 (" + r.year + ")";
+}
+
+function strategyName(x){
+  if (x.strategy === "none") return "Skip DCFSA";
+  if (x.strategy === "max") return "Fund full " + money0(x.plan_max);
+  return "Partial " + money0(x.opt_contrib);
+}
+
+var WS_III = [
+  ["12", "Total dependent care benefits received (W-2 box 10)", "line12"],
+  ["13", "Carryover from prior year grace period", "line13"],
+  ["14", "Forfeited or carried forward", "line14"],
+  ["15", "Combine lines 12 through 14", "line15"],
+  ["16", "Total qualified expenses incurred", "line16"],
+  ["17", "Smaller of line 15 or 16", "line17"],
+  ["18", "Your earned income", "line18"],
+  ["19", "Spouse's earned income (MFJ); see instructions for MFS", "line19"],
+  ["20", "Smallest of lines 17, 18, or 19", "line20"],
+  ["21", "Maximum exclusion ($7,500; MFS $3,750; not more than the plan max)", "line21"],
+  ["22", "Benefits from a sole proprietorship or partnership", "line22"],
+  ["23", "Subtract line 22 from line 15", "line23"],
+  ["24", "Deductible benefits — smallest of line 20, 21, or 22", "line24"],
+  ["25", "Excluded benefits — smaller of line 20 or 21 (less line 24)", "line25"],
+  ["26", "Taxable benefits — line 23 minus line 25 (goes on Form 1040 line 1e)", "line26"],
+  ["27", "Enter $3,000 ($6,000 if two or more qualifying persons)", "line27"],
+  ["28", "Add lines 24 and 25", "line28"],
+  ["29", "Subtract line 28 from line 27 (zero or less: no credit)", "line29"],
+  ["30", "Qualified expenses excluding the benefits on line 28", "line30"],
+  ["31", "Smaller of line 29 or line 30 — carry to line 3", "line31"]
+];
+var WS_II = [
+  ["3", "From line 31 (Part III completed)", "line3"],
+  ["4", "Your earned income", "line4"],
+  ["5", "Spouse's earned income (MFJ); all others, line 4", "line5"],
+  ["6", "Smallest of line 3, 4, or 5", "line6"],
+  ["7", "AGI — Form 1040 line 11a after the DCFSA exclusion", "line7"],
+  ["8", "Credit percentage for line 7 (OBBBA 2026/2027 schedule)", "line8", true],
+  ["9a", "Multiply line 6 by line 8", "line9a"],
+  ["9b", "2025 expenses paid in 2026 (Worksheet A)", "line9b"],
+  ["9c", "Add lines 9a and 9b", "line9c"],
+  ["10", "Tax liability limit (Credit Limit Worksheet)", "line10"],
+  ["11", "Credit allowed — smaller of line 9c or line 10", "line11"]
+];
+function wsCell(v, isPct){
+  if (v === null || v === undefined) return '<span class="muted">no limit</span>';
+  return isPct ? pct0(v) : money2(v);
+}
+function renderWorksheet(r){
+  var cols = [r.opt_lines, r.a_lines, r.b_lines];
+  var h3 = "", h2 = "";
+  for (var i=0;i<WS_III.length;i++){
+    var d = WS_III[i];
+    h3 += '<tr data-line="'+d[0]+'"><td class="ln">'+d[0]+'</td><td>'+d[1]+'</td>';
+    for (var c=0;c<3;c++) h3 += '<td class="num'+(c===0?' best':'')+'">'+money2(cols[c][d[2]])+'</td>';
+    h3 += "</tr>";
+  }
+  for (var k=0;k<WS_II.length;k++){
+    var e = WS_II[k];
+    h2 += '<tr data-line="'+e[0]+'"><td class="ln">'+e[0]+'</td><td>'+e[1]+'</td>';
+    for (var c2=0;c2<3;c2++) h2 += '<td class="num'+(c2===0?' best':'')+'">'+wsCell(cols[c2][e[2]], e[3])+'</td>';
+    h2 += "</tr>";
+  }
+  $("wsPartIIIBody").innerHTML = h3;
+  $("wsPartIIBody").innerHTML = h2;
+}
+
+function renderChart(r){
+  var W = 720, H = 250, L = 56, R = 16, T = 16, B = 34;
+  var sw = r.sweep, n = sw.length;
+  var maxY = Math.max.apply(null, sw.map(function(s){ return s.total; })) || 1;
+  var top = Math.ceil(maxY / 500) * 500;
+  if (top < 500) top = 500;
+  var xMax = r.plan_max || 1;
+  function X(x){ return L + (W - L - R) * (xMax ? x / xMax : 0); }
+  function Y(v){ return T + (H - T - B) * (1 - v / top); }
+  var pts = sw.map(function(s){ return X(s.contrib).toFixed(1)+","+Y(s.total).toFixed(1); }).join(" ");
+  var svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Total annual benefit by DCFSA contribution" preserveAspectRatio="xMidYMid meet">';
+  /* gridlines */
+  var steps = 4;
+  for (var g=0;g<=steps;g++){
+    var gv = top*g/steps, gy = Y(gv);
+    svg += '<line x1="'+L+'" y1="'+gy.toFixed(1)+'" x2="'+(W-R)+'" y2="'+gy.toFixed(1)+'" stroke="#E3E9F1" stroke-width="1"/>';
+    svg += '<text x="'+(L-8)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#8292A8">'+money0(gv)+'</text>';
+  }
+  /* x labels */
+  var tickEvery = Math.max(1, Math.round(n/6));
+  for (var i=0;i<n;i+=tickEvery){
+    svg += '<text x="'+X(sw[i].contrib).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="#8292A8">'+money0(sw[i].contrib)+'</text>';
+  }
+  /* baseline A */
+  var ya = Y(r.a_total);
+  svg += '<line x1="'+L+'" y1="'+ya.toFixed(1)+'" x2="'+(W-R)+'" y2="'+ya.toFixed(1)+'" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  svg += '<text x="'+(W-R)+'" y="'+(ya-6).toFixed(1)+'" text-anchor="end" font-size="11" fill="#64748B">A · credit only '+money0(r.a_total)+'</text>';
+  /* area + line */
+  svg += '<polyline points="'+pts+'" fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  /* optimal marker */
+  var ox = X(r.opt_contrib), oy = Y(r.opt_total);
+  svg += '<line x1="'+ox.toFixed(1)+'" y1="'+oy.toFixed(1)+'" x2="'+ox.toFixed(1)+'" y2="'+(H-B)+'" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  svg += '<circle cx="'+ox.toFixed(1)+'" cy="'+oy.toFixed(1)+'" r="6" fill="#D97706" stroke="#fff" stroke-width="2"/>';
+  var lx = ox > W*0.62 ? ox - 10 : ox + 10;
+  var anchor = ox > W*0.62 ? "end" : "start";
+  svg += '<text x="'+lx.toFixed(1)+'" y="'+(oy-12).toFixed(1)+'" text-anchor="'+anchor+'" font-size="12" font-weight="700" fill="#B45309">Best '+money0(r.opt_contrib)+' → '+money2(r.opt_total)+'</text>';
+  /* B marker */
+  var bx = X(r.b_contrib), by = Y(r.b_total);
+  svg += '<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="4" fill="#4F46E5" stroke="#fff" stroke-width="1.5"/>';
+  svg += "</svg>";
+  $("sweepChart").innerHTML = svg;
+  $("sweepNote").textContent = "Blue dot: DCFSA at the plan maximum (" + money0(r.b_contrib) + ") → " + money2(r.b_total) + ". The dashed grey line is option A (no DCFSA, credit only).";
+}
+
+function update(){
+  var p = readInputs();
+  var r = compute(p);
+  window.__moatools = r;
+  render(r);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Events                                                            *
+ * ------------------------------------------------------------------ */
+function segHandler(containerId, attr, key, cast){
+  var el = $(containerId);
+  el.addEventListener("click", function(ev){
+    var b = ev.target.closest("button"); if (!b) return;
+    var v = b.getAttribute(attr);
+    state[key] = cast ? cast(v) : v;
+    setSeg(containerId, attr, v);
+    if (key === "filing") syncSpouseField();
+    update();
+  });
+}
+function syncSpouseField(){
+  var f = state.filing;
+  var dis = (f === "Single" || f === "HoH");
+  $("spouseEi").disabled = dis;
+  $("spouseEi").title = dis ? "Spouse's earned income does not apply to this filing status" : "";
+}
+
+segHandler("segYear", "data-year", "year", Number);
+segHandler("segFiling", "data-filing", "filing");
+segHandler("segPersons", "data-persons", "persons", function(v){ return v === "1" ? 1 : 2; });
+segHandler("segPlan", "data-plan", "plan_limit", Number);
+segHandler("segStep", "data-step", "step", Number);
+
+["expenses","yourEi","spouseEi","otherIncome","stateRate","taxLimit"].forEach(function(id){
+  $(id).addEventListener("input", update);
+});
+$("ficaOn").addEventListener("change", update);
+
+$("btnReset").addEventListener("click", function(){ setInputs(DEFAULT); syncSpouseField(); });
+
+(function initPresets(){
+  var box = $("presets");
+  PRESETS.forEach(function(pr, idx){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "preset"; b.textContent = pr[0];
+    b.setAttribute("data-preset", String(idx));
+    b.addEventListener("click", function(){ setInputs(pr[1]); syncSpouseField(); });
+    box.appendChild(b);
+  });
+})();
+
+window.__moatoolsSet = function(s){ setInputs(s); syncSpouseField(); return window.__moatools; };
+
+setInputs(DEFAULT);
+syncSpouseField();
+})();
+</script>
+</body>
+</html>
