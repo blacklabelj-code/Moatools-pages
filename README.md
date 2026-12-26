@@ -27,3 +27,5 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - US 2026/2027 529 Plan to Roth IRA Rollover ($35,000 Cap) & State Tax Deduction Simulator — `/529-roth-planner/`
 - Alteration Ticket Studio (PWA) — `/alteration-ticket-studio/`
 - DCFSA vs Form 2441 Optimizer — `/dcfsa-2441-optimizer/`
+- Pet Boarding, Daycare & Vaccine Check-In Studio (PWA) — `/pet-boarding-studio/`
+- US 2026/2027 Car Loan Interest Deduction ($10,000 OBBBA) & Auto Lease vs Buy Planner — `/car-loan-tax-planner/`

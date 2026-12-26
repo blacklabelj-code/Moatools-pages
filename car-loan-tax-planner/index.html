@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F766E">
+<title>Car Loan Interest Deduction ($10,000 OBBBA) &amp; Auto Lease vs Buy Planner 2026 &amp; 2027 — Schedule 1-A Part IV | MoaTools</title>
+<meta name="description" content="Free US calculator for 2026 and 2027: the OBBBA car loan interest deduction (up to $10,000, Schedule 1-A Part IV) with the MAGI phaseout, eligibility tests, and a financed buy vs lease vs cash comparison.">
+<style>
+  :root{
+    --ink:#0B1220; --ink2:#1E293B; --muted:#5B6B82; --muted2:#8292A8;
+    --line:#E3E9F1; --line2:#EEF2F7; --bg:#F5F7FB; --card:#FFFFFF;
+    --teal:#0F766E; --teal-d:#0B5D56; --teal-l:#E6F5F2; --teal-b:#BFE3DC;
+    --indigo:#4F46E5; --indigo-l:#EEEDFD;
+    --violet:#7C3AED; --amber:#D97706; --amber-l:#FDF3E3; --rose:#E11D48; --rose-l:#FDECEF;
+    --green:#0B7A53; --green-l:#E9F7F1;
+    --radius:18px; --shadow:0 1px 2px rgba(11,18,32,.04), 0 8px 24px rgba(11,18,32,.05);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+  h1,h2,h3,p{margin:0}
+  .num,.k-big,.k-mid,.k-num,.val,.r{font-variant-numeric:tabular-nums}
+
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand .div{width:1px;height:20px;background:var(--line);margin:0 4px}
+  .brand .sub{font-weight:600;color:var(--muted);font-size:14px}
+  .top-sp{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal-d);background:var(--teal-l);border:1px solid var(--teal-b);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+  .cta-top{display:inline-flex;align-items:center;gap:8px;background:#F59E0B;color:#1B1203;text-decoration:none;font-weight:800;font-size:13px;padding:8px 13px;border-radius:10px;box-shadow:0 6px 18px rgba(245,158,11,.28);white-space:nowrap}
+  .cta-top:hover{transform:translateY(-1px)}
+  .cta-big{display:inline-flex;justify-content:center;align-items:center;gap:9px;background:#F59E0B;color:#1B1203;text-decoration:none;font-weight:850;font-size:15px;padding:13px 16px;border-radius:12px;box-shadow:0 8px 22px rgba(245,158,11,.3);white-space:nowrap}
+  .cta-sec{font-size:11.5px;color:#9fb3cc;text-align:center}
+  @media(max-width:860px){.cta-top{display:none}}
+  @media(max-width:700px){.top-in{padding:10px 16px}.brand .sub,.top .pill.secondary{display:none}}
+  @media(max-width:480px){.top .pill{display:none}.brand{font-size:16px}}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:26px 24px 96px}
+  .hero{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap}
+  .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+  .hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:850;max-width:760px}
+  .hero p.lead{color:var(--muted);font-size:15.5px;max-width:680px;margin-top:10px}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .presets .plabel{font-size:12px;color:var(--muted);font-weight:600;margin-right:2px}
+  .preset{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:650;color:var(--ink2);cursor:pointer;transition:.15s}
+  .preset:hover{border-color:var(--teal-b);background:var(--teal-l);color:var(--teal-d)}
+  .layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:1020px){.layout{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .inputs{padding:20px 20px 8px;position:sticky;top:70px;max-height:calc(100vh - 86px);overflow-y:auto}
+  @media(max-width:1020px){.inputs{position:static;max-height:none}}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+  .eyebrow-sm{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:var(--muted2);text-transform:uppercase}
+  .panel-head h2{font-size:19px;letter-spacing:-.02em;font-weight:800;margin-top:2px}
+  .ghost{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:650;color:var(--muted);cursor:pointer}
+  .ghost:hover{color:var(--ink);border-color:#CBD5E1}
+
+  .group{padding:14px 0;border-top:1px solid var(--line2)}
+  .group:first-of-type{border-top:0}
+  .group-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.01em;margin-bottom:10px;color:var(--ink)}
+  .group-title .num{display:inline-flex;width:20px;height:20px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);font-size:11px;align-items:center;justify-content:center;font-weight:800}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#F1F5F9;border-radius:11px;padding:4px}
+  .seg button{border:0;background:transparent;border-radius:8px;padding:8px 4px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s;line-height:1.2}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,18,32,.12),0 0 0 1px rgba(11,18,32,.04)}
+  .seg.wrap5{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+
+  .field{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+  .flabel{font-size:12px;font-weight:650;color:var(--muted)}
+  .inp{position:relative;display:flex;align-items:center}
+  .inp .pre{position:absolute;left:11px;color:var(--muted2);font-weight:700;font-size:13px;pointer-events:none}
+  .inp .suf{position:absolute;right:11px;color:var(--muted2);font-weight:700;font-size:12px;pointer-events:none}
+  .inp input, .inp select{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 11px;background:#fff;font-weight:650;font-size:14.5px;outline:none;transition:.15s}
+  .inp.with-pre input{padding-left:25px}
+  .inp.with-suf input{padding-right:30px}
+  .inp input:focus, .inp select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  .inp input:disabled{background:#F8FAFC;color:var(--muted2)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+
+  .switch{display:flex;align-items:flex-start;gap:10px;margin-top:12px;cursor:pointer;position:relative}
+  .switch input{position:absolute;left:0;top:3px;width:38px;height:22px;margin:0;opacity:0;cursor:pointer;z-index:2}
+  .switch .track{flex:none;width:38px;height:22px;border-radius:999px;background:#CBD5E1;position:relative;transition:.18s;margin-top:1px}
+  .switch .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:.18s}
+  .switch input:checked + .track{background:var(--teal)}
+  .switch input:checked + .track .knob{transform:translateX(16px)}
+  .switch input:focus-visible + .track{box-shadow:0 0 0 3px rgba(15,118,110,.25)}
+  .sw-text{display:flex;flex-direction:column;line-height:1.3}
+  .sw-text b{font-size:12.5px;font-weight:700}
+  .sw-text small{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .hidden{display:none !important}
+
+  .checks{display:grid;grid-template-columns:1fr;gap:2px;margin-top:8px}
+  .chk{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--ink2);cursor:pointer;padding:3px 0;line-height:1.35}
+  .chk input{margin:2px 0 0;accent-color:var(--teal);width:15px;height:15px;flex:none}
+  .chk.off span{color:var(--muted2);text-decoration:line-through}
+  .elbadge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;margin-top:8px}
+  .elbadge.yes{background:var(--teal-l);color:var(--teal-d);border:1px solid var(--teal-b)}
+  .elbadge.no{background:var(--rose-l);color:var(--rose);border:1px solid #F5BCC9}
+
+  .results{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+  .results > *,.kpis > *,.kpi-row > *,.two-col > *{min-width:0}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .kpis{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  .kpi-hero{padding:20px 22px;background:linear-gradient(145deg,#0B1220 0%,#12283A 60%,#0F3D3A 100%);color:#fff;border-color:#0B1220}
+  .kpi-hero .k-label{color:#9FB3C8;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .kpi-hero .k-big{font-size:clamp(30px,3.6vw,42px);font-weight:850;letter-spacing:-.03em;line-height:1.06;margin-top:6px}
+  .kpi-hero .k-sub{color:#B9C8D8;font-size:12.5px;margin-top:6px}
+  .kpi-side{padding:20px 22px}
+  .k-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .k-mid{font-size:clamp(24px,2.6vw,32px);font-weight:850;letter-spacing:-.025em;margin-top:6px}
+  .k-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .kpi-sm{padding:16px 18px}
+  .k-num{font-size:23px;font-weight:820;letter-spacing:-.02em;margin-top:5px}
+  .kpi-sm .tag{display:inline-flex;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);margin-bottom:6px}
+  .kpi-sm.b .tag{background:var(--indigo-l);color:var(--indigo)}
+  .kpi-sm.c .tag{background:var(--amber-l);color:var(--amber)}
+  .kpi-sm .sm-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr}.kpi-row{grid-template-columns:1fr}}
+
+  .card-pad{padding:20px 22px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 22px 0;flex-wrap:wrap}
+  .card-head h3{font-size:16px;font-weight:800;letter-spacing:-.015em}
+  .card-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--teal-l);color:var(--teal-d);border:1px solid var(--teal-b);white-space:nowrap}
+  .badge.soft{background:#F1F5F9;color:var(--muted);border-color:var(--line)}
+
+  .tbl{width:100%;border-collapse:collapse;margin-top:10px}
+  .tbl th{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .tbl th:first-child{text-align:left}
+  .tbl td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13px;text-align:right}
+  .tbl td:first-child{text-align:left;color:var(--ink2);font-weight:600}
+  .tbl td .sub{display:block;font-size:11px;color:var(--muted2);font-weight:500}
+  .tbl tr.total td{font-weight:800;font-size:14px;border-top:1.5px solid var(--ink);border-bottom:0;padding-top:10px}
+  .tbl tr.total td:first-child{color:var(--ink)}
+  .tbl tr.gain td{font-weight:800;color:var(--green)}
+  .tbl td.best{background:var(--teal-l)}
+  .tbl th.best{color:var(--teal-d)}
+  .tbl td.neg{color:var(--rose)}
+  .tbl tr.sec td{background:#F8FAFC;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);font-weight:800;border-bottom:1px solid var(--line)}
+  .tbl .muted{color:var(--muted);font-weight:500}
+
+  .chart-box{padding:10px 18px 18px}
+  .chart-box svg{width:100%;height:auto;display:block}
+  .chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:0 4px 4px}
+  .chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .chart-note{font-size:11.5px;color:var(--muted);padding:0 4px 2px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:1180px){.two-col{grid-template-columns:1fr}}
+
+  .ws{padding:6px 0 16px}
+  .ws .part{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted2);padding:14px 22px 4px}
+  .ws .tbl{margin-top:0}
+  .ws .tbl th,.ws .tbl td{padding-left:18px;padding-right:18px}
+  .ws .tbl td.ln, .ws .tbl th:first-child{text-align:left}
+  #wsTable td:nth-child(2), #wsTable th:nth-child(2){text-align:left}
+  .ws .tbl td.ln{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--teal-d);white-space:nowrap;width:70px}
+  .scroll-x{overflow-x:auto}
+  .scroll-y{max-height:340px;overflow-y:auto}
+  .scroll-y thead th{position:sticky;top:0;background:#fff;z-index:1;box-shadow:0 1px 0 var(--line)}
+  .mini{font-size:12px;color:var(--muted);line-height:1.5}
+  .note-list{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .note-list li{margin-bottom:4px}
+  footer{margin-top:28px;font-size:11.5px;color:var(--muted2);line-height:1.6}
+  .warn{background:var(--amber-l);border:1px solid #F1D9AE;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#7A4B0B;line-height:1.5}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0F766E"/><path d="M10 27.5V13.6l6.8 7.6 4-4.8L30 27.5" fill="none" stroke="#E6F5F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="12.2" r="2.8" fill="#FDE68A"/></svg>
+      <span>MoaTools</span><span class="div"></span><span class="sub">Car Loan Tax Planner</span>
+    </div>
+    <div class="top-sp"></div>
+    <span class="pill"><span class="dot"></span>2026 &amp; 2027 · OBBBA rules</span>
+    <span class="pill secondary">Free calculator · no sign-up</span>
+    <a class="cta-top" href="https://blacklabel00.gumroad.com/l/car-loan-tax-planner" target="_blank" rel="noopener">Get the $24 Excel Toolkit →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Car loan interest deduction · 2026 – 2027</div>
+      <h1>Up to $10,000 of car loan interest is deductible. Does your loan qualify — and is buying cheaper than leasing?</h1>
+      <p class="lead">The One Big Beautiful Bill Act (OBBBA, §70203) lets you deduct qualified passenger vehicle loan interest on Schedule 1-A Part IV, above the line, for tax years 2025–2028. Enter your tax profile, your loan and the vehicle price to see the exact line-by-line deduction, the tax saved, and the real cost of financing, leasing or paying cash.</p>
+    </div>
+    <div class="presets" id="presets">
+      <span class="plabel">Try:</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section class="card inputs" aria-label="Your inputs">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow-sm">Your numbers</div>
+          <h2>Inputs</h2>
+        </div>
+        <button class="ghost" id="btnReset" type="button">Reset</button>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">1</span>Tax year, filing status &amp; income</div>
+        <div class="seg" id="segYear">
+          <button type="button" data-year="2026" class="on">2026</button>
+          <button type="button" data-year="2027">2027</button>
+        </div>
+        <div class="seg wrap5" id="segFiling" style="margin-top:8px">
+          <button type="button" data-filing="MFJ" class="on">Married filing jointly</button>
+          <button type="button" data-filing="Single">Single</button>
+          <button type="button" data-filing="HoH">Head of household</button>
+          <button type="button" data-filing="MFS">Married filing separately</button>
+          <button type="button" data-filing="QSS">Qualifying surviving spouse</button>
+        </div>
+        <div class="field">
+          <div class="flabel">AGI — Form 1040 line 11 (before this deduction)</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="agi" type="number" min="0" step="1000" value="105000" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <div class="flabel">Add back Sec. 911 / 931 / 933 excluded income (usually $0)</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="exclusions" type="number" min="0" step="1000" value="0" inputmode="decimal"></div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">State income tax rate</div>
+            <div class="inp with-suf"><input id="stateRate" type="number" min="0" max="15" step="0.1" value="5" inputmode="decimal"><span class="suf">%</span></div>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="stateConforms" checked>
+          <span class="track"><span class="knob"></span></span>
+          <span class="sw-text"><b>My state conforms to this OBBBA deduction</b><small>Many states do not automatically adopt OBBBA deductions — uncheck to count federal tax only.</small></span>
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">2</span>Vehicle 1 — Schedule 1-A line 28a</div>
+        <div class="field">
+          <div class="flabel">VIN (17 characters — required on the return)</div>
+          <div class="inp"><input id="v1Vin" type="text" maxlength="17" value="1FA6P8CF0H5000001" spellcheck="false" autocapitalize="characters"></div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Interest paid this year</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="v1Interest" type="number" min="0" step="100" value="7000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Deducted on Sch. C / E / F</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="v1Business" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="checks" id="v1Checks">
+          <label class="chk"><input type="checkbox" id="v1After2024" checked><span>Loan (or refinancing) originated after Dec 31, 2024</span></label>
+          <label class="chk"><input type="checkbox" id="v1New" checked><span>New vehicle — original use began with you or your spouse</span></label>
+          <label class="chk"><input type="checkbox" id="v1Assembly" checked><span>Final assembly in the United States</span></label>
+          <label class="chk"><input type="checkbox" id="v1Personal" checked><span>Personal use expected to exceed 50%</span></label>
+          <label class="chk"><input type="checkbox" id="v1Lien" checked><span>Secured by a first lien on the vehicle</span></label>
+          <label class="chk"><input type="checkbox" id="v1Gvwr" checked><span>GVWR under 14,000 lbs (car, minivan, van, SUV, pickup, motorcycle)</span></label>
+          <label class="chk"><input type="checkbox" id="v1NotLease" checked><span>Installment loan or refinancing — not a lease</span></label>
+          <label class="chk"><input type="checkbox" id="v1NotRelated" checked><span>Lender is not a related party (IRC §267(b) / §707(b)(1))</span></label>
+        </div>
+        <div class="elbadge yes" id="eligV1">Eligible — passes all 8 tests</div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">3</span>Vehicle 2 — line 28b (optional)</div>
+        <div class="field">
+          <div class="flabel">VIN (vehicle 2)</div>
+          <div class="inp"><input id="v2Vin" type="text" maxlength="17" value="" spellcheck="false" autocapitalize="characters"></div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Interest paid this year</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="v2Interest" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Deducted on Sch. C / E / F</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="v2Business" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="checks" id="v2Checks">
+          <label class="chk"><input type="checkbox" id="v2After2024" checked><span>Loan originated after Dec 31, 2024</span></label>
+          <label class="chk"><input type="checkbox" id="v2New" checked><span>New vehicle — original use began with you or your spouse</span></label>
+          <label class="chk"><input type="checkbox" id="v2Assembly" checked><span>Final assembly in the United States</span></label>
+          <label class="chk"><input type="checkbox" id="v2Personal" checked><span>Personal use expected to exceed 50%</span></label>
+          <label class="chk"><input type="checkbox" id="v2Lien" checked><span>Secured by a first lien on the vehicle</span></label>
+          <label class="chk"><input type="checkbox" id="v2Gvwr" checked><span>GVWR under 14,000 lbs</span></label>
+          <label class="chk"><input type="checkbox" id="v2NotLease" checked><span>Installment loan or refinancing — not a lease</span></label>
+          <label class="chk"><input type="checkbox" id="v2NotRelated" checked><span>Lender is not a related party</span></label>
+        </div>
+        <div class="elbadge yes" id="eligV2">Eligible — 0 interest entered</div>
+        <div class="field">
+          <div class="flabel">Additional QPVLI — 3rd and later vehicles total (more than two VINs)</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="extraQpvli" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
+          <div class="hint">Attach a statement listing every additional VIN.</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">4</span>Lease vs buy vs cash scenario</div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Vehicle price / cap cost</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="price" type="number" min="0" step="500" value="42000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Cash down / cap reduction</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="down" type="number" min="0" step="500" value="5000" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="flabel">Term (months)</div>
+          <div class="seg" id="segTerm">
+            <button type="button" data-term="36">36</button>
+            <button type="button" data-term="48">48</button>
+            <button type="button" data-term="60" class="on">60</button>
+            <button type="button" data-term="72">72</button>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Loan APR</div>
+            <div class="inp with-suf"><input id="apr" type="number" min="0" max="30" step="0.1" value="6.5" inputmode="decimal"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Lease APR (money factor × 2400)</div>
+            <div class="inp with-suf"><input id="leaseApr" type="number" min="0" max="30" step="0.1" value="4.5" inputmode="decimal"><span class="suf">%</span></div>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Lease residual (% of price)</div>
+            <div class="inp with-suf"><input id="residualPct" type="number" min="0" max="100" step="1" value="52" inputmode="decimal"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Resale value at end (% of price)</div>
+            <div class="inp with-suf"><input id="resalePct" type="number" min="0" max="100" step="1" value="45" inputmode="decimal"><span class="suf">%</span></div>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Acquisition fee</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="acqFee" type="number" min="0" step="25" value="695" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Disposition fee</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="dispFee" type="number" min="0" step="25" value="395" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="flabel">Investment return on cash — opportunity cost</div>
+          <div class="inp with-suf"><input id="investRate" type="number" min="0" max="20" step="0.1" value="5" inputmode="decimal"><span class="suf">%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" aria-label="Results">
+      <div class="kpis">
+        <div class="card kpi-hero">
+          <div class="k-label">Your car loan interest deduction · line 36</div>
+          <div class="k-big" id="kpiDeduction">—</div>
+          <div class="k-sub" id="kpiDeductionSub">—</div>
+        </div>
+        <div class="card kpi-side">
+          <div class="k-label">Total tax saved this year</div>
+          <div class="k-mid" id="kpiTotal">—</div>
+          <div class="k-sub" id="kpiTotalSub">—</div>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="card kpi-sm">
+          <span class="tag">FEDERAL TAX SAVED</span>
+          <div class="k-num" id="cardFed">—</div>
+          <div class="sm-sub" id="cardFedSub">—</div>
+        </div>
+        <div class="card kpi-sm">
+          <span class="tag">STATE TAX SAVED</span>
+          <div class="k-num" id="cardState">—</div>
+          <div class="sm-sub" id="cardStateSub">—</div>
+        </div>
+        <div class="card kpi-sm">
+          <span class="tag">LOAN AFTER-TAX APR</span>
+          <div class="k-num" id="cardApr">—</div>
+          <div class="sm-sub" id="cardAprSub">—</div>
+        </div>
+      </div>
+
+      <div class="card ws">
+        <div class="card-head">
+          <div>
+            <h3>Schedule 1-A (Form 1040) Part IV — “No Tax on Car Loan Interest”</h3>
+            <div class="card-sub">Lines 28a–36 exactly as printed. Line 36 goes on Schedule 1-A line 44 and Form 1040 line 13a.</div>
+          </div>
+          <span class="badge" id="wsYear">2026</span>
+        </div>
+        <div class="scroll-x">
+          <table class="tbl" id="wsTable">
+            <thead><tr><th>Line</th><th>Description</th><th>Amount</th></tr></thead>
+            <tbody id="wsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Tax saved — carry to Form 1040 line 13a</h3>
+            <div class="card-sub">Bracket tax before and after the deduction (2026/2027 schedule and standard deduction), plus state if it conforms.</div>
+          </div>
+          <span class="badge soft" id="taxBadge">—</span>
+        </div>
+        <div class="scroll-x">
+          <table class="tbl" id="taxTable">
+            <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+            <tbody id="taxBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>MAGI phaseout — deduction by income</h3>
+            <div class="card-sub" id="phaseSub">—</div>
+          </div>
+          <span class="badge soft" id="phaseBadge">—</span>
+        </div>
+        <div class="chart-box">
+          <div class="chart-legend"><span><i style="background:#0F766E"></i>Line 36 deduction at your line 29</span><span><i style="background:#E11D48"></i>Your MAGI</span></div>
+          <div id="phaseChart"></div>
+          <div class="chart-note" id="phaseNote">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Financed buy vs lease vs cash — term-end cost</h3>
+            <div class="card-sub" id="lvbSub">—</div>
+          </div>
+          <span class="badge" id="lvbWinner">—</span>
+        </div>
+        <div class="scroll-x">
+          <table class="tbl" id="lvbTable">
+            <thead><tr><th>Option</th><th>At signing</th><th>Monthly</th><th>Tax savings</th><th>Resale</th><th>Term-end cost</th><th>Per month</th></tr></thead>
+            <tbody id="lvbBody"></tbody>
+          </table>
+        </div>
+        <div class="card-pad" style="padding-top:6px">
+          <div class="mini" id="lvbNote">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Year-by-year loan interest and Schedule 1-A tax savings (financed buy)</h3>
+            <div class="card-sub">The OBBBA deduction is available for tax years 2025–2028 only — later loan years show no deduction.</div>
+          </div>
+        </div>
+        <div class="scroll-x">
+          <table class="tbl" id="yearsTable">
+            <thead><tr><th>Loan year</th><th>Calendar year</th><th>Interest paid</th><th>Line 29 QPVLI</th><th>Line 36 deduction</th><th>Federal saved</th><th>State saved</th><th>Total saved</th></tr></thead>
+            <tbody id="yearsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <h3 style="font-size:16px;font-weight:800;letter-spacing:-.015em">The rules behind the numbers</h3>
+        <ul class="note-list">
+          <li><b>$10,000 per Federal tax return — any filing status.</b> Line 30 is MIN(line 29, $10,000). Married filing separately does not split or double the cap.</li>
+          <li><b>One threshold is different.</b> Only married filing jointly gets $200,000. Single, head of household, married filing separately and qualifying surviving spouse all use $100,000.</li>
+          <li><b>The phaseout cuts the deduction, not the cap.</b> $200 for each $1,000 (or part of it) of MAGI over the threshold: line 34 rounds UP (1.5 → 2; 0.05 → 1), line 35 is line 34 × $200, and line 36 is line 30 − line 35 (not below zero).</li>
+          <li><b>IRS Example 2 (final regulations):</b> single, $7,000 QPVLI, MAGI $124,200 → excess $24,200 → 25 units → $5,000 → deduction <b>$2,000</b>.</li>
+          <li><b>New vehicle only, made in the USA.</b> Original use must begin with you (or your spouse), final assembly must be in the United States, personal use must be expected to exceed 50% when the loan is made, the loan must be secured by a first lien, GVWR under 14,000 lbs, and the loan (or a refinancing of a qualifying loan) must be after Dec 31, 2024. Leases and related-party loans do not qualify.</li>
+          <li><b>Above the line.</b> Line 36 goes on Form 1040 line 13a whether you take the standard deduction or itemize. It does not change AGI — it reduces taxable income.</li>
+          <li><b>State conformity is a checkbox.</b> Many states do not automatically adopt OBBBA deductions — confirm before counting a state saving.</li>
+        </ul>
+        <div class="warn" style="margin-top:12px">Estimator only, not tax advice. Uses the 2026 Schedule 1-A (Form 1040) Part IV, the final regulations T.D. 10054, 91 FR 57214–57244 (Doc. 2026-18219), OBBBA P.L. 119-21 §70203 (tax years 2025–2028), and the 2026/2027 rate schedules and standard deductions (Rev. Proc. 2025-32 and Rev. Proc. 2026-35). MAGI is held constant across the lease-vs-buy years, the loan is treated as your only QPVLI, the 2027 schedule is used for calendar 2028 as a placeholder, and state tax is a flat rate. Sample names and figures are fictional.</div>
+      </div>
+
+      <div class="card kpi-hero" style="padding:22px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div style="max-width:560px">
+          <div class="k-label" style="color:#9FE8DC">MOATOOLS CAR LOAN TAX PLANNER · $24</div>
+          <div style="font-size:20px;font-weight:850;letter-spacing:-.02em;margin-top:4px">Take the full 9-tab Excel workbook, the 17-page guide and the filing checklist with you.</div>
+          <div class="k-sub">Zero macros · Excel 2016+ and Google Sheets · Instant download · One-time purchase</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;align-items:center">
+          <a class="cta-big" href="https://blacklabel00.gumroad.com/l/car-loan-tax-planner" target="_blank" rel="noopener">Buy the Excel Toolkit — $24 →</a>
+          <div class="cta-sec">Instant download · Excel 2016+ &amp; Google Sheets · One-time purchase</div>
+        </div>
+      </div>
+
+      <footer>
+        MoaTools · Car Loan Interest Deduction &amp; Auto Lease vs Buy Planner 2026–2027 · Sample names and figures are fictional. Runs entirely in your browser — no data leaves this page. · <a href="https://blacklabel00.gumroad.com/l/car-loan-tax-planner" target="_blank" rel="noopener" style="color:var(--teal-d);font-weight:700">Excel Toolkit ($24)</a>
+      </footer>
+    </section>
+  </div>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* ------------------------------------------------------------------ *
+ *  Reference parameters (identical to build/data.py)                 *
+ * ------------------------------------------------------------------ */
+var P = {
+  std: {
+    2026: {MFJ:32200, QSS:32200, HoH:24150, Single:16100, MFS:16100},
+    2027: {MFJ:33200, QSS:33200, HoH:24925, Single:16600, MFS:16600}
+  },
+  br: {
+    2026: {
+      MFJ:    [[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[null,.37]],
+      HoH:    [[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[null,.37]],
+      Single: [[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[null,.37]],
+      MFS:    [[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[384350,.35],[null,.37]]
+    },
+    2027: {
+      MFJ:    [[25600,.10],[104050,.12],[218250,.22],[416650,.24],[529100,.32],[793650,.35],[null,.37]],
+      HoH:    [[18250,.10],[69650,.12],[109100,.22],[208300,.24],[264550,.32],[661350,.35],[null,.37]],
+      Single: [[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[null,.37]],
+      MFS:    [[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[396825,.35],[null,.37]]
+    }
+  },
+  cap: 10000, thrMFJ: 200000, thrOther: 100000, step: 1000, red: 200,
+  firstYear: 2025, lastYear: 2028, report: 600, gvwr: 14000
+};
+P.br[2026].QSS = P.br[2026].MFJ;
+P.br[2027].QSS = P.br[2027].MFJ;
+
+/* ------------------------------------------------------------------ *
+ *  Engine (mirrors build/engine.py)                                  *
+ * ------------------------------------------------------------------ */
+function r2(x){
+  x = Number(x);
+  if (x >= 0) return Math.floor(x*100 + 0.5 + 1e-7)/100;
+  return -Math.floor(-x*100 + 0.5 + 1e-7)/100;
+}
+function pct6(x){ return Math.round(Number(x)*1e6)/1e6; }
+function flag(v, dflt){
+  if (v === undefined || v === null) return dflt !== false;
+  if (typeof v === "string") return ["yes","y","true","1"].indexOf(v.trim().toLowerCase()) >= 0;
+  return !!v;
+}
+function norm(p){
+  return {
+    year: Number(p.year), filing: String(p.filing),
+    agi: Math.max(0, Number(p.agi||0)), exclusions: Math.max(0, Number(p.exclusions||0)),
+    state_rate: Number(p.state_rate||0), state_conforms: flag(p.state_conforms, true),
+    v1: {vin: String(p.v1_vin||""), interest: Math.max(0, Number(p.v1_interest||0)),
+         business: Math.max(0, Number(p.v1_business||0)),
+         after_2024: flag(p.v1_after_2024), new_vehicle: flag(p.v1_new),
+         us_assembly: flag(p.v1_us_assembly), personal_use_50: flag(p.v1_personal_50),
+         first_lien: flag(p.v1_first_lien), gvwr_under_14000: flag(p.v1_gvwr),
+         not_lease: flag(p.v1_not_lease), not_related: flag(p.v1_not_related)},
+    v2: {vin: String(p.v2_vin||""), interest: Math.max(0, Number(p.v2_interest||0)),
+         business: Math.max(0, Number(p.v2_business||0)),
+         after_2024: flag(p.v2_after_2024), new_vehicle: flag(p.v2_new),
+         us_assembly: flag(p.v2_us_assembly), personal_use_50: flag(p.v2_personal_50),
+         first_lien: flag(p.v2_first_lien), gvwr_under_14000: flag(p.v2_gvwr),
+         not_lease: flag(p.v2_not_lease), not_related: flag(p.v2_not_related)},
+    extra_qpvli: Math.max(0, Number(p.extra_qpvli||0)),
+    price: Math.max(0, Number(p.price||0)), down: Math.max(0, Number(p.down||0)),
+    term: Number(p.term||60), apr: Math.max(0, Number(p.apr||0)),
+    lease_apr: Math.max(0, Number(p.lease_apr||0)), residual_pct: Math.max(0, Number(p.residual_pct||0)),
+    acq_fee: Math.max(0, Number(p.acq_fee||0)), disp_fee: Math.max(0, Number(p.disp_fee||0)),
+    resale_pct: Math.max(0, Number(p.resale_pct||0)), invest_rate: Number(p.invest_rate||0)
+  };
+}
+function vehicleEligible(v){
+  return !!(v.after_2024 && v.new_vehicle && v.us_assembly && v.personal_use_50 &&
+            v.first_lien && v.gvwr_under_14000 && v.not_lease && v.not_related);
+}
+function marginalRate(agi, filing, year){
+  var taxable = Math.max(0, Number(agi) - P.std[year][filing]);
+  var arr = P.br[year][filing];
+  for (var i=0;i<arr.length;i++){
+    if (arr[i][0] === null || taxable <= arr[i][0]) return pct6(arr[i][1]);
+  }
+  return pct6(arr[arr.length-1][1]);
+}
+function fedTax(agi, filing, year){
+  var taxable = Math.max(0, Number(agi) - P.std[year][filing]);
+  var arr = P.br[year][filing], tax = 0, lower = 0;
+  for (var i=0;i<arr.length;i++){
+    if (taxable <= lower) break;
+    var upper = arr[i][0], rate = arr[i][1];
+    var top = (upper === null) ? taxable : Math.min(taxable, upper);
+    tax += (top - lower)*rate;
+    if (upper === null) break;
+    lower = upper;
+  }
+  return r2(tax);
+}
+function phaseoutUnits(excess){
+  excess = r2(Math.max(0, Number(excess)));
+  if (excess <= 0) return 0;
+  return Math.ceil(excess / P.step);
+}
+function bracketYear(cal){ return cal <= 2026 ? 2026 : 2027; }
+
+function schedule1a(p){
+  var n = norm(p), year = n.year, filing = n.filing;
+  var std = P.std[year][filing];
+  var magi = r2(n.agi + n.exclusions);
+  var threshold = (filing === "MFJ") ? P.thrMFJ : P.thrOther;
+  var excess = r2(Math.max(0, magi - threshold));
+  var units = phaseoutUnits(excess);
+  var reduction = units * P.red;
+  var v1e = vehicleEligible(n.v1), v2e = vehicleEligible(n.v2);
+  var v1q = v1e ? r2(Math.max(0, n.v1.interest - n.v1.business)) : 0;
+  var v2q = v2e ? r2(Math.max(0, n.v2.interest - n.v2.business)) : 0;
+  var line29 = r2(v1q + v2q + n.extra_qpvli);
+  var line30 = r2(Math.min(line29, P.cap));
+  var line36 = r2(Math.max(0, line30 - reduction));
+  var taxableBefore = r2(Math.max(0, n.agi - std));
+  var taxableAfter = r2(Math.max(0, n.agi - std - line36));
+  var fedBefore = fedTax(n.agi, filing, year);
+  var fedAfter = fedTax(r2(n.agi - line36), filing, year);
+  var fedSaved = r2(fedBefore - fedAfter);
+  var stateSaved = n.state_conforms ? r2(line36 * n.state_rate) : 0;
+  var totalSaved = r2(fedSaved + stateSaved);
+  return {
+    n: n, year: year, filing: filing, std: std, agi: n.agi, exclusions: n.exclusions,
+    magi: magi, threshold: threshold, cap: P.cap, step: P.step, reduction_step: P.red,
+    v1_eligible: v1e, v1_qualified: v1q, v2_eligible: v2e, v2_qualified: v2q,
+    extra_qpvli: n.extra_qpvli,
+    line29: line29, line30: line30, line31: magi, line32: threshold, line33: excess,
+    line34: units, line35: reduction, line36: line36,
+    taxable_before: taxableBefore, taxable_after: taxableAfter,
+    fed_tax_before: fedBefore, fed_tax_after: fedAfter, fed_saved: fedSaved,
+    marginal_rate: marginalRate(n.agi, filing, year),
+    state_saved: stateSaved, total_saved: totalSaved,
+    deduction_share: line29 > 0 ? line36 / line29 : 0
+  };
+}
+
+function loanSchedule(principal, apr, term){
+  principal = r2(principal); term = Number(term);
+  if (principal <= 0 || term <= 0) return {rows: [], pmt: 0};
+  var i = apr / 12.0;
+  var pmt = (i === 0) ? r2(principal / term) : r2(principal * i / (1.0 - Math.pow(1.0 + i, -term)));
+  var rows = [], bal = principal;
+  for (var m=1; m<=term; m++){
+    var opening = r2(bal);
+    var interest = i > 0 ? r2(opening * i) : 0;
+    var payment;
+    if (m === term) payment = r2(opening + interest);
+    else payment = opening > 0 ? pmt : 0;
+    var principalPaid = r2(payment - interest);
+    var closing = r2(Math.max(0, opening - principalPaid));
+    rows.push({month: m, loan_year: Math.ceil(m/12), cal_year: null, opening: opening,
+               payment: payment, interest: interest, principal: principalPaid, closing: closing});
+    bal = closing;
+  }
+  return {rows: rows, pmt: pmt};
+}
+
+function leaseVsBuy(p, s){
+  var n = s.n, year = s.year, filing = s.filing, agi = s.agi;
+  var magi = s.magi, threshold = s.threshold;
+  var stateRate = n.state_rate, stateConforms = n.state_conforms;
+  var price = n.price, down = n.down, term = n.term;
+  var apr = n.apr, leaseApr = n.lease_apr;
+  var residualPct = n.residual_pct, acqFee = n.acq_fee, dispFee = n.disp_fee;
+  var resalePct = n.resale_pct, investRate = n.invest_rate;
+
+  var principal = r2(Math.max(0, price - down));
+  var sched = loanSchedule(principal, apr, term);
+  var rows = sched.rows, loanMonthly = sched.pmt;
+  for (var i=0;i<rows.length;i++) rows[i].cal_year = year + rows[i].loan_year - 1;
+
+  var rm = investRate / 12.0;
+  var factors = [];
+  for (var m=1; m<=72; m++) factors.push(m <= term ? Math.pow(1.0 + rm, term - m) : 0);
+  var factorSum = 0;
+  for (var k=0; k<term; k++) factorSum += factors[k];
+  var fvSign = term > 0 ? Math.pow(1.0 + rm, term) : 1;
+
+  var totalPayments = r2(rows.reduce(function(a,r){return a + r.payment;}, 0));
+  var totalInterest = r2(rows.reduce(function(a,r){return a + r.interest;}, 0));
+
+  var years = [];
+  for (var y=1; y<=6; y++){
+    var intY = 0;
+    for (var j=0;j<rows.length;j++) if (rows[j].loan_year === y) intY += rows[j].interest;
+    intY = r2(intY);
+    var cal = year + y - 1;
+    var within = (cal >= P.firstYear && cal <= P.lastYear);
+    var eligibleY = !!s.v1_eligible && within;
+    var line29Y = eligibleY ? intY : 0;
+    var line30Y = r2(Math.min(line29Y, P.cap));
+    var excessY = r2(Math.max(0, magi - threshold));
+    var unitsY = phaseoutUnits(excessY);
+    var reductionY = unitsY * P.red;
+    var line36Y = eligibleY ? r2(Math.max(0, line30Y - reductionY)) : 0;
+    var ty = bracketYear(cal);
+    var fedBeforeY = fedTax(agi, filing, ty);
+    var fedAfterY = fedTax(r2(agi - line36Y), filing, ty);
+    var fedSavedY = r2(fedBeforeY - fedAfterY);
+    var stateSavedY = stateConforms ? r2(line36Y * stateRate) : 0;
+    var totalSavedY = r2(fedSavedY + stateSavedY);
+    var monthsY = 0;
+    for (var q=0;q<rows.length;q++) if (rows[q].loan_year === y) monthsY++;
+    years.push({loan_year: y, cal_year: cal, months: monthsY, interest: intY, eligible: eligibleY,
+                line29: line29Y, line30: line30Y, magi: magi, units: unitsY, reduction: reductionY,
+                line36: line36Y, fed_saved: fedSavedY, state_saved: stateSavedY, total_saved: totalSavedY});
+  }
+  var taxSavingsTotal = r2(years.reduce(function(a,y){return a + y.total_saved;}, 0));
+
+  var adjCap = r2(Math.max(0, price - down));
+  var residual = r2(residualPct * price);
+  var moneyFactor = leaseApr / 24.0;
+  var leaseDepreciation = term > 0 ? (adjCap - residual) / term : 0;
+  var leaseRent = (adjCap + residual) * moneyFactor;
+  var leaseMonthly = r2(leaseDepreciation + leaseRent);
+  var leaseDue = r2(down + acqFee);
+  var leaseTotalPayments = r2(leaseMonthly * term);
+  var leaseTotalNominal = r2(leaseDue + leaseTotalPayments + dispFee);
+
+  var resale = r2(resalePct * price);
+  var fvLoanRaw = 0;
+  for (var z=0;z<rows.length;z++) fvLoanRaw += rows[z].payment * Math.pow(1.0 + rm, term - rows[z].month);
+  var fvLoanPayments = r2(fvLoanRaw);
+  var loanFvOut = r2(down * fvSign + fvLoanRaw);
+  var leaseFvOut = r2(leaseDue * fvSign + leaseMonthly * factorSum + dispFee);
+  var cashFvOut = r2(price * fvSign);
+
+  var loanTermCost = r2(loanFvOut - resale - taxSavingsTotal);
+  var leaseTermCost = r2(leaseFvOut);
+  var cashTermCost = r2(cashFvOut - resale);
+
+  var loanNominalNet = r2(down + totalPayments - resale - taxSavingsTotal);
+  var leaseNominalNet = r2(leaseTotalNominal);
+  var cashNominalNet = r2(price - resale);
+
+  var loanOpp = r2(loanFvOut - (down + totalPayments));
+  var leaseOpp = r2(leaseFvOut - leaseTotalNominal);
+  var cashOpp = r2(cashFvOut - price);
+
+  var bestCost = Math.min(loanTermCost, leaseTermCost, cashTermCost);
+  var winner;
+  if (loanTermCost <= leaseTermCost && loanTermCost <= cashTermCost) winner = "Finance and buy";
+  else if (leaseTermCost <= cashTermCost) winner = "Lease";
+  else winner = "Cash purchase";
+
+  var aftertaxInterest = r2(totalInterest - taxSavingsTotal);
+  var aftertaxApr = (principal > 0 && term > 0) ? (aftertaxInterest / principal / (term / 12.0)) : 0;
+
+  return {
+    price: price, down: down, term: term, apr: apr, lease_apr: leaseApr,
+    residual_pct: residualPct, acq_fee: acqFee, disp_fee: dispFee,
+    resale_pct: resalePct, invest_rate: investRate, monthly_rate: apr / 12.0,
+    opportunity_rate: rm,
+    loan_principal: principal, loan_monthly: loanMonthly,
+    loan_total_payments: totalPayments, loan_total_interest: totalInterest,
+    loan_quick_interest: r2(loanMonthly * term - principal),
+    loan_interest_pct: price > 0 ? totalInterest / price : 0,
+    adj_cap: adjCap, residual: residual, money_factor: moneyFactor,
+    lease_depreciation: leaseDepreciation, lease_rent: leaseRent,
+    lease_monthly: leaseMonthly, lease_due: leaseDue,
+    lease_total_payments: leaseTotalPayments, lease_total_nominal: leaseTotalNominal,
+    factor_sum: factorSum, fv_sign: fvSign,
+    years: years, tax_savings_total: taxSavingsTotal, resale: resale,
+    loan_fv_out: loanFvOut, lease_fv_out: leaseFvOut, cash_fv_out: cashFvOut,
+    loan_term_cost: loanTermCost, lease_term_cost: leaseTermCost, cash_term_cost: cashTermCost,
+    loan_effective_monthly: term > 0 ? loanTermCost / term : 0,
+    lease_effective_monthly: term > 0 ? leaseTermCost / term : 0,
+    cash_effective_monthly: term > 0 ? cashTermCost / term : 0,
+    loan_diff: r2(loanTermCost - bestCost), lease_diff: r2(leaseTermCost - bestCost),
+    cash_diff: r2(cashTermCost - bestCost), best_cost: bestCost, winner: winner,
+    loan_nominal_net: loanNominalNet, lease_nominal_net: leaseNominalNet,
+    cash_nominal_net: cashNominalNet,
+    loan_opp: loanOpp, lease_opp: leaseOpp, cash_opp: cashOpp,
+    aftertax_interest: aftertaxInterest, aftertax_apr: aftertaxApr,
+    apr_saved: apr - aftertaxApr,
+    tax_share_of_interest: totalInterest > 0 ? taxSavingsTotal / totalInterest : 0,
+    amort: rows
+  };
+}
+
+function compute(p){
+  var s = schedule1a(p);
+  var lv = leaseVsBuy(p, s);
+  var res = {};
+  var keys = ["year","filing","agi","exclusions","magi","std","threshold","cap","step","reduction_step",
+              "v1_eligible","v1_qualified","v2_eligible","v2_qualified","extra_qpvli",
+              "line29","line30","line31","line32","line33","line34","line35","line36",
+              "taxable_before","taxable_after","fed_tax_before","fed_tax_after","fed_saved",
+              "marginal_rate","state_saved","total_saved","deduction_share"];
+  for (var i=0;i<keys.length;i++) res[keys[i]] = s[keys[i]];
+  res.state_rate = s.n.state_rate;
+  res.state_conforms = s.n.state_conforms;
+  for (var k in lv) if (Object.prototype.hasOwnProperty.call(lv, k)) res[k] = lv[k];
+  return res;
+}
+window.__moatoolsCalc = compute;
+
+/* ------------------------------------------------------------------ *
+ *  Formatting helpers                                                *
+ * ------------------------------------------------------------------ */
+function money0(v){ v = Math.round(Number(v)||0); var s = Math.abs(v).toLocaleString("en-US"); return (v<0?"-$":"$")+s; }
+function money2(v){ v = Number(v)||0; var neg = v < -0.0001; var s = Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); return (neg?"-$":"$")+s; }
+function pct1(v){ return (Math.round(Number(v)*1000)/10).toFixed(1)+"%"; }
+function pct2(v){ return (Number(v)*100).toFixed(2)+"%"; }
+function num0(v){ return (Math.round(Number(v)||0)).toLocaleString("en-US"); }
+
+/* ------------------------------------------------------------------ *
+ *  State                                                             *
+ * ------------------------------------------------------------------ */
+var DEFAULT = {year:2026, filing:"Single", agi:105000, exclusions:0, state_rate:0.05, state_conforms:true,
+  v1_vin:"1FA6P8CF0H5000001", v1_interest:7000, v1_business:0,
+  v1_after_2024:true, v1_new:true, v1_us_assembly:true, v1_personal_50:true,
+  v1_first_lien:true, v1_gvwr:true, v1_not_lease:true, v1_not_related:true,
+  v2_vin:"", v2_interest:0, v2_business:0,
+  v2_after_2024:true, v2_new:true, v2_us_assembly:true, v2_personal_50:true,
+  v2_first_lien:true, v2_gvwr:true, v2_not_lease:true, v2_not_related:true,
+  extra_qpvli:0,
+  price:42000, down:5000, term:60, apr:0.065, lease_apr:0.045, residual_pct:0.52,
+  acq_fee:695, disp_fee:395, resale_pct:0.45, invest_rate:0.05};
+
+var PRESETS = [
+  ["Alex Morgan · Single 2026", {year:2026, filing:"Single", agi:105000, exclusions:0, state_rate:0.05, state_conforms:true, v1_interest:7000, v1_business:0, price:42000, down:5000, term:60, apr:0.065, lease_apr:0.045, residual_pct:0.52, acq_fee:695, disp_fee:395, resale_pct:0.45, invest_rate:0.05}],
+  ["IRS Example 2 · MAGI $124,200", {year:2026, filing:"Single", agi:124200, exclusions:0, state_rate:0.05, state_conforms:true, v1_interest:7000, v1_business:0, price:42000, down:5000, term:60, apr:0.065, lease_apr:0.045, residual_pct:0.52, acq_fee:695, disp_fee:395, resale_pct:0.45, invest_rate:0.05}],
+  ["Jordan Lee · MFJ 2027", {year:2027, filing:"MFJ", agi:215000, exclusions:0, state_rate:0.05, state_conforms:true, v1_interest:10000, v1_business:0, price:42000, down:5000, term:60, apr:0.065, lease_apr:0.045, residual_pct:0.52, acq_fee:695, disp_fee:395, resale_pct:0.45, invest_rate:0.05}],
+  ["HoH 2026 · two VINs", {year:2026, filing:"HoH", agi:118000, exclusions:0, state_rate:0.05, state_conforms:true, v1_interest:6500, v1_business:0, v2_vin:"1HGCM82633A004352", v2_interest:5500, v2_business:0, price:42000, down:5000, term:60, apr:0.065, lease_apr:0.045, residual_pct:0.52, acq_fee:695, disp_fee:395, resale_pct:0.45, invest_rate:0.05}],
+  ["MAGI $100,050 · 0.05 edge", {year:2026, filing:"Single", agi:100050, exclusions:0, state_rate:0.05, state_conforms:true, v1_interest:7000, v1_business:0, price:42000, down:5000, term:60, apr:0.065, lease_apr:0.045, residual_pct:0.52, acq_fee:695, disp_fee:395, resale_pct:0.45, invest_rate:0.05}],
+  ["Used car · not eligible", {year:2026, filing:"Single", agi:90000, exclusions:0, state_rate:0.05, state_conforms:true, v1_interest:6500, v1_business:0, v1_new:false, price:42000, down:5000, term:60, apr:0.065, lease_apr:0.045, residual_pct:0.52, acq_fee:695, disp_fee:395, resale_pct:0.45, invest_rate:0.05}]
+];
+
+var state = Object.assign({}, DEFAULT);
+var lastResult = null;
+
+var $ = function(id){ return document.getElementById(id); };
+function num(id){ var el = $(id); if (!el) return 0; var v = Number(el.value); return isFinite(v) ? v : 0; }
+function chk(id){ var el = $(id); return !!(el && el.checked); }
+
+function setSeg(containerId, attr, value){
+  var el = $(containerId); if (!el) return;
+  var btns = el.querySelectorAll("button");
+  for (var i=0;i<btns.length;i++){
+    var v = btns[i].getAttribute(attr);
+    btns[i].classList.toggle("on", String(v) === String(value));
+  }
+}
+
+function setInputs(s){
+  s = s || {};
+  var p = Object.assign({}, DEFAULT, s);
+  state = Object.assign({}, p);
+  setSeg("segYear", "data-year", p.year);
+  setSeg("segFiling", "data-filing", p.filing);
+  setSeg("segTerm", "data-term", p.term);
+  $("agi").value = p.agi;
+  $("exclusions").value = p.exclusions;
+  $("stateRate").value = Math.round(Number(p.state_rate)*10000)/100;
+  $("stateConforms").checked = !!p.state_conforms;
+  $("v1Vin").value = p.v1_vin || "";
+  $("v1Interest").value = p.v1_interest;
+  $("v1Business").value = p.v1_business;
+  $("v1After2024").checked = !!p.v1_after_2024;
+  $("v1New").checked = !!p.v1_new;
+  $("v1Assembly").checked = !!p.v1_us_assembly;
+  $("v1Personal").checked = !!p.v1_personal_50;
+  $("v1Lien").checked = !!p.v1_first_lien;
+  $("v1Gvwr").checked = !!p.v1_gvwr;
+  $("v1NotLease").checked = !!p.v1_not_lease;
+  $("v1NotRelated").checked = !!p.v1_not_related;
+  $("v2Vin").value = p.v2_vin || "";
+  $("v2Interest").value = p.v2_interest;
+  $("v2Business").value = p.v2_business;
+  $("v2After2024").checked = !!p.v2_after_2024;
+  $("v2New").checked = !!p.v2_new;
+  $("v2Assembly").checked = !!p.v2_us_assembly;
+  $("v2Personal").checked = !!p.v2_personal_50;
+  $("v2Lien").checked = !!p.v2_first_lien;
+  $("v2Gvwr").checked = !!p.v2_gvwr;
+  $("v2NotLease").checked = !!p.v2_not_lease;
+  $("v2NotRelated").checked = !!p.v2_not_related;
+  $("extraQpvli").value = p.extra_qpvli;
+  $("price").value = p.price;
+  $("down").value = p.down;
+  $("apr").value = Math.round(Number(p.apr)*10000)/100;
+  $("leaseApr").value = Math.round(Number(p.lease_apr)*10000)/100;
+  $("residualPct").value = Math.round(Number(p.residual_pct)*10000)/100;
+  $("resalePct").value = Math.round(Number(p.resale_pct)*10000)/100;
+  $("acqFee").value = p.acq_fee;
+  $("dispFee").value = p.disp_fee;
+  $("investRate").value = Math.round(Number(p.invest_rate)*10000)/100;
+  update();
+}
+
+function readInputs(){
+  var s = {};
+  s.year = Number(document.querySelector('#segYear button.on').getAttribute('data-year'));
+  s.filing = document.querySelector('#segFiling button.on').getAttribute('data-filing');
+  s.term = Number(document.querySelector('#segTerm button.on').getAttribute('data-term'));
+  s.agi = num("agi");
+  s.exclusions = num("exclusions");
+  s.state_rate = num("stateRate") / 100;
+  s.state_conforms = chk("stateConforms");
+  s.v1_vin = $("v1Vin").value;
+  s.v1_interest = num("v1Interest");
+  s.v1_business = num("v1Business");
+  s.v1_after_2024 = chk("v1After2024");
+  s.v1_new = chk("v1New");
+  s.v1_us_assembly = chk("v1Assembly");
+  s.v1_personal_50 = chk("v1Personal");
+  s.v1_first_lien = chk("v1Lien");
+  s.v1_gvwr = chk("v1Gvwr");
+  s.v1_not_lease = chk("v1NotLease");
+  s.v1_not_related = chk("v1NotRelated");
+  s.v2_vin = $("v2Vin").value;
+  s.v2_interest = num("v2Interest");
+  s.v2_business = num("v2Business");
+  s.v2_after_2024 = chk("v2After2024");
+  s.v2_new = chk("v2New");
+  s.v2_us_assembly = chk("v2Assembly");
+  s.v2_personal_50 = chk("v2Personal");
+  s.v2_first_lien = chk("v2Lien");
+  s.v2_gvwr = chk("v2Gvwr");
+  s.v2_not_lease = chk("v2NotLease");
+  s.v2_not_related = chk("v2NotRelated");
+  s.extra_qpvli = num("extraQpvli");
+  s.price = num("price");
+  s.down = num("down");
+  s.apr = num("apr") / 100;
+  s.lease_apr = num("leaseApr") / 100;
+  s.residual_pct = num("residualPct") / 100;
+  s.resale_pct = num("resalePct") / 100;
+  s.acq_fee = num("acqFee");
+  s.disp_fee = num("dispFee");
+  s.invest_rate = num("investRate") / 100;
+  return s;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Rendering                                                         *
+ * ------------------------------------------------------------------ */
+function renderEligibility(r){
+  var e1 = $("eligV1"), e2 = $("eligV2");
+  e1.textContent = r.v1_eligible ? "Eligible — passes all 8 tests" : "Not eligible — check the tests above";
+  e1.className = "elbadge " + (r.v1_eligible ? "yes" : "no");
+  if (r.v2_eligible) e2.textContent = r.v2_qualified > 0 ? "Eligible — qualified interest counted" : "Eligible — 0 interest entered";
+  else e2.textContent = "Not eligible — check the tests above";
+  e2.className = "elbadge " + (r.v2_eligible ? "yes" : "no");
+  var chks = document.querySelectorAll("#v1Checks .chk, #v2Checks .chk");
+  for (var i=0;i<chks.length;i++){
+    var cb = chks[i].querySelector("input");
+    chks[i].classList.toggle("off", cb && !cb.checked);
+  }
+}
+
+function renderWorksheet(r){
+  var inp = readInputs();
+  var rows = [
+    ["28a-i", "28a (i) Vehicle identification number (VIN) — vehicle 1", inp.v1_vin ? inp.v1_vin : "—"],
+    ["28a-ii", "28a (ii) Deducted on Schedule C, Schedule E, or Schedule F", money2(inp.v1_business)],
+    ["28a-iii", "28a (iii) Interest for this loan — Schedule 1-A", money2(r.v1_qualified)],
+    ["28b-i", "28b (i) Vehicle identification number (VIN) — vehicle 2", inp.v2_vin ? inp.v2_vin : "—"],
+    ["28b-ii", "28b (ii) Deducted on Schedule C, Schedule E, or Schedule F", money2(inp.v2_business)],
+    ["28b-iii", "28b (iii) Interest for this loan — Schedule 1-A", money2(r.v2_qualified)],
+    ["28c", "Additional vehicles (3rd and later VINs) — total QPVLI", money2(r.extra_qpvli)],
+    ["29", "Add lines 28a, 28b and the additional-vehicle total, column (iii)", money2(r.line29)],
+    ["30", "Enter the smaller of the amount on line 29 or $10,000", money2(r.line30)],
+    ["31", "MAGI — line 3: AGI + Sec. 911 / 931 / 933 exclusions", money2(r.line31)],
+    ["32", "Enter $100,000 ($200,000 if married filing jointly)", money0(r.line32)],
+    ["33", "Subtract line 32 from line 31 — if zero or less, enter the line 30 amount on line 36", money2(r.line33)],
+    ["34", "Divide line 33 by $1,000; if not a whole number, round up (1.5 → 2; 0.05 → 1)", num0(r.line34)],
+    ["35", "Multiply line 34 by $200", money0(r.line35)],
+    ["36", "Subtract line 35 from line 30. If zero or less, enter 0 — the deduction", money2(r.line36)]
+  ];
+  var html = "";
+  for (var i=0;i<rows.length;i++){
+    var key = rows[i][0];
+    var cls = key === "36" ? ' class="total"' : "";
+    html += '<tr data-line="' + key + '"' + cls + '><td class="ln">' + key + '</td><td>' + rows[i][1] + '</td><td class="r">' + rows[i][2] + '</td></tr>';
+  }
+  $("wsBody").innerHTML = html;
+  $("wsYear").textContent = String(r.year);
+}
+
+function renderTax(r){
+  var rows = [
+    ["agi", "AGI — Form 1040 line 11", money2(r.agi)],
+    ["std", "Standard deduction", money0(r.std)],
+    ["taxable_before", "Taxable income before the deduction", money2(r.taxable_before)],
+    ["taxable_after", "Taxable income after the deduction", money2(r.taxable_after)],
+    ["fed_before", "Federal income tax before the deduction", money2(r.fed_tax_before)],
+    ["fed_after", "Federal income tax after the deduction", money2(r.fed_tax_after)],
+    ["fed_saved", "Federal income tax saved", money2(r.fed_saved)],
+    ["marginal", "Marginal federal rate before the deduction", pct1(r.marginal_rate)],
+    ["state_saved", "State income tax saved (only if your state conforms)", money2(r.state_saved)],
+    ["total_saved", "TOTAL TAX SAVED — federal + state", money2(r.total_saved)]
+  ];
+  var html = "";
+  for (var i=0;i<rows.length;i++){
+    var cls = rows[i][0] === "total_saved" ? ' class="total"' : (rows[i][0] === "fed_saved" ? ' class="gain"' : "");
+    html += '<tr data-row="' + rows[i][0] + '"' + cls + '><td>' + rows[i][1] + '</td><td class="r">' + rows[i][2] + '</td></tr>';
+  }
+  $("taxBody").innerHTML = html;
+  $("taxBadge").textContent = "Line 36 → Form 1040 line 13a";
+}
+
+function renderKpis(r){
+  $("kpiDeduction").textContent = money0(r.line36);
+  var sub;
+  if (r.line29 <= 0) sub = "No qualifying loan interest (line 29 = $0) — check the eligibility tests";
+  else if (r.line35 >= r.line30 && r.line30 > 0) sub = "The MAGI phaseout reduces the $10,000 cap to zero at line " + money2(r.line30) + " of interest";
+  else sub = "From " + money2(r.line29) + " of qualifying interest (line 29 → line 30 " + money2(r.line30) + " → phaseout −" + money0(r.line35) + ")";
+  $("kpiDeductionSub").textContent = sub;
+  $("kpiTotal").textContent = money2(r.total_saved);
+  $("kpiTotalSub").textContent = "Federal " + money2(r.fed_saved) + (r.state_conforms ? " + state " + money2(r.state_saved) : " (state not counted — conformity off)");
+  $("cardFed").textContent = money2(r.fed_saved);
+  $("cardFedSub").textContent = "At a " + pct1(r.marginal_rate) + " marginal bracket";
+  $("cardState").textContent = money2(r.state_saved);
+  $("cardStateSub").textContent = r.state_conforms ? "At " + pct1(r.state_rate) + " state rate" : "State conformity is off";
+  $("cardApr").textContent = pct2(r.aftertax_apr);
+  $("cardAprSub").textContent = "Loan APR " + pct2(r.apr) + " − " + pct2(r.apr_saved) + " after the tax saving";
+}
+
+function renderPhaseChart(r){
+  var W = 720, H = 230, L = 58, R = 16, T = 14, B = 34;
+  var thr = r.threshold;
+  var lo = Math.max(0, thr - 25000), hi = thr + 50000;
+  var base = Math.min(r.line29, r.cap);
+  var pts = [];
+  for (var x=lo; x<=hi + 0.001; x+=1000){
+    var ex = r2(Math.max(0, x - thr));
+    var un = phaseoutUnits(ex);
+    var ded = Math.max(0, base - un * P.red);
+    pts.push([x, ded]);
+  }
+  var maxY = Math.max(base, 1000);
+  function X(v){ return L + (W - L - R) * ((v - lo) / (hi - lo)); }
+  function Y(v){ return T + (H - T - B) * (1 - v / maxY); }
+  var line = pts.map(function(p){ return X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" ");
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Line 36 deduction by MAGI">';
+  svg += '<rect x="' + L + '" y="' + T + '" width="' + (W-L-R) + '" height="' + (H-T-B) + '" fill="#F8FAFC" stroke="#E3E9F1"/>';
+  for (var g=0; g<=4; g++){
+    var gv = maxY * g / 4;
+    svg += '<line x1="' + L + '" x2="' + (W-R) + '" y1="' + Y(gv).toFixed(1) + '" y2="' + Y(gv).toFixed(1) + '" stroke="#EEF2F7"/>';
+    svg += '<text x="' + (L-8) + '" y="' + (Y(gv)+4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#8292A8">' + money0(gv) + '</text>';
+  }
+  svg += '<line x1="' + X(thr).toFixed(1) + '" x2="' + X(thr).toFixed(1) + '" y1="' + T + '" y2="' + (H-B) + '" stroke="#CBD5E1" stroke-dasharray="4 4"/>';
+  svg += '<text x="' + (X(thr)+4).toFixed(1) + '" y="' + (T+12) + '" font-size="11" fill="#5B6B82">threshold ' + money0(thr) + '</text>';
+  svg += '<polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="' + line + '"/>';
+  var cx = Math.min(hi, Math.max(lo, r.magi));
+  var cur = Math.max(0, base - phaseoutUnits(r2(Math.max(0, cx - thr))) * P.red);
+  svg += '<line x1="' + X(cx).toFixed(1) + '" x2="' + X(cx).toFixed(1) + '" y1="' + T + '" y2="' + (H-B) + '" stroke="#E11D48" stroke-width="1.5"/>';
+  svg += '<circle cx="' + X(cx).toFixed(1) + '" cy="' + Y(cur).toFixed(1) + '" r="4.5" fill="#E11D48"/>';
+  svg += '<text x="' + L + '" y="' + (H - 10) + '" font-size="11" fill="#8292A8">' + money0(lo) + '</text>';
+  svg += '<text x="' + (W - R) + '" y="' + (H - 10) + '" font-size="11" fill="#8292A8" text-anchor="end">' + money0(hi) + '</text>';
+  svg += '</svg>';
+  $("phaseChart").innerHTML = svg;
+  $("phaseSub").textContent = "Threshold " + money0(thr) + " for " + r.filing + " · $200 off the deduction for each $1,000 (or part) of MAGI over it · your MAGI " + money0(r.magi);
+  $("phaseBadge").textContent = "Line 34: " + num0(r.line34) + " units → −" + money0(r.line35);
+  var note;
+  if (r.magi <= thr) note = "Your MAGI is at or below the threshold: line 33 is $0, line 34 is 0 and line 36 equals line 30 (" + money2(r.line30) + ").";
+  else note = "Your MAGI is " + money2(r.line33) + " over the threshold → " + num0(r.line34) + " units × $200 = " + money0(r.line35) + " off line 30 → line 36 = " + money2(r.line36) + ".";
+  $("phaseNote").textContent = note;
+}
+
+function renderLeaseVsBuy(r){
+  var opts = [
+    ["loan", "Finance & buy", r.down, r.loan_monthly, r.tax_savings_total, r.resale, r.loan_term_cost, r.loan_effective_monthly, r.loan_diff],
+    ["lease", "Lease", r.lease_due, r.lease_monthly, 0, 0, r.lease_term_cost, r.lease_effective_monthly, r.lease_diff],
+    ["cash", "Cash purchase", r.price, 0, 0, r.resale, r.cash_term_cost, r.cash_effective_monthly, r.cash_diff]
+  ];
+  var best = Math.min(r.loan_term_cost, r.lease_term_cost, r.cash_term_cost);
+  var html = "";
+  for (var i=0;i<opts.length;i++){
+    var o = opts[i];
+    var isBest = Math.abs(o[6] - best) < 0.005;
+    html += '<tr data-opt="' + o[0] + '">' +
+      '<td>' + o[1] + (isBest ? ' <span class="badge" style="margin-left:6px">cheapest</span>' : '') + '</td>' +
+      '<td class="r">' + money0(o[2]) + '</td>' +
+      '<td class="r">' + (o[3] > 0 ? money2(o[3]) : "—") + '</td>' +
+      '<td class="r">' + (o[4] > 0 ? money2(o[4]) : "—") + '</td>' +
+      '<td class="r">' + (o[5] > 0 ? money0(o[5]) : "—") + '</td>' +
+      '<td class="r' + (isBest ? ' best' : '') + '" style="font-weight:800">' + money2(o[6]) + '</td>' +
+      '<td class="r">' + money2(o[7]) + '</td></tr>';
+  }
+  $("lvbBody").innerHTML = html;
+  $("lvbWinner").textContent = "Cheapest: " + r.winner;
+  $("lvbSub").textContent = r.term + "-month term · every cash outflow grown at " + pct1(r.invest_rate) + " to the end of the term · loan interest from the " + r.term + "-month schedule";
+  $("lvbNote").innerHTML = "Loan: " + money2(r.loan_principal) + " financed at " + pct2(r.apr) + " → " + money2(r.loan_monthly) +
+    "/month, " + money2(r.loan_total_interest) + " interest; after-tax effective APR <b>" + pct2(r.aftertax_apr) + "</b> (saving " + pct2(r.apr_saved) + " points, " + money2(r.tax_savings_total) + " over the term). " +
+    "Lease: money factor " + r.money_factor.toFixed(6) + " → " + money2(r.lease_monthly) + "/month, " + money0(r.lease_due) + " due at signing, residual " + money0(r.residual) + ", disposition fee " + money0(r.disp_fee) + ". " +
+    "Cash: " + money0(r.price) + " today, " + money0(r.resale) + " resale at the end, " + money2(r.cash_opp) + " of investment return forgone. " +
+    "Difference vs. cheapest: loan " + money2(r.loan_diff) + " · lease " + money2(r.lease_diff) + " · cash " + money2(r.cash_diff) + ".";
+
+  var yh = "";
+  for (var y=0;y<r.years.length;y++){
+    var yy = r.years[y];
+    if (yy.months <= 0 && yy.interest <= 0) continue;
+    yh += '<tr data-year="' + yy.loan_year + '"><td>Year ' + yy.loan_year + '</td><td class="r">' + yy.cal_year + '</td>' +
+      '<td class="r">' + money2(yy.interest) + '</td><td class="r">' + money2(yy.line29) + '</td>' +
+      '<td class="r">' + money2(yy.line36) + '</td><td class="r">' + money2(yy.fed_saved) + '</td>' +
+      '<td class="r">' + money2(yy.state_saved) + '</td><td class="r" style="font-weight:800">' + money2(yy.total_saved) + '</td></tr>';
+  }
+  yh += '<tr class="total"><td>Total</td><td></td><td class="r">' + money2(r.loan_total_interest) + '</td><td></td><td class="r">' + money2(r.years.reduce(function(a,b){return a+b.line36;}, 0)) + '</td><td class="r">' + money2(r.years.reduce(function(a,b){return a+b.fed_saved;}, 0)) + '</td><td class="r">' + money2(r.years.reduce(function(a,b){return a+b.state_saved;}, 0)) + '</td><td class="r">' + money2(r.tax_savings_total) + '</td></tr>';
+  $("yearsBody").innerHTML = yh;
+}
+
+function render(r){
+  renderKpis(r);
+  renderWorksheet(r);
+  renderTax(r);
+  renderPhaseChart(r);
+  renderLeaseVsBuy(r);
+  renderEligibility(r);
+}
+
+function update(){
+  var r = compute(readInputs());
+  lastResult = r;
+  window.__moatools = r;
+  render(r);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Events                                                            *
+ * ------------------------------------------------------------------ */
+function segHandler(containerId, key, cast){
+  var el = $(containerId);
+  if (!el) return;
+  el.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    var btns = el.querySelectorAll("button");
+    for (var i=0;i<btns.length;i++) btns[i].classList.remove("on");
+    btn.classList.add("on");
+    update();
+  });
+}
+
+(function init(){
+  segHandler("segYear"); segHandler("segFiling"); segHandler("segTerm");
+  var inputs = document.querySelectorAll("input, select");
+  for (var i=0;i<inputs.length;i++){
+    inputs[i].addEventListener("input", update);
+    inputs[i].addEventListener("change", update);
+  }
+  var host = $("presets");
+  for (var p=0;p<PRESETS.length;p++){
+    (function(idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "preset";
+      b.setAttribute("data-preset", String(idx));
+      b.textContent = PRESETS[idx][0];
+      b.addEventListener("click", function(){
+        setInputs(Object.assign({}, DEFAULT, PRESETS[idx][1]));
+      });
+      host.appendChild(b);
+    })(p);
+  }
+  $("btnReset").addEventListener("click", function(){ setInputs(DEFAULT); });
+  setInputs(DEFAULT);
+})();
+
+window.__moatoolsSet = function(s){ setInputs(s); return window.__moatools; };
+})();
+</script>
+</body>
+</html>

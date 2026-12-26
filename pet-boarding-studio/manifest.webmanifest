@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "MoaTools Pet Boarding, Daycare & Vaccine Check-In Studio",
+  "short_name": "Pet Boarding Studio",
+  "description": "Offline pet boarding, daycare and grooming check-in studio: check-in tickets, vaccine expiration checker, feeding and medication schedules, printable A4 2-up kennel cards and 80mm thermal slips with on-device QR codes. 100% local data, zero server calls.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F0E7",
+  "theme_color": "#14302F",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
