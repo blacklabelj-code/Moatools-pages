@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모아사인 견적 테스트 · 간판 예상 견적 계산기</title>
+<meta name="description" content="LED 채널·플렉스·돌출·어닝 간판과 스카이차·철거·전기 옵션을 조합해 예상 견적 범위를 만 원 단위로 계산하는 참고용 견적 도구입니다.">
+<style>
+  :root{
+    --navy:#0b1730;
+    --navy-2:#13284f;
+    --slate-900:#0f172a;
+    --slate-700:#334155;
+    --slate-600:#475569;
+    --slate-500:#64748b;
+    --slate-400:#94a3b8;
+    --line:#dbe3ee;
+    --line-soft:#e8eef6;
+    --bg:#eef2f8;
+    --card:#ffffff;
+    --blue:#2563eb;
+    --blue-600:#1d4ed8;
+    --blue-50:#eff6ff;
+    --mint:#2dd4bf;
+    --mint-700:#0d9488;
+    --mint-50:#ecfdf5;
+    --amber:#fbbf24;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 28px -20px rgba(15,23,42,.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--slate-900);
+    font-family:system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-text-size-adjust:100%;
+    -webkit-tap-highlight-color:transparent;
+  }
+  [hidden]{display:none !important;}
+  button, input, select, textarea{font-family:inherit;}
+
+  /* ── Hero ─────────────────────────────── */
+  .hero{
+    background:
+      radial-gradient(900px 380px at 88% -10%, rgba(45,212,191,.28), transparent 60%),
+      radial-gradient(700px 300px at 0% 120%, rgba(59,130,246,.30), transparent 60%),
+      linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    color:#fff;
+    padding:26px 20px 62px;
+  }
+  .hero-inner{max-width:1180px;margin:0 auto;}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .logo-mark{
+    width:44px;height:44px;border-radius:13px;flex:none;
+    background:linear-gradient(140deg,#2dd4bf 0%,#38bdf8 100%);
+    display:grid;place-items:center;
+    box-shadow:0 8px 20px -8px rgba(45,212,191,.7);
+  }
+  .brand-name{font-size:21px;font-weight:800;letter-spacing:-0.4px;line-height:1.2;}
+  .brand-name .accent{color:#5eead4;}
+  .brand-tag{
+    display:inline-block;margin-left:2px;padding:3px 9px;border-radius:999px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    font-size:11.5px;font-weight:700;color:#cbd5e1;vertical-align:middle;
+  }
+  .hero h1{margin:16px 0 6px;font-size:27px;line-height:1.28;letter-spacing:-0.6px;font-weight:800;}
+  .hero p{margin:0;color:#b6c4dc;font-size:14px;max-width:640px;}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#d7e2f2;
+  }
+  .hero-badge i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block;}
+
+  /* ── Layout ───────────────────────────── */
+  .layout{
+    max-width:1180px;margin:-40px auto 0;padding:0 20px 130px;
+    display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:20px;align-items:start;
+  }
+  .form-col{min-width:0;}
+  .result-col{min-width:0;position:sticky;top:14px;}
+
+  /* ── Cards ────────────────────────────── */
+  .card{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:20px;margin-bottom:16px;box-shadow:var(--shadow);
+  }
+  .step-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:14px;}
+  .step-no{
+    flex:none;height:26px;min-width:34px;padding:0 8px;border-radius:8px;
+    background:var(--blue-50);color:var(--blue);font-weight:800;font-size:12.5px;
+    display:inline-flex;align-items:center;justify-content:center;letter-spacing:.3px;
+  }
+  .step-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.3px;line-height:1.35;}
+  .step-head .sub{margin:2px 0 0;font-size:12.5px;color:var(--slate-500);line-height:1.45;}
+
+  .block{margin-top:14px;}
+  .block:first-of-type{margin-top:0;}
+  .field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:var(--slate-600);margin-bottom:7px;}
+  .field-label .hint{font-weight:500;color:var(--slate-400);font-size:11.5px;}
+
+  /* ── Chips (radio cards) ──────────────── */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{position:relative;display:inline-flex;}
+  .chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;}
+  .chip span{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:8px 14px;border-radius:12px;
+    border:1px solid #cbd5e1;background:#f8fafc;color:var(--slate-700);
+    font-size:14px;font-weight:700;line-height:1.25;transition:all .15s ease;text-align:center;
+  }
+  .chip span small{display:block;font-weight:500;font-size:11px;color:var(--slate-500);margin-top:1px;}
+  .chip:hover span{border-color:#94a3b8;background:#f1f5f9;}
+  .chip input:checked + span{
+    background:var(--blue);border-color:var(--blue);color:#fff;
+    box-shadow:0 6px 16px -8px rgba(37,99,235,.8);
+  }
+  .chip input:checked + span small{color:#dbeafe;}
+  .chip input:focus-visible + span{outline:3px solid rgba(37,99,235,.35);outline-offset:2px;}
+  .chips.kind-chips .chip span{min-height:58px;padding:9px 13px;flex-direction:column;gap:1px;}
+  .chips.kind-chips .chip span b{font-size:14px;}
+  .chips.kind-chips .chip span small{font-size:11px;}
+
+  /* ── Inputs ───────────────────────────── */
+  .input-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+  .field label{font-size:12px;font-weight:600;color:var(--slate-500);}
+  .input-wrap{display:flex;align-items:center;gap:6px;}
+  input[type="number"], input[type="text"], select, textarea{
+    width:100%;border:1px solid #cbd5e1;border-radius:11px;background:#fff;color:var(--slate-900);
+    font-size:16px;font-weight:600;padding:0 12px;height:46px;outline:none;transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{height:auto;min-height:78px;padding:10px 12px;font-weight:500;font-size:14.5px;line-height:1.5;resize:vertical;}
+  input[type="number"]:focus, input[type="text"]:focus, select:focus, textarea:focus{
+    border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15);
+  }
+  .unit-suffix{font-size:13px;font-weight:700;color:var(--slate-500);flex:none;min-width:20px;}
+  select{
+    appearance:none;-webkit-appearance:none;
+    background-image:linear-gradient(45deg, transparent 50%, #64748b 50%), linear-gradient(135deg, #64748b 50%, transparent 50%);
+    background-position:calc(100% - 17px) 20px, calc(100% - 12px) 20px;
+    background-size:5px 5px, 5px 5px;background-repeat:no-repeat;padding-right:32px;
+  }
+
+  /* stepper */
+  .stepper{display:flex;align-items:center;gap:6px;}
+  .stepper button{
+    width:46px;height:46px;flex:none;border-radius:11px;border:1px solid #cbd5e1;background:#f8fafc;
+    font-size:20px;font-weight:800;color:var(--slate-700);cursor:pointer;line-height:1;
+  }
+  .stepper button:active{background:#e2e8f0;}
+  .stepper input{text-align:center;padding:0 4px;}
+
+  /* slider */
+  .slider-row{display:flex;align-items:center;gap:12px;}
+  input[type="range"]{
+    flex:1;accent-color:var(--blue);height:34px;margin:0;cursor:pointer;touch-action:pan-y;
+  }
+  .slider-val{
+    flex:none;min-width:72px;text-align:center;font-weight:800;font-size:14px;
+    background:var(--blue-50);color:var(--blue);border-radius:10px;padding:7px 8px;
+  }
+
+  /* segmented (unit / vat) */
+  .seg{display:inline-flex;background:#e2e8f0;border-radius:11px;padding:3px;gap:3px;}
+  .seg button{
+    border:0;background:transparent;border-radius:9px;min-height:36px;padding:0 13px;
+    font-size:13px;font-weight:800;color:var(--slate-600);cursor:pointer;
+  }
+  .seg button.active{background:#fff;color:var(--blue-600);box-shadow:0 1px 3px rgba(15,23,42,.18);}
+  .seg.dark{background:rgba(255,255,255,.10);}
+  .seg.dark button{color:#cbd5e1;}
+  .seg.dark button.active{background:var(--mint);color:#06332c;}
+
+  /* option rows */
+  .opt-list{display:flex;flex-direction:column;gap:8px;}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;padding:12px 12px;border:1px solid var(--line-soft);
+    border-radius:13px;background:#f8fafc;cursor:pointer;transition:border-color .15s, background .15s;
+  }
+  .opt:hover{border-color:#cbd5e1;}
+  .opt input{
+    appearance:none;-webkit-appearance:none;width:21px;height:21px;flex:none;margin:1px 0 0;
+    border:2px solid #94a3b8;border-radius:6px;background:#fff;cursor:pointer;position:relative;
+  }
+  .opt input:checked{background:var(--mint-700);border-color:var(--mint-700);}
+  .opt input:checked::after{
+    content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg);
+  }
+  .opt input:focus-visible{outline:3px solid rgba(13,148,136,.35);outline-offset:2px;}
+  .opt input:checked ~ .opt-text strong{color:#0f172a;}
+  .opt-text{min-width:0;}
+  .opt-text strong{display:block;font-size:14px;font-weight:700;color:var(--slate-700);line-height:1.35;}
+  .opt-text small{display:block;font-size:12px;color:var(--slate-500);margin-top:2px;line-height:1.45;}
+  .opt .price-tag{
+    margin-left:auto;flex:none;font-size:12px;font-weight:800;color:var(--mint-700);
+    background:var(--mint-50);border-radius:8px;padding:4px 8px;white-space:nowrap;align-self:center;
+  }
+  .opt.plain{align-items:center;}
+  .opt.plain .opt-text small{display:none;}
+
+  /* sub sign panels */
+  .sub-panel{
+    display:flex;flex-direction:column;gap:12px;padding:13px;border:1px dashed #cbd5e1;
+    border-radius:13px;background:#f1f5f9;
+  }
+  .sub-panel .sub-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--slate-700);}
+  .sub-panel .sub-title .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);}
+  .sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .sub-grid .field.wide{grid-column:1 / -1;}
+
+  .note-box{
+    margin-top:12px;padding:10px 12px;border-radius:11px;background:var(--blue-50);
+    border:1px solid #dbeafe;color:#1e3a8a;font-size:12.5px;line-height:1.5;
+  }
+  .note-box b{font-weight:800;}
+
+  /* ── Result card ──────────────────────── */
+  .result-card{
+    background:
+      radial-gradient(520px 220px at 100% 0%, rgba(45,212,191,.22), transparent 65%),
+      linear-gradient(165deg, #0a1530 0%, #12264b 100%);
+    color:#fff;border-radius:22px;padding:22px 20px 20px;
+    box-shadow:0 24px 50px -26px rgba(11,23,48,.65);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .result-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .result-top h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.3px;}
+  .result-top .live{font-size:11.5px;color:#93c5fd;font-weight:600;}
+
+  .range-main{margin:16px 0 4px;}
+  .range-main .cap{font-size:12px;font-weight:700;color:#93c5fd;letter-spacing:.2px;}
+  .range-main .big{
+    font-size:31px;font-weight:800;letter-spacing:-1px;line-height:1.2;margin-top:3px;
+    color:#fff;word-break:keep-all;
+  }
+  .range-main .big .tilde{color:var(--mint);font-weight:700;padding:0 2px;}
+  .range-main.is-incl .big{color:#5eead4;}
+  .range-sub{
+    margin-top:10px;padding:11px 13px;border-radius:13px;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.09);
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  }
+  .range-sub .cap{font-size:12px;color:#cbd5e1;font-weight:600;}
+  .range-sub .val{font-size:18px;font-weight:800;color:#fff;letter-spacing:-0.3px;}
+  .range-sub.incl .val{color:#5eead4;}
+
+  .exact-line{margin-top:9px;font-size:11.5px;color:#94a3b8;line-height:1.5;}
+
+  .notice{
+    margin-top:13px;padding:11px 12px;border-radius:12px;
+    background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.35);border-left:4px solid var(--amber);
+    font-size:12.5px;color:#fde68a;line-height:1.55;font-weight:600;
+  }
+
+  .breakdown-head{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 6px;}
+  .breakdown-head h3{margin:0;font-size:14px;font-weight:800;color:#e2e8f0;}
+  .breakdown-head span{font-size:11.5px;color:#94a3b8;}
+  .breakdown{width:100%;border-collapse:collapse;}
+  .breakdown tr{border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;}
+  .breakdown tr:last-child{border-bottom:0;}
+  .breakdown td{padding:9px 0;}
+  .breakdown .b-name{font-size:13px;font-weight:700;color:#f8fafc;line-height:1.4;}
+  .breakdown .b-basis{display:block;font-size:11.5px;font-weight:400;color:#94a3b8;line-height:1.45;margin-top:2px;}
+  .breakdown .b-amt{
+    text-align:right;white-space:nowrap;font-size:13px;font-weight:800;color:#5eead4;
+    padding-left:12px;font-variant-numeric:tabular-nums;
+  }
+  .breakdown tr.total-row td{padding-top:12px;border-top:1px solid rgba(255,255,255,.22);}
+  .breakdown tr.total-row .b-name{font-size:13.5px;color:#fff;}
+  .breakdown tr.total-row .b-amt{color:#fff;font-size:14px;}
+  .breakdown tr.total-row.incl-row .b-amt{color:#5eead4;}
+
+  .copy-btn{
+    margin-top:16px;width:100%;min-height:52px;border:0;border-radius:14px;cursor:pointer;
+    background:linear-gradient(120deg,#2dd4bf 0%,#5eead4 100%);color:#06332c;
+    font-size:15.5px;font-weight:800;letter-spacing:-0.2px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 12px 24px -12px rgba(45,212,191,.9);transition:transform .12s ease, filter .12s;
+  }
+  .copy-btn:hover{filter:brightness(1.05);}
+  .copy-btn:active{transform:translateY(1px);}
+  .copy-btn:focus-visible{outline:3px solid rgba(45,212,191,.5);outline-offset:3px;}
+  .copy-btn svg{width:18px;height:18px;flex:none;}
+  .result-foot{margin-top:10px;font-size:11px;color:#8091ad;line-height:1.5;text-align:center;}
+
+  /* ── Mobile sticky bar & toast ────────── */
+  .mobile-bar{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:rgba(10,21,48,.97);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    align-items:center;justify-content:space-between;gap:10px;
+    box-shadow:0 -10px 30px -12px rgba(11,23,48,.6);
+    border-top:1px solid rgba(255,255,255,.10);
+  }
+  .mobile-bar .mb-cap{font-size:10.5px;color:#93c5fd;font-weight:700;}
+  .mobile-bar .mb-val{font-size:16px;font-weight:800;letter-spacing:-0.3px;line-height:1.25;}
+  .mobile-bar a{
+    flex:none;text-decoration:none;background:var(--mint);color:#06332c;font-weight:800;
+    font-size:13px;padding:11px 14px;border-radius:11px;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,18px);opacity:0;pointer-events:none;
+    background:#0f172a;color:#fff;font-size:13.5px;font-weight:700;padding:12px 18px;border-radius:13px;
+    box-shadow:0 16px 40px -12px rgba(0,0,0,.55);z-index:120;transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ── Responsive ───────────────────────── */
+  @media (max-width: 980px){
+    html{scroll-padding-bottom:96px;}
+    .layout{grid-template-columns:1fr;padding:0 14px 130px;}
+    .result-col{position:static;}
+    .hero{padding:22px 16px 58px;}
+    .hero h1{font-size:23px;}
+    .mobile-bar{display:flex;}
+    .card{padding:17px 15px;border-radius:16px;}
+    .result-card{border-radius:18px;padding:18px 15px 16px;}
+    .range-main .big{font-size:27px;}
+    .toast{bottom:86px;}
+  }
+  @media (max-width: 640px){
+    #ledBlock .input-row{grid-template-columns:1fr;}
+  }
+  @media (max-width: 380px){
+    .input-row,.sub-grid{grid-template-columns:1fr;}
+    .range-main .big{font-size:24px;}
+    .chip span{padding:8px 11px;font-size:13.5px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-row">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="4" width="19" height="10" rx="2.2" stroke="#06332c" stroke-width="2"/>
+          <path d="M6 18.5h12" stroke="#06332c" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8.2 9.2h1.9M11.1 9.2h1.9M14 9.2h1.9" stroke="#06332c" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">모아사인 <span class="accent">견적 테스트</span> <span class="brand-tag">참고용 · 테스트 빌드</span></div>
+      </div>
+    </div>
+    <h1>한국 간판 시세 기준<br>예상 견적 범위를 바로 계산해 보세요</h1>
+    <p>LED 채널·플렉스·돌출·어닝에 스카이차, 철거, 전기 옵션까지 조합하면 부가세 별도·포함 예상 범위와 품목별 산출 내역을 만 원 단위로 보여 드립니다.</p>
+    <div class="hero-badges">
+      <span class="hero-badge"><i></i>외부 요청 0건 · 단일 HTML</span>
+      <span class="hero-badge"><i></i>2026년 12월 공개 시세 기준</span>
+      <span class="hero-badge"><i></i>부가세 별도 / 포함 동시 표기</span>
+      <span class="hero-badge"><i></i>상담 요약 원클릭 복사</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <div class="form-col">
+
+    <!-- 01 간판 종류 -->
+    <section class="card" id="step-kind" aria-labelledby="h-kind">
+      <div class="step-head">
+        <span class="step-no">01</span>
+        <div>
+          <h2 id="h-kind">메인 간판 종류</h2>
+          <p class="sub">가장 눈에 띄는 메인 간판 하나를 고르세요. 추가 간판은 05단계에서 함께 고를 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="chips kind-chips" role="radiogroup" aria-label="메인 간판 종류">
+        <label class="chip"><input type="radio" name="kind" value="led" checked><span><b>LED 채널간판</b><small>전면발광 · 후광</small></span></label>
+        <label class="chip"><input type="radio" name="kind" value="flex"><span><b>플렉스 간판</b><small>신규 제작</small></span></label>
+        <label class="chip"><input type="radio" name="kind" value="reface"><span><b>플렉스 천갈이</b><small>원단만 교체</small></span></label>
+        <label class="chip"><input type="radio" name="kind" value="projecting"><span><b>돌출간판</b><small>원형 · 사각 양면</small></span></label>
+        <label class="chip"><input type="radio" name="kind" value="awning"><span><b>어닝</b><small>접이식 · 고정식</small></span></label>
+      </div>
+
+      <!-- LED block -->
+      <div class="block" id="ledBlock">
+        <div class="field-label">발광 방식</div>
+        <div class="chips" role="radiogroup" aria-label="LED 발광 방식">
+          <label class="chip"><input type="radio" name="ledLight" value="front" checked><span>전면발광</span></label>
+          <label class="chip"><input type="radio" name="ledLight" value="halo"><span>후광(백라이트) <small>+15~25%</small></span></label>
+        </div>
+        <div class="field-label" style="margin-top:14px;">산출 기준</div>
+        <div class="chips" role="radiogroup" aria-label="LED 산출 기준">
+          <label class="chip"><input type="radio" name="ledMode" value="letters" checked><span>글자 수 기준</span></label>
+          <label class="chip"><input type="radio" name="ledMode" value="width"><span>가로폭 기준 (자동 글자 수)</span></label>
+        </div>
+
+        <div class="input-row" style="margin-top:14px;">
+          <div class="field" id="letterCountField">
+            <label for="letterCount">글자 수</label>
+            <div class="stepper">
+              <button type="button" id="letterMinus" aria-label="글자 수 줄이기">−</button>
+              <input type="number" id="letterCount" value="6" min="2" max="30" step="1" inputmode="numeric">
+              <button type="button" id="letterPlus" aria-label="글자 수 늘리기">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="letterHeight">글자 높이</label>
+            <div class="slider-row">
+              <input type="range" id="letterHeight" min="0" max="5" step="1" value="2" aria-label="글자 높이 선택">
+              <span class="slider-val" id="letterHeightVal">50cm</span>
+            </div>
+          </div>
+        </div>
+        <div class="note-box" id="ledAutoNote" hidden>가로폭 기준에서는 <b>가로 폭 ÷ (글자 높이 × 1.15)</b>으로 글자 수를 자동 산출합니다. 아래 크기 칸의 가로 값을 조정하세요.</div>
+      </div>
+
+      <!-- Flex block -->
+      <div class="block" id="flexBlock" hidden>
+        <div class="field-label">조명 방식</div>
+        <div class="chips" role="radiogroup" aria-label="플렉스 조명 방식">
+          <label class="chip"><input type="radio" name="flexLight" value="lit" checked><span>조명형 (LED 투광)</span></label>
+          <label class="chip"><input type="radio" name="flexLight" value="unlit"><span>비조명</span></label>
+        </div>
+      </div>
+
+      <!-- Reface block -->
+      <div class="block" id="refaceBlock" hidden>
+        <div class="field-label">면 구성</div>
+        <div class="chips" role="radiogroup" aria-label="천갈이 면 구성">
+          <label class="chip"><input type="radio" name="refaceSide" value="single" checked><span>단면 (전면 플렉스)</span></label>
+          <label class="chip"><input type="radio" name="refaceSide" value="double"><span>양면 (돌출형)</span></label>
+        </div>
+        <div class="note-box">천갈이는 기존 철제 틀과 내부 조명을 그대로 쓰는 전제입니다. 원단 출력·교체와 기본 시공 공임이 포함됩니다.</div>
+      </div>
+
+      <!-- Projecting block -->
+      <div class="block" id="projBlock" hidden>
+        <div class="field-label">형태</div>
+        <div class="chips" role="radiogroup" aria-label="돌출간판 형태">
+          <label class="chip"><input type="radio" name="projShape" value="circle" checked><span>원형</span></label>
+          <label class="chip"><input type="radio" name="projShape" value="square"><span>사각</span></label>
+        </div>
+        <div class="field-label" style="margin-top:14px;">종류</div>
+        <div class="chips" role="radiogroup" aria-label="돌출간판 종류">
+          <label class="chip"><input type="radio" name="projGrade" value="ready" checked><span>기성 LED 포인트 <small>아크릴 양면</small></span></label>
+          <label class="chip"><input type="radio" name="projGrade" value="fabricated"><span>갈바·채널 제작형 <small>양면</small></span></label>
+        </div>
+        <div class="field-label" style="margin-top:14px;">규격 (지름 또는 한 변)</div>
+        <div class="chips" role="radiogroup" aria-label="돌출간판 규격">
+          <label class="chip"><input type="radio" name="projSize" value="small" checked><span>소형 <small>40~50cm</small></span></label>
+          <label class="chip"><input type="radio" name="projSize" value="mid"><span>중형 <small>60cm</small></span></label>
+          <label class="chip"><input type="radio" name="projSize" value="large"><span>대형 <small>80~100cm</small></span></label>
+        </div>
+      </div>
+
+      <!-- Awning block -->
+      <div class="block" id="awningBlock" hidden>
+        <div class="field-label">구동 방식</div>
+        <div class="chips" role="radiogroup" aria-label="어닝 구동 방식">
+          <label class="chip"><input type="radio" name="awningType" value="foldManual" checked><span>접이식 수동 <small>시공 포함</small></span></label>
+          <label class="chip"><input type="radio" name="awningType" value="foldMotor"><span>접이식 전동 <small>모터 +25~40만</small></span></label>
+          <label class="chip"><input type="radio" name="awningType" value="fixed"><span>고정식 <small>가로 m당</small></span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 크기 -->
+    <section class="card" id="step-size" aria-labelledby="h-size">
+      <div class="step-head">
+        <span class="step-no">02</span>
+        <div style="flex:1;min-width:0;">
+          <h2 id="h-size">간판 크기</h2>
+          <p class="sub" id="sizeSub">간판의 실제 가로·세로 치수를 입력하세요. 단위는 자유롭게 바꿔 입력할 수 있습니다.</p>
+        </div>
+        <div class="seg" id="unitToggle" role="group" aria-label="크기 단위">
+          <button type="button" data-unit="m" class="active">m</button>
+          <button type="button" data-unit="cm">cm</button>
+        </div>
+      </div>
+
+      <div class="input-row" id="sizeFields">
+        <div class="field">
+          <label for="width" id="widthLabel">가로 폭</label>
+          <div class="input-wrap">
+            <input type="number" id="width" value="5" min="0.3" step="0.1" inputmode="decimal">
+            <span class="unit-suffix" data-unit-label>m</span>
+          </div>
+        </div>
+        <div class="field" id="heightField">
+          <label for="height" id="heightLabel">세로 높이</label>
+          <div class="input-wrap">
+            <input type="number" id="height" value="0.8" min="0.1" step="0.1" inputmode="decimal">
+            <span class="unit-suffix" data-unit-label>m</span>
+          </div>
+        </div>
+      </div>
+      <div class="note-box" id="sizeNote">LED 채널간판은 글자 수 기준일 때 가로 폭이 ‘바탕 프레임’ 계산에만 쓰이고, 가로폭 기준일 때 글자 수를 자동 산출하는 데 쓰입니다.</div>
+    </section>
+
+    <!-- 03 설치 환경 -->
+    <section class="card" id="step-env" aria-labelledby="h-env">
+      <div class="step-head">
+        <span class="step-no">03</span>
+        <div>
+          <h2 id="h-env">설치 층수와 장비</h2>
+          <p class="sub">1층은 사다리 작업으로 보고 장비비를 넣지 않습니다. 2층 이상은 고소작업차(스카이차) 비용을 반영합니다.</p>
+        </div>
+      </div>
+      <div class="field-label">설치 층수 · 스카이차 필요 여부</div>
+      <div class="chips" role="radiogroup" aria-label="설치 층수">
+        <label class="chip"><input type="radio" name="floor" value="f1" checked><span>1층 <small>사다리 가능 · 장비 없음</small></span></label>
+        <label class="chip"><input type="radio" name="floor" value="f23"><span>2~3층 <small>스카이차 반나절</small></span></label>
+        <label class="chip"><input type="radio" name="floor" value="f4"><span>4층 이상 <small>스카이차 하루</small></span></label>
+        <label class="chip"><input type="radio" name="floor" value="custom"><span>직접 선택</span></label>
+      </div>
+      <div class="field" id="customLiftField" style="margin-top:12px;" hidden>
+        <label for="customLift">장비 직접 선택</label>
+        <select id="customLift">
+          <option value="none" selected>장비 없음 (사다리·자체 작업)</option>
+          <option value="half">스카이차 반나절 (4시간) · 35~45만 원</option>
+          <option value="full">스카이차 하루 (8시간) · 55~70만 원</option>
+          <option value="crane">크레인 1회 · 45~90만 원</option>
+        </select>
+      </div>
+
+      <div class="field-label" style="margin-top:16px;">기존 간판 철거 여부</div>
+      <div class="chips" role="radiogroup" aria-label="기존 간판 철거">
+        <label class="chip"><input type="radio" name="removal" value="none" checked><span>없음</span></label>
+        <label class="chip"><input type="radio" name="removal" value="small"><span>소형 <small>1m 이내 · 10~20만</small></span></label>
+        <label class="chip"><input type="radio" name="removal" value="mid"><span>중형·전면 <small>25~50만</small></span></label>
+        <label class="chip"><input type="radio" name="removal" value="large"><span>대형·고층 <small>50~120만</small></span></label>
+      </div>
+      <div class="note-box">철거비에는 해체, 폐기물 처리, 배선 정리, 외벽 볼트 구멍 마감이 포함된 기준입니다. 고소작업 장비는 위 ‘설치 층수’에서 한 번만 계상됩니다.</div>
+    </section>
+
+    <!-- 04 옵션 -->
+    <section class="card" id="step-opt" aria-labelledby="h-opt">
+      <div class="step-head">
+        <span class="step-no">04</span>
+        <div>
+          <h2 id="h-opt">조명 · 전기 · 옵션</h2>
+          <p class="sub">필요한 항목만 켜세요. 켠 항목은 아래 품목별 내역에 바로 더해집니다.</p>
+        </div>
+      </div>
+      <div class="opt-list">
+        <label class="opt">
+          <input type="checkbox" id="optElec" checked>
+          <span class="opt-text"><strong>기본 SMPS·전원 배선</strong><small>간판 전기 연결, 방수 SMPS, 기존 외부 전원 연결 기준</small></span>
+          <span class="price-tag">10~20만</span>
+        </label>
+        <label class="opt">
+          <input type="checkbox" id="optTimer">
+          <span class="opt-text"><strong>타이머 · 자동점멸기</strong><small>정전보상형 디지털 타이머 또는 조도센서 자동점멸기 + 방수 함체·배선</small></span>
+          <span class="price-tag">8~20만</span>
+        </label>
+        <label class="opt">
+          <input type="checkbox" id="optSmart">
+          <span class="opt-text"><strong>원격 · 스마트 스위치</strong><small>스마트폰 앱으로 점등 시간·원격 ON/OFF (스마트 스위치 기기 + 설치)</small></span>
+          <span class="price-tag">12~25만</span>
+        </label>
+        <label class="opt" id="optFrameRow">
+          <input type="checkbox" id="optFrame" checked>
+          <span class="opt-text"><strong>갈바·트러스 프레임 보강</strong><small>바탕 프레임 없이 벽면에 직접 다는 경우는 꺼 주세요. 가로 m당 단가로 계산됩니다.</small></span>
+          <span class="price-tag">m당 6~14만</span>
+        </label>
+        <label class="opt" id="optAwningPrintRow" hidden>
+          <input type="checkbox" id="optAwningPrint">
+          <span class="opt-text"><strong>어닝 상호 인쇄 (원단 출력·부착)</strong><small>어닝 앞면·처마에 상호·로고를 출력해 부착하는 옵션</small></span>
+          <span class="price-tag">10~30만</span>
+        </label>
+      </div>
+
+      <div class="field-label" style="margin-top:16px;">허가 · 신고 대행 (선택)</div>
+      <div class="field">
+        <select id="permit" aria-label="허가 신고 대행">
+          <option value="none" selected>대행 안 함 (직접 신청 또는 해당 없음)</option>
+          <option value="report">신고 대행 · 30~44만 원 (관공서 수수료 포함)</option>
+          <option value="permit">허가 대행 · 50~70만 원 (관공서 수수료 포함)</option>
+        </select>
+      </div>
+      <div class="note-box"><b>허가·신고 기준 참고</b> · 돌출간판은 상단 높이 5m 이상이면서 한 면 1㎡ 이상이면 허가, 그 외에는 신고입니다. 벽면 간판은 면적 5㎡ 이상 또는 4층 이상 설치 시 신고, 한 변 10m 이상은 허가이며, 광원이 드러나는 LED·전광류는 허가 대상입니다. 최종 판정은 관할 지자체 조례에 따릅니다.</div>
+    </section>
+
+    <!-- 05 추가 간판 -->
+    <section class="card" id="step-sub" aria-labelledby="h-sub">
+      <div class="step-head">
+        <span class="step-no">05</span>
+        <div>
+          <h2 id="h-sub">추가 간판 (복수 조합)</h2>
+          <p class="sub">메인 간판 외에 함께 시공할 간판이 있으면 체크하세요. 같은 방문·같은 장비로 시공하는 기준으로 계산합니다.</p>
+        </div>
+      </div>
+
+      <div class="opt-list">
+        <label class="opt plain">
+          <input type="checkbox" id="subLed">
+          <span class="opt-text"><strong>추가 · LED 채널간판</strong><small></small></span>
+        </label>
+        <div class="sub-panel" id="subLedPanel" hidden>
+          <div class="sub-title"><span class="dot"></span>추가 LED 채널간판</div>
+          <div class="sub-grid">
+            <div class="field">
+              <label for="subLedCount">글자 수</label>
+              <input type="number" id="subLedCount" value="4" min="2" max="20" step="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="subLedHeight">글자 높이</label>
+              <select id="subLedHeight">
+                <option value="30">30cm급</option>
+                <option value="40">40cm급</option>
+                <option value="50" selected>50cm급</option>
+                <option value="60">60cm급</option>
+                <option value="80">80cm급</option>
+                <option value="100">100cm급</option>
+              </select>
+            </div>
+            <div class="field wide">
+              <label for="subLedLight">발광 방식</label>
+              <select id="subLedLight">
+                <option value="front" selected>전면발광</option>
+                <option value="halo">후광(백라이트)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <label class="opt plain">
+          <input type="checkbox" id="subFlex">
+          <span class="opt-text"><strong>추가 · 플렉스 간판</strong><small></small></span>
+        </label>
+        <div class="sub-panel" id="subFlexPanel" hidden>
+          <div class="sub-title"><span class="dot"></span>추가 플렉스 간판</div>
+          <div class="sub-grid">
+            <div class="field">
+              <label for="subFlexW">가로 (m)</label>
+              <input type="number" id="subFlexW" value="1.5" min="0.3" max="20" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="subFlexH">세로 (m)</label>
+              <input type="number" id="subFlexH" value="0.5" min="0.1" max="5" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field wide">
+              <label for="subFlexLight">조명 방식</label>
+              <select id="subFlexLight">
+                <option value="lit" selected>조명형 (LED 투광)</option>
+                <option value="unlit">비조명</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <label class="opt plain">
+          <input type="checkbox" id="subProj">
+          <span class="opt-text"><strong>추가 · 돌출간판 (양면)</strong><small></small></span>
+        </label>
+        <div class="sub-panel" id="subProjPanel" hidden>
+          <div class="sub-title"><span class="dot"></span>추가 돌출간판</div>
+          <div class="sub-grid">
+            <div class="field">
+              <label for="subProjGrade">종류</label>
+              <select id="subProjGrade">
+                <option value="ready" selected>기성 포인트</option>
+                <option value="fabricated">갈바 제작형</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="subProjSize">규격</label>
+              <select id="subProjSize">
+                <option value="small" selected>소형 40~50cm</option>
+                <option value="mid">중형 60cm</option>
+                <option value="large">대형 80~100cm</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <label class="opt plain">
+          <input type="checkbox" id="subAwning">
+          <span class="opt-text"><strong>추가 · 어닝</strong><small></small></span>
+        </label>
+        <div class="sub-panel" id="subAwningPanel" hidden>
+          <div class="sub-title"><span class="dot"></span>추가 어닝</div>
+          <div class="sub-grid">
+            <div class="field">
+              <label for="subAwningW">가로 폭 (m)</label>
+              <input type="number" id="subAwningW" value="3" min="1.5" max="20" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="subAwningD">돌출 길이 (m)</label>
+              <input type="number" id="subAwningD" value="1.5" min="0.5" max="3.5" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field wide">
+              <label for="subAwningType">구동 방식</label>
+              <select id="subAwningType">
+                <option value="foldManual" selected>접이식 수동</option>
+                <option value="foldMotor">접이식 전동</option>
+                <option value="fixed">고정식</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 상담 메모 -->
+    <section class="card" id="step-memo" aria-labelledby="h-memo">
+      <div class="step-head">
+        <span class="step-no">06</span>
+        <div>
+          <h2 id="h-memo">상담 메모 (선택)</h2>
+          <p class="sub">업종과 요청 사항을 적어 두면 상담 요약 복사에 함께 담깁니다.</p>
+        </div>
+      </div>
+      <div class="field-label">업종</div>
+      <div class="chips" role="radiogroup" aria-label="업종">
+        <label class="chip"><input type="radio" name="industry" value="카페" checked><span>카페</span></label>
+        <label class="chip"><input type="radio" name="industry" value="음식점"><span>음식점</span></label>
+        <label class="chip"><input type="radio" name="industry" value="미용실"><span>미용실</span></label>
+        <label class="chip"><input type="radio" name="industry" value="병원"><span>병원</span></label>
+        <label class="chip"><input type="radio" name="industry" value="사무실"><span>사무실</span></label>
+        <label class="chip"><input type="radio" name="industry" value="기타"><span>기타</span></label>
+      </div>
+      <div class="field-label" style="margin-top:14px;">
+        <label for="memo">요청 메모</label>
+        <span class="hint"><span id="memoCount">0</span>/200</span>
+      </div>
+      <textarea id="memo" maxlength="200" placeholder="예: 흰색 바탕에 민트 포인트, 다음 주 화요일 오전 시공 희망, 시안 2종 요청"></textarea>
+      <label class="opt plain" style="margin-top:12px;">
+        <input type="checkbox" id="wantSurvey">
+        <span class="opt-text"><strong>현장 실측 · 디자인 시안 희망</strong><small></small></span>
+      </label>
+    </section>
+
+  </div>
+
+  <!-- 결과 -->
+  <aside class="result-col" aria-label="예상 견적 결과">
+    <section class="result-card" id="result" aria-live="polite">
+      <div class="result-top">
+        <h2>예상 견적 범위</h2>
+        <span class="live">입력 즉시 자동 계산</span>
+      </div>
+
+      <div class="seg dark" id="vatToggle" role="group" aria-label="강조 표시 기준" style="margin-top:12px;">
+        <button type="button" data-vat="excl" class="active">부가세 별도 강조</button>
+        <button type="button" data-vat="incl">부가세 포함 강조</button>
+      </div>
+
+      <div class="range-main" id="rangeMain">
+        <div class="cap" id="mainCap">부가세 별도 (공급가)</div>
+        <div class="big" id="mainBig" data-min="" data-max="">0만 ~ 0만 원</div>
+      </div>
+      <div class="range-sub" id="subRow">
+        <span class="cap" id="subCap">부가세 포함 (10%)</span>
+        <span class="val" id="subVal" data-min="" data-max="">0만 ~ 0만 원</span>
+      </div>
+      <div class="exact-line" id="exactLine"></div>
+
+      <div class="notice" id="noticeBox">현장 실측·벽면 상태·배선 환경·허가 조건에 따라 달라지는 참고 견적입니다.</div>
+
+      <div class="breakdown-head">
+        <h3>품목별 산출 내역</h3>
+        <span>만 원 단위 · 부가세 별도</span>
+      </div>
+      <table class="breakdown" aria-label="품목별 산출 내역">
+        <tbody id="breakdownBody"></tbody>
+      </table>
+
+      <button type="button" class="copy-btn" id="copyBtn">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2.2" stroke="#06332c" stroke-width="2"/><path d="M15.5 5.5v-.8A1.7 1.7 0 0 0 13.8 3H6.2A1.7 1.7 0 0 0 4.5 4.7v9.6A1.7 1.7 0 0 0 6.2 16h1.3" stroke="#06332c" stroke-width="2" stroke-linecap="round"/></svg>
+        상담 요청용 요약 복사하기
+      </button>
+      <div class="result-foot">2026년 12월 공개 시세 기준 참고 견적 · 실제 계약 금액이 아닙니다.</div>
+    </section>
+  </aside>
+</main>
+
+<div class="mobile-bar" id="mobileBar">
+  <div>
+    <div class="mb-cap" id="mbCap">부가세 별도 예상</div>
+    <div class="mb-val" id="mbVal">0만 ~ 0만 원</div>
+  </div>
+  <a href="#result">내역 보기</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ════════════════════════════════════════════════════════════
+     단가 데이터 (모두 공급가·부가세 별도 기준, 2026-12 공개 시세)
+     근거 상세는 pricing_research.md 참고
+     ════════════════════════════════════════════════════════════ */
+  var PRICING = {
+    led: {
+      letter: {
+        30:  {min: 50000,  max: 80000},
+        40:  {min: 64000,  max: 120000},
+        50:  {min: 80000,  max: 150000},
+        60:  {min: 100000, max: 190000},
+        80:  {min: 130000, max: 260000},
+        100: {min: 160000, max: 350000}
+      },
+      haloFactor: {min: 1.15, max: 1.25},
+      framePerM: {min: 60000, max: 140000}
+    },
+    flex: {
+      lit:   {min: 90000, max: 160000},
+      unlit: {min: 50000, max: 90000},
+      minArea: 1.5
+    },
+    reface: {
+      single: {min: 45000,  max: 100000},
+      double: {min: 100000, max: 150000},
+      minArea: 1.5
+    },
+    projecting: {
+      ready: {
+        small: {min: 120000, max: 200000},
+        mid:   {min: 150000, max: 240000},
+        large: {min: 220000, max: 380000}
+      },
+      fabricated: {
+        small: {min: 500000,  max: 700000},
+        mid:   {min: 650000,  max: 900000},
+        large: {min: 900000,  max: 1800000}
+      }
+    },
+    awning: {
+      foldBands: [
+        {maxW: 3.6, min: 640000,  max: 830000},
+        {maxW: 5.0, min: 670000,  max: 1030000},
+        {maxW: 7.8, min: 810000,  max: 1330000},
+        {maxW: 12,  min: 1290000, max: 2140000}
+      ],
+      motorAdd: {min: 250000, max: 400000},
+      fixedPerM: {min: 160000, max: 300000},
+      fixedMin: 500000,
+      printPerM: {min: 30000, max: 60000},
+      printMin: 100000,
+      printMaxMin: 200000
+    },
+    installLabor: {
+      normal: {min: 250000, max: 400000},
+      reface: {min: 150000, max: 300000},
+      extra:  {min: 50000,  max: 150000}
+    },
+    lift: {
+      half:  {min: 350000, max: 450000},
+      full:  {min: 550000, max: 700000},
+      crane: {min: 450000, max: 900000}
+    },
+    removal: {
+      small: {min: 100000, max: 200000},
+      mid:   {min: 250000, max: 500000},
+      large: {min: 500000, max: 1200000}
+    },
+    elec: {
+      base:  {min: 100000, max: 200000},
+      timer: {min: 80000,  max: 200000},
+      smart: {min: 120000, max: 250000},
+      permitReport: {min: 300000, max: 440000},
+      permitPermit: {min: 500000, max: 700000}
+    }
+  };
+
+  var NOTICE = '현장 실측·벽면 상태·배선 환경·허가 조건에 따라 달라지는 참고 견적입니다.';
+  var LETTER_HEIGHTS = [30, 40, 50, 60, 80, 100];
+  var KIND_LABEL = {
+    led: 'LED 채널간판',
+    flex: '플렉스 간판(신규)',
+    reface: '플렉스 천갈이',
+    projecting: '돌출간판',
+    awning: '어닝'
+  };
+
+  /* ════════════════════════════════════════════════════════════
+     유틸
+     ════════════════════════════════════════════════════════════ */
+  function el(id){ return document.getElementById(id); }
+  function checkedValue(name){
+    var node = document.querySelector('input[name="' + name + '"]:checked');
+    return node ? node.value : '';
+  }
+  function numOr(id, fallback){
+    var v = parseFloat(el(id).value);
+    return isFinite(v) ? v : fallback;
+  }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function won(v){ return Math.round(v).toLocaleString('ko-KR'); }
+  function manNum(v){ return Math.round(v / 10000).toLocaleString('ko-KR'); }
+  function rangeMan(min, max){ return manNum(min) + '만 ~ ' + manNum(max) + '만 원'; }
+  function floor10k(v){ return Math.floor(v / 10000) * 10000; }
+  function ceil10k(v){ return Math.ceil(v / 10000) * 10000; }
+  function round10k(v){ return Math.round(v / 10000) * 10000; }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  var unit = 'm';
+  var vatView = 'excl';
+
+  /* ════════════════════════════════════════════════════════════
+     계산 로직 (순수 함수)
+     ════════════════════════════════════════════════════════════ */
+  function ledPerLetter(heightCm, light){
+    var base = PRICING.led.letter[heightCm] || PRICING.led.letter[50];
+    var f = (light === 'halo') ? PRICING.led.haloFactor : {min: 1, max: 1};
+    return {
+      min: Math.round(base.min * f.min / 100) * 100,
+      max: Math.round(base.max * f.max / 100) * 100
+    };
+  }
+
+  function ledQuote(letters, heightCm, light, mode, widthM){
+    var per = ledPerLetter(heightCm, light);
+    var count = letters;
+    var basis;
+    if (mode === 'width'){
+      count = clamp(Math.floor((widthM * 100) / (heightCm * 1.15)), 2, 30);
+      basis = '가로폭 ' + widthM.toFixed(2) + 'm ÷ (글자 높이 ' + heightCm + 'cm × 1.15) → 자동 ' + count + '글자 · 글자당 ' + won(per.min) + '~' + won(per.max) + '원' + (light === 'halo' ? ' (후광 ×1.15~1.25)' : '');
+    } else {
+      basis = '글자당 ' + won(per.min) + '~' + won(per.max) + '원 × ' + count + '글자 · ' + heightCm + 'cm급' + (light === 'halo' ? ' · 후광 ×1.15~1.25' : ' 전면발광');
+    }
+    return {count: count, min: per.min * count, max: per.max * count, basis: basis};
+  }
+
+  function flexQuote(wM, hM, lit){
+    var rawArea = wM * hM;
+    var area = Math.max(rawArea, PRICING.flex.minArea);
+    var r = lit ? PRICING.flex.lit : PRICING.flex.unlit;
+    return {
+      area: area,
+      min: Math.round(area * r.min),
+      max: Math.round(area * r.max),
+      basis: area.toFixed(2) + '㎡ × ' + won(r.min) + '~' + won(r.max) + '원/㎡ (' + (lit ? '조명형' : '비조명') + (rawArea < PRICING.flex.minArea ? ' · 최소 1.5㎡ 적용' : '') + ')'
+    };
+  }
+
+  function refaceQuote(wM, hM, side){
+    var rawArea = wM * hM;
+    var area = Math.max(rawArea, PRICING.reface.minArea);
+    var r = side === 'double' ? PRICING.reface.double : PRICING.reface.single;
+    return {
+      area: area,
+      min: Math.round(area * r.min),
+      max: Math.round(area * r.max),
+      basis: area.toFixed(2) + '㎡ × ' + won(r.min) + '~' + won(r.max) + '원/㎡ (' + (side === 'double' ? '양면 돌출형' : '단면 플렉스') + (rawArea < PRICING.reface.minArea ? ' · 최소 1.5㎡ 적용' : '') + ') · 기존 틀·조명 재사용 전제'
+    };
+  }
+
+  var PROJ_SIZE_LABEL = {small: '소형 40~50cm', mid: '중형 60cm', large: '대형 80~100cm'};
+
+  function projQuote(grade, size, shape){
+    var r = PRICING.projecting[grade][size];
+    var gradeText = grade === 'ready' ? '기성 LED 포인트(양면)' : '갈바·채널 제작형(양면)';
+    return {
+      min: r.min,
+      max: r.max,
+      basis: gradeText + ' · ' + PROJ_SIZE_LABEL[size] + ' · ' + (shape === 'circle' ? '원형' : '사각') + ' 기준 (본체+화면 출력·부착·디자인·브래킷 포함, 부가세 포함 판매가 환산)'
+    };
+  }
+
+  function depthFactor(d){
+    if (d <= 1.5) return 0.95;
+    if (d <= 2.5) return 1.0;
+    return 1.08;
+  }
+
+  function awningQuote(type, wM, dM){
+    var w = Math.max(1.5, wM || 0);
+    if (type === 'fixed'){
+      var fmin = Math.max(PRICING.awning.fixedMin, Math.round(w * PRICING.awning.fixedPerM.min));
+      var fmax = Math.max(fmin + 200000, Math.round(w * PRICING.awning.fixedPerM.max));
+      return {
+        min: fmin, max: fmax,
+        basis: '고정식 · 가로 ' + w.toFixed(1) + 'm × 돌출 ' + dM.toFixed(1) + 'm · 가로 m당 16~30만 원 (최소 50만 원, 우성어닝·signpedia)'
+      };
+    }
+    var bands = PRICING.awning.foldBands;
+    var band = bands[bands.length - 1];
+    var over = 1;
+    for (var i = 0; i < bands.length; i++){
+      if (w <= bands[i].maxW){ band = bands[i]; over = 1; break; }
+    }
+    if (w > bands[bands.length - 1].maxW){
+      over = w / bands[bands.length - 1].maxW;
+    }
+    var df = depthFactor(dM);
+    var min = Math.round(band.min * over * df);
+    var max = Math.round(band.max * over * df);
+    var label = type === 'foldMotor' ? '접이식 전동' : '접이식 수동';
+    var basis = label + ' · 가로 ' + w.toFixed(1) + 'm · 돌출 ' + dM.toFixed(1) + 'm · 폭 구간 시공 포함 ' + won(band.min) + '~' + won(band.max) + '원 (153어닝)' + (over > 1 ? ' · 12m 초과 비례 확장' : '') + ' · 돌출 보정 ×' + df;
+    if (type === 'foldMotor'){
+      min += PRICING.awning.motorAdd.min;
+      max += PRICING.awning.motorAdd.max;
+      basis += ' + 전동 모터 25~40만 원';
+    }
+    return {min: min, max: max, basis: basis};
+  }
+
+  function liftLine(floor, custom){
+    var L = PRICING.lift;
+    if (floor === 'f1') return null;
+    if (floor === 'f23'){
+      return {name: '스카이차 1~3.5톤 · 반나절', min: L.half.min, max: L.half.max,
+        basis: '2~3층 설치 · 반나절(4시간) 35~45만 원 (수도권스카이협회 표준단가·청구스카이·똑딱 2026-11)'};
+    }
+    if (floor === 'f4'){
+      return {name: '스카이차 1~5톤 · 하루', min: L.full.min, max: L.full.max,
+        basis: '4층 이상 설치 · 하루(8시간) 55~70만 원 (1~3.5톤 55~60만, 5톤 70만)'};
+    }
+    if (custom === 'half'){
+      return {name: '스카이차 · 반나절 (직접 선택)', min: L.half.min, max: L.half.max,
+        basis: '반나절(4시간) 35~45만 원'};
+    }
+    if (custom === 'full'){
+      return {name: '스카이차 · 하루 (직접 선택)', min: L.full.min, max: L.full.max,
+        basis: '하루(8시간) 55~70만 원'};
+    }
+    if (custom === 'crane'){
+      return {name: '크레인 1회 (직접 선택)', min: L.crane.min, max: L.crane.max,
+        basis: '5톤 카고 반나절 45만~하루 65만, 25톤 반나절 70만~하루 90만 (똑딱 2026-11)'};
+    }
+    return null;
+  }
+
+  var REMOVAL_LINES = {
+    small: {name: '기존 간판 철거 · 소형(1m 이내)', min: 100000, max: 200000,
+      basis: '소형 채널 10~20만 원 · 해체·폐기물·배선 정리·외벽 구멍 마감 포함'},
+    mid: {name: '기존 간판 철거 · 중형·전면', min: 250000, max: 500000,
+      basis: '중형 채널 20~50만 원, 플렉스·라이트박스 20~40만 원'},
+    large: {name: '기존 간판 철거 · 대형·고층', min: 500000, max: 1200000,
+      basis: '대형 전광판 50~100만, 옥상 50~150만 원 (고소장비 1회 별도 계상)'}
+  };
+
+  /**
+   * state 스키마
+   * {
+   *   kind, widthM, heightM,
+   *   led:{mode, light, count, height},
+   *   flex:{lit}, reface:{side},
+   *   proj:{shape, grade, size}, awning:{type},
+   *   floor, customLift, removal,
+   *   options:{elec, timer, smart, frame, awningPrint, permit},
+   *   subs:{led:{on,count,height,light}, flex:{on,w,h,lit}, proj:{on,grade,size}, awning:{on,w,d,type}}
+   * }
+   */
+  function calculateQuote(s){
+    var lines = [];
+    var hasAwningMain = s.kind === 'awning';
+    var subLaborCount = 0;
+
+    /* 메인 간판 */
+    if (s.kind === 'led'){
+      var q = ledQuote(s.led.count, s.led.height, s.led.light, s.led.mode, s.widthM);
+      lines.push({
+        name: 'LED 채널간판 (' + (s.led.light === 'halo' ? '후광' : '전면발광') + ' · ' + (s.led.mode === 'width' ? '가로폭 기준' : '글자 수 기준') + ' · ' + q.count + '글자)',
+        min: q.min, max: q.max, basis: q.basis
+      });
+    } else if (s.kind === 'flex'){
+      var qf = flexQuote(s.widthM, s.heightM, s.flex.lit);
+      lines.push({
+        name: '플렉스 간판 신규 (' + (s.flex.lit ? '조명형' : '비조명') + ')',
+        min: qf.min, max: qf.max, basis: qf.basis
+      });
+    } else if (s.kind === 'reface'){
+      var qr = refaceQuote(s.widthM, s.heightM, s.reface.side);
+      lines.push({
+        name: '플렉스 천갈이 (' + (s.reface.side === 'double' ? '양면 돌출형' : '단면') + ')',
+        min: qr.min, max: qr.max, basis: qr.basis
+      });
+    } else if (s.kind === 'projecting'){
+      var qp = projQuote(s.proj.grade, s.proj.size, s.proj.shape);
+      lines.push({
+        name: '돌출간판 (' + (s.proj.grade === 'ready' ? '기성 LED 포인트' : '갈바·채널 제작형') + ' · ' + PROJ_SIZE_LABEL[s.proj.size] + ' · ' + (s.proj.shape === 'circle' ? '원형' : '사각') + ')',
+        min: qp.min, max: qp.max, basis: qp.basis
+      });
+    } else if (s.kind === 'awning'){
+      var qa = awningQuote(s.awning.type, s.widthM, s.heightM);
+      lines.push({
+        name: '어닝 (' + (s.awning.type === 'foldMotor' ? '접이식 전동' : s.awning.type === 'fixed' ? '고정식' : '접이식 수동') + ' · 시공 포함)',
+        min: qa.min, max: qa.max, basis: qa.basis
+      });
+    }
+
+    /* 프레임 보강 (LED 채널·플렉스 신규에만 적용) */
+    var frameApplicable = (s.kind === 'led' || s.kind === 'flex');
+    if (s.options.frame && frameApplicable){
+      var fw = Math.max(s.widthM, 0.5);
+      lines.push({
+        name: '갈바·트러스 프레임 보강',
+        min: Math.round(fw * PRICING.led.framePerM.min),
+        max: Math.round(fw * PRICING.led.framePerM.max),
+        basis: '가로 ' + fw.toFixed(2) + 'm × 60,000~140,000원/m (갈바프레임 8만/m 사례, 트러스바 대비 갈바 차이 6~14만/m)'
+      });
+    }
+
+    /* 추가 간판 */
+    if (s.subs.led.on){
+      var sl = ledQuote(s.subs.led.count, s.subs.led.height, s.subs.led.light, 'letters', 0);
+      lines.push({name: '추가 · LED 채널간판 (' + (s.subs.led.light === 'halo' ? '후광' : '전면발광') + ' · ' + sl.count + '글자)', min: sl.min, max: sl.max, basis: sl.basis});
+      subLaborCount++;
+    }
+    if (s.subs.flex.on){
+      var sf = flexQuote(s.subs.flex.w, s.subs.flex.h, s.subs.flex.lit);
+      lines.push({name: '추가 · 플렉스 간판 (' + (s.subs.flex.lit ? '조명형' : '비조명') + ')', min: sf.min, max: sf.max, basis: '가로 ' + s.subs.flex.w.toFixed(1) + 'm × 세로 ' + s.subs.flex.h.toFixed(1) + 'm · ' + sf.basis});
+      subLaborCount++;
+    }
+    if (s.subs.proj.on){
+      var sp = projQuote(s.subs.proj.grade, s.subs.proj.size, 'square');
+      lines.push({name: '추가 · 돌출간판 (' + (s.subs.proj.grade === 'ready' ? '기성 LED 포인트' : '갈바·채널 제작형') + ' · ' + PROJ_SIZE_LABEL[s.subs.proj.size] + ')', min: sp.min, max: sp.max, basis: sp.basis});
+      subLaborCount++;
+    }
+    if (s.subs.awning.on){
+      var sa = awningQuote(s.subs.awning.type, s.subs.awning.w, s.subs.awning.d);
+      lines.push({name: '추가 · 어닝 (' + (s.subs.awning.type === 'foldMotor' ? '접이식 전동' : s.subs.awning.type === 'fixed' ? '고정식' : '접이식 수동') + ' · 시공 포함)', min: sa.min, max: sa.max, basis: '가로 ' + s.subs.awning.w.toFixed(1) + 'm · 돌출 ' + s.subs.awning.d.toFixed(1) + 'm · ' + sa.basis});
+    }
+
+    /* 설치·시공 인건비 */
+    if (s.kind === 'reface'){
+      lines.push({name: '설치·시공 인건비 (천갈이)', min: PRICING.installLabor.reface.min, max: PRICING.installLabor.reface.max,
+        basis: '3m×1m 천갈이 디자인·출력·시공 포함 30~50만 원 기준 (생활요청·FIELDWORK)'});
+    } else if (!hasAwningMain){
+      lines.push({name: '설치·시공 인건비', min: PRICING.installLabor.normal.min, max: PRICING.installLabor.normal.max,
+        basis: '서울·경기 작업자 2~3명 30~40만 원 (시선공작소) · 시중노임 반나절 약 20만 원'});
+    }
+    if (subLaborCount > 0){
+      lines.push({name: '추가 간판 설치 공임 (' + subLaborCount + '개소)', min: subLaborCount * PRICING.installLabor.extra.min, max: subLaborCount * PRICING.installLabor.extra.max,
+        basis: '개소당 50,000~150,000원 · 같은 방문 내 추가 설치 기준(추정)'});
+    }
+
+    /* 장비 */
+    var lift = liftLine(s.floor, s.customLift);
+    if (lift) lines.push(lift);
+
+    /* 철거 */
+    if (s.removal !== 'none' && REMOVAL_LINES[s.removal]){
+      lines.push(REMOVAL_LINES[s.removal]);
+    }
+
+    /* 전기·옵션 */
+    if (s.options.elec){
+      lines.push({name: '기본 SMPS·전원 배선', min: PRICING.elec.base.min, max: PRICING.elec.base.max,
+        basis: '간판 전기 연결 10~20만 원 (시선공작소) · 방수 SMPS 350~400W 8만 원 사례'});
+    }
+    if (s.options.timer){
+      lines.push({name: '타이머·자동점멸기', min: PRICING.elec.timer.min, max: PRICING.elec.timer.max,
+        basis: '전자식 타이머 20A 7만 원 사례 · 기기 9천~4.1만 원 + 방수 함체·배선 시공'});
+    }
+    if (s.options.smart){
+      lines.push({name: '원격·스마트 스위치', min: PRICING.elec.smart.min, max: PRICING.elec.smart.max,
+        basis: '스마트 스위치 기기 2.5~9만 원 + 설치 5~7만·출장비 (스마트집·똑딱 2026-11)'});
+    }
+    if (s.options.permit === 'report'){
+      lines.push({name: '허가·신고 대행 (신고)', min: PRICING.elec.permitReport.min, max: PRICING.elec.permitReport.max,
+        basis: '행정사 신고 대행 30~40만 원 + 관공서 수수료 0.3~0.4만 원'});
+    } else if (s.options.permit === 'permit'){
+      lines.push({name: '허가·신고 대행 (허가)', min: PRICING.elec.permitPermit.min, max: PRICING.elec.permitPermit.max,
+        basis: '행정사 허가 대행 50~66만 원 + 관공서 수수료(돌출 1.5만·LED 2배 가산)'});
+    }
+    if (s.options.awningPrint && (s.kind === 'awning' || s.subs.awning.on)){
+      var aw = s.kind === 'awning' ? s.widthM : s.subs.awning.w;
+      var pmin = Math.max(PRICING.awning.printMin, Math.round(aw * PRICING.awning.printPerM.min));
+      var pmax = Math.max(PRICING.awning.printMaxMin, Math.round(aw * PRICING.awning.printPerM.max));
+      lines.push({name: '어닝 상호 인쇄 (원단 출력·부착)', min: pmin, max: pmax,
+        basis: '가로 ' + aw.toFixed(1) + 'm × 3~6만 원/m (업체 실비 항목·원단 교체 최저 33만 원 참고 추정)'});
+    }
+
+    /* 만 원 단위 반올림: 최소 내림, 최대 올림 */
+    var exactMin = 0, exactMax = 0;
+    var outLines = lines.map(function(line){
+      var min = floor10k(line.min);
+      var max = ceil10k(line.max);
+      if (max < min) max = min;
+      exactMin += line.min;
+      exactMax += line.max;
+      return {name: line.name, basis: line.basis, min: min, max: max, rawMin: line.min, rawMax: line.max};
+    });
+
+    var exclMin = 0, exclMax = 0;
+    outLines.forEach(function(l){ exclMin += l.min; exclMax += l.max; });
+    var inclMin = round10k(exclMin * 1.1);
+    var inclMax = round10k(exclMax * 1.1);
+
+    return {
+      lines: outLines,
+      exactMin: Math.round(exactMin),
+      exactMax: Math.round(exactMax),
+      exclMin: exclMin, exclMax: exclMax,
+      inclMin: inclMin, inclMax: inclMax
+    };
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     상태 읽기
+     ════════════════════════════════════════════════════════════ */
+  function toMeters(valueInUnit){ return unit === 'm' ? valueInUnit : valueInUnit / 100; }
+
+  function readState(){
+    var widthM = clamp(toMeters(numOr('width', unit === 'm' ? 5 : 500)), 0.2, 60);
+    var heightM = clamp(toMeters(numOr('height', unit === 'm' ? 0.8 : 80)), 0.05, 20);
+    var hIndex = parseInt(el('letterHeight').value, 10);
+    if (!isFinite(hIndex)) hIndex = 2;
+    hIndex = clamp(hIndex, 0, LETTER_HEIGHTS.length - 1);
+
+    var state = {
+      kind: checkedValue('kind') || 'led',
+      widthM: widthM,
+      heightM: heightM,
+      led: {
+        mode: checkedValue('ledMode') || 'letters',
+        light: checkedValue('ledLight') || 'front',
+        count: clamp(Math.round(numOr('letterCount', 6)), 2, 30),
+        height: LETTER_HEIGHTS[hIndex]
+      },
+      flex: {lit: (checkedValue('flexLight') || 'lit') === 'lit'},
+      reface: {side: checkedValue('refaceSide') || 'single'},
+      proj: {
+        shape: checkedValue('projShape') || 'circle',
+        grade: checkedValue('projGrade') || 'ready',
+        size: checkedValue('projSize') || 'small'
+      },
+      awning: {type: checkedValue('awningType') || 'foldManual'},
+      floor: checkedValue('floor') || 'f1',
+      customLift: el('customLift').value,
+      removal: checkedValue('removal') || 'none',
+      options: {
+        elec: el('optElec').checked,
+        timer: el('optTimer').checked,
+        smart: el('optSmart').checked,
+        frame: el('optFrame').checked,
+        awningPrint: el('optAwningPrint').checked,
+        permit: el('permit').value
+      },
+      subs: {
+        led: {
+          on: el('subLed').checked,
+          count: clamp(Math.round(numOr('subLedCount', 4)), 2, 20),
+          height: parseInt(el('subLedHeight').value, 10) || 50,
+          light: el('subLedLight').value
+        },
+        flex: {
+          on: el('subFlex').checked,
+          w: clamp(numOr('subFlexW', 1.5), 0.2, 30),
+          h: clamp(numOr('subFlexH', 0.5), 0.05, 10),
+          lit: el('subFlexLight').value === 'lit'
+        },
+        proj: {
+          on: el('subProj').checked,
+          grade: el('subProjGrade').value,
+          size: el('subProjSize').value
+        },
+        awning: {
+          on: el('subAwning').checked,
+          w: clamp(numOr('subAwningW', 3), 1.5, 30),
+          d: clamp(numOr('subAwningD', 1.5), 0.5, 3.5),
+          type: el('subAwningType').value
+        }
+      },
+      industry: checkedValue('industry') || '기타',
+      memo: (el('memo').value || '').trim(),
+      wantSurvey: el('wantSurvey').checked
+    };
+    return state;
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     화면 갱신
+     ════════════════════════════════════════════════════════════ */
+  function syncVisibility(){
+    var kind = checkedValue('kind') || 'led';
+    el('ledBlock').hidden = kind !== 'led';
+    el('flexBlock').hidden = kind !== 'flex';
+    el('refaceBlock').hidden = kind !== 'reface';
+    el('projBlock').hidden = kind !== 'projecting';
+    el('awningBlock').hidden = kind !== 'awning';
+
+    el('sizeFields').hidden = kind === 'projecting';
+    el('heightField').hidden = (kind === 'led');
+
+    var widthLabel = '가로 폭', heightLabel = '세로 높이', sizeNote = '';
+    if (kind === 'led'){
+      var mode = checkedValue('ledMode') || 'letters';
+      widthLabel = '가로 폭';
+      el('ledAutoNote').hidden = mode !== 'width';
+      el('letterCountField').style.opacity = mode === 'width' ? '.45' : '1';
+      el('letterCount').disabled = (mode === 'width');
+      sizeNote = mode === 'width'
+        ? '가로폭 기준: 가로 폭 ÷ (글자 높이 × 1.15)로 글자 수를 자동 산출합니다.'
+        : '글자 수 기준: 가로 폭은 ‘바탕 프레임’ 계산에만 쓰입니다.';
+      el('sizeNote').hidden = false;
+      el('sizeNote').textContent = sizeNote;
+    } else if (kind === 'flex'){
+      heightLabel = '세로 높이';
+      sizeNote = '면적(가로 × 세로)으로 계산합니다. 최소 1.5㎡가 적용됩니다.';
+      el('sizeNote').hidden = false;
+      el('sizeNote').textContent = sizeNote;
+    } else if (kind === 'reface'){
+      heightLabel = '세로 높이';
+      sizeNote = '기존 간판 틀 안쪽 실제 치수(가로 × 세로)를 입력하세요. 최소 1.5㎡가 적용됩니다.';
+      el('sizeNote').hidden = false;
+      el('sizeNote').textContent = sizeNote;
+    } else if (kind === 'awning'){
+      heightLabel = '돌출 길이';
+      sizeNote = '어닝은 가로 폭(폭 구간)과 돌출 길이로 단가가 달라집니다. 접이식은 시공비 포함입니다.';
+      el('sizeNote').hidden = false;
+      el('sizeNote').textContent = sizeNote;
+    } else {
+      el('ledAutoNote').hidden = true;
+      el('sizeNote').hidden = true;
+    }
+    el('widthLabel').textContent = widthLabel;
+    el('heightLabel').textContent = heightLabel;
+
+    el('customLiftField').hidden = (checkedValue('floor') || 'f1') !== 'custom';
+
+    var frameApplicable = (kind === 'led' || kind === 'flex');
+    el('optFrameRow').hidden = !frameApplicable;
+    el('optFrameRow').style.display = frameApplicable ? '' : 'none';
+
+    var awningAny = (kind === 'awning' || el('subAwning').checked);
+    el('optAwningPrintRow').hidden = !awningAny;
+    el('optAwningPrintRow').style.display = awningAny ? '' : 'none';
+
+    el('subLedPanel').hidden = !el('subLed').checked;
+    el('subFlexPanel').hidden = !el('subFlex').checked;
+    el('subProjPanel').hidden = !el('subProj').checked;
+    el('subAwningPanel').hidden = !el('subAwning').checked;
+  }
+
+  function render(){
+    syncVisibility();
+
+    var hIndex = parseInt(el('letterHeight').value, 10);
+    if (!isFinite(hIndex)) hIndex = 2;
+    el('letterHeightVal').textContent = LETTER_HEIGHTS[clamp(hIndex, 0, LETTER_HEIGHTS.length - 1)] + 'cm';
+
+    var s = readState();
+    var q = calculateQuote(s);
+
+    /* 큰 숫자 (강조 기준에 따라) */
+    var mainIsIncl = (vatView === 'incl');
+    var mainMin = mainIsIncl ? q.inclMin : q.exclMin;
+    var mainMax = mainIsIncl ? q.inclMax : q.exclMax;
+    var subMin = mainIsIncl ? q.exclMin : q.inclMin;
+    var subMax = mainIsIncl ? q.exclMax : q.inclMax;
+
+    var mainBig = el('mainBig');
+    mainBig.textContent = rangeMan(mainMin, mainMax);
+    mainBig.setAttribute('data-min', String(mainMin));
+    mainBig.setAttribute('data-max', String(mainMax));
+    el('mainCap').textContent = mainIsIncl ? '부가세 포함 (VAT 10% 포함)' : '부가세 별도 (공급가)';
+    el('rangeMain').classList.toggle('is-incl', mainIsIncl);
+
+    var subVal = el('subVal');
+    subVal.textContent = rangeMan(subMin, subMax);
+    subVal.setAttribute('data-min', String(subMin));
+    subVal.setAttribute('data-max', String(subMax));
+    el('subCap').textContent = mainIsIncl ? '부가세 별도 (공급가)' : '부가세 포함 (VAT 10% 포함)';
+    el('subRow').classList.toggle('incl', !mainIsIncl);
+
+    el('exactLine').textContent = '정확한 원 단위 합계(반올림 전): ' + won(q.exactMin) + '원 ~ ' + won(q.exactMax) + '원 (부가세 별도) · VAT 포함 시 ' + won(Math.round(q.exactMin * 1.1)) + '원 ~ ' + won(Math.round(q.exactMax * 1.1)) + '원';
+
+    /* 품목별 내역 */
+    var rows = '';
+    q.lines.forEach(function(l){
+      rows += '<tr>' +
+        '<td class="b-name">' + esc(l.name) + '<span class="b-basis">' + esc(l.basis) + '</span></td>' +
+        '<td class="b-amt">' + esc(rangeMan(l.min, l.max)) + '</td>' +
+        '</tr>';
+    });
+    rows += '<tr class="total-row">' +
+      '<td class="b-name">합계 · 부가세 별도</td>' +
+      '<td class="b-amt">' + esc(rangeMan(q.exclMin, q.exclMax)) + '</td>' +
+      '</tr>';
+    rows += '<tr class="total-row incl-row">' +
+      '<td class="b-name">합계 · 부가세 포함 (VAT 10%)</td>' +
+      '<td class="b-amt">' + esc(rangeMan(q.inclMin, q.inclMax)) + '</td>' +
+      '</tr>';
+    el('breakdownBody').innerHTML = rows;
+
+    /* 모바일 하단 바 */
+    el('mbCap').textContent = mainIsIncl ? '부가세 포함 예상' : '부가세 별도 예상';
+    el('mbVal').textContent = rangeMan(mainMin, mainMax);
+
+    /* 테스트·외부 확인용 */
+    window.__moasign.lastQuote = q;
+    window.__moasign.lastState = s;
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     상담 요약 텍스트
+     ════════════════════════════════════════════════════════════ */
+  function describeSize(s){
+    var parts = [];
+    if (s.kind === 'projecting'){
+      parts.push((s.proj.shape === 'circle' ? '원형' : '사각') + ' · ' + PROJ_SIZE_LABEL[s.proj.size]);
+    } else if (s.kind === 'led'){
+      parts.push('가로 폭 ' + s.widthM.toFixed(2) + 'm · 글자 ' + (s.led.mode === 'width' ? '(가로폭 자동 산출)' : s.led.count + '개') + ' · ' + s.led.height + 'cm급');
+    } else if (s.kind === 'awning'){
+      parts.push('가로 ' + s.widthM.toFixed(2) + 'm × 돌출 ' + s.heightM.toFixed(2) + 'm');
+    } else {
+      parts.push('가로 ' + s.widthM.toFixed(2) + 'm × 세로 ' + s.heightM.toFixed(2) + 'm');
+    }
+    return parts.join(' / ');
+  }
+
+  function describeMain(s){
+    if (s.kind === 'led') return 'LED 채널간판 · ' + (s.led.light === 'halo' ? '후광' : '전면발광') + ' · ' + (s.led.mode === 'width' ? '가로폭 기준' : '글자 수 기준');
+    if (s.kind === 'flex') return '플렉스 간판 신규 · ' + (s.flex.lit ? '조명형' : '비조명');
+    if (s.kind === 'reface') return '플렉스 천갈이 · ' + (s.reface.side === 'double' ? '양면(돌출형)' : '단면');
+    if (s.kind === 'projecting') return '돌출간판 · ' + (s.proj.grade === 'ready' ? '기성 LED 포인트' : '갈바·채널 제작형') + ' · ' + (s.proj.shape === 'circle' ? '원형' : '사각');
+    if (s.kind === 'awning') return '어닝 · ' + (s.awning.type === 'foldMotor' ? '접이식 전동' : s.awning.type === 'fixed' ? '고정식' : '접이식 수동');
+    return KIND_LABEL[s.kind] || s.kind;
+  }
+
+  function describeFloor(s){
+    if (s.floor === 'f1') return '1층 · 사다리 가능(장비 없음)';
+    if (s.floor === 'f23') return '2~3층 · 스카이차 반나절';
+    if (s.floor === 'f4') return '4층 이상 · 스카이차 하루';
+    var map = {none: '장비 없음', half: '스카이차 반나절', full: '스카이차 하루', crane: '크레인 1회'};
+    return '직접 선택 · ' + (map[s.customLift] || s.customLift);
+  }
+
+  function describeRemoval(s){
+    var map = {none: '없음', small: '소형(1m 이내)', mid: '중형·전면', large: '대형·고층'};
+    return map[s.removal] || s.removal;
+  }
+
+  function describeOptions(s){
+    var list = [];
+    if (s.options.elec) list.push('기본 SMPS·전원 배선');
+    if (s.options.timer) list.push('타이머·자동점멸기');
+    if (s.options.smart) list.push('원격·스마트 스위치');
+    if (s.options.frame && (s.kind === 'led' || s.kind === 'flex')) list.push('갈바·트러스 프레임 보강');
+    if (s.options.awningPrint && (s.kind === 'awning' || s.subs.awning.on)) list.push('어닝 상호 인쇄');
+    if (s.options.permit === 'report') list.push('허가·신고 대행(신고)');
+    if (s.options.permit === 'permit') list.push('허가·신고 대행(허가)');
+    return list.length ? list.join(', ') : '없음';
+  }
+
+  function describeSubs(s){
+    var list = [];
+    if (s.subs.led.on) list.push('LED 채널간판 ' + s.subs.led.count + '글자·' + s.subs.led.height + 'cm급·' + (s.subs.led.light === 'halo' ? '후광' : '전면발광'));
+    if (s.subs.flex.on) list.push('플렉스 ' + s.subs.flex.w.toFixed(1) + 'm×' + s.subs.flex.h.toFixed(1) + 'm·' + (s.subs.flex.lit ? '조명형' : '비조명'));
+    if (s.subs.proj.on) list.push('돌출간판 ' + (s.subs.proj.grade === 'ready' ? '기성 LED 포인트' : '갈바·채널 제작형') + '·' + PROJ_SIZE_LABEL[s.subs.proj.size]);
+    if (s.subs.awning.on) list.push('어닝 ' + s.subs.awning.w.toFixed(1) + 'm×' + s.subs.awning.d.toFixed(1) + 'm·' + (s.subs.awning.type === 'foldMotor' ? '접이식 전동' : s.subs.awning.type === 'fixed' ? '고정식' : '접이식 수동'));
+    return list.length ? list.join(' / ') : '없음';
+  }
+
+  function buildCopyText(){
+    var s = readState();
+    var q = calculateQuote(s);
+    var out = [];
+    out.push('[모아사인 견적 테스트] 간판 상담 요청 요약');
+    out.push('────────────────────────────');
+    out.push('■ 입력 조건');
+    out.push('- 메인 간판: ' + describeMain(s));
+    out.push('- 규격: ' + describeSize(s));
+    out.push('- 추가 간판: ' + describeSubs(s));
+    out.push('- 설치 층수/장비: ' + describeFloor(s));
+    out.push('- 기존 간판 철거: ' + describeRemoval(s));
+    out.push('- 옵션: ' + describeOptions(s));
+    out.push('- 업종: ' + s.industry);
+    out.push('- 현장 실측·시안 희망: ' + (s.wantSurvey ? '희망' : '미정'));
+    if (s.memo) out.push('- 요청 메모: ' + s.memo.replace(/\s+/g, ' '));
+    out.push('');
+    out.push('■ 품목별 예상 견적 (부가세 별도 · 만 원 단위)');
+    q.lines.forEach(function(l){
+      out.push('- ' + l.name + ': ' + rangeMan(l.min, l.max) + '  ·  ' + l.basis);
+    });
+    out.push('');
+    out.push('• 합계 (부가세 별도): ' + rangeMan(q.exclMin, q.exclMax));
+    out.push('• 합계 (부가세 포함, VAT 10%): ' + rangeMan(q.inclMin, q.inclMax));
+    out.push('• 정확한 원 단위 합계(반올림 전): ' + won(q.exactMin) + '원 ~ ' + won(q.exactMax) + '원 (부가세 별도)');
+    out.push('');
+    out.push('※ ' + NOTICE);
+    return out.join('\n');
+  }
+
+  var toastTimer = null;
+  function showToast(msg){
+    var t = el('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  function fallbackCopy(text){
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e){
+      ok = false;
+    }
+    return ok;
+  }
+
+  function copySummary(){
+    var text = buildCopyText();
+    window.__moasign.lastCopyText = text;
+    var done = function(ok){
+      window.__moasign.lastCopyOk = ok;
+      showToast(ok ? '상담 요약이 클립보드에 복사되었습니다.' : '복사에 실패했습니다. 내역을 길게 눌러 직접 복사해 주세요.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){
+        done(fallbackCopy(text));
+      });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     단위 전환
+     ════════════════════════════════════════════════════════════ */
+  function formatInputNumber(v){
+    var n = Math.round(v * 100) / 100;
+    return String(n);
+  }
+
+  function setUnit(newUnit){
+    if (newUnit === unit) return;
+    var toCm = newUnit === 'cm';
+    ['width', 'height'].forEach(function(id){
+      var input = el(id);
+      var v = parseFloat(input.value);
+      if (isFinite(v)){
+        input.value = formatInputNumber(toCm ? v * 100 : v / 100);
+      }
+      input.step = toCm ? '1' : '0.1';
+      input.min = toCm ? '10' : '0.1';
+    });
+    unit = newUnit;
+    var labels = document.querySelectorAll('[data-unit-label]');
+    for (var i = 0; i < labels.length; i++) labels[i].textContent = unit;
+    var btns = document.querySelectorAll('#unitToggle button');
+    for (var j = 0; j < btns.length; j++) btns[j].classList.toggle('active', btns[j].getAttribute('data-unit') === unit);
+    render();
+  }
+
+  function setVatView(v){
+    vatView = v;
+    var btns = document.querySelectorAll('#vatToggle button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-vat') === vatView);
+    render();
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     이벤트 바인딩
+     ════════════════════════════════════════════════════════════ */
+  function bind(){
+    document.addEventListener('change', function(e){
+      if (e.target && e.target.closest && e.target.closest('#unitToggle')) return;
+      render();
+    });
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if (!t) return;
+      if (t.id === 'memo'){
+        el('memoCount').textContent = String((t.value || '').length);
+      }
+      if (t.id === 'letterHeight' || t.id === 'letterCount' || t.id === 'width' || t.id === 'height' || t.id === 'memo'){
+        render();
+      }
+    });
+
+    el('unitToggle').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-unit]');
+      if (!b) return;
+      setUnit(b.getAttribute('data-unit'));
+    });
+    el('vatToggle').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-vat]');
+      if (!b) return;
+      setVatView(b.getAttribute('data-vat'));
+    });
+
+    el('letterMinus').addEventListener('click', function(){
+      var input = el('letterCount');
+      var v = parseInt(input.value, 10) || 6;
+      input.value = String(clamp(v - 1, 2, 30));
+      render();
+    });
+    el('letterPlus').addEventListener('click', function(){
+      var input = el('letterCount');
+      var v = parseInt(input.value, 10) || 6;
+      input.value = String(clamp(v + 1, 2, 30));
+      render();
+    });
+
+    el('copyBtn').addEventListener('click', copySummary);
+
+    /* 접근성: data-only 가 동작하지 않는 구형 브라우저에서도 라디오 그룹 동작 */
+    document.querySelectorAll('input[type="radio"]').forEach(function(r){
+      r.addEventListener('change', render);
+    });
+  }
+
+  window.__moasign = {
+    calculateQuote: calculateQuote,
+    readState: readState,
+    buildCopyText: buildCopyText,
+    render: render,
+    PRICING: PRICING,
+    NOTICE: NOTICE,
+    lastQuote: null,
+    lastState: null,
+    lastCopyText: null,
+    lastCopyOk: null
+  };
+
+  bind();
+  render();
+})();
+</script>
+</body>
+</html>
