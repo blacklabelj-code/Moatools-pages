@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F766E">
+<title>SALT Cap $40,400 / $40,804 &amp; Itemized vs Standard Deduction Optimizer (2026 &amp; 2027 OBBBA) | MoaTools</title>
+<meta name="description" content="Free US calculator for 2026 and 2027: the OBBBA SALT cap ($40,400 / $40,804) with its 30% phase-down and $10,000 floor, the SALT torpedo zone, mortgage interest and PMI, the 0.5% charity floor, and the 2/37 high-income itemized deduction cap — compare itemizing with the standard deduction.">
+<style>
+  :root{
+    --ink:#0B1220; --ink2:#1E293B; --muted:#5B6B82; --muted2:#8292A8;
+    --line:#E3E9F1; --line2:#EEF2F7; --bg:#F5F7FB; --card:#FFFFFF;
+    --teal:#0F766E; --teal-d:#0B5D56; --teal-l:#E6F5F2; --teal-b:#BFE3DC;
+    --indigo:#4F46E5; --indigo-l:#EEEDFD;
+    --violet:#7C3AED; --amber:#D97706; --amber-l:#FDF3E3; --rose:#E11D48; --rose-l:#FDECEF;
+    --green:#0B7A53; --green-l:#E9F7F1;
+    --radius:18px; --shadow:0 1px 2px rgba(11,18,32,.04), 0 8px 24px rgba(11,18,32,.05);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+  h1,h2,h3,p{margin:0}
+  .num,.k-big,.k-mid,.k-num,.val,.r{font-variant-numeric:tabular-nums}
+
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand .div{width:1px;height:20px;background:var(--line);margin:0 4px}
+  .brand .sub{font-weight:600;color:var(--muted);font-size:14px}
+  .top-sp{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal-d);background:var(--teal-l);border:1px solid var(--teal-b);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+  .cta-top{display:inline-flex;align-items:center;gap:8px;background:#F59E0B;color:#1B1203;text-decoration:none;font-weight:800;font-size:13px;padding:8px 13px;border-radius:10px;box-shadow:0 6px 18px rgba(245,158,11,.28);white-space:nowrap}
+  .cta-top:hover{transform:translateY(-1px)}
+  .cta-big{display:inline-flex;justify-content:center;align-items:center;gap:9px;background:#F59E0B;color:#1B1203;text-decoration:none;font-weight:850;font-size:15px;padding:13px 16px;border-radius:12px;box-shadow:0 8px 22px rgba(245,158,11,.3);white-space:nowrap}
+  .cta-sec{font-size:11.5px;color:#9fb3cc;text-align:center}
+  @media(max-width:860px){.cta-top{display:none}}
+  @media(max-width:700px){.top-in{padding:10px 16px}.brand .sub,.top .pill.secondary{display:none}}
+  @media(max-width:480px){.top .pill{display:none}.brand{font-size:16px}}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:26px 24px 96px}
+  .hero{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap}
+  .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+  .hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:850;max-width:780px}
+  .hero p.lead{color:var(--muted);font-size:15.5px;max-width:700px;margin-top:10px}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .presets .plabel{font-size:12px;color:var(--muted);font-weight:600;margin-right:2px}
+  .preset{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:650;color:var(--ink2);cursor:pointer;transition:.15s}
+  .preset:hover{border-color:var(--teal-b);background:var(--teal-l);color:var(--teal-d)}
+  .layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .inputs{padding:20px 20px 8px;position:sticky;top:70px;max-height:calc(100vh - 86px);overflow-y:auto}
+  @media(max-width:1020px){.inputs{position:static;max-height:none}}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+  .eyebrow-sm{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:var(--muted2);text-transform:uppercase}
+  .panel-head h2{font-size:19px;letter-spacing:-.02em;font-weight:800;margin-top:2px}
+  .ghost{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:650;color:var(--muted);cursor:pointer}
+  .ghost:hover{color:var(--ink);border-color:#CBD5E1}
+
+  .group{padding:14px 0;border-top:1px solid var(--line2)}
+  .group:first-of-type{border-top:0}
+  .group-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.01em;margin-bottom:10px;color:var(--ink)}
+  .group-title .num{display:inline-flex;width:20px;height:20px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);font-size:11px;align-items:center;justify-content:center;font-weight:800}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#F1F5F9;border-radius:11px;padding:4px}
+  .seg button{border:0;background:transparent;border-radius:8px;padding:8px 4px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s;line-height:1.2}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,18,32,.12),0 0 0 1px rgba(11,18,32,.04)}
+  .seg.wrap5{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+
+  .field{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+  .flabel{font-size:12px;font-weight:650;color:var(--muted)}
+  .inp{position:relative;display:flex;align-items:center}
+  .inp .pre{position:absolute;left:11px;color:var(--muted2);font-weight:700;font-size:13px;pointer-events:none}
+  .inp .suf{position:absolute;right:11px;color:var(--muted2);font-weight:700;font-size:12px;pointer-events:none}
+  .inp input, .inp select{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 11px;background:#fff;font-weight:650;font-size:14.5px;outline:none;transition:.15s}
+  .inp.with-pre input{padding-left:25px}
+  .inp input:focus, .inp select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+
+  .switch{display:flex;align-items:flex-start;gap:10px;margin-top:12px;cursor:pointer;position:relative}
+  .switch input{position:absolute;left:0;top:3px;width:38px;height:22px;margin:0;opacity:0;cursor:pointer;z-index:2}
+  .switch .track{flex:none;width:38px;height:22px;border-radius:999px;background:#CBD5E1;position:relative;transition:.18s;margin-top:1px}
+  .switch .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:.18s}
+  .switch input:checked + .track{background:var(--teal)}
+  .switch input:checked + .track .knob{transform:translateX(16px)}
+  .switch input:focus-visible + .track{box-shadow:0 0 0 3px rgba(15,118,110,.25)}
+  .sw-text{display:flex;flex-direction:column;line-height:1.3}
+  .sw-text b{font-size:12.5px;font-weight:700}
+  .sw-text small{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+  .results{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+  .results > *,.kpis > *,.kpi-row > *,.two-col > *,.rule-grid > *{min-width:0}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .kpis{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  .kpi-hero{padding:20px 22px;background:linear-gradient(145deg,#0B1220 0%,#12283A 60%,#0F3D3A 100%);color:#fff;border-color:#0B1220}
+  .kpi-hero .k-label{color:#9FB3C8;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .kpi-hero .k-big{font-size:clamp(30px,3.6vw,42px);font-weight:850;letter-spacing:-.03em;line-height:1.06;margin-top:6px}
+  .kpi-hero .k-sub{color:#B9C8D8;font-size:12.5px;margin-top:6px}
+  .kpi-side{padding:20px 22px}
+  .k-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .k-mid{font-size:clamp(24px,2.6vw,32px);font-weight:850;letter-spacing:-.025em;margin-top:6px}
+  .k-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .kpi-sm{padding:16px 18px}
+  .k-num{font-size:23px;font-weight:820;letter-spacing:-.02em;margin-top:5px}
+  .kpi-sm .tag{display:inline-flex;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);margin-bottom:6px}
+  .kpi-sm.b .tag{background:var(--indigo-l);color:var(--indigo)}
+  .kpi-sm.c .tag{background:var(--amber-l);color:var(--amber)}
+  .kpi-sm .sm-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr}.kpi-row{grid-template-columns:1fr}}
+
+  .card-pad{padding:20px 22px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 22px 0;flex-wrap:wrap}
+  .card-head h3{font-size:16px;font-weight:800;letter-spacing:-.015em}
+  .card-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--teal-l);color:var(--teal-d);border:1px solid var(--teal-b);white-space:nowrap}
+  .badge.soft{background:#F1F5F9;color:var(--muted);border-color:var(--line)}
+  .badge.warn{background:var(--amber-l);color:#8A4B0B;border-color:#F1D9AE}
+  .badge.rose{background:var(--rose-l);color:var(--rose);border-color:#F5BCC9}
+
+  .tbl{width:100%;border-collapse:collapse;margin-top:10px}
+  .tbl th{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .tbl th:first-child{text-align:left}
+  .tbl td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13px;text-align:right}
+  .tbl td:first-child{text-align:left;color:var(--ink2);font-weight:600}
+  .tbl td .sub{display:block;font-size:11px;color:var(--muted2);font-weight:500}
+  .tbl tr.total td{font-weight:800;font-size:14px;border-top:1.5px solid var(--ink);border-bottom:0;padding-top:10px}
+  .tbl tr.total td:first-child{color:var(--ink)}
+  .tbl tr.gain td{font-weight:800;color:var(--green)}
+  .tbl td.best{background:var(--teal-l)}
+  .tbl th.best{color:var(--teal-d)}
+  .tbl td.neg{color:var(--rose)}
+  .tbl tr.sec td{background:#F8FAFC;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);font-weight:800;border-bottom:1px solid var(--line)}
+  .tbl .muted{color:var(--muted);font-weight:500}
+  .tbl .ln{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--teal-d);white-space:nowrap}
+
+  .chart-box{padding:10px 18px 18px}
+  .chart-box svg{width:100%;height:auto;display:block}
+  .chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:0 4px 4px}
+  .chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .chart-note{font-size:11.5px;color:var(--muted);padding:0 4px 2px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:1180px){.two-col{grid-template-columns:1fr}}
+  .mini{font-size:12px;color:var(--muted);line-height:1.5}
+  .note-list{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .note-list li{margin-bottom:4px}
+  .warnbox{background:var(--amber-l);border:1px solid #F1D9AE;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#7A4B0B;line-height:1.5;margin-top:10px}
+
+  .cta-card{padding:20px 22px;background:linear-gradient(135deg,#0B1220 0%,#132a3f 55%,#0d3b36 100%);color:#fff;border-color:#0B1220;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .cta-card h3{font-size:19px;font-weight:850;letter-spacing:-.02em}
+  .cta-card p{color:#B9C8D8;font-size:13px;margin-top:5px;max-width:640px}
+  .cta-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .cta-list span{font-size:11.5px;font-weight:700;color:#9FE8DC;background:rgba(159,232,220,.12);border:1px solid rgba(159,232,220,.28);padding:4px 9px;border-radius:999px}
+
+  .rules{margin-top:26px}
+  .rules h2{font-size:22px;font-weight:850;letter-spacing:-.02em}
+  .rules p.sub{color:var(--muted);font-size:13.5px;margin-top:5px;margin-bottom:14px}
+  .rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media(max-width:860px){.rule-grid{grid-template-columns:1fr}}
+  .rule-card{padding:16px 18px}
+  .rule-card h4{font-size:14.5px;font-weight:800;margin:0 0 5px}
+  .rule-card p{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .rule-card .big{font-size:21px;font-weight:850;letter-spacing:-.02em;color:var(--teal-d);margin:4px 0 4px}
+  footer{margin-top:28px;font-size:11.5px;color:var(--muted2);line-height:1.6}
+  .src{margin:6px 0 0;padding-left:18px}
+  .src li{margin-bottom:3px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0F766E"/><path d="M10 27.5V13.6l6.8 7.6 4-4.8L30 27.5" fill="none" stroke="#E6F5F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="12.2" r="2.8" fill="#FDE68A"/></svg>
+      <span>MoaTools</span><span class="div"></span><span class="sub">SALT Cap &amp; Itemized Deduction Optimizer</span>
+    </div>
+    <div class="top-sp"></div>
+    <span class="pill"><span class="dot"></span>2026 &amp; 2027 · OBBBA rules</span>
+    <span class="pill secondary">Free calculator · no sign-up</span>
+    <a class="cta-top" href="https://blacklabel00.gumroad.com/l/salt-cap-itemized-optimizer" target="_blank" rel="noopener">Get the $24 Pro Toolkit →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">SALT cap &amp; itemized vs standard deduction · 2026 – 2027</div>
+      <h1>Should you itemize? Price the $40,400 SALT cap, the torpedo zone, PMI and the 2/37 cap in one screen.</h1>
+      <p class="lead">The One Big Beautiful Bill Act (OBBBA, P.L. 119-21) raised the state and local tax (SALT) cap to $40,400 for 2026 and $40,804 for 2027, then cuts it by 30% of MAGI above $505,000 / $510,050 until it reaches $10,000. This free calculator runs the 2026 Schedule A worksheets line by line — SALT, mortgage interest and the returning PMI deduction, the 0.5% charity floor, and the 2/37 high-income cap — and tells you whether itemizing beats the standard deduction.</p>
+    </div>
+    <div class="presets" id="presets"><span class="plabel">Try:</span></div>
+  </div>
+
+  <div class="layout">
+    <section class="card inputs" aria-label="Your inputs">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow-sm">Your numbers</div>
+          <h2>Inputs</h2>
+        </div>
+        <button class="ghost" id="btnReset" type="button">Reset</button>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">1</span>Tax year, filing status &amp; income</div>
+        <div class="seg" id="segYear">
+          <button type="button" data-year="2026" class="on">2026</button>
+          <button type="button" data-year="2027">2027</button>
+        </div>
+        <div class="seg wrap5" id="segFiling" style="margin-top:8px">
+          <button type="button" data-filing="MFJ" class="on">Married filing jointly</button>
+          <button type="button" data-filing="Single">Single</button>
+          <button type="button" data-filing="HoH">Head of household</button>
+          <button type="button" data-filing="MFS">Married filing separately</button>
+          <button type="button" data-filing="QSS">Qualifying surviving spouse</button>
+        </div>
+        <div class="field">
+          <div class="flabel">AGI — Form 1040 line 11</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="agi" type="number" min="0" step="1000" value="545000" inputmode="decimal"></div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Sec. 911 / 931 / 933 excluded income (MAGI add-back)</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="addback" type="number" min="0" step="1000" value="0" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Other Form 1040 line 13 deductions (QBI etc.)</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="otherDed" type="number" min="0" step="1000" value="0" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="flabel">Aged (65+) or blind boxes checked — 0 to 4</div>
+          <div class="inp"><input id="stdBoxes" type="number" min="0" max="4" step="1" value="0" inputmode="numeric"></div>
+          <div class="hint">Taxpayer and spouse, aged and blind: each box adds $1,650 (married) or $2,050 (unmarried) for 2026 — $1,700 / $2,100 for 2027.</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">2</span>State &amp; local taxes — Schedule A line 5</div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">State &amp; local income (or sales) tax paid</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="saltIncome" type="number" min="0" step="500" value="31000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Real estate &amp; personal property tax paid</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="saltProperty" type="number" min="0" step="500" value="13500" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="hint">Cap $40,400 (2026) / $40,804 (2027); it phases down 30% of MAGI over $505,000 / $510,050 to a $10,000 floor. Half for married filing separately.</div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">3</span>Home mortgage &amp; PMI — lines 8a–8d</div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Home mortgage interest paid</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="mortgageInterest" type="number" min="0" step="500" value="16000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Average acquisition loan balance</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="mortgageBalance" type="number" min="0" step="1000" value="380000" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="flabel">Mortgage insurance premiums (PMI) paid</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="pmi" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="mortgagePrequal">
+          <span class="track"><span class="knob"></span></span>
+          <span class="sw-text"><b>Loan made on or before Dec 15, 2017</b><small>Grandfathered limit $1,000,000 ($500,000 MFS) instead of $750,000 ($375,000 MFS).</small></span>
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">4</span>Charitable contributions — line 11–15</div>
+        <div class="field">
+          <div class="flabel">Total charitable contributions (cash + noncash + carryover)</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="charity" type="number" min="0" step="500" value="12000" inputmode="decimal"></div>
+          <div class="hint">Only the amount above 0.5% of AGI is deductible in 2026 and later (Schedule A line 15).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" aria-label="Results">
+      <div class="kpis">
+        <div class="card kpi-hero">
+          <div class="k-label" id="kpiVerdictLabel">Verdict</div>
+          <div class="k-big" id="kpiVerdict">—</div>
+          <div class="k-sub" id="kpiHeadline">—</div>
+        </div>
+        <div class="card kpi-side">
+          <div class="k-label">Deduction used</div>
+          <div class="k-mid" id="kpiDeduction">—</div>
+          <div class="k-sub" id="kpiDeductionSub">—</div>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="card kpi-sm"><span class="tag">SALT · LINE 5e</span><div class="k-num" id="kpiSalt">—</div><div class="sm-sub" id="kpiSaltSub">—</div></div>
+        <div class="card kpi-sm b"><span class="tag">MORTGAGE + PMI</span><div class="k-num" id="kpiMortgage">—</div><div class="sm-sub" id="kpiMortgageSub">—</div></div>
+        <div class="card kpi-sm c"><span class="tag">CHARITY · LINE 15</span><div class="k-num" id="kpiCharity">—</div><div class="sm-sub" id="kpiCharitySub">—</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Standard vs itemized — the whole comparison</h3>
+            <div class="card-sub">2026 Schedule A (Form 1040) line order; the standard deduction follows Rev. Proc. 2025-32 / 2026-35.</div>
+          </div>
+          <span class="badge" id="cmpBadge">—</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="compareTable">
+            <thead><tr><th>Line / item</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr data-line="salt"><td><span class="ln">5e</span> State &amp; local taxes after the cap <span class="sub" id="cmpSaltSub"></span></td><td id="cmpSalt">—</td></tr>
+              <tr data-line="mortgage"><td><span class="ln">8a/8b</span> Home mortgage interest <span class="sub" id="cmpMortgageSub"></span></td><td id="cmpMortgage">—</td></tr>
+              <tr data-line="pmi"><td><span class="ln">8d</span> Mortgage insurance premiums <span class="sub" id="cmpPmiSub"></span></td><td id="cmpPmi">—</td></tr>
+              <tr data-line="charity"><td><span class="ln">15</span> Charitable contributions after the 0.5% AGI floor <span class="sub" id="cmpCharitySub"></span></td><td id="cmpCharity">—</td></tr>
+              <tr data-line="line17"><td><span class="ln">17</span> Total itemized deductions before the high-income cap</td><td id="cmpBefore">—</td></tr>
+              <tr data-line="line18"><td><span class="ln">18</span> High-income reduction — 2/37 of the lesser amount <span class="sub" id="cmpSec68Sub"></span></td><td id="cmpSec68">—</td></tr>
+              <tr class="total" data-line="total"><td>Total itemized deductions</td><td id="cmpTotal">—</td></tr>
+              <tr data-line="std"><td>Standard deduction <span class="sub" id="cmpStdSub"></span></td><td id="cmpStd">—</td></tr>
+              <tr class="gain" data-line="winner"><td>Your better deduction</td><td id="cmpWinner">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Federal income tax — both paths</h3>
+              <div class="card-sub">Taxed with the year's bracket schedule (Rev. Proc. 2025-32 / 2026-35).</div>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="taxTable">
+              <thead><tr><th>&nbsp;</th><th>Standard path</th><th>Itemized path</th></tr></thead>
+              <tbody>
+                <tr><td>Taxable income</td><td id="taxStdTaxable">—</td><td id="taxItemTaxable">—</td></tr>
+                <tr><td>Federal income tax</td><td id="taxStdTax">—</td><td id="taxItemTax">—</td></tr>
+                <tr><td>Marginal rate</td><td id="taxStdRate">—</td><td id="taxItemRate">—</td></tr>
+                <tr class="total"><td>Tax with your better path</td><td colspan="2" id="taxUsed">—</td></tr>
+                <tr class="gain"><td>Federal tax saved by itemizing</td><td colspan="2" id="taxSaved">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>SALT cap &amp; the Torpedo Zone</h3>
+              <div class="card-sub">State and Local Tax Deduction Worksheet (Schedule A line 5e) — 30% phase-down, $10,000 floor, half for MFS.</div>
+            </div>
+            <span class="badge" id="torpStatus">—</span>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="saltTable">
+              <tbody>
+                <tr><td>Base cap</td><td id="saltBaseCap">—</td></tr>
+                <tr><td>MAGI (AGI + Sec. 911/931/933)</td><td id="saltMagi">—</td></tr>
+                <tr><td>Threshold for your filing status</td><td id="saltThreshold">—</td></tr>
+                <tr><td>MAGI over the threshold</td><td id="saltExcess">—</td></tr>
+                <tr><td>× 30% phase-down</td><td id="saltLine7">—</td></tr>
+                <tr><td>Cap after phase-down</td><td id="saltLine8">—</td></tr>
+                <tr><td>After the $10,000 floor (half if MFS)</td><td id="saltCap">—</td></tr>
+                <tr><td>SALT you paid</td><td id="saltPaid">—</td></tr>
+                <tr class="total"><td>SALT deduction — line 5e</td><td id="saltDeduction">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-pad" style="padding-top:0">
+            <div class="mini" id="torpText">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Your SALT cap across the phase-down</h3>
+            <div class="card-sub">How the deductible SALT cap falls as MAGI rises — the dot is your number.</div>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-legend"><span><i style="background:#0F766E"></i>Your SALT cap</span><span><i style="background:#E11D48"></i>Your MAGI</span><span><i style="background:#94A3B8"></i>$10,000 floor / half for MFS</span></div>
+          <div id="capChart"></div>
+          <div class="chart-note" id="capChartNote">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>What this means — and what to check next</h3>
+            <div class="card-sub">Generated from your inputs; rules cited line by line in the notes below.</div>
+          </div>
+        </div>
+        <div class="card-pad">
+          <ul class="note-list" id="notes"></ul>
+          <div class="warnbox" id="warnBox" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="card cta-card">
+        <div>
+          <h3>Run both years, bunch your deductions, and keep the workbook</h3>
+          <p>The $24 MoaTools Pro Toolkit adds an offline Pro calculator with side-by-side scenario comparison and a 2026-vs-2027 charitable / SALT bunching simulator, an 8-tab formula-driven Excel workbook (no macros, Excel &amp; Google Sheets), a CSV summary and the Strategy Guide PDF.</p>
+          <div class="cta-list"><span>Offline Pro HTML</span><span>Bunching simulator</span><span>8-tab Excel workbook</span><span>CSV summary</span><span>Strategy Guide PDF</span></div>
+        </div>
+        <div>
+          <a class="cta-big" href="https://blacklabel00.gumroad.com/l/salt-cap-itemized-optimizer" target="_blank" rel="noopener">Get the $24 Pro Toolkit →</a>
+          <div class="cta-sec" style="margin-top:8px">Instant download · 2026 &amp; 2027</div>
+        </div>
+      </div>
+
+      <div class="card card-pad" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <div class="mini" id="exportNote">Keep a record of this estimate — export the inputs and every line as a JSON file.</div>
+        <button class="ghost" id="btnExport" type="button" style="padding:9px 14px;font-weight:700;color:var(--teal-d);border-color:var(--teal-b);background:var(--teal-l)">Download JSON ↓</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="rules">
+    <h2>The four rules behind the answer</h2>
+    <p class="sub">Every figure below is from the primary source: OBBBA (P.L. 119-21), the 2026 draft Schedule A instructions, and Rev. Proc. 2025-32 / 2026-35.</p>
+    <div class="rule-grid">
+      <div class="card rule-card">
+        <h4>SALT cap &amp; the 30% phase-down — IRC §164(b)(6)–(7)</h4>
+        <div class="big">$40,400 (2026) · $40,804 (2027)</div>
+        <p>Above MAGI $505,000 (2026) or $510,050 (2027), the cap falls $0.30 for every $1 of MAGI, but never below $10,000. Single, head of household and married filing jointly share the same threshold. Married filing separately halves the cap, the threshold and the floor (the 30% reduction is applied first, then the result is halved — Schedule A worksheet line 10).</p>
+      </div>
+      <div class="card rule-card">
+        <h4>The SALT "Torpedo Zone"</h4>
+        <div class="big">×1.30 marginal rate (×1.15 MFS)</div>
+        <p>Inside the phase-down band and while your SALT paid exceeds the cap, every extra $1 of MAGI adds $1 of income plus $0.30 of lost deduction. In the 32% bracket that makes the real marginal rate 32% × 1.30 = 41.6% (45.5% in the 35% bracket; 48.1% at 37%). For MFS the cap falls $0.15 per $1, so the multiplier is 1.15.</p>
+      </div>
+      <div class="card rule-card">
+        <h4>Mortgage interest &amp; the returning PMI deduction</h4>
+        <div class="big">$750,000 loan limit · PMI back for 2026</div>
+        <p>Interest is deductible on up to $750,000 of home acquisition debt ($375,000 MFS) — or $1,000,000 ($500,000 MFS) on loans made on or before Dec 15, 2017. Qualified mortgage insurance premiums are deductible again (line 8d): fully at AGI up to $100,000 ($50,000 MFS), then cut 10% for each $1,000 ($500 MFS) over that line — all gone above $109,000 ($54,500 MFS).</p>
+      </div>
+      <div class="card rule-card">
+        <h4>Charity 0.5% floor &amp; the 2/37 high-income cap</h4>
+        <div class="big">0.5% of AGI · 2/37 reduction</div>
+        <p>From 2026 you deduct charitable gifts only to the extent they exceed 0.5% of AGI (Schedule A line 15). And when AGI minus Form 1040 line 13 deductions is above the 37% bracket start ($768,700 MFJ/QSS, $640,600 HoH/Single, $384,350 MFS for 2026), itemized deductions are cut by 2/37 of the lesser of your itemized total or that excess (line 18).</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head">
+        <div>
+          <h3>2026 and 2027 figures used by this calculator</h3>
+          <div class="card-sub">Rev. Proc. 2025-32 (2026) · Rev. Proc. 2026-35 (2027) · IRC §164(b)(7) · 2026 draft Schedule A instructions.</div>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" style="margin-bottom:6px">
+          <thead><tr><th>Standard deduction</th><th>2026</th><th>2027</th></tr></thead>
+          <tbody>
+            <tr><td>Married filing jointly</td><td class="r">$32,200</td><td class="r">$33,200</td></tr>
+<tr><td>Qualifying surviving spouse</td><td class="r">$32,200</td><td class="r">$33,200</td></tr>
+<tr><td>Head of household</td><td class="r">$24,150</td><td class="r">$24,925</td></tr>
+<tr><td>Single</td><td class="r">$16,100</td><td class="r">$16,600</td></tr>
+<tr><td>Married filing separately</td><td class="r">$16,100</td><td class="r">$16,600</td></tr>
+          </tbody>
+        </table>
+        <table class="tbl" style="margin:6px 0 14px">
+          <thead><tr><th>OBBBA SALT cap</th><th>2026</th><th>2027</th></tr></thead>
+          <tbody>
+            <tr><td>Base cap (half for MFS)</td><td class="r">$40,400</td><td class="r">$40,804</td></tr>
+            <tr><td>MAGI threshold (half for MFS)</td><td class="r">$505,000</td><td class="r">$510,050</td></tr>
+            <tr><td>Phase-down</td><td class="r">30% of excess</td><td class="r">30% of excess</td></tr>
+            <tr><td>Floor (half for MFS)</td><td class="r">$10,000</td><td class="r">$10,000</td></tr>
+            <tr><td>MAGI where the cap hits the floor</td><td class="r">$606,333.33</td><td class="r">$612,730</td></tr>
+            <tr><td>37% bracket start (IRC §68 threshold)</td><td class="r">$768,700 MFJ · $640,600 Single/HoH · $384,350 MFS</td><td class="r">$793,650 MFJ · $661,375 Single · $661,350 HoH · $396,825 MFS</td></tr>
+            <tr><td>PMI phase-out AGI</td><td class="r">$100,000 – $109,000</td><td class="r">$100,000 – $109,000</td></tr>
+            <tr><td>PMI phase-out AGI — MFS</td><td class="r">$50,000 – $54,500</td><td class="r">$50,000 – $54,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>MoaTools · SALT Cap &amp; Itemized vs Standard Deduction Optimizer 2026–2027</b> — free web calculator. Sample names and figures are fictional.
+    <ul class="src">
+      <li>IRS, 2026 draft Instructions for Schedule A (Form 1040) — lines 5e, 8d, 15 and 18 worksheets (i1040sca--dft.pdf).</li>
+      <li>IRC §164(b)(6)–(7) as amended by P.L. 119-21 §70120; IRC §68 as amended by P.L. 119-21 §70111.</li>
+      <li>Rev. Proc. 2025-32 §4.01, §4.14 (2026 rate tables and standard deduction); Rev. Proc. 2026-35 §3.01, §3.15 (2027).</li>
+      <li>IRS correction to the state and local income tax deduction amount in the 2026 Form 1040-ES.</li>
+    </ul>
+    This calculator is an educational estimator, not tax advice. It assumes no other itemized deductions, no AMT, no self-employment or foreign tax complications, and that the non-itemizer $1,000 / $2,000 cash charity deduction on Form 1040 line 12f is not claimed. Confirm your return with a licensed tax professional.
+  </footer>
+</main>
+
+<script>
+/* MoaTools — SALT Cap & Itemized vs Standard Deduction Optimizer 2026–2027
+ * JavaScript engine. Mirror of build/engine.py (same steps, same rounding).
+ * Exposes window.MT = { compute, bunch, bunchOptimize, ... }.
+ */
+(function (root) {
+  'use strict';
+
+  var STD_DEDUCTION = {
+    2026: { MFJ: 32200, QSS: 32200, HoH: 24150, Single: 16100, MFS: 16100 },
+    2027: { MFJ: 33200, QSS: 33200, HoH: 24925, Single: 16600, MFS: 16600 }
+  };
+  var STD_EXTRA = {
+    2026: { married: 1650, unmarried: 2050 },
+    2027: { married: 1700, unmarried: 2100 }
+  };
+  var B26_MFJ = [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [null, 0.37]];
+  var B26_HOH = [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [null, 0.37]];
+  var B26_SINGLE = [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [null, 0.37]];
+  var B26_MFS = [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [384350, 0.35], [null, 0.37]];
+  var B27_MFJ = [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35], [null, 0.37]];
+  var B27_HOH = [[18250, 0.10], [69650, 0.12], [109100, 0.22], [208300, 0.24], [264550, 0.32], [661350, 0.35], [null, 0.37]];
+  var B27_SINGLE = [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [null, 0.37]];
+  var B27_MFS = [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [396825, 0.35], [null, 0.37]];
+
+  var BRACKETS = {
+    2026: { MFJ: B26_MFJ, QSS: B26_MFJ, HoH: B26_HOH, Single: B26_SINGLE, MFS: B26_MFS },
+    2027: { MFJ: B27_MFJ, QSS: B27_MFJ, HoH: B27_HOH, Single: B27_SINGLE, MFS: B27_MFS }
+  };
+
+  var SALT_BASE_CAP = { 2026: 40400, 2027: 40804 };
+  var SALT_THRESHOLD = { 2026: 505000, 2027: 510050 };
+  var SALT_PHASE_RATE = 0.30;
+  var SALT_FLOOR = 10000;
+  var SALT_MFS_DIVISOR = 2;
+  var PMI = {
+    OTHER: { threshold: 100000, step: 1000, divisor: 10000 },
+    MFS: { threshold: 50000, step: 500, divisor: 5000 }
+  };
+  var CHARITY_FLOOR_RATE = 0.005;
+  var SEC68_RATE = [2, 37];
+  var MORTGAGE_LIMIT = {
+    post2017: { OTHER: 750000, MFS: 375000 },
+    pre2017: { OTHER: 1000000, MFS: 500000 }
+  };
+  var MARRIED_STD = { MFJ: 1, QSS: 1, MFS: 1 };
+
+  function r2(x) {
+    x = Number(x);
+    if (!isFinite(x)) { return 0; }
+    if (x >= 0) { return Math.floor(x * 100 + 0.5 + 1e-7) / 100; }
+    return -Math.floor(-x * 100 + 0.5 + 1e-7) / 100;
+  }
+
+  function num(v, d) {
+    var x = Number(v);
+    if (!isFinite(x)) { return d === undefined ? 0 : d; }
+    return x;
+  }
+
+  function flag(v, dflt) {
+    if (v === undefined || v === null) { return !!dflt; }
+    if (typeof v === 'string') {
+      var s = v.trim().toLowerCase();
+      return s === 'yes' || s === 'y' || s === 'true' || s === '1';
+    }
+    return !!v;
+  }
+
+  function norm(p) {
+    var filing = String(p.filing || 'MFJ');
+    var boxes = Math.round(num(p.std_boxes, 0));
+    var maxBoxes = filing === 'MFJ' ? 4 : 2;
+    boxes = Math.max(0, Math.min(boxes, maxBoxes));
+    return {
+      year: Math.round(num(p.year, 2026)),
+      filing: filing,
+      agi: Math.max(0, num(p.agi, 0)),
+      addback: Math.max(0, num(p.addback, 0)),
+      other_ded: Math.max(0, num(p.other_ded, 0)),
+      std_boxes: boxes,
+      salt_income: Math.max(0, num(p.salt_income, 0)),
+      salt_property: Math.max(0, num(p.salt_property, 0)),
+      mortgage_interest: Math.max(0, num(p.mortgage_interest, 0)),
+      mortgage_balance: Math.max(0, num(p.mortgage_balance, 0)),
+      mortgage_prequal: flag(p.mortgage_prequal, false),
+      pmi: Math.max(0, num(p.pmi, 0)),
+      charity: Math.max(0, num(p.charity, 0))
+    };
+  }
+
+  function fedTax(taxable, filing, year) {
+    taxable = Math.max(0, Number(taxable) || 0);
+    var rows = BRACKETS[year][filing];
+    var tax = 0, lower = 0;
+    for (var i = 0; i < rows.length; i++) {
+      if (taxable <= lower) { break; }
+      var upper = rows[i][0], rate = rows[i][1];
+      var top = upper === null ? taxable : Math.min(taxable, upper);
+      tax += (top - lower) * rate;
+      if (upper === null) { break; }
+      lower = upper;
+    }
+    return r2(tax);
+  }
+
+  function marginalRate(taxable, filing, year) {
+    taxable = Math.max(0, Number(taxable) || 0);
+    var rows = BRACKETS[year][filing];
+    var rate = rows[0][1];
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i][0] === null || taxable <= rows[i][0]) { rate = rows[i][1]; break; }
+    }
+    return Math.round(rate * 1e6) / 1e6;
+  }
+
+  function sec68Threshold(year, filing) {
+    return BRACKETS[year][filing][5][0];
+  }
+
+  function compute(p) {
+    var n = norm(p);
+    var year = n.year, filing = n.filing;
+    var isMfs = filing === 'MFS';
+    var agi = n.agi;
+
+    var magi = r2(agi + n.addback);
+    var baseCap = SALT_BASE_CAP[year];
+    var threshold = SALT_THRESHOLD[year] / (isMfs ? SALT_MFS_DIVISOR : 1);
+    var excess = r2(Math.max(0, magi - threshold));
+    var line7 = r2(SALT_PHASE_RATE * excess);
+    var line8 = r2(baseCap - line7);
+    var line9 = r2(Math.max(line8, SALT_FLOOR));
+    var saltCap = isMfs ? r2(line9 / SALT_MFS_DIVISOR) : line9;
+    var saltPaid = r2(n.salt_income + n.salt_property);
+    var saltDeduction = r2(Math.min(saltPaid, saltCap));
+    var saltDisallowed = r2(Math.max(0, saltPaid - saltDeduction));
+    var staticCap = isMfs ? r2(baseCap / SALT_MFS_DIVISOR) : baseCap;
+    var saltLostToPhase = r2(Math.max(0, Math.min(saltPaid, staticCap) - saltDeduction));
+    var floorExcess = (baseCap - SALT_FLOOR) / SALT_PHASE_RATE;
+    var floorMagi = r2(threshold + floorExcess);
+    var magiRoomToFloor = r2(Math.max(0, floorMagi - magi));
+
+    var phaseStatus;
+    if (excess <= 0) { phaseStatus = 'below'; }
+    else if (line9 > SALT_FLOOR) { phaseStatus = 'band'; }
+    else { phaseStatus = 'floor'; }
+    var inBand = phaseStatus === 'band';
+
+    var limitSet = n.mortgage_prequal ? MORTGAGE_LIMIT.pre2017 : MORTGAGE_LIMIT.post2017;
+    var mortgageLimit = limitSet[isMfs ? 'MFS' : 'OTHER'];
+    var balance = n.mortgage_balance;
+    var mortgageShare = (balance <= 0 || balance <= mortgageLimit) ? 1 : mortgageLimit / balance;
+    var mortgageDeductible = r2(n.mortgage_interest * mortgageShare);
+    var mortgageDisallowed = r2(Math.max(0, n.mortgage_interest - mortgageDeductible));
+
+    var pm = isMfs ? PMI.MFS : PMI.OTHER;
+    var pmiThreshold = pm.threshold, pmiStep = pm.step, pmiDivisor = pm.divisor;
+    var pmiExcess = r2(Math.max(0, agi - pmiThreshold));
+    var pmiUnits = 0;
+    if (pmiExcess > 0) {
+      pmiUnits = Math.ceil(Math.round(pmiExcess / pmiStep * 1e6) / 1e6);
+    }
+    var pmiRoundedExcess = r2(pmiUnits * pmiStep);
+    var pmiFraction = Math.min(1, pmiRoundedExcess / pmiDivisor);
+    var pmiReduction = r2(n.pmi * pmiFraction);
+    var pmiDeductible = r2(Math.max(0, n.pmi - pmiReduction));
+
+    var charityFloor = r2(CHARITY_FLOOR_RATE * agi);
+    var charityDeductible = r2(Math.max(0, n.charity - charityFloor));
+    var charityDisallowed = r2(n.charity - charityDeductible);
+
+    var itemizedBeforeCap = r2(saltDeduction + mortgageDeductible + pmiDeductible + charityDeductible);
+    var incomeBeforeItemized = r2(Math.max(0, agi - n.other_ded));
+    var s68Threshold = sec68Threshold(year, filing);
+    var s68Excess = r2(Math.max(0, incomeBeforeItemized - s68Threshold));
+    var s68Base = r2(Math.min(itemizedBeforeCap, s68Excess));
+    var s68Reduction = r2(s68Base * SEC68_RATE[0] / SEC68_RATE[1]);
+    var itemizedAfterCap = r2(Math.max(0, itemizedBeforeCap - s68Reduction));
+
+    var stdBase = STD_DEDUCTION[year][filing];
+    var extraRate = STD_EXTRA[year][MARRIED_STD[filing] ? 'married' : 'unmarried'];
+    var stdExtra = r2(n.std_boxes * extraRate);
+    var stdTotal = r2(stdBase + stdExtra);
+
+    var itemizedAdvantage = r2(itemizedAfterCap - stdTotal);
+    var itemizeWins = itemizedAfterCap > stdTotal;
+    var winner = itemizeWins ? 'Itemize' : 'Standard';
+    var deductionUsed = itemizeWins ? itemizedAfterCap : stdTotal;
+    var extraDeduction = r2(Math.max(0, itemizedAdvantage));
+
+    var taxableStd = r2(Math.max(0, agi - stdTotal));
+    var taxableItem = r2(Math.max(0, agi - itemizedAfterCap));
+    var taxStd = fedTax(taxableStd, filing, year);
+    var taxItem = fedTax(taxableItem, filing, year);
+    var taxUsed = itemizeWins ? taxItem : taxStd;
+    var fedSaved = r2(taxStd - taxUsed);
+    var marginalStd = marginalRate(taxableStd, filing, year);
+    var marginalItem = marginalRate(taxableItem, filing, year);
+    var marginalUsed = itemizeWins ? marginalItem : marginalStd;
+    var effectiveRate = agi > 0 ? Math.round(taxUsed / agi * 1e6) / 1e6 : 0;
+
+    var torpedoMultiplier = inBand ? (1 + SALT_PHASE_RATE / (isMfs ? SALT_MFS_DIVISOR : 1)) : 1;
+    var torpedoActive = !!(inBand && saltPaid > saltCap && itemizeWins);
+    var torpedoRate = torpedoActive ? Math.round(marginalUsed * torpedoMultiplier * 1e6) / 1e6 : marginalUsed;
+    var torpedoCostPer1000 = torpedoActive
+      ? r2(1000 * SALT_PHASE_RATE / (isMfs ? SALT_MFS_DIVISOR : 1) * marginalUsed) : 0;
+
+    var res = {};
+    for (var k in n) { if (Object.prototype.hasOwnProperty.call(n, k)) { res[k] = n[k]; } }
+    var add = {
+      magi: magi,
+      salt_base_cap: baseCap, salt_threshold: threshold, salt_excess: excess,
+      salt_line7: line7, salt_line8: line8, salt_line9: line9, salt_cap: saltCap,
+      salt_paid: saltPaid, salt_deduction: saltDeduction, salt_disallowed: saltDisallowed,
+      salt_static_cap: staticCap, salt_lost_to_phase: saltLostToPhase,
+      salt_floor_magi: floorMagi, magi_room_to_floor: magiRoomToFloor,
+      phase_status: phaseStatus, in_band: inBand,
+      torpedo_multiplier: Math.round(torpedoMultiplier * 1e6) / 1e6, torpedo_active: torpedoActive,
+      torpedo_rate: torpedoRate, torpedo_cost_per_1000: torpedoCostPer1000,
+      mortgage_limit: mortgageLimit, mortgage_share: Math.round(mortgageShare * 1e10) / 1e10,
+      mortgage_deductible: mortgageDeductible, mortgage_disallowed: mortgageDisallowed,
+      pmi_threshold: pmiThreshold, pmi_step: pmiStep, pmi_divisor: pmiDivisor,
+      pmi_excess: pmiExcess, pmi_units: pmiUnits, pmi_rounded_excess: pmiRoundedExcess,
+      pmi_fraction: Math.round(pmiFraction * 1e10) / 1e10, pmi_reduction: pmiReduction,
+      pmi_deductible: pmiDeductible,
+      charity_floor: charityFloor, charity_deductible: charityDeductible,
+      charity_disallowed: charityDisallowed,
+      itemized_before_cap: itemizedBeforeCap,
+      income_before_itemized: incomeBeforeItemized,
+      sec68_threshold: s68Threshold, sec68_excess: s68Excess, sec68_base: s68Base,
+      sec68_reduction: s68Reduction, itemized_after_cap: itemizedAfterCap,
+      std_base: stdBase, std_extra_rate: extraRate, std_extra: stdExtra, std_total: stdTotal,
+      itemized_advantage: itemizedAdvantage, itemize_wins: itemizeWins, winner: winner,
+      deduction_used: deductionUsed, extra_deduction: extraDeduction,
+      taxable_std: taxableStd, taxable_item: taxableItem, tax_std: taxStd, tax_item: taxItem,
+      tax_used: taxUsed, fed_saved: fedSaved,
+      marginal_std: marginalStd, marginal_item: marginalItem, marginal_rate: marginalUsed,
+      effective_rate: effectiveRate
+    };
+    for (var k2 in add) { if (Object.prototype.hasOwnProperty.call(add, k2)) { res[k2] = add[k2]; } }
+    return res;
+  }
+
+  function bunch(pA, pB, shiftCharity, shiftSalt) {
+    var sc = num(shiftCharity, 0), ss = num(shiftSalt, 0);
+    sc = Math.min(Math.max(0, sc), num(pB.charity, 0));
+    ss = Math.min(Math.max(0, ss), num(pB.salt_income, 0));
+    sc = r2(sc); ss = r2(ss);
+    var aAdj = {}, bAdj = {};
+    for (var k in pA) { if (Object.prototype.hasOwnProperty.call(pA, k)) { aAdj[k] = pA[k]; } }
+    for (var k2 in pB) { if (Object.prototype.hasOwnProperty.call(pB, k2)) { bAdj[k2] = pB[k2]; } }
+    aAdj.charity = num(pA.charity, 0) + sc;
+    bAdj.charity = num(pB.charity, 0) - sc;
+    aAdj.salt_income = num(pA.salt_income, 0) + ss;
+    bAdj.salt_income = num(pB.salt_income, 0) - ss;
+
+    var baseA = compute(pA), baseB = compute(pB);
+    var a = compute(aAdj), b = compute(bAdj);
+    var baseTotal = r2(baseA.tax_used + baseB.tax_used);
+    var shiftTotal = r2(a.tax_used + b.tax_used);
+    var savings = r2(baseTotal - shiftTotal);
+    return {
+      shift_charity: sc, shift_salt: ss, a: a, b: b, base_a: baseA, base_b: baseB,
+      base_total: baseTotal, shift_total: shiftTotal, savings: savings
+    };
+  }
+
+  function bunchOptimize(pA, pB, charityStep, saltStep) {
+    charityStep = charityStep || 100;
+    saltStep = saltStep || 250;
+    var charityB = num(pB.charity, 0), saltB = num(pB.salt_income, 0);
+
+    function bestCharity(ss) {
+      var best = [0, r2(compute(pA).tax_used + compute(pB).tax_used)];
+      var n = Math.floor(charityB / charityStep + 1e-9);
+      for (var i = 0; i <= n; i++) {
+        var sc = r2(i * charityStep);
+        var r = bunch(pA, pB, sc, ss);
+        if (r.shift_total < best[1] - 1e-9) { best = [sc, r.shift_total]; }
+      }
+      return best;
+    }
+    function bestSalt(sc) {
+      var best = [0, bunch(pA, pB, sc, 0).shift_total];
+      var n = Math.floor(saltB / saltStep + 1e-9);
+      for (var i = 0; i <= n; i++) {
+        var ss = r2(i * saltStep);
+        var r = bunch(pA, pB, sc, ss);
+        if (r.shift_total < best[1] - 1e-9) { best = [ss, r.shift_total]; }
+      }
+      return best;
+    }
+    var c1 = bestCharity(0);
+    var s1 = bestSalt(c1[0]);
+    var c2 = bestCharity(s1[0]);
+    var fin = bunch(pA, pB, c2[0], s1[0]);
+    return { shift_charity: c2[0], shift_salt: s1[0], savings: fin.savings,
+             base_total: fin.base_total, shift_total: fin.shift_total };
+  }
+
+  var MT = {
+    r2: r2, norm: norm, fedTax: fedTax, marginalRate: marginalRate, sec68Threshold: sec68Threshold,
+    compute: compute, bunch: bunch, bunchOptimize: bunchOptimize,
+    STD_DEDUCTION: STD_DEDUCTION, STD_EXTRA: STD_EXTRA, BRACKETS: BRACKETS,
+    SALT_BASE_CAP: SALT_BASE_CAP, SALT_THRESHOLD: SALT_THRESHOLD, SALT_FLOOR: SALT_FLOOR,
+    PMI: PMI, MORTGAGE_LIMIT: MORTGAGE_LIMIT
+  };
+  root.MT = MT;
+  if (typeof module !== 'undefined' && module.exports) { module.exports = MT; }
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var DEMO = {"year": 2026, "filing": "MFJ", "agi": 545000, "addback": 0, "other_ded": 0, "std_boxes": 0, "salt_income": 31000, "salt_property": 13500, "mortgage_interest": 16000, "mortgage_balance": 380000, "mortgage_prequal": false, "pmi": 0, "charity": 12000};
+  var PRESETS = [{"name": "Casey Whitfield \u00b7 MFJ 2026 (demo)", "p": {"year": 2026, "filing": "MFJ", "agi": 545000, "addback": 0, "other_ded": 0, "std_boxes": 0, "salt_income": 31000, "salt_property": 13500, "mortgage_interest": 16000, "mortgage_balance": 380000, "mortgage_prequal": false, "pmi": 0, "charity": 12000}}, {"name": "Single 2026 \u00b7 PMI phase-out", "p": {"year": 2026, "filing": "Single", "agi": 104000, "addback": 0, "other_ded": 0, "std_boxes": 0, "salt_income": 5100, "salt_property": 2100, "mortgage_interest": 10800, "mortgage_balance": 260000, "mortgage_prequal": false, "pmi": 2100, "charity": 2000}}, {"name": "MFJ 2027 \u00b7 SALT Torpedo Zone", "p": {"year": 2027, "filing": "MFJ", "agi": 590000, "addback": 0, "other_ded": 0, "std_boxes": 0, "salt_income": 32000, "salt_property": 14000, "mortgage_interest": 18000, "mortgage_balance": 420000, "mortgage_prequal": false, "pmi": 0, "charity": 10000}}, {"name": "HoH 2026 \u00b7 standard wins", "p": {"year": 2026, "filing": "HoH", "agi": 85000, "addback": 0, "other_ded": 0, "std_boxes": 0, "salt_income": 3400, "salt_property": 1600, "mortgage_interest": 7200, "mortgage_balance": 180000, "mortgage_prequal": false, "pmi": 0, "charity": 600}}, {"name": "Single 2026 \u00b7 2/37 cap zone", "p": {"year": 2026, "filing": "Single", "agi": 700000, "addback": 0, "other_ded": 0, "std_boxes": 0, "salt_income": 28000, "salt_property": 13000, "mortgage_interest": 12000, "mortgage_balance": 300000, "mortgage_prequal": false, "pmi": 0, "charity": 30000}}, {"name": "MFS 2026 \u00b7 half cap & phase-down", "p": {"year": 2026, "filing": "MFS", "agi": 280000, "addback": 0, "other_ded": 0, "std_boxes": 0, "salt_income": 20000, "salt_property": 6000, "mortgage_interest": 9000, "mortgage_balance": 300000, "mortgage_prequal": false, "pmi": 0, "charity": 3000}}];
+  var curYear = DEMO.year, curFiling = DEMO.filing;
+  var FILING_LABEL = { MFJ: 'Married filing jointly', QSS: 'Qualifying surviving spouse',
+                       HoH: 'Head of household', Single: 'Single', MFS: 'Married filing separately' };
+
+  function $(id) { return document.getElementById(id); }
+  function nv(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function fmt0(v) { var n = Math.round(v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US'); }
+  function fmt2(v) { var s = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return (v < 0 ? '-$' : '$') + s; }
+  function pct(v, d) { return (v * 100).toFixed(d === undefined ? 1 : d) + '%'; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function state() {
+    return {
+      year: curYear, filing: curFiling,
+      agi: nv('agi'), addback: nv('addback'), other_ded: nv('otherDed'), std_boxes: nv('stdBoxes'),
+      salt_income: nv('saltIncome'), salt_property: nv('saltProperty'),
+      mortgage_interest: nv('mortgageInterest'), mortgage_balance: nv('mortgageBalance'),
+      mortgage_prequal: $('mortgagePrequal').checked, pmi: nv('pmi'), charity: nv('charity')
+    };
+  }
+
+  function setSeg(id, attr, val) {
+    var btns = document.querySelectorAll('#' + id + ' button');
+    for (var i = 0; i < btns.length; i++) { btns[i].classList.toggle('on', btns[i].getAttribute(attr) === String(val)); }
+  }
+
+  function applyPreset(p) {
+    curYear = Number(p.year); curFiling = String(p.filing);
+    setSeg('segYear', 'data-year', curYear);
+    setSeg('segFiling', 'data-filing', curFiling);
+    $('agi').value = p.agi; $('addback').value = p.addback; $('otherDed').value = p.other_ded;
+    $('stdBoxes').value = p.std_boxes;
+    $('saltIncome').value = p.salt_income; $('saltProperty').value = p.salt_property;
+    $('mortgageInterest').value = p.mortgage_interest; $('mortgageBalance').value = p.mortgage_balance;
+    $('mortgagePrequal').checked = !!p.mortgage_prequal;
+    $('pmi').value = p.pmi; $('charity').value = p.charity;
+    render();
+  }
+
+  function drawChart(r) {
+    var W = 640, H = 220, padL = 52, padR = 18, padT = 14, padB = 30;
+    var xmin = Math.max(0, r.salt_threshold - 40000);
+    var xmax = Math.max(r.salt_floor_magi + 60000, r.magi + 20000);
+    var ymax = r.salt_base_cap * 1.02;
+    var isMfs = r.filing === 'MFS';
+    function X(v) { return padL + (v - xmin) / (xmax - xmin) * (W - padL - padR); }
+    function Y(v) { return padT + (1 - v / ymax) * (H - padT - padB); }
+    var pts = [], N = 64;
+    for (var i = 0; i <= N; i++) {
+      var x = xmin + (xmax - xmin) * i / N;
+      var line9 = Math.max(r.salt_base_cap - 0.30 * Math.max(0, x - r.salt_threshold), 10000);
+      var cap = isMfs ? line9 / 2 : line9;
+      pts.push(X(x).toFixed(1) + ',' + Y(cap).toFixed(1));
+    }
+    var floorY = Y(isMfs ? 5000 : 10000);
+    var myX = X(r.magi), myY = Y(r.salt_cap);
+    var thrX = X(r.salt_threshold);
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="SALT cap by MAGI">' +
+      '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#CBD5E1" stroke-width="1"/>' +
+      '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" stroke="#CBD5E1" stroke-width="1"/>' +
+      '<line x1="' + padL + '" y1="' + floorY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + floorY.toFixed(1) + '" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4"/>' +
+      '<line x1="' + thrX.toFixed(1) + '" y1="' + padT + '" x2="' + thrX.toFixed(1) + '" y2="' + (H - padB) + '" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="' + pts.join(' ') + '"/>' +
+      '<line x1="' + myX.toFixed(1) + '" y1="' + padT + '" x2="' + myX.toFixed(1) + '" y2="' + (H - padB) + '" stroke="#E11D48" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+      '<circle cx="' + myX.toFixed(1) + '" cy="' + myY.toFixed(1) + '" r="5" fill="#E11D48"/>' +
+      '<text x="' + (padL + 4) + '" y="' + (padT + 10) + '" font-size="10.5" fill="#5B6B82">' + fmt0(ymax) + '</text>' +
+      '<text x="' + (padL + 4) + '" y="' + (H - padB - 4) + '" font-size="10.5" fill="#5B6B82">$0</text>' +
+      '<text x="' + (thrX - 3).toFixed(1) + '" y="' + (H - padB + 16) + '" text-anchor="end" font-size="10.5" fill="#5B6B82">Threshold ' + fmt0(r.salt_threshold) + '</text>' +
+      '<text x="' + X(r.salt_floor_magi).toFixed(1) + '" y="' + (H - padB + 16) + '" text-anchor="end" font-size="10.5" fill="#5B6B82">Floor ' + fmt0(r.salt_floor_magi) + '</text>' +
+      '<text x="' + Math.min(myX + 6, W - 150).toFixed(1) + '" y="' + Math.max(myY - 10, 12).toFixed(1) + '" font-size="10.5" font-weight="700" fill="#E11D48">Your MAGI ' + fmt0(r.magi) + '</text>' +
+      '</svg>';
+    $('capChart').innerHTML = svg;
+    $('capChartNote').textContent = 'At MAGI ' + fmt2(r.magi) + ' your SALT cap is ' + fmt2(r.salt_cap) + '. ' +
+      (r.phase_status === 'below' ? 'You are below the phase-down threshold.' :
+       r.phase_status === 'band' ? 'Each extra $1,000 of MAGI cuts the cap by ' + fmt2(isMfs ? 150 : 300) + ' until it reaches the floor at MAGI ' + fmt2(r.salt_floor_magi) + '.' :
+       'The cap is at its floor (' + fmt2(r.salt_cap) + ') — higher MAGI no longer reduces it.');
+  }
+
+  function render() {
+    var r = MT.compute(state());
+    window.__moatools = r;
+    var isMfs = r.filing === 'MFS';
+    var gap = r.std_total - r.itemized_after_cap;
+
+    $('kpiVerdictLabel').textContent = 'Verdict · ' + r.year + ' · ' + FILING_LABEL[r.filing];
+    $('kpiVerdict').textContent = r.winner;
+    $('kpiHeadline').textContent = r.itemize_wins
+      ? 'Itemizing beats the standard deduction by ' + fmt2(r.extra_deduction) + ' — federal tax saved ' + fmt2(r.fed_saved) + '.'
+      : 'The standard deduction beats your itemized deductions by ' + fmt2(gap) + '.';
+    $('kpiDeduction').textContent = fmt0(r.deduction_used);
+    $('kpiDeductionSub').textContent = 'Standard ' + fmt0(r.std_total) + ' · Itemized ' + fmt0(r.itemized_after_cap);
+    $('kpiSalt').textContent = fmt0(r.salt_deduction);
+    $('kpiSaltSub').textContent = 'Paid ' + fmt0(r.salt_paid) + ' · cap ' + fmt0(r.salt_cap);
+    $('kpiMortgage').textContent = fmt0(r.mortgage_deductible + r.pmi_deductible);
+    $('kpiMortgageSub').textContent = 'Interest ' + fmt0(r.mortgage_deductible) + ' + PMI ' + fmt0(r.pmi_deductible);
+    $('kpiCharity').textContent = fmt0(r.charity_deductible);
+    $('kpiCharitySub').textContent = 'Gave ' + fmt0(r.charity) + ' · 0.5% floor ' + fmt2(r.charity_floor);
+
+    $('cmpBadge').textContent = r.winner === 'Itemize' ? 'Itemize' : 'Standard';
+    $('cmpBadge').className = 'badge' + (r.winner === 'Itemize' ? '' : ' soft');
+    $('cmpSaltSub').textContent = 'Paid ' + fmt2(r.salt_paid) + ' · capped at ' + fmt2(r.salt_cap);
+    $('cmpSalt').textContent = fmt2(r.salt_deduction);
+    $('cmpMortgageSub').textContent = r.mortgage_share < 1 ? 'Loan limit ' + fmt0(r.mortgage_limit) + ' prorates ' + fmt2(r.mortgage_disallowed) + ' out' : 'Paid ' + fmt2(r.mortgage_interest) + ' · within the ' + fmt0(r.mortgage_limit) + ' limit';
+    $('cmpMortgage').textContent = fmt2(r.mortgage_deductible);
+    $('cmpPmiSub').textContent = r.pmi > 0 ? ('Paid ' + fmt2(r.pmi) + ' · ' + pct(1 - r.pmi_fraction, 0) + ' allowed') : 'No PMI entered';
+    $('cmpPmi').textContent = fmt2(r.pmi_deductible);
+    $('cmpCharitySub').textContent = 'Gave ' + fmt2(r.charity) + ' · 0.5% floor removes ' + fmt2(Math.min(r.charity, r.charity_floor));
+    $('cmpCharity').textContent = fmt2(r.charity_deductible);
+    $('cmpBefore').textContent = fmt2(r.itemized_before_cap);
+    $('cmpSec68Sub').textContent = r.sec68_reduction > 0
+      ? ('2/37 × ' + fmt2(r.sec68_base) + ' — AGI over the ' + fmt0(r.sec68_threshold) + ' 37% line by ' + fmt2(r.sec68_excess))
+      : ('No cut — income before itemized ' + fmt2(r.income_before_itemized) + ' vs threshold ' + fmt0(r.sec68_threshold));
+    $('cmpSec68').textContent = r.sec68_reduction > 0 ? '−' + fmt2(r.sec68_reduction) : fmt2(0);
+    $('cmpTotal').textContent = fmt2(r.itemized_after_cap);
+    $('cmpStdSub').textContent = fmt0(r.std_base) + ' base' + (r.std_boxes > 0 ? ' + ' + r.std_boxes + ' × ' + fmt0(r.std_extra_rate) + ' aged/blind' : '');
+    $('cmpStd').textContent = fmt2(r.std_total);
+    $('cmpWinner').textContent = r.winner === 'Itemize'
+      ? ('Itemize — better by ' + fmt2(r.extra_deduction))
+      : ('Standard — better by ' + fmt2(gap));
+
+    $('taxStdTaxable').textContent = fmt2(r.taxable_std);
+    $('taxItemTaxable').textContent = fmt2(r.taxable_item);
+    $('taxStdTax').textContent = fmt2(r.tax_std);
+    $('taxItemTax').textContent = fmt2(r.tax_item);
+    $('taxStdRate').textContent = pct(r.marginal_std, 1);
+    $('taxItemRate').textContent = pct(r.marginal_item, 1);
+    $('taxUsed').textContent = fmt2(r.tax_used);
+    $('taxSaved').textContent = fmt2(r.fed_saved);
+
+    $('saltBaseCap').textContent = fmt2(r.salt_base_cap);
+    $('saltMagi').textContent = fmt2(r.magi);
+    $('saltThreshold').textContent = fmt2(r.salt_threshold);
+    $('saltExcess').textContent = fmt2(r.salt_excess);
+    $('saltLine7').textContent = fmt2(r.salt_line7);
+    $('saltLine8').textContent = fmt2(r.salt_line8);
+    $('saltCap').textContent = fmt2(r.salt_cap) + (isMfs ? '  (half of ' + fmt2(r.salt_line9) + ')' : '');
+    $('saltPaid').textContent = fmt2(r.salt_paid);
+    $('saltDeduction').textContent = fmt2(r.salt_deduction);
+
+    var st, cls;
+    if (r.phase_status === 'below') { st = 'Below the threshold'; cls = 'badge soft'; }
+    else if (r.phase_status === 'band') { st = 'In the phase-down band'; cls = 'badge warn'; }
+    else { st = 'At the $' + (isMfs ? '5,000' : '10,000') + ' floor'; cls = 'badge rose'; }
+    $('torpStatus').textContent = st;
+    $('torpStatus').className = cls;
+
+    var tt = '';
+    if (r.phase_status === 'below') {
+      tt = 'Your MAGI is ' + fmt2(Math.max(0, r.salt_threshold - r.magi)) + ' below the ' + fmt0(r.salt_threshold) + ' threshold — the full ' + fmt0(r.salt_cap) + ' cap applies. ' +
+        'You have ' + fmt2(r.magi_room_to_floor) + ' of MAGI room before the cap reaches the floor.';
+    } else if (r.phase_status === 'band') {
+      var mult = r.torpedo_multiplier.toFixed(2);
+      tt = 'In the torpedo zone: each extra $1,000 of MAGI cuts your SALT cap by ' + fmt2(isMfs ? 150 : 300) +
+        ' — a real marginal rate of ' + pct(r.marginal_rate, 1) + ' × ' + mult + ' = ' + pct(r.marginal_rate * r.torpedo_multiplier, 1) + ' on that slice' +
+        (r.torpedo_active ? ' (' + fmt2(r.torpedo_cost_per_1000) + ' of extra tax per $1,000).' : ' (your SALT paid is below the cap, so it does not bite yet).') +
+        ' Room before the floor: ' + fmt2(r.magi_room_to_floor) + ' of MAGI. Deduction already lost to the phase-down: ' + fmt2(r.salt_lost_to_phase) + '.';
+    } else {
+      tt = 'The SALT cap is at its floor (' + fmt2(r.salt_cap) + '). More MAGI no longer reduces it — but check the 2/37 high-income cap and the 37% bracket.';
+    }
+    $('torpText').textContent = tt;
+
+    // ---- notes ----
+    var notes = [];
+    if (r.itemize_wins) {
+      notes.push('Itemize: your itemized deductions (' + fmt2(r.itemized_after_cap) + ') exceed the standard deduction (' + fmt2(r.std_total) + ') by ' + fmt2(r.extra_deduction) + ', cutting federal tax by ' + fmt2(r.fed_saved) + '.');
+    } else if (r.itemized_after_cap === r.std_total) {
+      notes.push('Exact tie: itemized deductions equal the standard deduction (' + fmt2(r.std_total) + '). Filing with the standard deduction is simpler and gives the same tax.');
+    } else {
+      notes.push('Take the standard deduction (' + fmt2(r.std_total) + '): your itemized deductions are ' + fmt2(gap) + ' short. You would need about ' + fmt2(gap) + ' more of deductible SALT, mortgage interest, PMI or charity before itemizing pays.');
+    }
+    if (r.phase_status !== 'below' && r.salt_lost_to_phase > 0) {
+      notes.push('The SALT phase-down removed ' + fmt2(r.salt_lost_to_phase) + ' of deduction: you paid ' + fmt2(r.salt_paid) + ' but line 5e is capped at ' + fmt2(r.salt_cap) + '.');
+    }
+    if (r.phase_status === 'band' && r.salt_paid > r.salt_cap) {
+      notes.push('Every $1,000 of extra MAGI in this band costs ' + fmt2(isMfs ? 150 : 300) + ' of SALT deduction' + (r.torpedo_active ? ' and ' + fmt2(r.torpedo_cost_per_1000) + ' of extra federal tax at your ' + pct(r.marginal_rate, 0) + ' rate' : '') + '. A year-end deferral, retirement contribution or HSA contribution that lowers MAGI is worth more than usual here.');
+    }
+    if (r.pmi > 0) {
+      notes.push('PMI: of ' + fmt2(r.pmi) + ' paid, ' + fmt2(r.pmi_deductible) + ' is deductible. The line 8d worksheet phases PMI out at 10% per ' + fmt0(r.pmi_step) + ' of AGI over ' + fmt0(r.pmi_threshold) + ' (AGI ' + fmt2(r.agi) + ' → ' + pct(r.pmi_fraction, 0) + ' phased out).');
+    }
+    if (r.charity > 0 && r.charity_disallowed > 0) {
+      notes.push('The 0.5% AGI floor removes ' + fmt2(r.charity_disallowed) + ' of charitable gifts (floor ' + fmt2(r.charity_floor) + '). Bunching two years of giving into one tax year can clear the floor in that year. The $24 Pro Toolkit includes a 2026-vs-2027 bunching simulator.');
+    }
+    if (r.mortgage_share < 1) {
+      notes.push('Your average mortgage balance (' + fmt0(r.mortgage_balance) + ') exceeds the ' + fmt0(r.mortgage_limit) + ' limit, so ' + fmt2(r.mortgage_disallowed) + ' of the interest paid is not deductible (share ' + pct(r.mortgage_share, 1) + ').');
+    }
+    if (r.sec68_reduction > 0) {
+      notes.push('The high-income cap (IRC §68) cuts your itemized deductions by 2/37 of ' + fmt2(r.sec68_base) + ' = ' + fmt2(r.sec68_reduction) + ' — because AGI minus line 13 deductions exceeds the 37% bracket start (' + fmt0(r.sec68_threshold) + ') by ' + fmt2(r.sec68_excess) + '.');
+    }
+    if (r.std_boxes > 0) {
+      notes.push('Aged/blind boxes: ' + r.std_boxes + ' × ' + fmt0(r.std_extra_rate) + ' = ' + fmt2(r.std_extra) + ' added to the ' + fmt0(r.std_base) + ' standard deduction.');
+    }
+    if (r.addback > 0) {
+      notes.push('Sec. 911/931/933 excluded income (' + fmt2(r.addback) + ') is added back for MAGI — it can push you into the SALT phase-down band or the §68 cap.');
+    }
+    if (r.other_ded > 0) {
+      notes.push('Form 1040 line 13 deductions (' + fmt2(r.other_ded) + ') lower the income tested against the 37% bracket start for the §68 cap.');
+    }
+    var ul = $('notes');
+    ul.innerHTML = '';
+    for (var i = 0; i < notes.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = notes[i];
+      ul.appendChild(li);
+    }
+    var wb = $('warnBox');
+    if (!r.itemize_wins && r.extra_deduction === 0 && r.itemized_after_cap > 0 && gap <= 2000) {
+      wb.style.display = '';
+      wb.textContent = 'You are close: the standard deduction wins by only ' + fmt2(gap) + '. A small increase in deductible SALT, mortgage interest or charity — or bunching two years of charity into this year — could flip the answer.';
+    } else {
+      wb.style.display = 'none';
+    }
+
+    drawChart(r);
+  }
+
+  function init() {
+    // presets
+    var box = $('presets');
+    for (var i = 0; i < PRESETS.length; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'preset'; b.setAttribute('data-preset', i);
+      b.textContent = PRESETS[i].name;
+      b.addEventListener('click', (function (k) { return function () { applyPreset(PRESETS[k].p); }; })(i));
+      box.appendChild(b);
+    }
+    // year / filing segmented controls
+    $('segYear').addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      curYear = Number(t.getAttribute('data-year')); setSeg('segYear', 'data-year', curYear); render();
+    });
+    $('segFiling').addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      curFiling = t.getAttribute('data-filing'); setSeg('segFiling', 'data-filing', curFiling); render();
+    });
+    var ids = ['agi', 'addback', 'otherDed', 'stdBoxes', 'saltIncome', 'saltProperty', 'mortgageInterest', 'mortgageBalance', 'pmi', 'charity'];
+    for (var j = 0; j < ids.length; j++) {
+      $(ids[j]).addEventListener('input', render);
+    }
+    $('mortgagePrequal').addEventListener('change', render);
+    $('btnReset').addEventListener('click', function () { applyPreset(DEMO); });
+    $('btnExport').addEventListener('click', function () {
+      var r = window.__moatools;
+      var blob = new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'moatools-salt-itemized-' + r.year + '-' + r.filing + '.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+    applyPreset(DEMO);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

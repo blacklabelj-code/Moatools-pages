@@ -29,3 +29,5 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - DCFSA vs Form 2441 Optimizer — `/dcfsa-2441-optimizer/`
 - Pet Boarding, Daycare & Vaccine Check-In Studio (PWA) — `/pet-boarding-studio/`
 - US 2026/2027 Car Loan Interest Deduction ($10,000 OBBBA) & Auto Lease vs Buy Planner — `/car-loan-tax-planner/`
+- US 2026/2027 OBBBA SALT Cap ($40,400 / $40,804) & Itemized vs Standard Deduction Optimizer — `/salt-cap-itemized-optimizer/`
+- Wash-Dry-Fold & Laundry Bag Ticket Studio (PWA) — `/wash-fold-ticket-studio-pwa/`
