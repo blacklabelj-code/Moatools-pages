@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MoaTools Trump Account (IRC §530A) vs 529 Plan vs Custodial UTMA Optimizer for 2026/2027: $1,000 pilot seed, $5,000 annual limit, §128 employer contribution, Kiddie Tax, 529-to-Roth rollover and age-18 Roth conversion — after-tax comparison in your browser.">
+<title>Trump Account (§530A) vs 529 vs UTMA Optimizer (2026 / 2027) — MoaTools</title>
+<style>
+  :root{
+    --navy:#0f1b2d; --navy2:#16273f; --navy3:#1e3452;
+    --teal:#0f766e; --teal-d:#0b5d56; --teal-l:#e6f5f2; --teal-m:#b9e3db;
+    --amber:#b45309; --amber-l:#fdf3e3; --amber-b:#e8c98a;
+    --red:#b42318; --red-l:#fdecea; --green:#0b7a53; --green-l:#e9f7f1;
+    --violet:#6d28d9; --violet-l:#f1ebfd; --blue:#1d4ed8; --blue-l:#eaf0fd;
+    --ink:#0b1220; --muted:#5b6b82; --muted2:#7d8ba1; --line:#dbe3ee; --line2:#e9eef5;
+    --bg:#f3f6fa; --surface:#ffffff; --surface2:#f8fafc;
+    --radius:14px; --shadow:0 1px 2px rgba(15,27,45,.05), 0 8px 24px rgba(15,27,45,.06);
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+  button,input,select{font:inherit}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  header.hero{background:
+      radial-gradient(900px 380px at 88% -10%, rgba(20,184,166,.28), transparent 60%),
+      radial-gradient(700px 320px at 8% 120%, rgba(245,158,11,.14), transparent 60%),
+      linear-gradient(160deg, #0b1524 0%, #12233a 55%, #16304d 100%);
+    color:#fff;padding:26px 0 30px;border-bottom:1px solid #0a1320}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;font-size:17px}
+  .brand .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(150deg,#2dd4bf,#0f766e);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .brand .mark svg{width:19px;height:19px;display:block}
+  .edition{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a7f3d0;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.35);padding:5px 10px;border-radius:999px}
+  .cta-top{display:inline-flex;align-items:center;gap:8px;background:#f59e0b;color:#1b1203;text-decoration:none;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:10px;box-shadow:0 6px 18px rgba(245,158,11,.28);white-space:nowrap}
+  h1{margin:22px 0 8px;font-size:clamp(25px,4.2vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:850}
+  h1 .accent{color:#5eead4}
+  .sub{max-width:860px;color:#c7d6e8;font-size:clamp(13.5px,1.6vw,16px);margin:0}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .pill{font-size:12px;font-weight:700;color:#dff7f1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:5px 10px;border-radius:999px}
+  .hero-note{margin-top:12px;font-size:12px;color:#9fb3cc}
+  .presetbar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(15,27,45,.05)}
+  .presetbar .wrap{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:thin}
+  @media (min-width:1024px){.presetbar .wrap{flex-wrap:wrap;overflow-x:visible;row-gap:6px}}
+  .presetbar .lbl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;margin-right:2px}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:650;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .12s ease}
+  .chip:hover{border-color:var(--teal);color:var(--teal-d);background:var(--teal-l)}
+  .chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .chip.reset{margin-left:auto;border-style:dashed;color:var(--muted)}
+  main{padding:22px 0 40px}
+  section{margin:0 0 22px;min-width:0}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+  .sec-num{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--teal-d);background:var(--teal-l);border:1px solid var(--teal-m);border-radius:999px;padding:2px 8px}
+  .sec-head h2{margin:0;font-size:19px;letter-spacing:-.01em}
+  .sec-head .hint{font-size:12.5px;color:var(--muted)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;min-width:0}
+  .card h3{margin:0 0 4px;font-size:14px;letter-spacing:.02em}
+  .card .kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid2.wide-left{grid-template-columns:1.15fr .85fr}
+  @media (max-width:920px){.grid2,.grid2.wide-left{grid-template-columns:1fr}}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media (max-width:900px){.grid3{grid-template-columns:1fr}}
+  .input-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px}
+  @media (max-width:980px){.input-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:720px){.input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:420px){.input-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .field label{font-size:12px;font-weight:700;color:#2b3a4f;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+  .field label small{font-weight:600;color:var(--muted2);font-size:11px}
+  .field .hint{font-size:11px;color:var(--muted);line-height:1.35}
+  .inp{position:relative;display:flex;align-items:center}
+  .inp .pfx,.inp .sfx{position:absolute;font-size:12.5px;color:var(--muted);font-weight:650;pointer-events:none}
+  .inp .pfx{left:10px}.inp .sfx{right:10px}
+  input[type=number], input[type=text], select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);outline:none;min-height:38px}
+  .inp.has-pfx input{padding-left:22px}
+  .inp.has-sfx input{padding-right:26px}
+  input[type=number]{font-variant-numeric:tabular-nums;font-weight:650}
+  input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 16px,calc(100% - 10px) 16px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px;font-weight:650}
+  .segs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface2);width:100%}
+  .segs button{flex:1;border:0;background:transparent;padding:8px 10px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}
+  .segs button.active{background:var(--teal);color:#fff}
+  .checkline{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:8px 10px;min-height:38px;cursor:pointer;font-size:13px;font-weight:650}
+  .checkline input{width:16px;height:16px;accent-color:var(--teal);margin:0}
+  .checkline small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:9px;cursor:pointer}
+  .btn:hover{border-color:var(--teal);color:var(--teal-d);background:var(--teal-l)}
+  .btn.file{position:relative;overflow:hidden}
+  .btn.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:100px}
+  .toolbar .note{font-size:11.5px;color:var(--muted);margin-left:auto}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  @media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:480px){.kpis{grid-template-columns:1fr}}
+  .kpi{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 13px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+  .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+  .kpi.hero-kpi{background:linear-gradient(155deg,#0f766e 0%,#0b5d56 100%);border-color:#0b5d56;color:#fff}
+  .kpi.hero-kpi:before{background:#5eead4}
+  .kpi .k-label{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .kpi.hero-kpi .k-label{color:#c9f3ea}
+  .kpi .k-val{font-size:clamp(21px,2.5vw,28px);font-weight:850;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .kpi .k-sub{font-size:12px;color:var(--muted);line-height:1.35}
+  .kpi.hero-kpi .k-sub{color:#d5f5ef}
+  .kpi.teal:before{background:var(--teal)} .kpi.amber:before{background:#d97706}
+  .kpi.violet:before{background:var(--violet)} .kpi.blue:before{background:var(--blue)} .kpi.green:before{background:var(--green)}
+  .mini-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+  @media (max-width:980px){.mini-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:480px){.mini-kpis{grid-template-columns:1fr}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
+  .mini .m-label{font-size:11px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .mini .m-val{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+  .mini .m-sub{font-size:11px;color:var(--muted2)}
+  .tbl-scroll{max-width:100%;overflow-x:auto}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  table.data th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:right;padding:8px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+  table.data th:first-child, table.data td:first-child{text-align:left}
+  table.data td{padding:7px 8px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
+  table.data tr.total td{font-weight:800;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  table.data tr.sub td{background:var(--teal-l);font-weight:800}
+  table.data tr.horizon td{background:var(--amber-l);font-weight:750}
+  .pos{color:var(--green)} .neg{color:var(--red)}
+  .chart-wrap{width:100%;overflow:hidden}
+  .chart-wrap svg{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:6px 0 0}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .note-box{margin-top:10px;font-size:12.5px;background:var(--surface2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;color:#334155}
+  .status-banner{border-radius:10px;padding:9px 12px;font-weight:750;font-size:13px;background:var(--teal-l);color:var(--teal-d);border:1px solid var(--teal-m)}
+  .status-banner.warn{background:var(--amber-l);color:#7c3a06;border-color:var(--amber-b)}
+  .rule-card{display:flex;flex-direction:column;gap:6px}
+  .rule-card .rc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .rule-card .rc-title{font-weight:800;font-size:14px}
+  .rule-card .badge{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--teal-l);color:var(--teal-d);border:1px solid var(--teal-m)}
+  .rule-card .rc-mode{font-size:12px;font-weight:750;color:#2b3a4f}
+  .rule-card .rc-text{font-size:12px;color:var(--muted);line-height:1.45}
+  .rule-card .rc-nums{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+  .rule-card .rc-num{background:var(--surface2);border:1px solid var(--line2);border-radius:9px;padding:7px 9px}
+  .rule-card .rc-num .n-l{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:750}
+  .rule-card .rc-num .n-v{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+  .card.toolkit{background:linear-gradient(150deg,#0f1b2d,#173456);color:#fff;border:none;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;padding:22px}
+  @media (max-width:860px){.card.toolkit{grid-template-columns:1fr}}
+  .card.toolkit h3{font-size:21px;margin:6px 0 8px}
+  .card.toolkit p{color:#c7d6e8;font-size:13.5px;margin:0 0 10px}
+  .card.toolkit ul{margin:0;padding-left:18px;color:#dbe6f3;font-size:13px;columns:2;column-gap:24px}
+  @media (max-width:600px){.card.toolkit ul{columns:1}}
+  .card.toolkit li{margin-bottom:5px}
+  .buy{display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .cta-big{display:block;text-align:center;background:#f59e0b;color:#1b1203;text-decoration:none;font-weight:850;font-size:16px;padding:15px 18px;border-radius:12px;box-shadow:0 8px 22px rgba(245,158,11,.32)}
+  .cta-sec{font-size:12px;color:#9fb3cc;text-align:center}
+  footer{background:#0b1524;color:#9fb3cc;padding:26px 0 34px;font-size:12.5px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+  @media (max-width:860px){.foot-grid{grid-template-columns:1fr}}
+  footer h4{color:#e2ecf7;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 8px}
+  footer ul{margin:0;padding-left:16px}
+  footer li{margin-bottom:6px}
+  footer p{margin:0 0 8px}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:650;opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;max-width:90vw}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V10l5 3 3-6 3 6 5-3v8"/><path d="M4 21h16"/></svg>
+        </span>
+        <span>MoaTools</span>
+        <span class="edition">2026 / 2027 Edition</span>
+      </div>
+      <a class="cta-top" href="https://blacklabel00.gumroad.com/l/trump-account-530a-optimizer" target="_blank" rel="noopener">Get the $24 Excel Toolkit →</a>
+    </div>
+    <h1>Trump Account (§530A) vs <span class="accent">529</span> vs <span class="accent">UTMA</span></h1>
+    <p class="sub">The same parent dollars, three very different tax lives. Model the new <b>Trump Account (IRC §530A)</b> — $1,000 pilot seed, $5,000 annual limit, §128 employer contribution, 0.10% index-fund cap and age-18 Roth conversion — against a <b>529 Plan</b> (state deduction, 10% penalty, $35,000 Roth rollover) and a <b>Custodial UTMA</b> (Kiddie Tax every year), after tax, at age 18, 25 or 60.</p>
+    <div class="pills">
+      <span class="pill">$1,000 pilot seed (born 2025–2028)</span>
+      <span class="pill">$5,000/yr · $2,500 §128 employer</span>
+      <span class="pill">Kiddie Tax 2026 / 2027</span>
+      <span class="pill">529 → Roth $35,000 rollover</span>
+      <span class="pill">Age-18 Roth conversion</span>
+    </div>
+    <p class="hero-note">Educational estimator only — not tax advice. Runs entirely in your browser; no data leaves this page.</p>
+  </div>
+</header>
+
+<div class="presetbar" role="navigation" aria-label="Example presets">
+  <div class="wrap" id="presetBar">
+    <span class="lbl">Try a scenario</span>
+    <button class="chip" data-preset="default">Sample · Brooks · College 18</button>
+    <button class="chip" data-preset="firsthome">First home · 25</button>
+    <button class="chip" data-preset="nonqual">Non-qualified · 25</button>
+    <button class="chip" data-preset="retire">Retirement · 60</button>
+    <button class="chip" data-preset="rothconv">Roth conversion · 18→60</button>
+    <button class="chip" data-preset="rothroll">529→Roth rollover · 60</button>
+    <button class="chip" data-preset="noemployer">No §128 employer</button>
+    <button class="chip" data-preset="notpilot">Not pilot-eligible (2024)</button>
+    <button class="chip" data-preset="kiddie2027">2027 Kiddie Tax</button>
+    <button class="chip" data-preset="highearchild">Higher-earner child 22%/15%</button>
+    <button class="chip" data-preset="nostate">No state income tax</button>
+    <button class="chip reset" id="resetDemo">↺ Reset</button>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- ============ 01 INPUTS ============ -->
+    <section id="inputs">
+      <div class="sec-head"><span class="sec-num">01</span><h2>The child, the money and the strategy</h2><span class="hint">Yellow-tinted fields follow the same schema as the Excel workbook (JSON/CSV export below).</span></div>
+      <div class="card">
+        <div class="input-grid">
+          <div class="field">
+            <label for="segYear">Tax year <small>Kiddie Tax tiers</small></label>
+            <div class="segs" id="segYear" role="group" aria-label="Tax year">
+              <button type="button" data-year="2026" class="active">2026</button>
+              <button type="button" data-year="2027">2027</button>
+            </div>
+            <span class="hint" id="yearHint">Tier 1 $1,350 · parent rate above $2,700</span>
+          </div>
+          <div class="field">
+            <label for="birthYear">Child's birth year <small>pilot eligibility</small></label>
+            <div class="inp"><input type="number" id="birthYear" inputmode="numeric" min="2000" max="2040" step="1"></div>
+            <span class="hint" id="pilotHint">Pilot-eligible: YES — born 2025–2028</span>
+          </div>
+          <div class="field">
+            <label for="pilotOptIn">$1,000 pilot seed</label>
+            <label class="checkline" for="pilotOptIn" style="margin:0;flex:1">
+              <input type="checkbox" id="pilotOptIn">
+              <span>Claim the pilot seed <small>one-time Treasury deposit · zero basis · exempt from the $5,000 cap</small></span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="useCase">Use case / strategy</label>
+            <select id="useCase">
+              <option value="college">College — qualified higher education</option>
+              <option value="first_home">First Home — $10,000 penalty exemption</option>
+              <option value="non_qualified">Non-Qualified — cash out early</option>
+              <option value="retirement">Retirement — hold to age 60</option>
+              <option value="roth_conversion">Roth Conversion — convert at age 18</option>
+              <option value="roth_rollover">529 Roth Rollover — ages 19–23</option>
+            </select>
+            <span class="hint" id="useCaseHint">Choosing a use case sets its default horizon age.</span>
+          </div>
+
+          <div class="field">
+            <label for="segHorizon">Horizon age <small>withdrawal year</small></label>
+            <div class="segs" id="segHorizon" role="group" aria-label="Horizon age">
+              <button type="button" data-horizon="18" class="active">18</button>
+              <button type="button" data-horizon="25">25</button>
+              <button type="button" data-horizon="60">60</button>
+            </div>
+            <span class="hint" id="horizonHint">Withdrawal at the start of the calendar year the child turns 18.</span>
+          </div>
+          <div class="field">
+            <label for="contribYears">Years of annual contributions <small>ages 0 to n−1</small></label>
+            <div class="inp"><input type="number" id="contribYears" inputmode="numeric" min="0" max="18" step="1"></div>
+          </div>
+          <div class="field">
+            <label for="initialParent">Initial parent contribution <small>year 0 extra</small></label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="initialParent" inputmode="decimal" min="0" step="500"></div>
+          </div>
+          <div class="field">
+            <label for="annualParent">Annual parent / family contribution</label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="annualParent" inputmode="decimal" min="0" step="500"></div>
+          </div>
+          <div class="field">
+            <label for="annualEmployer">Annual §128 employer contribution <small>Trump Account only</small></label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="annualEmployer" inputmode="decimal" min="0" step="250"></div>
+            <span class="hint" id="employerHint">Capped at $2,500/yr · counts toward the $5,000 limit · zero basis</span>
+          </div>
+          <div class="field">
+            <label for="expReturn">Expected annual return</label>
+            <div class="inp has-sfx"><input type="number" id="expReturn" inputmode="decimal" min="-10" max="20" step="0.1"><span class="sfx">%</span></div>
+          </div>
+          <div class="field">
+            <label for="divYield">Dividend yield <small>UTMA tax drag</small></label>
+            <div class="inp has-sfx"><input type="number" id="divYield" inputmode="decimal" min="0" max="10" step="0.1"><span class="sfx">%</span></div>
+          </div>
+          <div class="field">
+            <label for="expense">Fund expense ratio <small>≤ 0.10% for §530A</small></label>
+            <div class="inp has-sfx"><input type="number" id="expense" inputmode="decimal" min="0" max="3" step="0.01"><span class="sfx">%</span></div>
+            <span class="hint" id="expenseHint">Eligible index fund — within the 0.10% cap.</span>
+          </div>
+          <div class="field">
+            <label for="parentOrd">Parent ordinary marginal rate</label>
+            <div class="inp has-sfx"><input type="number" id="parentOrd" inputmode="decimal" min="0" max="54" step="1"><span class="sfx">%</span></div>
+          </div>
+          <div class="field">
+            <label for="parentLtcg">Parent LTCG / qualified dividend rate</label>
+            <div class="inp has-sfx"><input type="number" id="parentLtcg" inputmode="decimal" min="0" max="40" step="1"><span class="sfx">%</span></div>
+          </div>
+          <div class="field">
+            <label for="childOrd">Child adult ordinary rate</label>
+            <div class="inp has-sfx"><input type="number" id="childOrd" inputmode="decimal" min="0" max="44" step="1"><span class="sfx">%</span></div>
+          </div>
+          <div class="field">
+            <label for="childLtcg">Child adult LTCG / qualified dividend rate</label>
+            <div class="inp has-sfx"><input type="number" id="childLtcg" inputmode="decimal" min="0" max="30" step="1"><span class="sfx">%</span></div>
+          </div>
+          <div class="field">
+            <label for="stateRate">State income tax rate</label>
+            <div class="inp has-sfx"><input type="number" id="stateRate" inputmode="decimal" min="0" max="20" step="0.05"><span class="sfx">%</span></div>
+            <span class="hint">Values the 529 deduction and taxes state-taxable distributions.</span>
+          </div>
+          <div class="field">
+            <label for="stateCap">State 529 deduction cap <small>per year</small></label>
+            <div class="inp has-pfx"><span class="pfx">$</span><input type="number" id="stateCap" inputmode="decimal" min="0" step="500"></div>
+            <span class="hint">0 if your state offers no 529 deduction.</span>
+          </div>
+          <div class="field">
+            <label for="kiddieAge">Kiddie Tax applies through age</label>
+            <select id="kiddieAge">
+              <option value="18">18 — under 19 at year end (standard)</option>
+              <option value="23">23 — under 24, full-time student</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn" id="btnJson" type="button">⬇ Download JSON</button>
+          <button class="btn" id="btnCsv" type="button">⬇ Download CSV</button>
+          <button class="btn" id="btnSchedCsv" type="button">⬇ Schedule CSV</button>
+          <label class="btn file">⬆ Import JSON / CSV<input type="file" id="importFile" accept=".json,.csv,application/json,text/csv"></label>
+          <span class="note">Same field schema as <b>Inputs</b> in the $24 Excel workbook.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 RESULTS ============ -->
+    <section id="results">
+      <div class="sec-head"><span class="sec-num">02</span><h2>After-tax outcome at the horizon</h2><span class="hint" id="resultHint"></span></div>
+      <div class="kpis">
+        <div class="kpi hero-kpi">
+          <div class="k-label">Best net family gain</div>
+          <div class="k-val" id="kpiWinner">—</div>
+          <div class="k-sub" id="kpiWinnerSub"></div>
+        </div>
+        <div class="kpi blue">
+          <div class="k-label">Trump Account · net family gain</div>
+          <div class="k-val" id="kpiNetT">$0</div>
+          <div class="k-sub" id="kpiNetTSub"></div>
+        </div>
+        <div class="kpi teal">
+          <div class="k-label">529 Plan · net family gain</div>
+          <div class="k-val" id="kpiNet5">$0</div>
+          <div class="k-sub" id="kpiNet5Sub"></div>
+        </div>
+        <div class="kpi amber">
+          <div class="k-label">Custodial UTMA · net family gain</div>
+          <div class="k-val" id="kpiNetU">$0</div>
+          <div class="k-sub" id="kpiNetUSub"></div>
+        </div>
+      </div>
+      <div class="mini-kpis">
+        <div class="mini"><span class="m-label">Free money — pilot + §128 employer</span><span class="m-val" id="miniFree">$0</span><span class="m-sub" id="miniFreeSub"></span></div>
+        <div class="mini"><span class="m-label">State 529 tax savings received</span><span class="m-val" id="miniState">$0</span><span class="m-sub" id="miniStateSub"></span></div>
+        <div class="mini"><span class="m-label">UTMA annual dividend tax drag</span><span class="m-val" id="miniDrag">$0</span><span class="m-sub" id="miniDragSub"></span></div>
+        <div class="mini"><span class="m-label">Pre-tax value at horizon</span><span class="m-val" id="miniPre">$0</span><span class="m-sub" id="miniPreSub"></span></div>
+      </div>
+
+      <div class="grid3" style="margin-top:16px">
+        <div class="card rule-card">
+          <div class="rc-head"><span class="rc-title">Trump Account (IRC §530A)</span><span class="badge" id="cardBadgeT">—</span></div>
+          <div class="rc-mode" id="cardModeT">—</div>
+          <div class="rc-text" id="cardTextT"></div>
+          <div class="rc-nums">
+            <div class="rc-num"><div class="n-l">After-tax value</div><div class="n-v" id="cardAfterT">$0</div></div>
+            <div class="rc-num"><div class="n-l">Total tax cost</div><div class="n-v" id="cardTaxT">$0</div></div>
+          </div>
+        </div>
+        <div class="card rule-card">
+          <div class="rc-head"><span class="rc-title">529 Plan</span><span class="badge" id="cardBadge5">—</span></div>
+          <div class="rc-mode" id="cardMode5">—</div>
+          <div class="rc-text" id="cardText5"></div>
+          <div class="rc-nums">
+            <div class="rc-num"><div class="n-l">After-tax value</div><div class="n-v" id="cardAfter5">$0</div></div>
+            <div class="rc-num"><div class="n-l">Total tax cost</div><div class="n-v" id="cardTax5">$0</div></div>
+          </div>
+        </div>
+        <div class="card rule-card">
+          <div class="rc-head"><span class="rc-title">Custodial UTMA</span><span class="badge" id="cardBadgeU">—</span></div>
+          <div class="rc-mode" id="cardModeU">—</div>
+          <div class="rc-text" id="cardTextU"></div>
+          <div class="rc-nums">
+            <div class="rc-num"><div class="n-l">After-tax value</div><div class="n-v" id="cardAfterU">$0</div></div>
+            <div class="rc-num"><div class="n-l">Total tax cost</div><div class="n-v" id="cardTaxU">$0</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 COMPARISON ============ -->
+    <section id="compare">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Three-way breakdown</h2><span class="hint">Net family gain = after-tax value at the horizon + state 529 savings − parent out-of-pocket − tax paid from outside.</span></div>
+      <div class="card">
+        <div class="kicker">After-tax comparison</div>
+        <h3>What each option leaves the family</h3>
+        <div class="chart-wrap">
+          <svg id="cmpChart" viewBox="0 0 1000 300" role="img" aria-label="After-tax value and net family gain by option"></svg>
+        </div>
+        <div class="legend">
+          <span><i style="background:#1d4ed8"></i>After-tax value at horizon</span>
+          <span><i style="background:#0f766e"></i>Net family gain</span>
+        </div>
+        <div class="note-box" id="winnerNote"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="kicker">Breakdown</div>
+        <h3>Every dollar, every tax</h3>
+        <div class="tbl-scroll" style="margin-top:8px">
+          <table class="data" id="breakdownTable">
+            <thead><tr><th>Line item</th><th>Trump §530A</th><th>529 Plan</th><th>Custodial UTMA</th></tr></thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 GROWTH PATH ============ -->
+    <section id="path">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Balance path, age 0 → 30 → 60</h2><span class="hint">Pre-withdrawal balances; contributions at the start of each year; age-60 snapshot compounds 29 more years.</span></div>
+      <div class="card">
+        <div class="chart-wrap">
+          <svg id="pathChart" viewBox="0 0 1000 300" role="img" aria-label="Balance by age for the three options"></svg>
+        </div>
+        <div class="legend">
+          <span><i style="background:#1d4ed8"></i>Trump Account (IRC §530A)</span>
+          <span><i style="background:#0f766e"></i>529 Plan</span>
+          <span><i style="background:#d97706"></i>Custodial UTMA</span>
+          <span><i style="background:#94a3b8;border-radius:999px"></i>Horizon age</span>
+        </div>
+        <div class="tbl-scroll" style="margin-top:10px">
+          <table class="data" id="schedTable">
+            <thead><tr><th>Age</th><th>Year</th><th>Parent contrib.</th><th>Trump §128</th><th>Trump pilot</th><th>Trump balance</th><th>529 balance</th><th>UTMA balance</th><th>UTMA annual tax</th><th>529 state savings (cum.)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 TOOLKIT ============ -->
+    <section id="toolkit">
+      <div class="card toolkit">
+        <div>
+          <div class="kicker" style="color:#5eead4">MoaTools Trump Account (§530A) vs 529 vs UTMA Optimizer · $24</div>
+          <h3>Take the full model to Excel &amp; Google Sheets</h3>
+          <p>Formula-driven workbook (no macros), a plain-English guide to IRC §530A, Kiddie Tax 2026/2027 and the 529→Roth rollover, and JSON/CSV templates that match this page field-for-field.</p>
+          <ul>
+            <li>9-tab workbook: Start Here, Inputs, Summary_3Way, Trump_Account_530A, Plan_529, Custodial_UTMA, Growth_Schedule, Tax_Parameters, Assumptions_Notes</li>
+            <li>2026 &amp; 2027 IRS / OBBBA parameters built in</li>
+            <li>Year-by-year schedule, ages 0–30 + age-60 snapshot</li>
+            <li>Basis vs zero-basis tracking for the Trump Account</li>
+            <li>529→Roth rollover mini-schedule to the $35,000 cap</li>
+            <li>Age-18 Roth conversion sensitivity</li>
+            <li>Kiddie Tax on UTMA dividends and gains</li>
+            <li>JSON / CSV export &amp; import templates</li>
+          </ul>
+        </div>
+        <div class="buy">
+          <a class="cta-big" href="https://blacklabel00.gumroad.com/l/trump-account-530a-optimizer" target="_blank" rel="noopener">Buy the Excel Toolkit — $24 →</a>
+          <div class="cta-sec">Instant download · Excel 2016+ &amp; Google Sheets · One-time purchase</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Official figures &amp; sources</h4>
+        <ul>
+          <li><b>Trump Account — IRC §530A (P.L. 119-21 / OBBBA; §6434 pilot):</b> $5,000 annual contribution limit (2026 &amp; 2027; COLA after 2027, rounded down to $100); up to $2,500/yr §128 employer contribution excluded from income and counted toward the $5,000 limit; $1,000 one-time Treasury pilot seed for U.S. citizen children born after 12/31/2024 and before 1/1/2029 (zero basis, exempt from the cap, no earlier than July 4, 2026); eligible funds limited to S&amp;P 500 or broad U.S. equity index funds with expense ratios of 0.10% or less; growth period through Dec 31 of the year the child turns 17; from the year the child turns 18 the account is a traditional IRA. Sources: IRC §530A; IRS Notice 2025-68; Form 4547 instructions (December 2025); proposed regulations (91 FR, September 30, 2026).</li>
+          <li><b>Kiddie Tax 2026 / 2027:</b> first $1,350 (2026) / $1,400 (2027) of unearned income tax-free; next $1,350 / $1,400 at the child's rate (0% for qualified dividends and long-term gains in the child's bracket); above $2,700 / $2,800 at the parents' rate; Form 8814 parental election range $1,350–$13,500 (2026) / $1,400–$14,000 (2027). Sources: IRS Rev. Proc. 2025-32; Rev. Proc. 2026-35; IRS Topic 553; Forms 8615 / 8814.</li>
+          <li><b>529 Plan &amp; 529→Roth rollover:</b> qualified education withdrawals tax-free; non-qualified withdrawals tax earnings as ordinary income plus a 10% additional tax; up to $35,000 lifetime per beneficiary rolled to the beneficiary's Roth IRA at $7,500 a year (2026 &amp; 2027 IRA limit, under 50), 15-year account rule, 5-year contribution seasoning, beneficiary earned income required, no MAGI limit. Sources: SECURE 2.0 §126; IRC §529(c)(3)(E); IRS Pub. 590-A; IRS Notice 2025-67 and Notice 2026-66.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Important disclaimer</h4>
+        <p>This free simulator is an educational planning tool, not tax, legal or investment advice. It applies flat marginal rates, holds the Kiddie Tax tiers and the 529→Roth annual cap at the selected tax year's amount for every projection year, assumes a constant expected return and dividend yield, and assumes the age-18 conversion tax is paid from outside the account. Trump Account regulations are still being finalized; state 529 tax rules differ. Confirm every figure with a qualified tax professional before contributing, converting or withdrawing.</p>
+        <p>Assumptions: contributions are made at the start of each year and grow at (expected return − expense ratio); UTMA dividends are qualified, reinvested (adding to basis) and their tax is paid from outside the account; no prior withdrawals, no other income of the child, no gift tax analysis.</p>
+        <p style="margin-top:10px">© 2026 MoaTools · <a href="https://blacklabel00.gumroad.com/l/trump-account-530a-optimizer" target="_blank" rel="noopener" style="color:#5eead4;font-weight:700">Excel Toolkit ($24)</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* =====================================================================
+   CONSTANTS — must match build/data.py exactly
+   ===================================================================== */
+const K0T = {2026: 1350, 2027: 1400};
+const K2T = {2026: 2700, 2027: 2800};
+const ELECT_LO = {2026: 1350, 2027: 1400};
+const ELECT_HI = {2026: 13500, 2027: 14000};
+const ROTH_ANNUAL = {2026: 7500, 2027: 7500};
+const IRA_BASE = {2026: 7500, 2027: 7500};
+const TRUMP_ANNUAL = {2026: 5000, 2027: 5000};
+const TRUMP_EMPLOYER = {2026: 2500, 2027: 2500};
+const TRUMP_PILOT = 1000;
+const PILOT_BIRTH_MIN = 2025;
+const PILOT_BIRTH_MAX = 2028;
+const PENALTY_RATE = 0.10;
+const FIRST_HOME_EXEMPT = 10000;
+const ROTH_LIFETIME = 35000;
+const SCHED_LAST_AGE = 30;
+const SNAP_AGE = 60;
+
+const USE_CASES = {college: "College", first_home: "First Home", non_qualified: "Non-Qualified",
+  retirement: "Retirement", roth_conversion: "Roth Conversion", roth_rollover: "529 Roth Rollover"};
+const USE_CASE_BY_LABEL = {};
+Object.keys(USE_CASES).forEach(function(k){ USE_CASE_BY_LABEL[USE_CASES[k]] = k; });
+const DEFAULT_HORIZON = {college: 18, first_home: 25, non_qualified: 25, retirement: 60, roth_conversion: 60, roth_rollover: 60};
+const OPTION_NAMES = {trump: "Trump Account (IRC §530A)", p529: "529 Plan", utma: "Custodial UTMA"};
+const OPTION_SHORT = {trump: "Trump Account", p529: "529 Plan", utma: "Custodial UTMA"};
+const PERSONA = {parents: "Taylor & Jordan Brooks", child: "Maya Brooks"};
+
+const DEMO = {
+  name: "demo_brooks_2026_college",
+  tax_year: 2026, birth_year: 2026, pilot_opt_in: true, use_case: "college", horizon_age: 18,
+  contrib_years: 15, initial_parent: 0, annual_parent: 3000, annual_employer: 2000,
+  expected_return_pct: 7.0, dividend_yield_pct: 1.2, expense_ratio_pct: 0.08,
+  parent_ord_pct: 24.0, parent_ltcg_pct: 15.0, child_ord_pct: 12.0, child_ltcg_pct: 0.0,
+  state_rate_pct: 5.0, state_cap: 5000, kiddie_end_age: 18
+};
+function mk(over){ const s = clone(DEMO); for (const k in over) s[k] = over[k]; return s; }
+const PRESETS = {
+  default: mk({name: "preset_default"}),
+  firsthome: mk({name: "preset_firsthome", use_case: "first_home", horizon_age: 25}),
+  nonqual: mk({name: "preset_nonqual", use_case: "non_qualified", horizon_age: 25}),
+  retire: mk({name: "preset_retire", use_case: "retirement", horizon_age: 60}),
+  rothconv: mk({name: "preset_rothconv", use_case: "roth_conversion", horizon_age: 60}),
+  rothroll: mk({name: "preset_rothroll", use_case: "roth_rollover", horizon_age: 60}),
+  noemployer: mk({name: "preset_noemployer", annual_employer: 0}),
+  notpilot: mk({name: "preset_notpilot", birth_year: 2024, use_case: "retirement", horizon_age: 60}),
+  kiddie2027: mk({name: "preset_kiddie2027", tax_year: 2027}),
+  highearchild: mk({name: "preset_highearchild", use_case: "non_qualified", horizon_age: 25, child_ord_pct: 22, child_ltcg_pct: 15}),
+  nostate: mk({name: "preset_nostate", state_rate_pct: 0, state_cap: 0})
+};
+const SCHEMA_KEYS = ["tax_year","birth_year","pilot_opt_in","use_case","horizon_age","contrib_years",
+  "initial_parent","annual_parent","annual_employer","expected_return_pct","dividend_yield_pct",
+  "expense_ratio_pct","parent_ord_pct","parent_ltcg_pct","child_ord_pct","child_ltcg_pct",
+  "state_rate_pct","state_cap","kiddie_end_age"];
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function r2(x){ return Math.floor(x * 100 + 0.5) / 100; }
+function pctRate(p){ return Number((p / 100).toPrecision(12)); }
+function num(v, d){ const n = parseFloat(v); return isFinite(n) ? n : (d === undefined ? 0 : d); }
+function truthy(v){ if (v === true || v === 1) return true; if (typeof v === "string") { const t = v.trim().toLowerCase(); return t === "yes" || t === "true" || t === "1" || t === "on"; } return false; }
+
+function normalize(s){
+  const d = clone(DEMO);
+  for (const k in s) if (s[k] !== undefined) d[k] = s[k];
+  d.tax_year = (parseInt(d.tax_year, 10) === 2027) ? 2027 : 2026;
+  d.birth_year = parseInt(d.birth_year, 10);
+  d.pilot_opt_in = truthy(d.pilot_opt_in);
+  let uc = String(d.use_case).trim();
+  if (USE_CASE_BY_LABEL[uc]) uc = USE_CASE_BY_LABEL[uc];
+  if (!USE_CASES[uc]) uc = "college";
+  d.use_case = uc;
+  d.horizon_age = parseInt(d.horizon_age, 10);
+  d.contrib_years = Math.max(0, Math.min(18, parseInt(d.contrib_years, 10)));
+  ["initial_parent","annual_parent","annual_employer","state_cap","expected_return_pct","dividend_yield_pct",
+   "expense_ratio_pct","parent_ord_pct","parent_ltcg_pct","child_ord_pct","child_ltcg_pct","state_rate_pct"].forEach(function(k){
+    d[k] = parseFloat(d[k]);
+  });
+  d.kiddie_end_age = (parseInt(d.kiddie_end_age, 10) === 23) ? 23 : 18;
+  return d;
+}
+
+/* =====================================================================
+   ENGINE — mirrors build/engine.py line for line
+   ===================================================================== */
+function compute(scenario){
+  const s = normalize(scenario);
+  const ty = s.tax_year, birth = s.birth_year, use = s.use_case, H = s.horizon_age, cy = s.contrib_years;
+
+  const r_ret = pctRate(s.expected_return_pct);
+  const r_div = pctRate(s.dividend_yield_pct);
+  const r_exp = pctRate(s.expense_ratio_pct);
+  const r_po = pctRate(s.parent_ord_pct);
+  const r_pl = pctRate(s.parent_ltcg_pct);
+  const r_co = pctRate(s.child_ord_pct);
+  const r_cl = pctRate(s.child_ltcg_pct);
+  const r_st = pctRate(s.state_rate_pct);
+  const net = r_ret - r_exp;
+  const net_pct = s.expected_return_pct - s.expense_ratio_pct;
+
+  const k0 = K0T[ty], k2 = K2T[ty], elect_lo = ELECT_LO[ty], elect_hi = ELECT_HI[ty];
+  const roth_annual = ROTH_ANNUAL[ty], ira_base = IRA_BASE[ty];
+  const trump_annual = TRUMP_ANNUAL[ty], trump_employer = TRUMP_EMPLOYER[ty];
+  const penalty_rate = PENALTY_RATE, first_home_exempt = FIRST_HOME_EXEMPT, roth_lifetime = ROTH_LIFETIME;
+  const kiddie_end = s.kiddie_end_age;
+
+  const pilot_eligible = (birth >= PILOT_BIRTH_MIN) && (birth <= PILOT_BIRTH_MAX);
+  const pilot = (pilot_eligible && truthy(s.pilot_opt_in)) ? TRUMP_PILOT : 0;
+  let employer_yr = Math.min(s.annual_employer, trump_employer);
+  employer_yr = Math.min(employer_yr, trump_annual);
+  const parent_room = Math.max(0, trump_annual - employer_yr);
+  const initial = s.initial_parent, annual = s.annual_parent;
+
+  const schedule = [];
+  let trump_begin = 0, trump_basis_begin = 0, p_begin = 0, p_basis_begin = 0, u_begin = 0, u_basis_begin = 0;
+  let p_state_cum = 0, u_tax_cum = 0, u_fed_cum = 0, u_state_cum = 0;
+
+  for (let t = 0; t <= SCHED_LAST_AGE; t++){
+    const cal_year = birth + t;
+    const parent_gross = (t < cy ? annual : 0) + (t === 0 ? initial : 0);
+    const employer_t = t < cy ? employer_yr : 0;
+    const pilot_t = t === 0 ? pilot : 0;
+    const trump_parent_t = Math.min(parent_gross, Math.max(0, trump_annual - employer_t));
+
+    const tr_contrib = trump_parent_t + employer_t + pilot_t;
+    const tr_base = trump_begin + tr_contrib;
+    const tr_growth = r2(tr_base * net);
+    const tr_end = tr_base + tr_growth;
+    const tr_basis_end = trump_basis_begin + trump_parent_t;
+
+    const p_contrib = parent_gross;
+    const p_base = p_begin + p_contrib;
+    const p_growth = r2(p_base * net);
+    const p_end = p_base + p_growth;
+    const p_basis_end = p_basis_begin + p_contrib;
+    const p_state_saving = r2(Math.min(p_contrib, s.state_cap) * r_st);
+    const p_state_cum_new = p_state_cum + p_state_saving;
+
+    const u_contrib = parent_gross;
+    const u_base = u_begin + u_contrib;
+    const u_div = r2(u_base * r_div);
+    const u_growth = r2(u_base * net);
+    const u_end = u_base + u_growth;
+    const u_basis_end = u_basis_begin + u_contrib + u_div;
+    let u_fed_tax;
+    if (t <= kiddie_end){
+      const s2 = Math.min(Math.max(u_div - k0, 0), k0);
+      const s3 = Math.max(u_div - k2, 0);
+      u_fed_tax = r2(s2 * r_cl) + r2(s3 * r_pl);
+    } else {
+      u_fed_tax = r2(u_div * r_cl);
+    }
+    const u_state_tax = r2(u_div * r_st);
+    const u_annual = u_fed_tax + u_state_tax;
+    const u_tax_cum_new = u_tax_cum + u_annual;
+    const u_fed_cum_new = u_fed_cum + u_fed_tax;
+    const u_state_cum_new = u_state_cum + u_state_tax;
+
+    schedule.push({
+      age: t, cal_year: cal_year, parent_gross: parent_gross, trump_parent: trump_parent_t,
+      employer: employer_t, pilot: pilot_t,
+      trump_begin: trump_begin, trump_contrib: tr_contrib, trump_base: tr_base, trump_growth: tr_growth,
+      trump_end: tr_end, trump_basis_begin: trump_basis_begin, trump_basis_end: tr_basis_end,
+      p529_begin: p_begin, p529_contrib: p_contrib, p529_base: p_base, p529_growth: p_growth,
+      p529_end: p_end, p529_basis_begin: p_basis_begin, p529_basis_end: p_basis_end,
+      p529_state_savings: p_state_saving, p529_state_cum: p_state_cum_new,
+      utma_begin: u_begin, utma_contrib: u_contrib, utma_base: u_base, utma_dividend: u_div,
+      utma_growth: u_growth, utma_end: u_end, utma_basis_begin: u_basis_begin, utma_basis_end: u_basis_end,
+      utma_fed_tax: u_fed_tax, utma_state_tax: u_state_tax, utma_annual_tax: u_annual,
+      utma_tax_cum_begin: u_tax_cum, utma_tax_cum: u_tax_cum_new,
+      utma_fed_cum_begin: u_fed_cum, utma_fed_cum: u_fed_cum_new,
+      utma_state_cum_begin: u_state_cum, utma_state_cum: u_state_cum_new
+    });
+
+    trump_begin = tr_end; trump_basis_begin = tr_basis_end;
+    p_begin = p_end; p_basis_begin = p_basis_end; p_state_cum = p_state_cum_new;
+    u_begin = u_end; u_basis_begin = u_basis_end;
+    u_tax_cum = u_tax_cum_new; u_fed_cum = u_fed_cum_new; u_state_cum = u_state_cum_new;
+  }
+  const last = schedule[SCHED_LAST_AGE];
+
+  const n_post60 = SNAP_AGE - (SCHED_LAST_AGE + 1);
+  const factor60 = Math.pow(1 + net, n_post60);
+  const trump_60 = r2(last.trump_end * factor60);
+  const p529_60 = r2(last.p529_end * factor60);
+  const utma_60 = r2(last.utma_end * factor60);
+  const geo29 = (net !== 0) ? (Math.pow(1 + net, n_post60) - 1) / net : n_post60;
+  const utma_div_31_59 = r2(last.utma_end * r_div * geo29);
+  const utma_basis_60 = r2(last.utma_basis_end + utma_div_31_59);
+  const utma_fed_31_59 = r2(utma_div_31_59 * r_cl);
+  const utma_state_31_59 = r2(utma_div_31_59 * r_st);
+  const utma_tax_60 = last.utma_tax_cum + utma_fed_31_59 + utma_state_31_59;
+  const utma_fed_cum_60 = last.utma_fed_cum + utma_fed_31_59;
+  const utma_state_cum_60 = last.utma_state_cum + utma_state_31_59;
+
+  const snapshot = {n_post_years: n_post60, factor60: factor60, geo29: geo29,
+    trump_60: trump_60, trump_basis_60: last.trump_basis_end, p529_60: p529_60, p529_basis_60: last.p529_basis_end,
+    utma_60: utma_60, utma_div_31_59: utma_div_31_59, utma_basis_60: utma_basis_60,
+    utma_fed_31_59: utma_fed_31_59, utma_state_31_59: utma_state_31_59, utma_tax_60: utma_tax_60,
+    utma_fed_cum_60: utma_fed_cum_60, utma_state_cum_60: utma_state_cum_60};
+
+  function balAt(acct, age){
+    if (age <= SCHED_LAST_AGE) return [schedule[age][acct + "_begin"], schedule[age][acct + "_basis_begin"]];
+    if (acct === "trump") return [trump_60, last.trump_basis_end];
+    if (acct === "p529") return [p529_60, last.p529_basis_end];
+    return [utma_60, utma_basis_60];
+  }
+  function cumTaxBefore(age){ return age <= SCHED_LAST_AGE ? schedule[age].utma_tax_cum_begin : utma_tax_60; }
+  function cumFedBefore(age){ return age <= SCHED_LAST_AGE ? schedule[age].utma_fed_cum_begin : utma_fed_cum_60; }
+  function cumStateBefore(age){ return age <= SCHED_LAST_AGE ? schedule[age].utma_state_cum_begin : utma_state_cum_60; }
+
+  let out_trump = 0, out_p529 = 0, out_utma = 0, employer_total = 0, pilot_total = 0;
+  schedule.forEach(function(row){
+    out_trump += row.trump_parent; out_p529 += row.p529_contrib;
+    employer_total += row.employer; pilot_total += row.pilot;
+  });
+  out_trump = r2(out_trump); out_p529 = r2(out_p529); out_utma = out_p529;
+  employer_total = r2(employer_total); pilot_total = r2(pilot_total);
+  const free_trump = r2(employer_total + pilot_total);
+  const state_savings_total = r2(schedule[SCHED_LAST_AGE].p529_state_cum);
+
+  // ---------------- Trump Account ----------------
+  const use_rc = (use === "roth_conversion");
+  const raw = balAt("trump", H);
+  const raw_bal_h = raw[0], raw_basis_h = raw[1], raw_taxable_h = Math.max(0, raw_bal_h - raw_basis_h);
+  let trump;
+  if (use_rc){
+    const b18 = balAt("trump", 18), bal18 = b18[0], basis18 = b18[1];
+    const taxable18 = Math.max(0, bal18 - basis18);
+    const conv_fed = r2(taxable18 * r_co), conv_state = r2(taxable18 * r_st);
+    const conversion_tax = conv_fed + conv_state;
+    const n_roth = H - 18;
+    const roth_at_h = r2(bal18 * Math.pow(1 + net, n_roth));
+    trump = {mode: "Roth conversion at age 18", balance_at_h: bal18, basis_at_h: basis18, taxable_at_h: taxable18,
+      raw_balance_at_h: raw_bal_h, raw_basis_at_h: raw_basis_h, raw_taxable_at_h: raw_taxable_h,
+      dist_total_tax: 0, dist_after_tax: 0, withdrawal_amount: 0,
+      federal_tax: conv_fed, state_tax: conv_state, penalty: 0, state_recapture: 0, annual_tax: 0,
+      conversion_tax: conversion_tax,
+      penalty_rule: "Roth conversion at 18 — income tax due in the year of conversion; no 10% penalty",
+      after_tax_value: roth_at_h, pre_tax_value: roth_at_h, roth_at_h: roth_at_h,
+      conversion_age: 18, conversion_balance: bal18, conversion_basis: basis18, conversion_taxable: taxable18};
+  } else {
+    const bal_h = raw_bal_h, basis_h = raw_basis_h, taxable = raw_taxable_h;
+    const fed = r2(taxable * r_co), st = r2(taxable * r_st);
+    let penalty = 0, rule;
+    if (H >= 60){ penalty = 0; rule = "Distribution at age 59½ or later — no early-distribution penalty"; }
+    else if (use === "college"){ penalty = 0; rule = "Qualified higher education exception — no 10% penalty (ordinary income tax still applies)"; }
+    else if (use === "first_home"){
+      const exempt_share = bal_h > 0 ? Math.min(first_home_exempt, bal_h) / bal_h : 0;
+      penalty = r2(taxable * (1 - exempt_share) * penalty_rate);
+      rule = "First-time homebuyer: up to $10,000 of the distribution is exempt from the 10% penalty";
+    } else {
+      penalty = r2(taxable * penalty_rate);
+      rule = "10% additional tax on the taxable portion — before age 59½ without an exception";
+    }
+    const after_tax = bal_h - fed - st - penalty;
+    trump = {mode: "Distribution at age " + H, balance_at_h: bal_h, basis_at_h: basis_h, taxable_at_h: taxable,
+      raw_balance_at_h: raw_bal_h, raw_basis_at_h: raw_basis_h, raw_taxable_at_h: raw_taxable_h,
+      dist_total_tax: fed + st + penalty, dist_after_tax: after_tax, withdrawal_amount: bal_h,
+      federal_tax: fed, state_tax: st, penalty: penalty, state_recapture: 0, annual_tax: 0, conversion_tax: 0,
+      penalty_rule: rule, after_tax_value: after_tax, pre_tax_value: bal_h};
+  }
+
+  // sensitivity: convert at 18 and hold to 60
+  const b18s = balAt("trump", 18);
+  const bal18s = b18s[0], basis18s = b18s[1], taxable18s = Math.max(0, bal18s - basis18s);
+  const rc_fed18 = r2(taxable18s * r_co), rc_state18 = r2(taxable18s * r_st), rc_tax18 = rc_fed18 + rc_state18;
+  const rc_roth60 = r2(bal18s * Math.pow(1 + net, 60 - 18));
+  const trad60 = Math.max(0, trump_60 - last.trump_basis_end);
+  const hold_fed60 = r2(trad60 * r_co), hold_state60 = r2(trad60 * r_st);
+  const hold_tax60 = hold_fed60 + hold_state60;
+  const hold_after_tax60 = r2(trump_60 - hold_fed60 - hold_state60);
+  const trump_sensitivity = {bal18: bal18s, basis18: basis18s, taxable18: taxable18s, fed18: rc_fed18,
+    state18: rc_state18, tax18: rc_tax18, roth60: rc_roth60, net: r2(rc_roth60 - out_trump - rc_tax18),
+    hold_bal60: trump_60, hold_taxable60: trad60, hold_fed60: hold_fed60, hold_state60: hold_state60,
+    hold_tax60: hold_tax60, hold_after_tax60: hold_after_tax60,
+    hold_net: r2(hold_after_tax60 - out_trump), rc_advantage: r2(rc_roth60 - hold_after_tax60)};
+
+  const trump_total_tax = r2(trump.federal_tax + trump.state_tax + trump.penalty + trump.state_recapture + trump.annual_tax);
+  const trump_net = r2(trump.after_tax_value - out_trump - trump.conversion_tax - trump.annual_tax);
+  trump.total_tax_cost = trump_total_tax; trump.out_of_pocket = out_trump; trump.free_money = free_trump;
+  trump.state_savings_total = 0; trump.net_family_gain = trump_net;
+  trump.tax_drag_pct = trump.pre_tax_value > 0 ? trump_total_tax / trump.pre_tax_value : 0;
+  trump.multiple = out_trump > 0 ? trump.after_tax_value / out_trump : 0;
+
+  // ---------------- 529 Plan ----------------
+  const pRaw = balAt("p529", H);
+  const p_bal_h = pRaw[0], p_basis_h = pRaw[1];
+  const p_earn_h = Math.max(0, p_bal_h - p_basis_h);
+  const rs = Math.max(18, cy + 4, 15);
+  const rollover_active = (use === "roth_rollover") && (H >= rs + 5);
+
+  const roll_rows = [];
+  let roll_total = 0, roll_rem_at_h = 0, roll_roth_at_h = 0, roll_basis_rem = 0, roll_earn_rem = 0;
+  {
+    const rb = balAt("p529", rs);
+    let B = rb[0], b = rb[1], roth = 0, cum_roll = 0;
+    for (let k = 0; k < 5; k++){
+      const age = rs + k;
+      let amt = Math.min(roth_annual, roth_lifetime - cum_roll, B);
+      amt = r2(Math.max(0, amt));
+      const basis_part = B > 0 ? r2(amt * (b / B)) : 0;
+      const b_rem = b - basis_part;
+      const b_after = B - amt;
+      const roth_base = roth + amt;
+      const roth_end = roth_base + r2(roth_base * net);
+      const b_next = b_after + r2(b_after * net);
+      roll_rows.push({age: age, cal_year: birth + age, begin_balance: B, begin_basis: b, rollover: amt,
+        basis_portion: basis_part, remaining_after: b_after, basis_after: b_rem, roth_begin: roth,
+        roth_end: roth_end, balance_next: b_next, cum_rollover: cum_roll + amt});
+      cum_roll = r2(cum_roll + amt); B = b_next; b = b_rem; roth = roth_end;
+    }
+    const n_post = H - (rs + 5);
+    const pfactor = Math.pow(1 + net, n_post);
+    roll_rem_at_h = r2(B * pfactor);
+    roll_roth_at_h = r2(roth * pfactor);
+    roll_basis_rem = b;
+    roll_earn_rem = Math.max(0, roll_rem_at_h - roll_basis_rem);
+    roll_total = cum_roll;
+  }
+  const roll_fed = r2(roll_earn_rem * r_co), roll_pen = r2(roll_earn_rem * penalty_rate), roll_st = r2(roll_earn_rem * r_st);
+  const denom = roll_rem_at_h + roll_total;
+  const roll_recap = denom > 0 ? r2(state_savings_total * (roll_rem_at_h / denom)) : 0;
+  const roll_tax = roll_fed + roll_pen + roll_st + roll_recap;
+  const roll_after = r2((roll_rem_at_h - roll_fed - roll_pen - roll_st - roll_recap) + roll_roth_at_h);
+  const roll_pre = r2(roll_rem_at_h + roll_roth_at_h);
+
+  let base_fed, base_pen, base_st, base_recap;
+  if (use === "college"){ base_fed = 0; base_pen = 0; base_st = 0; base_recap = 0; }
+  else {
+    base_fed = r2(p_earn_h * r_co); base_pen = r2(p_earn_h * penalty_rate); base_st = r2(p_earn_h * r_st);
+    base_recap = p_bal_h > 0 ? state_savings_total : 0;
+  }
+  const base_total = base_fed + base_pen + base_st + base_recap;
+  const base_after = p_bal_h - base_total;
+
+  let p_mode, p_fed, p_pen, p_st, p_recap, p_after, p_pre, p_nonqual_amount, p_qualified, p_flag;
+  if (use === "college"){
+    p_mode = "Qualified higher education withdrawal"; p_fed = 0; p_pen = 0; p_st = 0; p_recap = 0;
+    p_after = base_after; p_pre = p_bal_h; p_nonqual_amount = 0; p_qualified = true;
+    p_flag = "Qualified — federal (and generally state) tax-free";
+  } else if (rollover_active){
+    p_mode = "529→Roth rollover + non-qualified remainder at age " + H;
+    p_fed = roll_fed; p_pen = roll_pen; p_st = roll_st; p_recap = roll_recap; p_after = roll_after; p_pre = roll_pre;
+    p_nonqual_amount = roll_rem_at_h; p_qualified = false; p_flag = "Rollover qualified; remainder non-qualified";
+  } else {
+    p_mode = "Non-qualified withdrawal at age " + H;
+    p_fed = base_fed; p_pen = base_pen; p_st = base_st; p_recap = base_recap; p_after = base_after; p_pre = p_bal_h;
+    p_nonqual_amount = p_bal_h; p_qualified = false;
+    p_flag = "Non-qualified — earnings taxed + 10% penalty + state recapture estimate";
+  }
+  const p529 = {mode: p_mode, qualified: p_qualified, status: p_flag,
+    balance_at_h: p_bal_h, basis_at_h: p_basis_h, earnings_at_h: p_earn_h,
+    earnings_ratio: p_bal_h > 0 ? p_earn_h / p_bal_h : 0, nonqual_amount: p_nonqual_amount,
+    federal_tax: p_fed, penalty: p_pen, state_tax: p_st, state_recapture: p_recap, annual_tax: 0, conversion_tax: 0,
+    penalty_rule: p_flag, after_tax_value: p_after, pre_tax_value: p_pre, out_of_pocket: out_p529, free_money: 0,
+    state_savings_total: state_savings_total, rollover_start_age: rs, rollover_active: rollover_active,
+    rollover_rows: roll_rows, rollover_total: roll_total, rollover_remainder_at_h: roll_rem_at_h,
+    rollover_remainder_basis: roll_basis_rem, rollover_remainder_earnings: roll_earn_rem,
+    rollover_roth_at_h: roll_roth_at_h, rollover_fed: roll_fed, rollover_penalty: roll_pen,
+    rollover_state_tax: roll_st, rollover_recapture: roll_recap, rollover_tax: roll_tax,
+    rollover_after_tax: roll_after, rollover_pre_tax: roll_pre, base_fed: base_fed, base_penalty: base_pen,
+    base_state_tax: base_st, base_recapture: base_recap, base_total_tax: base_total, base_after_tax: base_after};
+  const p_total_tax = r2(p529.federal_tax + p529.state_tax + p529.penalty + p529.state_recapture);
+  const p_net = r2(p529.after_tax_value + state_savings_total - out_p529);
+  p529.total_tax_cost = p_total_tax; p529.net_family_gain = p_net;
+  p529.tax_drag_pct = p529.pre_tax_value > 0 ? p_total_tax / p529.pre_tax_value : 0;
+  p529.multiple = out_p529 > 0 ? p529.after_tax_value / out_p529 : 0;
+
+  // ---------------- Custodial UTMA ----------------
+  const uRaw = balAt("utma", H);
+  const u_bal_h = uRaw[0], u_basis_h = uRaw[1];
+  const u_gain = Math.max(0, u_bal_h - u_basis_h);
+  let u_fed, u_kiddie, u_rule, u_slice2 = 0, u_slice3 = 0;
+  if (H <= kiddie_end){
+    const s2 = Math.min(Math.max(u_gain - k0, 0), k0);
+    const s3 = Math.max(u_gain - k2, 0);
+    u_slice2 = s2; u_slice3 = s3;
+    u_fed = r2(s2 * r_cl) + r2(s3 * r_pl);
+    u_kiddie = true;
+    u_rule = "Kiddie Tax (age " + H + " is within the kiddie-tax years) — excess gain taxed at the parents' LTCG rate";
+  } else {
+    u_fed = r2(u_gain * r_cl);
+    u_kiddie = false;
+    u_rule = "Long-term capital gain at the child's own LTCG rate (past the Kiddie Tax years)";
+  }
+  const u_st = r2(u_gain * r_st);
+  const u_annual = cumTaxBefore(H);
+  const utma = {mode: "UTMA sale at age " + H, balance_at_h: u_bal_h, basis_at_h: u_basis_h,
+    realized_gain: u_gain, slice2: u_slice2, slice3: u_slice3,
+    fed_annual_cum: r2(cumFedBefore(H)), state_annual_cum: r2(cumStateBefore(H)),
+    kiddie_applied: u_kiddie, federal_tax: u_fed, state_tax: u_st, penalty: 0, state_recapture: 0,
+    annual_tax: r2(u_annual), conversion_tax: 0, penalty_rule: u_rule, after_tax_value: u_bal_h - u_fed - u_st,
+    pre_tax_value: u_bal_h, out_of_pocket: out_utma, free_money: 0, state_savings_total: 0};
+  const u_total_tax = r2(utma.federal_tax + utma.state_tax + utma.annual_tax);
+  utma.total_tax_cost = u_total_tax;
+  utma.net_family_gain = r2(utma.after_tax_value - out_utma - utma.annual_tax);
+  utma.tax_drag_pct = utma.pre_tax_value > 0 ? u_total_tax / utma.pre_tax_value : 0;
+  utma.multiple = out_utma > 0 ? utma.after_tax_value / out_utma : 0;
+
+  // ---------------- summary ----------------
+  const options = {trump: trump, p529: p529, utma: utma};
+  const order = ["trump", "p529", "utma"];
+  const ranked = order.slice().sort(function(a, b){
+    const d = options[b].net_family_gain - options[a].net_family_gain;
+    return d !== 0 ? d : order.indexOf(a) - order.indexOf(b);
+  });
+  const winner = ranked[0], second = ranked[1], loser = ranked[2];
+  const winner_margin = r2(options[winner].net_family_gain - options[second].net_family_gain);
+  const best = options[winner].net_family_gain;
+  order.forEach(function(k){
+    const o = options[k];
+    let cnt = 0;
+    order.forEach(function(kk){ if (kk !== k && options[kk].net_family_gain > o.net_family_gain) cnt++; });
+    o.rank = 1 + cnt; o.vs_best = r2(o.net_family_gain - best); o.option_name = OPTION_NAMES[k];
+  });
+  const maxOf = Math.max(trump.net_family_gain, p529.net_family_gain, utma.net_family_gain);
+  const minOf = Math.min(trump.net_family_gain, p529.net_family_gain, utma.net_family_gain);
+  const summary = {winner: winner, winner_name: OPTION_NAMES[winner], winner_short: OPTION_SHORT[winner],
+    winner_margin: winner_margin, runner_up: second, runner_up_name: OPTION_NAMES[second], last: loser,
+    trump_vs_529: r2(trump.net_family_gain - p529.net_family_gain),
+    trump_vs_utma: r2(trump.net_family_gain - utma.net_family_gain),
+    p529_vs_utma: r2(p529.net_family_gain - utma.net_family_gain),
+    trump_after_tax_vs_529: r2(trump.after_tax_value - p529.after_tax_value),
+    trump_after_tax_vs_utma: r2(trump.after_tax_value - utma.after_tax_value),
+    p529_after_tax_vs_utma: r2(p529.after_tax_value - utma.after_tax_value),
+    pre_tax_max: r2(Math.max(trump.pre_tax_value, p529.pre_tax_value, utma.pre_tax_value)),
+    net_max: r2(maxOf), net_min: r2(minOf), net_spread: r2(maxOf - minOf)};
+
+  const capacity = {pilot_eligible: pilot_eligible, pilot_seed: pilot, pilot_birth_min: PILOT_BIRTH_MIN,
+    pilot_birth_max: PILOT_BIRTH_MAX, trump_annual_limit: trump_annual, trump_employer_limit: trump_employer,
+    employer_per_year: employer_yr, parent_room_per_year: parent_room, parent_year0: schedule[0].trump_parent,
+    parent_per_year: schedule[1].trump_parent, excess_year0: r2(Math.max(0, schedule[0].parent_gross - schedule[0].trump_parent)),
+    excess_per_year: r2(Math.max(0, schedule[1].parent_gross - schedule[1].trump_parent)),
+    employer_total: employer_total, pilot_total: pilot_total, free_money_total: free_trump,
+    out_of_pocket_total: out_trump, basis_total: r2(out_trump), zero_basis_total: r2(employer_total + pilot_total),
+    contributions_total: r2(out_trump + free_trump),
+    growth_period_end_year: birth + 17, post_growth_start_year: birth + 18,
+    expense_ratio_pct: s.expense_ratio_pct, expense_cap_pct: 0.10, fund_ok: s.expense_ratio_pct <= 0.10 + 1e-12};
+
+  return {inputs: s, tax_year: ty, use_case: use, use_case_label: USE_CASES[use], horizon_age: H,
+    k0: k0, k2: k2, elect_lo: elect_lo, elect_hi: elect_hi, roth_annual: roth_annual, ira_base: ira_base,
+    roth_lifetime: roth_lifetime, penalty_rate: penalty_rate, first_home_exempt: first_home_exempt,
+    net_return: net, net_return_pct: net_pct, rollover_start_age: rs, rollover_active: rollover_active,
+    schedule: schedule, snapshot: snapshot, capacity: capacity, trump: trump, trump_sensitivity: trump_sensitivity,
+    p529: p529, utma: utma, summary: summary};
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+function el(id){ return document.getElementById(id); }
+function setText(id, t){ const e = el(id); if (e) e.textContent = t; }
+function fmt0(v){ const n = Math.round(Number(v) || 0); return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US"); }
+function fmt2(v){ const x = Number(v) || 0; const n = Math.round(x * 100) / 100; const s = Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); return (n < 0 ? "-$" : "$") + s; }
+function fmtSign(v){ const x = Number(v) || 0; const n = Math.round(x * 100) / 100; return (n > 0 ? "+" : n < 0 ? "-" : "") + "$" + Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function fmtPct(v, d){ return ((Number(v) || 0) * 100).toFixed(d === undefined ? 1 : d) + "%"; }
+function fmtMult(v){ return (Number(v) || 0).toFixed(2) + "x"; }
+
+let currentPreset = "default";
+
+function readInputs(){
+  const s = clone(DEMO);
+  s.tax_year = Number(document.querySelector("#segYear button.active").dataset.year);
+  s.birth_year = Math.round(num(el("birthYear").value, DEMO.birth_year));
+  s.pilot_opt_in = el("pilotOptIn").checked;
+  s.use_case = el("useCase").value;
+  s.horizon_age = Number(document.querySelector("#segHorizon button.active").dataset.horizon);
+  s.contrib_years = Math.round(num(el("contribYears").value, DEMO.contrib_years));
+  s.initial_parent = num(el("initialParent").value, 0);
+  s.annual_parent = num(el("annualParent").value, 0);
+  s.annual_employer = num(el("annualEmployer").value, 0);
+  s.expected_return_pct = num(el("expReturn").value, 7);
+  s.dividend_yield_pct = num(el("divYield").value, 1.2);
+  s.expense_ratio_pct = num(el("expense").value, 0.08);
+  s.parent_ord_pct = num(el("parentOrd").value, 24);
+  s.parent_ltcg_pct = num(el("parentLtcg").value, 15);
+  s.child_ord_pct = num(el("childOrd").value, 12);
+  s.child_ltcg_pct = num(el("childLtcg").value, 0);
+  s.state_rate_pct = num(el("stateRate").value, 5);
+  s.state_cap = num(el("stateCap").value, 0);
+  s.kiddie_end_age = Number(el("kiddieAge").value) === 23 ? 23 : 18;
+  return normalize(s);
+}
+
+function setSegYear(y){
+  document.querySelectorAll("#segYear button").forEach(function(b){ b.classList.toggle("active", Number(b.dataset.year) === y); });
+}
+function setSegHorizon(h){
+  document.querySelectorAll("#segHorizon button").forEach(function(b){ b.classList.toggle("active", Number(b.dataset.horizon) === h); });
+}
+
+function writeInputs(s){
+  s = normalize(s);
+  setSegYear(s.tax_year);
+  el("birthYear").value = s.birth_year;
+  el("pilotOptIn").checked = !!s.pilot_opt_in;
+  el("useCase").value = s.use_case;
+  setSegHorizon(s.horizon_age);
+  el("contribYears").value = s.contrib_years;
+  el("initialParent").value = s.initial_parent;
+  el("annualParent").value = s.annual_parent;
+  el("annualEmployer").value = s.annual_employer;
+  el("expReturn").value = s.expected_return_pct;
+  el("divYield").value = s.dividend_yield_pct;
+  el("expense").value = s.expense_ratio_pct;
+  el("parentOrd").value = s.parent_ord_pct;
+  el("parentLtcg").value = s.parent_ltcg_pct;
+  el("childOrd").value = s.child_ord_pct;
+  el("childLtcg").value = s.child_ltcg_pct;
+  el("stateRate").value = s.state_rate_pct;
+  el("stateCap").value = s.state_cap;
+  el("kiddieAge").value = String(s.kiddie_end_age);
+  render();
+}
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function render(){
+  const s = readInputs();
+  const r = compute(s);
+  window.__moatools = r;
+  window.__moatoolsScenario = clone(s);
+
+  // ---- input hints ----
+  setText("yearHint", s.tax_year === 2026 ? "Tier 1 $1,350 · parent rate above $2,700" : "Tier 1 $1,400 · parent rate above $2,800");
+  const pe = r.capacity.pilot_eligible;
+  setText("pilotHint", pe ? "Pilot-eligible: YES — born 2025–2028" : "Not pilot-eligible — born outside 2025–2028");
+  const h = r.horizon_age;
+  setText("horizonHint", "Withdrawal at the start of the calendar year the child turns " + h + " (" + (s.birth_year + h) + ").");
+  setText("employerHint", "Used " + fmt2(r.capacity.employer_per_year) + "/yr (cap $2,500) · counts toward the $5,000 limit · zero basis");
+  setText("expenseHint", r.capacity.fund_ok ? "Eligible index fund — within the 0.10% cap." : "Above the 0.10% cap allowed in a §530A Trump Account.");
+  setText("resultHint", "Tax year " + s.tax_year + " · " + r.use_case_label + " · horizon age " + h + " · net return " + fmtPct(r.net_return, 2));
+
+  const t = r.trump, p = r.p529, u = r.utma, sm = r.summary;
+
+  // ---- KPIs ----
+  setText("kpiWinner", sm.winner_short);
+  setText("kpiWinnerSub", "+" + fmt2(sm.winner_margin).replace("$", "$") + " ahead of " + OPTION_SHORT[sm.runner_up] + " · " + r.use_case_label + " at age " + h);
+  setText("kpiNetT", fmt2(t.net_family_gain));
+  setText("kpiNetTSub", "after-tax " + fmt2(t.after_tax_value) + " · tax " + fmt2(t.total_tax_cost));
+  setText("kpiNet5", fmt2(p.net_family_gain));
+  setText("kpiNet5Sub", "after-tax " + fmt2(p.after_tax_value) + " + state " + fmt2(p.state_savings_total) + " − out-of-pocket " + fmt2(p.out_of_pocket));
+  setText("kpiNetU", fmt2(u.net_family_gain));
+  setText("kpiNetUSub", "after-tax " + fmt2(u.after_tax_value) + " − annual tax " + fmt2(u.annual_tax));
+
+  setText("miniFree", fmt2(r.capacity.free_money_total));
+  setText("miniFreeSub", "pilot " + fmt2(r.capacity.pilot_total) + " + §128 employer " + fmt2(r.capacity.employer_total));
+  setText("miniState", fmt2(p.state_savings_total));
+  setText("miniStateSub", "state rate " + fmtPct(pctRateSafe(s.state_rate_pct), 2) + " · cap " + fmt0(s.state_cap) + "/yr");
+  setText("miniDrag", fmt2(u.annual_tax));
+  setText("miniDragSub", "Kiddie Tax on qualified dividends to age " + h);
+  setText("miniPre", fmt2(sm.pre_tax_max));
+  setText("miniPreSub", "Trump " + fmt0(t.pre_tax_value) + " · 529 " + fmt0(p.pre_tax_value) + " · UTMA " + fmt0(u.pre_tax_value));
+
+  // ---- rule cards ----
+  setText("cardBadgeT", t.mode.indexOf("Roth") === 0 ? "Roth" : "Taxable at " + h);
+  setText("cardModeT", t.mode);
+  setText("cardTextT", t.penalty_rule + " · basis " + fmt2(t.basis_at_h) + " · zero-basis + earnings " + fmt2(Math.max(0, (t.mode.indexOf("Roth") === 0 ? t.conversion_balance - t.conversion_basis : t.raw_balance_at_h - t.raw_basis_at_h))));
+  setText("cardAfterT", fmt2(t.after_tax_value));
+  setText("cardTaxT", fmt2(t.total_tax_cost));
+
+  setText("cardBadge5", p.qualified ? "Qualified" : (p.rollover_active ? "Rollover" : "Non-qualified"));
+  setText("cardMode5", p.mode);
+  setText("cardText5", p.status + " · earnings " + fmt2(p.earnings_at_h) + " · rollover starts age " + r.rollover_start_age);
+  setText("cardAfter5", fmt2(p.after_tax_value));
+  setText("cardTax5", fmt2(p.total_tax_cost));
+
+  setText("cardBadgeU", u.kiddie_applied ? "Kiddie Tax" : "Child's rate");
+  setText("cardModeU", u.mode);
+  setText("cardTextU", u.penalty_rule + " · unrealized gain " + fmt2(u.realized_gain));
+  setText("cardAfterU", fmt2(u.after_tax_value));
+  setText("cardTaxU", fmt2(u.total_tax_cost));
+
+  renderBreakdown(r);
+  renderCompareChart(r);
+  renderPathChart(r);
+  renderSchedule(r);
+  updatePresetHighlight();
+}
+
+function pctRateSafe(p){ return Number(p) / 100; }
+
+function renderBreakdown(r){
+  const t = r.trump, p = r.p529, u = r.utma;
+  const rows = [
+    ["Parent out-of-pocket (total)", t.out_of_pocket, p.out_of_pocket, u.out_of_pocket, "oop", false],
+    ["Free money inside the account (pilot + §128 employer)", t.free_money, 0, 0, "free", false],
+    ["State 529 tax savings received (outside the account)", 0, p.state_savings_total, 0, "state_sav", false],
+    ["Pre-tax value at horizon", t.pre_tax_value, p.pre_tax_value, u.pre_tax_value, "pre", false],
+    ["Federal income tax", t.federal_tax, p.federal_tax, u.federal_tax, "fed", false],
+    ["State income tax", t.state_tax, p.state_tax, u.state_tax, "state", false],
+    ["10% additional tax (penalty)", t.penalty, p.penalty, 0, "pen", false],
+    ["State recapture estimate", 0, p.state_recapture, 0, "recap", false],
+    ["Annual dividend tax during growth", 0, 0, u.annual_tax, "annual", false],
+    ["Total tax cost", t.total_tax_cost, p.total_tax_cost, u.total_tax_cost, "total_tax", true],
+    ["After-tax value at horizon", t.after_tax_value, p.after_tax_value, u.after_tax_value, "after", true],
+    ["Net family gain", t.net_family_gain, p.net_family_gain, u.net_family_gain, "net", true],
+    ["Rank (1 = best)", t.rank, p.rank, u.rank, "rank", false],
+    ["Versus the best option", t.vs_best, p.vs_best, u.vs_best, "vs_best", false],
+    ["Effective tax drag (total tax ÷ pre-tax value)", t.tax_drag_pct, p.tax_drag_pct, u.tax_drag_pct, "drag", false],
+    ["Multiple on out-of-pocket", t.multiple, p.multiple, u.multiple, "mult", false]
+  ];
+  let html = "";
+  rows.forEach(function(row){
+    const cls = row[5] ? ' class="total"' : "";
+    const keys = ["T", "5", "U"];
+    let cells = "";
+    for (let i = 0; i < 3; i++){
+      const v = row[i + 1];
+      let txt;
+      if (row[4] === "rank") txt = String(v);
+      else if (row[4] === "drag") txt = fmtPct(v, 1);
+      else if (row[4] === "mult") txt = fmtMult(v);
+      else if (row[4] === "vs_best") txt = fmtSign(v);
+      else txt = fmt2(v);
+      const c = (row[4] === "vs_best" && v < 0) ? ' class="neg"' : (row[4] === "vs_best" && v > 0 ? ' class="pos"' : "");
+      cells += '<td id="bd-' + row[4] + '-' + keys[i] + '"' + c + '>' + txt + '</td>';
+    }
+    html += '<tr' + cls + '><td>' + row[0] + '</td>' + cells + '</tr>';
+  });
+  el("breakdownBody").innerHTML = html;
+
+  const w = r.summary.winner;
+  const note = el("winnerNote");
+  note.innerHTML = "<b>" + r.summary.winner_name + "</b> leads by <b>" + fmt2(r.summary.winner_margin) + "</b> in net family gain. " +
+    "Trump vs 529: " + fmtSign(r.summary.trump_vs_529) + " · Trump vs UTMA: " + fmtSign(r.summary.trump_vs_utma) + " · 529 vs UTMA: " + fmtSign(r.summary.p529_vs_utma) + ". " +
+    (w === "trump" ? "The Trump Account's lead comes from the $1,000 pilot seed and §128 employer money (zero-basis, but free)." :
+     w === "p529" ? "The 529 wins here — usually because the use case is qualified education, or the parent contribution alone does not justify the ordinary-income tax on the Trump Account." :
+     "The Custodial UTMA wins here — usually because the child's own LTCG rate is low and the horizon is short.");
+}
+
+function renderCompareChart(r){
+  const t = r.trump, p = r.p529, u = r.utma;
+  const W = 1000, H = 300, ml = 72, mr = 20, mt = 24, mb = 44;
+  const iw = W - ml - mr, ih = H - mt - mb;
+  const vals = [t.after_tax_value, t.net_family_gain, p.after_tax_value, p.net_family_gain, u.after_tax_value, u.net_family_gain];
+  const maxVal = Math.max.apply(null, vals.concat([1]));
+  const groups = [["Trump §530A", t.after_tax_value, t.net_family_gain], ["529 Plan", p.after_tax_value, p.net_family_gain], ["Custodial UTMA", u.after_tax_value, u.net_family_gain]];
+  const slot = iw / groups.length, bw = Math.min(70, slot / 3.2);
+  let out = "";
+  for (let g = 0; g <= 4; g++){
+    const v = maxVal * g / 4;
+    const y = mt + ih - (v / maxVal) * ih;
+    out += '<line x1="' + ml + '" y1="' + y.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + y.toFixed(1) + '" stroke="#e5eaf1" stroke-width="1"/>';
+    out += '<text x="' + (ml - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748b">' + fmtShort(v) + '</text>';
+  }
+  out += '<line x1="' + ml + '" y1="' + (mt + ih) + '" x2="' + (W - mr) + '" y2="' + (mt + ih) + '" stroke="#94a3b8" stroke-width="1.2"/>';
+  groups.forEach(function(gr, i){
+    const cx = ml + slot * i + slot / 2;
+    const x1 = cx - bw - 3, x2 = cx + 3;
+    const h1 = Math.max(1, (gr[1] / maxVal) * ih), h2 = Math.max(1, (gr[2] / maxVal) * ih);
+    out += '<rect class="bar after" x="' + x1.toFixed(1) + '" y="' + (mt + ih - h1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h1.toFixed(1) + '" rx="3" fill="#1d4ed8"/>';
+    out += '<rect class="bar net" x="' + x2.toFixed(1) + '" y="' + (mt + ih - h2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h2.toFixed(1) + '" rx="3" fill="#0f766e"/>';
+    out += '<text x="' + (x1 + bw / 2).toFixed(1) + '" y="' + (mt + ih - h1 - 4).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">' + fmtShort(gr[1]) + '</text>';
+    out += '<text x="' + (x2 + bw / 2).toFixed(1) + '" y="' + (mt + ih - h2 - 4).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e">' + fmtShort(gr[2]) + '</text>';
+    out += '<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">' + gr[0] + '</text>';
+  });
+  el("cmpChart").innerHTML = out;
+}
+
+function fmtShort(v){
+  const n = Math.abs(v);
+  if (n >= 1000000) return (v < 0 ? "-$" : "$") + (n / 1000000).toFixed(2) + "M";
+  if (n >= 1000) return (v < 0 ? "-$" : "$") + Math.round(n / 1000) + "k";
+  return (v < 0 ? "-$" : "$") + Math.round(n);
+}
+
+function renderPathChart(r){
+  const W = 1000, H = 320, ml = 70, mr = 16, mt = 24, mb = 46;
+  const splitX = 690, gap = 34;
+  const iwA = splitX - 30 - ml, ih = H - mt - mb;
+  const rows = r.schedule;
+  const n = rows.length;
+  const series = {
+    trump: rows.map(function(x){ return x.trump_end; }),
+    p529: rows.map(function(x){ return x.p529_end; }),
+    utma: rows.map(function(x){ return x.utma_end; })
+  };
+  const maxA = Math.max.apply(null, series.trump.concat(series.p529, series.utma, [1]));
+  function X(i){ return ml + (n === 1 ? 0 : i * iwA / (n - 1)); }
+  function YA(v){ return mt + ih - (v / maxA) * ih; }
+  let out = "";
+  // ---- panel A: ages 0..30 ----
+  out += '<text x="' + ml + '" y="' + (mt - 8) + '" font-size="11.5" font-weight="800" fill="#334155">AGES 0–30 · year-by-year balances</text>';
+  for (let g = 0; g <= 4; g++){
+    const v = maxA * g / 4;
+    out += '<line x1="' + ml + '" y1="' + YA(v).toFixed(1) + '" x2="' + (splitX - 30) + '" y2="' + YA(v).toFixed(1) + '" stroke="#e5eaf1"/>';
+    out += '<text x="' + (ml - 8) + '" y="' + (YA(v) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748b">' + fmtShort(v) + '</text>';
+  }
+  rows.forEach(function(row, i){
+    if (row.age % 5 === 0 || row.age === r.horizon_age){
+      out += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="10" fill="#64748b">' + row.age + '</text>';
+    }
+  });
+  out += '<text x="' + ((ml + splitX - 30) / 2).toFixed(1) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="10.5" fill="#64748b">Age (Dec 31)</text>';
+  const hi = r.horizon_age;
+  if (hi >= 0 && hi <= 30){
+    out += '<line x1="' + X(hi).toFixed(1) + '" y1="' + mt + '" x2="' + X(hi).toFixed(1) + '" y2="' + (mt + ih) + '" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    out += '<text x="' + (X(hi) + 4).toFixed(1) + '" y="' + (mt + 12) + '" font-size="10" font-weight="700" fill="#64748b">horizon ' + hi + '</text>';
+  }
+  [["trump", "#1d4ed8"], ["p529", "#0f766e"], ["utma", "#d97706"]].forEach(function(sp){
+    const pts = series[sp[0]].map(function(v, i){ return X(i).toFixed(1) + "," + YA(v).toFixed(1); }).join(" ");
+    out += '<polyline class="line" data-series="' + sp[0] + '" points="' + pts + '" fill="none" stroke="' + sp[1] + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  });
+  // ---- panel B: age-60 snapshot bars ----
+  const b0 = splitX + gap, b1 = W - mr;
+  const bw = (b1 - b0) / 3;
+  const snaps = [["Trump", r.snapshot.trump_60, "#1d4ed8"], ["529", r.snapshot.p529_60, "#0f766e"], ["UTMA", r.snapshot.utma_60, "#d97706"]];
+  const maxB = Math.max(r.snapshot.trump_60, r.snapshot.p529_60, r.snapshot.utma_60, 1);
+  out += '<text x="' + ((b0 + b1) / 2).toFixed(1) + '" y="' + (mt - 8) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">AGE 60 SNAPSHOT</text>';
+  out += '<line x1="' + (b0 - gap / 2) + '" y1="' + mt + '" x2="' + (b0 - gap / 2) + '" y2="' + (mt + ih) + '" stroke="#e2e8f0" stroke-width="1.5"/>';
+  snaps.forEach(function(sp, i){
+    const h = Math.max(2, (sp[1] / maxB) * ih);
+    const x = b0 + i * bw + bw * 0.18;
+    const w = bw * 0.64;
+    out += '<rect class="snapbar" x="' + x.toFixed(1) + '" y="' + (mt + ih - h).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + sp[2] + '" opacity="0.9"/>';
+    out += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (mt + ih - h - 5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + sp[2] + '">' + fmtShort(sp[1]) + '</text>';
+    out += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="10" fill="#64748b">' + sp[0] + '</text>';
+  });
+  out += '<text x="' + ((b0 + b1) / 2).toFixed(1) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="10.5" fill="#64748b">Pre-tax balance at age 60</text>';
+  el("pathChart").innerHTML = out;
+}
+
+function renderSchedule(r){
+  const rows = [];
+  r.schedule.forEach(function(row){ rows.push({age: row.age, year: row.cal_year, parent: row.parent_gross, emp: row.employer,
+    pilot: row.pilot, trump: row.trump_end, p529: row.p529_end, utma: row.utma_end, tax: row.utma_annual_tax, sav: row.p529_state_cum}); });
+  rows.push({age: 60, year: r.inputs.birth_year + 60, parent: 0, emp: 0, pilot: 0, trump: r.snapshot.trump_60,
+    p529: r.snapshot.p529_60, utma: r.snapshot.utma_60, tax: null, sav: null});
+  let html = "";
+  rows.forEach(function(row){
+    const isSnap = row.age === 60;
+    const isHor = row.age === r.horizon_age;
+    const cls = isSnap ? ' class="sub"' : (isHor ? ' class="horizon"' : "");
+    html += '<tr' + cls + ' data-age="' + row.age + '"><td>' + row.age + (isSnap ? " (snapshot)" : "") + '</td><td>' + row.year + '</td>' +
+      '<td>' + fmt2(row.parent) + '</td><td>' + fmt2(row.emp) + '</td><td>' + fmt2(row.pilot) + '</td>' +
+      '<td>' + fmt2(row.trump) + '</td><td>' + fmt2(row.p529) + '</td><td>' + fmt2(row.utma) + '</td>' +
+      '<td>' + (row.tax === null ? "—" : fmt2(row.tax)) + '</td><td>' + (row.sav === null ? "—" : fmt2(row.sav)) + '</td></tr>';
+  });
+  document.querySelector("#schedTable tbody").innerHTML = html;
+}
+
+function updatePresetHighlight(){
+  document.querySelectorAll("#presetBar .chip[data-preset]").forEach(function(b){
+    b.classList.toggle("active", b.dataset.preset === currentPreset);
+  });
+}
+
+/* =====================================================================
+   EXPORT / IMPORT
+   ===================================================================== */
+function download(filename, text, mime){
+  const blob = new Blob([text], {type: mime || "text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.style.display = "none";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+}
+function csvCell(v){
+  const s = String(v === null || v === undefined ? "" : v);
+  if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function scenarioToCsv(s){
+  const head = ["schema"].concat(SCHEMA_KEYS);
+  const vals = [["moatools-trump-530a-v1", s.tax_year, s.birth_year, s.pilot_opt_in ? "Yes" : "No", USE_CASES[s.use_case],
+    s.horizon_age, s.contrib_years, s.initial_parent, s.annual_parent, s.annual_employer, s.expected_return_pct,
+    s.dividend_yield_pct, s.expense_ratio_pct, s.parent_ord_pct, s.parent_ltcg_pct, s.child_ord_pct, s.child_ltcg_pct,
+    s.state_rate_pct, s.state_cap, s.kiddie_end_age]];
+  return head.join(",") + "\n" + vals[0].map(csvCell).join(",") + "\n";
+}
+function parseCsvLine(line){
+  const out = []; let cur = ""; let q = false;
+  for (let i = 0; i < line.length; i++){
+    const ch = line[i];
+    if (q){ if (ch === '"'){ if (line[i + 1] === '"'){ cur += '"'; i++; } else q = false; } else cur += ch; }
+    else { if (ch === '"') q = true; else if (ch === ","){ out.push(cur); cur = ""; } else cur += ch; }
+  }
+  out.push(cur); return out;
+}
+function scenarioFromCsv(text){
+  const lines = text.replace(/\r/g, "").split("\n").filter(function(l){ return l.trim().length > 0; });
+  if (lines.length < 2) throw new Error("CSV needs a header row and one data row");
+  const head = parseCsvLine(lines[0]).map(function(h){ return h.trim().toLowerCase(); });
+  const row = parseCsvLine(lines[1]);
+  const m = {};
+  head.forEach(function(h, i){ m[h] = row[i] === undefined ? "" : row[i].trim(); });
+  function n(k, d){ const v = parseFloat(m[k]); return isFinite(v) ? v : d; }
+  const ucRaw = m.use_case || "college";
+  const uc = USE_CASE_BY_LABEL[ucRaw] || ucRaw;
+  return normalize({
+    tax_year: n("tax_year", 2026), birth_year: n("birth_year", 2026), pilot_opt_in: truthy(m.pilot_opt_in),
+    use_case: uc, horizon_age: n("horizon_age", DEFAULT_HORIZON[uc] || 18), contrib_years: n("contrib_years", 15),
+    initial_parent: n("initial_parent", 0), annual_parent: n("annual_parent", 0), annual_employer: n("annual_employer", 0),
+    expected_return_pct: n("expected_return_pct", 7), dividend_yield_pct: n("dividend_yield_pct", 1.2),
+    expense_ratio_pct: n("expense_ratio_pct", 0.08), parent_ord_pct: n("parent_ord_pct", 24),
+    parent_ltcg_pct: n("parent_ltcg_pct", 15), child_ord_pct: n("child_ord_pct", 12), child_ltcg_pct: n("child_ltcg_pct", 0),
+    state_rate_pct: n("state_rate_pct", 5), state_cap: n("state_cap", 0), kiddie_end_age: n("kiddie_end_age", 18)
+  });
+}
+function scheduleToCsv(r){
+  const head = ["age","calendar_year","parent_contrib","trump_parent","trump_employer","trump_pilot","trump_begin","trump_end",
+    "trump_basis","p529_begin","p529_end","p529_basis","p529_state_savings","p529_state_cum","utma_begin","utma_end",
+    "utma_basis","utma_dividend","utma_fed_tax","utma_state_tax","utma_annual_tax","utma_tax_cum"];
+  const lines = [head.join(",")];
+  r.schedule.forEach(function(row){
+    lines.push([row.age, row.cal_year, row.parent_gross, row.trump_parent, row.employer, row.pilot, row.trump_begin, row.trump_end,
+      row.trump_basis_end, row.p529_begin, row.p529_end, row.p529_basis_end, row.p529_state_savings, row.p529_state_cum,
+      row.utma_begin, row.utma_end, row.utma_basis_end, row.utma_dividend, row.utma_fed_tax, row.utma_state_tax,
+      row.utma_annual_tax, row.utma_tax_cum].join(","));
+  });
+  lines.push([60, r.inputs.birth_year + 60, 0, 0, 0, 0, r.snapshot.trump_60, r.snapshot.trump_60, r.snapshot.trump_basis_60,
+    r.snapshot.p529_60, r.snapshot.p529_60, r.snapshot.p529_basis_60, 0, r.schedule[30].p529_state_cum, r.snapshot.utma_60,
+    r.snapshot.utma_60, r.snapshot.utma_basis_60, 0, 0, 0, r.snapshot.utma_tax_60].join(","));
+  return lines.join("\n") + "\n";
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+let toastTimer = null;
+function toast(msg){
+  const t = el("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+function init(){
+  document.querySelectorAll("#segYear button").forEach(function(b){
+    b.addEventListener("click", function(){ setSegYear(Number(b.dataset.year)); currentPreset = ""; render(); });
+  });
+  document.querySelectorAll("#segHorizon button").forEach(function(b){
+    b.addEventListener("click", function(){ setSegHorizon(Number(b.dataset.horizon)); currentPreset = ""; render(); });
+  });
+  el("useCase").addEventListener("change", function(){
+    const uc = el("useCase").value;
+    setSegHorizon(DEFAULT_HORIZON[uc] || 18);
+    currentPreset = "";
+    render();
+  });
+  document.querySelectorAll("#presetBar .chip[data-preset]").forEach(function(b){
+    b.addEventListener("click", function(){
+      currentPreset = b.dataset.preset;
+      writeInputs(clone(PRESETS[currentPreset]));
+    });
+  });
+  el("resetDemo").addEventListener("click", function(){
+    currentPreset = "default";
+    writeInputs(clone(DEMO));
+    toast("Reset to the sample household (Taylor & Jordan Brooks, Maya Brooks born 2026, 2026).");
+  });
+  ["birthYear","pilotOptIn","contribYears","initialParent","annualParent","annualEmployer","expReturn","divYield",
+   "expense","parentOrd","parentLtcg","childOrd","childLtcg","stateRate","stateCap","kiddieAge"].forEach(function(id){
+    const e = el(id);
+    if (e){ e.addEventListener("input", function(){ currentPreset = ""; render(); });
+            e.addEventListener("change", function(){ currentPreset = ""; render(); }); }
+  });
+
+  el("btnJson").addEventListener("click", function(){
+    const s = Object.assign({}, window.__moatoolsScenario || readInputs(),
+      {schema: "moatools-trump-530a-v1", persona: PERSONA});
+    download("MoaTools_Trump_530A_Scenario_" + s.tax_year + ".json", JSON.stringify(s, null, 2) + "\n", "application/json");
+    toast("Downloaded JSON scenario.");
+  });
+  el("btnCsv").addEventListener("click", function(){
+    const s = window.__moatoolsScenario || readInputs();
+    download("MoaTools_Trump_530A_Scenario_" + s.tax_year + ".csv", scenarioToCsv(s), "text/csv;charset=utf-8");
+    toast("Downloaded CSV scenario.");
+  });
+  el("btnSchedCsv").addEventListener("click", function(){
+    const r = window.__moatools;
+    if (r){ download("MoaTools_Trump_530A_Schedule_" + r.tax_year + ".csv", scheduleToCsv(r), "text/csv;charset=utf-8");
+      toast("Downloaded growth schedule CSV."); }
+  });
+  el("importFile").addEventListener("change", function(ev){
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = function(){
+      try {
+        const text = String(reader.result || "");
+        const s = /\.json$/i.test(f.name) || text.trim().charAt(0) === "{" ? normalize(JSON.parse(text)) : scenarioFromCsv(text);
+        currentPreset = "";
+        writeInputs(s);
+        toast("Imported " + f.name + " — recalculated.");
+      } catch (err) {
+        toast("Import failed: " + (err && err.message ? err.message : "invalid file"));
+      }
+      ev.target.value = "";
+    };
+    reader.readAsText(f);
+  });
+
+  writeInputs(clone(DEMO));
+  window.__moatoolsCompute = compute;
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+})();
+</script>
+</body>
+</html>

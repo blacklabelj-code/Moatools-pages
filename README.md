@@ -32,3 +32,4 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - US 2026/2027 OBBBA SALT Cap ($40,400 / $40,804) & Itemized vs Standard Deduction Optimizer — `/salt-cap-itemized-optimizer/`
 - Wash-Dry-Fold & Laundry Bag Ticket Studio (PWA) — `/wash-fold-ticket-studio-pwa/`
 - Gym, Martial Arts & Studio Membership Freeze, Guest Pass & Incident Log Studio (PWA) — `/gym-freeze-pass-studio/`
+- Trump Account (§530A) vs 529 vs UTMA Optimizer — `/trump-account-530a-optimizer/`
