@@ -31,3 +31,4 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - US 2026/2027 Car Loan Interest Deduction ($10,000 OBBBA) & Auto Lease vs Buy Planner — `/car-loan-tax-planner/`
 - US 2026/2027 OBBBA SALT Cap ($40,400 / $40,804) & Itemized vs Standard Deduction Optimizer — `/salt-cap-itemized-optimizer/`
 - Wash-Dry-Fold & Laundry Bag Ticket Studio (PWA) — `/wash-fold-ticket-studio-pwa/`
+- Gym, Martial Arts & Studio Membership Freeze, Guest Pass & Incident Log Studio (PWA) — `/gym-freeze-pass-studio/`
