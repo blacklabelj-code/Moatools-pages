@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "MoaTools Marina, Boat Slip, Kayak & Paddleboard Rental Check-In & Waiver Studio",
+  "short_name": "Marina Rental Studio",
+  "description": "Offline marina and rental desk studio: dock and slip board for boat slips, transient dock spots and kayak/SUP launch slots, rental check-in with live timers and late-fee preview, safety gear and PFD checklist, liability waiver with canvas signature, return inspection and damage log with deposit release, printable receipts, slip passes and 80mm QR slip tags, CSV/JSON backup. 100% local data, zero server calls.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EEF4F7",
+  "theme_color": "#0F2233",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "travel"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

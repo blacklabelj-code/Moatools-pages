@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F766E">
+<title>OBBBA 2026–2027 Charitable Deduction (0.5% AGI Floor + $1,000/$2,000 Non-Itemizer) &amp; DAF Bunching Optimizer | MoaTools</title>
+<meta name="description" content="Free US calculator for 2026 and 2027: the OBBBA 0.5% AGI charitable floor and its class ordering, the $1,000/$2,000 non-itemizer cash deduction (IRC §170(p)), the 2/37 high-income cap, and DAF bunching with cash or appreciated long-term stock — compare annual giving, DAF bunching and stock donations over 2 or 3 years.">
+<style>
+  :root{
+    --ink:#0B1220; --ink2:#1E293B; --muted:#5B6B82; --muted2:#8292A8;
+    --line:#E3E9F1; --line2:#EEF2F7; --bg:#F5F7FB; --card:#FFFFFF;
+    --teal:#0F766E; --teal-d:#0B5D56; --teal-l:#E6F5F2; --teal-b:#BFE3DC;
+    --indigo:#4F46E5; --indigo-l:#EEEDFD;
+    --violet:#7C3AED; --violet-l:#F1EBFD; --amber:#D97706; --amber-l:#FDF3E3; --rose:#E11D48; --rose-l:#FDECEF;
+    --green:#0B7A53; --green-l:#E9F7F1;
+    --radius:18px; --shadow:0 1px 2px rgba(11,18,32,.04), 0 8px 24px rgba(11,18,32,.05);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+  h1,h2,h3,p{margin:0}
+  .num,.k-big,.k-mid,.k-num,.val,.r{font-variant-numeric:tabular-nums}
+
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand .div{width:1px;height:20px;background:var(--line);margin:0 4px}
+  .brand .sub{font-weight:600;color:var(--muted);font-size:14px}
+  .top-sp{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal-d);background:var(--teal-l);border:1px solid var(--teal-b);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+  .cta-top{display:inline-flex;align-items:center;gap:8px;background:#F59E0B;color:#1B1203;text-decoration:none;font-weight:800;font-size:13px;padding:8px 13px;border-radius:10px;box-shadow:0 6px 18px rgba(245,158,11,.28);white-space:nowrap}
+  .cta-top:hover{transform:translateY(-1px)}
+  .cta-big{display:inline-flex;justify-content:center;align-items:center;gap:9px;background:#F59E0B;color:#1B1203;text-decoration:none;font-weight:850;font-size:15px;padding:13px 16px;border-radius:12px;box-shadow:0 8px 22px rgba(245,158,11,.3);white-space:nowrap}
+  .cta-sec{font-size:11.5px;color:#9fb3cc;text-align:center}
+  @media(max-width:860px){.cta-top{display:none}}
+  @media(max-width:700px){.top-in{padding:10px 16px}.brand .sub,.top .pill.secondary{display:none}}
+  @media(max-width:480px){.top .pill{display:none}.brand{font-size:16px}}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:26px 24px 96px}
+  .hero{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap}
+  .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+  .hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:850;max-width:800px}
+  .hero p.lead{color:var(--muted);font-size:15.5px;max-width:720px;margin-top:10px}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .presets .plabel{font-size:12px;color:var(--muted);font-weight:600;margin-right:2px}
+  .preset{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:650;color:var(--ink2);cursor:pointer;transition:.15s}
+  .preset:hover{border-color:var(--teal-b);background:var(--teal-l);color:var(--teal-d)}
+  .layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .inputs{padding:20px 20px 8px;position:sticky;top:70px;max-height:calc(100vh - 86px);overflow-y:auto}
+  @media(max-width:1020px){.inputs{position:static;max-height:none}}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+  .eyebrow-sm{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:var(--muted2);text-transform:uppercase}
+  .panel-head h2{font-size:19px;letter-spacing:-.02em;font-weight:800;margin-top:2px}
+  .ghost{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:650;color:var(--muted);cursor:pointer}
+  .ghost:hover{color:var(--ink);border-color:#CBD5E1}
+
+  .group{padding:14px 0;border-top:1px solid var(--line2)}
+  .group:first-of-type{border-top:0}
+  .group-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.01em;margin-bottom:10px;color:var(--ink)}
+  .group-title .num{display:inline-flex;width:20px;height:20px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);font-size:11px;align-items:center;justify-content:center;font-weight:800}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#F1F5F9;border-radius:11px;padding:4px}
+  .seg button{border:0;background:transparent;border-radius:8px;padding:8px 4px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s;line-height:1.2}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,18,32,.12),0 0 0 1px rgba(11,18,32,.04)}
+  .seg.wrap5{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+
+  .field{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+  .flabel{font-size:12px;font-weight:650;color:var(--muted)}
+  .inp{position:relative;display:flex;align-items:center}
+  .inp .pre{position:absolute;left:11px;color:var(--muted2);font-weight:700;font-size:13px;pointer-events:none}
+  .inp .suf{position:absolute;right:11px;color:var(--muted2);font-weight:700;font-size:12px;pointer-events:none}
+  .inp input, .inp select{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 11px;background:#fff;font-weight:650;font-size:14.5px;outline:none;transition:.15s}
+  .inp.with-pre input{padding-left:25px}
+  .inp input:focus, .inp select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+
+  .switch{display:flex;align-items:flex-start;gap:10px;margin-top:12px;cursor:pointer;position:relative}
+  .switch input{position:absolute;left:0;top:3px;width:38px;height:22px;margin:0;opacity:0;cursor:pointer;z-index:2}
+  .switch .track{flex:none;width:38px;height:22px;border-radius:999px;background:#CBD5E1;position:relative;transition:.18s;margin-top:1px}
+  .switch .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:.18s}
+  .switch input:checked + .track{background:var(--teal)}
+  .switch input:checked + .track .knob{transform:translateX(16px)}
+  .switch input:focus-visible + .track{box-shadow:0 0 0 3px rgba(15,118,110,.25)}
+  .sw-text{display:flex;flex-direction:column;line-height:1.3}
+  .sw-text b{font-size:12.5px;font-weight:700}
+  .sw-text small{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+  .results{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+  .results > *,.kpis > *,.kpi-row > *,.two-col > *,.rule-grid > *{min-width:0}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .kpis{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  .kpi-hero{padding:20px 22px;background:linear-gradient(145deg,#0B1220 0%,#12283A 60%,#0F3D3A 100%);color:#fff;border-color:#0B1220}
+  .kpi-hero .k-label{color:#9FB3C8;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .kpi-hero .k-big{font-size:clamp(26px,3.1vw,38px);font-weight:850;letter-spacing:-.03em;line-height:1.06;margin-top:6px}
+  .kpi-hero .k-sub{color:#B9C8D8;font-size:12.5px;margin-top:6px}
+  .kpi-side{padding:20px 22px}
+  .k-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .k-mid{font-size:clamp(24px,2.6vw,32px);font-weight:850;letter-spacing:-.025em;margin-top:6px}
+  .k-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .kpi-sm{padding:16px 18px}
+  .kpi-sm.best{border-color:var(--teal);box-shadow:0 0 0 2px rgba(15,118,110,.14),var(--shadow)}
+  .k-num{font-size:23px;font-weight:820;letter-spacing:-.02em;margin-top:5px}
+  .kpi-sm .tag{display:inline-flex;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);margin-bottom:6px}
+  .kpi-sm.b .tag{background:var(--violet-l);color:var(--violet)}
+  .kpi-sm.c .tag{background:var(--amber-l);color:var(--amber)}
+  .kpi-sm .sm-name{font-size:12px;font-weight:700;color:var(--ink2)}
+  .kpi-sm .sm-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr}.kpi-row{grid-template-columns:1fr}}
+
+  .card-pad{padding:20px 22px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 22px 0;flex-wrap:wrap}
+  .card-head h3{font-size:16px;font-weight:800;letter-spacing:-.015em}
+  .card-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--teal-l);color:var(--teal-d);border:1px solid var(--teal-b);white-space:nowrap}
+  .badge.soft{background:#F1F5F9;color:var(--muted);border-color:var(--line)}
+  .badge.warn{background:var(--amber-l);color:#8A4B0B;border-color:#F1D9AE}
+
+  .tbl{width:100%;border-collapse:collapse;margin-top:10px}
+  .tbl th{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .tbl th:first-child{text-align:left}
+  .tbl td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13px;text-align:right}
+  .tbl td:first-child{text-align:left;color:var(--ink2);font-weight:600}
+  .tbl td .sub{display:block;font-size:11px;color:var(--muted2);font-weight:500}
+  .tbl tr.total td{font-weight:800;font-size:14px;border-top:1.5px solid var(--ink);border-bottom:0;padding-top:10px}
+  .tbl tr.total td:first-child{color:var(--ink)}
+  .tbl tr.gain td{font-weight:800;color:var(--green)}
+  .tbl td.best{background:var(--teal-l)}
+  .tbl th.best{color:var(--teal-d)}
+  .tbl td.neg{color:var(--rose)}
+  .tbl tr.sec td{background:#F8FAFC;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);font-weight:800;border-bottom:1px solid var(--line)}
+  .tbl .muted{color:var(--muted);font-weight:500}
+  .tbl .ln{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--teal-d);white-space:nowrap}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:1180px){.two-col{grid-template-columns:1fr}}
+  .mini{font-size:12px;color:var(--muted);line-height:1.5}
+  .note-list{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .note-list li{margin-bottom:4px}
+  .warnbox{background:var(--amber-l);border:1px solid #F1D9AE;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#7A4B0B;line-height:1.5;margin-top:10px}
+
+  .cta-card{padding:20px 22px;background:linear-gradient(135deg,#0B1220 0%,#132a3f 55%,#0d3b36 100%);color:#fff;border-color:#0B1220;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .cta-card h3{font-size:19px;font-weight:850;letter-spacing:-.02em}
+  .cta-card p{color:#B9C8D8;font-size:13px;margin-top:5px;max-width:640px}
+  .cta-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .cta-list span{font-size:11.5px;font-weight:700;color:#9FE8DC;background:rgba(159,232,220,.12);border:1px solid rgba(159,232,220,.28);padding:4px 9px;border-radius:999px}
+
+  .rules{margin-top:26px}
+  .rules h2{font-size:22px;font-weight:850;letter-spacing:-.02em}
+  .rules p.sub{color:var(--muted);font-size:13.5px;margin-top:5px;margin-bottom:14px}
+  .rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media(max-width:860px){.rule-grid{grid-template-columns:1fr}}
+  .rule-card{padding:16px 18px}
+  .rule-card h4{font-size:14.5px;font-weight:800;margin:0 0 5px}
+  .rule-card p{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .rule-card .big{font-size:21px;font-weight:850;letter-spacing:-.02em;color:var(--teal-d);margin:4px 0 4px}
+  footer{margin-top:28px;font-size:11.5px;color:var(--muted2);line-height:1.6}
+  .src{margin:6px 0 0;padding-left:18px}
+  .src li{margin-bottom:3px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0F766E"/><path d="M10 27.5V13.6l6.8 7.6 4-4.8L30 27.5" fill="none" stroke="#E6F5F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="12.2" r="2.8" fill="#FDE68A"/></svg>
+      <span>MoaTools</span><span class="div"></span><span class="sub">Charitable Deduction &amp; DAF Bunching Optimizer</span>
+    </div>
+    <div class="top-sp"></div>
+    <span class="pill"><span class="dot"></span>2026 &amp; 2027 · OBBBA rules</span>
+    <span class="pill secondary">Free calculator · no sign-up</span>
+    <a class="cta-top" href="https://blacklabel00.gumroad.com/l/charitable-daf-optimizer" target="_blank" rel="noopener">Get the $24 Pro Toolkit →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">0.5% AGI floor · §170(p) non-itemizer deduction · DAF bunching · 2026 – 2027</div>
+      <h1>Bunch your giving. Keep the floor. Give stock, not cash.</h1>
+      <p class="lead">From 2026 the OBBBA adds a <b>0.5% AGI floor</b> to itemized charitable gifts and a permanent <b>$1,000 / $2,000 cash deduction</b> for non-itemizers (IRC §170(p)) — and a donor-advised fund can still concentrate several years of giving into one tax year. This free calculator compares <b>annual cash giving</b>, <b>DAF bunching with cash</b> and <b>DAF bunching with appreciated long-term stock</b> over a 2- or 3-year horizon, with the floor ordering, the 30%/60% ceilings, the 2/37 high-income cap and the standard deduction all priced in.</p>
+    </div>
+    <div class="presets" id="presets"><span class="plabel">Try:</span></div>
+  </div>
+
+  <div class="layout">
+    <section class="card inputs" aria-label="Your inputs">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow-sm">Your numbers</div>
+          <h2>Inputs</h2>
+        </div>
+        <button class="ghost" id="btnReset" type="button">Reset</button>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">1</span>Tax year, filing status &amp; horizon</div>
+        <div class="seg" id="segYear">
+          <button type="button" data-year="2026" class="on">2026</button>
+          <button type="button" data-year="2027">2027</button>
+        </div>
+        <div class="seg wrap5" id="segFiling" style="margin-top:8px">
+          <button type="button" data-filing="MFJ" class="on">Married filing jointly</button>
+          <button type="button" data-filing="Single">Single</button>
+          <button type="button" data-filing="HoH">Head of household</button>
+          <button type="button" data-filing="MFS">Married filing separately</button>
+          <button type="button" data-filing="QSS">Qualifying surviving spouse</button>
+        </div>
+        <div class="seg" id="segHorizon" style="margin-top:8px">
+          <button type="button" data-horizon="2" class="on">2-year horizon</button>
+          <button type="button" data-horizon="3">3-year horizon</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">2</span>Income &amp; other deductions (same each year)</div>
+        <div class="field">
+          <div class="flabel">AGI — Form 1040 line 11</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="agi" type="number" min="0" step="1000" value="260000" inputmode="decimal"></div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Form 1040 line 13 deductions</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="aboveLine" type="number" min="0" step="1000" value="0" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Aged (65+) / blind boxes (0–4)</div>
+            <div class="inp"><input id="stdBoxes" type="number" min="0" max="4" step="1" value="0" inputmode="numeric"></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="flabel">Other itemized deductions — SALT after the $40,400 cap, mortgage interest…</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="otherItemized" type="number" min="0" step="1000" value="8000" inputmode="decimal"></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">3</span>Your charitable plan</div>
+        <div class="field">
+          <div class="flabel">Annual cash giving budget (per year)</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="annualCash" type="number" min="0" step="500" value="20000" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <div class="flabel">Off-year direct cash gift (DAF strategies) — qualifies for §170(p)</div>
+          <div class="inp with-pre"><span class="pre">$</span><input id="offYearCash" type="number" min="0" step="100" value="2000" inputmode="decimal"></div>
+        </div>
+        <div class="hint">Strategy 2 and 3 put all horizon years of cash into a donor-advised fund in Year 1. Cash given directly to a public charity in the off-years (not to a DAF) counts toward the §170(p) non-itemizer deduction when you take the standard deduction.</div>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="num">4</span>Appreciated long-term stock</div>
+        <div class="two">
+          <div class="field">
+            <div class="flabel">Fair market value</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="stockFmv" type="number" min="0" step="1000" value="40000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <div class="flabel">Cost basis</div>
+            <div class="inp with-pre"><span class="pre">$</span><input id="stockBasis" type="number" min="0" step="1000" value="12000" inputmode="decimal"></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="flabel">Federal long-term capital gains rate</div>
+          <div class="inp"><select id="ltcg">
+            <option value="0.15" selected>15% — most taxpayers</option>
+            <option value="0.20">20% — top bracket</option>
+            <option value="0.00">0% — bottom brackets</option>
+          </select></div>
+        </div>
+        <label class="switch" for="niit">
+          <input id="niit" type="checkbox" checked>
+          <span class="track"><span class="knob"></span></span>
+          <span class="sw-text"><b>Add the 3.8% net investment income tax</b><small>Applies only when MAGI exceeds $250,000 MFJ/QSS · $200,000 Single/HoH · $125,000 MFS.</small></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="results" aria-label="Results">
+      <div class="kpis">
+        <div class="card kpi-hero">
+          <div class="k-label" id="kpiBestLabel">Best strategy</div>
+          <div class="k-big" id="kpiBest">—</div>
+          <div class="k-sub" id="kpiHeadline">—</div>
+        </div>
+        <div class="card kpi-side">
+          <div class="k-label">Total tax benefit — best strategy</div>
+          <div class="k-mid" id="kpiBenefit">—</div>
+          <div class="k-sub" id="kpiBenefitSub">—</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="card kpi-sm" id="card1">
+          <span class="tag">STRATEGY 1</span>
+          <div class="sm-name">Annual cash giving</div>
+          <div class="k-num" id="card1Benefit">—</div>
+          <div class="sm-sub" id="card1Sub">—</div>
+        </div>
+        <div class="card kpi-sm b" id="card2">
+          <span class="tag">STRATEGY 2</span>
+          <div class="sm-name">DAF bunching — cash</div>
+          <div class="k-num" id="card2Benefit">—</div>
+          <div class="sm-sub" id="card2Sub">—</div>
+        </div>
+        <div class="card kpi-sm c" id="card3">
+          <span class="tag">STRATEGY 3</span>
+          <div class="sm-name">DAF bunching — appreciated stock</div>
+          <div class="k-num" id="card3Benefit">—</div>
+          <div class="sm-sub" id="card3Sub">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Side by side — over the horizon</h3>
+            <div class="card-sub">Federal income tax with the year's bracket schedule, the 0.5% floor, the percentage ceilings, the §68 2/37 cap, the standard deduction and §170(p).</div>
+          </div>
+          <span class="badge" id="cmpBadge">—</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="compareTable">
+            <thead><tr>
+              <th>Metric</th>
+              <th id="thS1">Strategy 1 · Annual cash</th>
+              <th id="thS2">Strategy 2 · DAF cash</th>
+              <th id="thS3">Strategy 3 · DAF stock</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Year by year — <span id="detailName">best strategy</span></h3>
+            <div class="card-sub">What happens in each tax year: contribution, 0.5% floor, charitable deduction, itemized vs standard (+ §170(p)), taxable income, federal tax.</div>
+          </div>
+          <span class="badge soft" id="detailBadge">—</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="detailTable">
+            <thead><tr><th>Line</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Where the 0.5% floor lands — <span id="floorName">Year 1 of the best strategy</span></h3>
+            <div class="card-sub">IRC §170(b)(1)(I) ordering: the floor reduces (D) 20% → (C) 30% capital gain property → (B) 30% other → (E) conservation → (A) 50% → (G) 60% cash. Stock absorbs the floor before cash.</div>
+          </div>
+          <span class="badge soft" id="floorBadge">—</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="floorTable">
+            <thead><tr><th>Class</th><th>Contribution + carry-in</th><th>Floor absorbed</th><th>After floor</th><th>Ceiling</th><th>Allowed</th><th>Carryover out</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card-pad" style="padding-top:6px"><div class="mini" id="floorNote"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>What this means — and what to check next</h3>
+            <div class="card-sub">Generated from your inputs; the rules are cited line by line in the notes below.</div>
+          </div>
+        </div>
+        <div class="card-pad">
+          <ul class="note-list" id="notes"></ul>
+          <div class="warnbox" id="warnBox" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="card cta-card">
+        <div>
+          <h3>Model your own plan in Excel — with the ordering worksheet and the gift tracker</h3>
+          <p>The $24 MoaTools Pro Toolkit adds a 6-tab formula-driven Excel workbook (no macros, Excel &amp; Google Sheets), an offline Pro calculator, a CSV summary and a Strategy Guide PDF — the §170(b)(1)(I) floor ordering and carryover worksheet, the 12-column strategy engine and a gift / DAF grant tracker.</p>
+          <div class="cta-list"><span>6-tab Excel workbook</span><span>Floor ordering &amp; carryover</span><span>Offline Pro HTML</span><span>CSV summary</span><span>Strategy Guide PDF</span></div>
+        </div>
+        <div>
+          <a class="cta-big" href="https://blacklabel00.gumroad.com/l/charitable-daf-optimizer" target="_blank" rel="noopener">Get the $24 Pro Toolkit →</a>
+          <div class="cta-sec" style="margin-top:8px">Instant download · 2026 &amp; 2027</div>
+        </div>
+      </div>
+
+      <div class="card card-pad" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <div class="mini" id="exportNote">Keep a record of this estimate — export the inputs, the three strategies and every year as a JSON file.</div>
+        <button class="ghost" id="btnExport" type="button" style="padding:9px 14px;font-weight:700;color:var(--teal-d);border-color:var(--teal-b);background:var(--teal-l)">Download JSON ↓</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="rules">
+    <h2>The five rules behind the answer</h2>
+    <p class="sub">Every figure below comes from the primary source: OBBBA (P.L. 119-21), the 2026 draft Schedule A instructions, IRS Pub. 6196, Pub. 526 and Rev. Proc. 2025-32 / 2026-35.</p>
+    <div class="rule-grid">
+      <div class="card rule-card">
+        <h4>0.5% AGI floor — IRC §170(b)(1)(I)</h4>
+        <div class="big">Only gifts above 0.5% of AGI count</div>
+        <p>From 2026 an itemizer deducts only the charitable contributions above 0.5% of AGI (Schedule A line 15 worksheet). The floor is applied in the statutory order D → C → B → E → A → G, so appreciated capital gain property (class C) absorbs the floor before cash (class G). Amounts under the floor are permanently lost unless the year's contributions exceed another deduction limit.</p>
+      </div>
+      <div class="card rule-card">
+        <h4>Non-itemizer cash deduction — IRC §170(p)</h4>
+        <div class="big">$1,000 · $2,000 if married filing jointly</div>
+        <p>Permanent from tax years beginning after 2025-12-31 (P.L. 119-21 §70424; IRS Pub. 6196, IR-2026-135). It is a below-the-line deduction from AGI (Form 1040 line 12f): it lowers taxable income, not AGI. Cash only, no 0.5% floor, no carryover — and gifts to a donor-advised fund, a §509(a)(3) supporting organization or a private foundation do not qualify.</p>
+      </div>
+      <div class="card rule-card">
+        <h4>DAF bunching — concentrate the gifts</h4>
+        <div class="big">One big year beats many small ones</div>
+        <p>A donor-advised fund is a 50% limit public charity: a gift to it is deductible like any other gift to a public charity (60% of AGI for cash), while you recommend grants to charities over the years. Concentrating two or three years of giving into one tax year clears the standard deduction and the 0.5% floor in the bunch year — then the off-years take the standard deduction plus the §170(p) cash deduction.</p>
+      </div>
+      <div class="card rule-card">
+        <h4>Appreciated long-term stock &amp; the 30% ceiling</h4>
+        <div class="big">Deduct FMV · never pay the gain</div>
+        <p>Stock held more than one year and given to a public charity or a DAF is deducted at fair market value, subject to a 30% of AGI ceiling (reduced by cash and other 50% class gifts allowed that year) and the 0.5% floor. The embedded gain escapes federal long-term capital gains tax (0%, 15% or 20%) and the 3.8% NIIT when MAGI exceeds $250,000 MFJ/QSS ($200,000 Single/HoH, $125,000 MFS).</p>
+      </div>
+      <div class="card rule-card">
+        <h4>The 2/37 high-income cap — IRC §68</h4>
+        <div class="big">37% bracket taxed at 35% on deductions</div>
+        <p>Above the 37% bracket start — $768,700 MFJ/QSS, $640,600 HoH/Single, $384,350 MFS for 2026 ($793,650 · $661,375 Single · $661,350 HoH · $396,825 MFS for 2027) — itemized deductions after the charitable limits are cut by 2/37 of the lesser of the itemized total or the excess. For a 37% taxpayer the charitable benefit is capped at 35 cents per dollar.</p>
+      </div>
+      <div class="card rule-card">
+        <h4>Standard deduction &amp; brackets 2026 / 2027</h4>
+        <div class="big">$32,200 → $33,200 (MFJ)</div>
+        <p>Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027): standard deduction $16,100 / $24,150 / $32,200 (Single or MFS / HoH / MFJ or QSS) for 2026 and $16,600 / $24,925 / $33,200 for 2027, plus $1,650 / $2,050 (2026) or $1,700 / $2,100 (2027) per aged/blind box. The 2028 year of a 3-year horizon reuses the 2027 schedules.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head">
+        <div>
+          <h3>2026 and 2027 figures used by this calculator</h3>
+          <div class="card-sub">Rev. Proc. 2025-32 (2026) · Rev. Proc. 2026-35 (2027) · IRC §170(b)(1)(I), §170(p), §68, §63(f), §1411 · Pub. 6196.</div>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" style="margin-bottom:6px">
+          <thead><tr><th>Standard deduction &amp; §170(p) cap</th><th>Standard 2026</th><th>Standard 2027</th><th>§170(p) cash cap</th></tr></thead>
+          <tbody>
+            <tr><td>Married filing jointly</td><td class="r">$32,200</td><td class="r">$33,200</td><td class="r">$2,000</td></tr>
+<tr><td>Qualifying surviving spouse</td><td class="r">$32,200</td><td class="r">$33,200</td><td class="r">$1,000</td></tr>
+<tr><td>Head of household</td><td class="r">$24,150</td><td class="r">$24,925</td><td class="r">$1,000</td></tr>
+<tr><td>Single</td><td class="r">$16,100</td><td class="r">$16,600</td><td class="r">$1,000</td></tr>
+<tr><td>Married filing separately</td><td class="r">$16,100</td><td class="r">$16,600</td><td class="r">$1,000</td></tr>
+          </tbody>
+        </table>
+        <table class="tbl" style="margin:6px 0 14px">
+          <thead><tr><th>Threshold</th><th>2026</th><th>2027</th><th>NIIT threshold (all years)</th></tr></thead>
+          <tbody>
+            <tr><td>Married filing jointly / QSS</td><td class="r">$768,700</td><td class="r">$793,650</td><td class="r">$250,000</td></tr>
+<tr><td>Head of household</td><td class="r">$640,600</td><td class="r">$661,350</td><td class="r">$200,000</td></tr>
+<tr><td>Single</td><td class="r">$640,600</td><td class="r">$661,375</td><td class="r">$200,000</td></tr>
+<tr><td>Married filing separately</td><td class="r">$384,350</td><td class="r">$396,825</td><td class="r">$125,000</td></tr>
+          </tbody>
+        </table>
+        <table class="tbl" style="margin:0 0 14px">
+          <thead><tr><th>Charitable limit</th><th>Rate</th><th>Applies to</th></tr></thead>
+          <tbody>
+            <tr><td>0.5% AGI floor</td><td class="r">0.5% of AGI</td><td class="r">Itemizers — Schedule A line 15</td></tr>
+            <tr><td>Class D / C / B / E / A / G ceilings</td><td class="r">20% · 30% · 30% · 50% · 50% · 60%</td><td class="r">of AGI, Pub. 526 Worksheet 2 order</td></tr>
+            <tr><td>IRC §68 high-income cap</td><td class="r">2/37 (5.4054%)</td><td class="r">of the lesser of line 17 or the excess over the 37% bracket start</td></tr>
+            <tr><td>Net investment income tax</td><td class="r">3.8%</td><td class="r">on the avoided gain when MAGI is over the threshold</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>MoaTools · Charitable Deduction &amp; DAF Bunching Optimizer 2026–2027</b> — free web calculator. Sample names and figures are fictional.
+    <ul class="src">
+      <li>IRC §170(b)(1)(I) (0.5% floor, ordering rule) and §170(p) (non-itemizer cash deduction), as added by P.L. 119-21 §§70424–70425; 2026 draft Instructions for Schedule A (Form 1040) line 15 and line 18 worksheets.</li>
+      <li>IRS Publication 6196 (10-2026), Charitable Contribution Deduction Tips for Non-Itemizers; IRS IR-2026-135 (Nov. 10, 2026); Publication 526 Worksheet 2 (percentage limits and carryovers).</li>
+      <li>IRC §68 as amended by P.L. 119-21 §70111; IRC §1411 (3.8% net investment income tax); IRC §63(f).</li>
+      <li>Rev. Proc. 2025-32 §4.01, §4.14 (2026 rate tables, standard deduction); Rev. Proc. 2026-35 §3.01, §3.15 (2027).</li>
+    </ul>
+    This calculator is an educational estimator, not tax advice. It assumes a level AGI across the horizon, no AMT, no state conformity adjustment, no qualified charitable distributions and no 2028 indexing (the 2028 year reuses 2027 schedules). Confirm your return with a licensed tax professional.
+  </footer>
+</main>
+
+<script>
+/* MoaTools — US 2026–2027 OBBBA Charitable Deduction (0.5% Floor + $1,000/$2,000
+ * Non-Itemizer Deduction) & DAF Bunching Optimizer
+ * JavaScript engine. Mirror of build/engine.py (same steps, same rounding).
+ * Exposes window.MT = { evaluate, fedTax, marginalRate, r2, ... }.
+ */
+(function (root) {
+  'use strict';
+
+  var STD_DEDUCTION = {
+    2026: { MFJ: 32200, QSS: 32200, HoH: 24150, Single: 16100, MFS: 16100 },
+    2027: { MFJ: 33200, QSS: 33200, HoH: 24925, Single: 16600, MFS: 16600 }
+  };
+  var STD_EXTRA = {
+    2026: { married: 1650, unmarried: 2050 },
+    2027: { married: 1700, unmarried: 2100 }
+  };
+  var B26_MFJ = [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [null, 0.37]];
+  var B26_HOH = [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [null, 0.37]];
+  var B26_SINGLE = [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [null, 0.37]];
+  var B26_MFS = [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [384350, 0.35], [null, 0.37]];
+  var B27_MFJ = [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35], [null, 0.37]];
+  var B27_HOH = [[18250, 0.10], [69650, 0.12], [109100, 0.22], [208300, 0.24], [264550, 0.32], [661350, 0.35], [null, 0.37]];
+  var B27_SINGLE = [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [null, 0.37]];
+  var B27_MFS = [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [396825, 0.35], [null, 0.37]];
+
+  var BRACKETS = {
+    2026: { MFJ: B26_MFJ, QSS: B26_MFJ, HoH: B26_HOH, Single: B26_SINGLE, MFS: B26_MFS },
+    2027: { MFJ: B27_MFJ, QSS: B27_MFJ, HoH: B27_HOH, Single: B27_SINGLE, MFS: B27_MFS }
+  };
+
+  var CHARITY_FLOOR_RATE = 0.005;
+  var NONITEM_CAP = { MFJ: 2000, QSS: 1000, HoH: 1000, Single: 1000, MFS: 1000 };
+  var CLASSES = ['D', 'C', 'B', 'E', 'A', 'G'];
+  var CLASS_LIMIT = { D: 0.20, C: 0.30, B: 0.30, E: 0.50, A: 0.50, G: 0.60 };
+  var COMBINED_LIMIT = 0.60;
+  var SEC68_NUM = 2, SEC68_DEN = 37;
+  var NIIT_RATE = 0.038;
+  var NIIT_THRESHOLD = { MFJ: 250000, QSS: 250000, HoH: 200000, Single: 200000, MFS: 125000 };
+  var MARRIED_STD = { MFJ: 1, QSS: 1, MFS: 1 };
+  var FLOOR_ORDER = ['D', 'C', 'B', 'E', 'A', 'G'];
+
+  function r2(x) {
+    x = Number(x);
+    if (!isFinite(x)) { return 0; }
+    if (x >= 0) { return Math.floor(x * 100 + 0.5 + 1e-7) / 100; }
+    return -Math.floor(-x * 100 + 0.5 + 1e-7) / 100;
+  }
+
+  function num(v, d) {
+    var x = Number(v);
+    if (!isFinite(x)) { return d === undefined ? 0 : d; }
+    return x;
+  }
+
+  function flag(v, dflt) {
+    if (v === undefined || v === null) { return !!dflt; }
+    if (typeof v === 'string') {
+      var s = v.trim().toLowerCase();
+      return s === 'yes' || s === 'y' || s === 'true' || s === '1';
+    }
+    return !!v;
+  }
+
+  function tableYear(year) { return Number(year) <= 2026 ? 2026 : 2027; }
+
+  function norm(p) {
+    var filing = String(p.filing || 'MFJ');
+    if (!NONITEM_CAP.hasOwnProperty(filing)) { filing = 'MFJ'; }
+    var horizon = Math.round(num(p.horizon, 2));
+    horizon = horizon <= 2 ? 2 : 3;
+    var boxes = Math.round(num(p.std_boxes, 0));
+    boxes = Math.max(0, Math.min(boxes, filing === 'MFJ' ? 4 : 2));
+    var ltcg = num(p.ltcg_rate, 0.15);
+    if (ltcg < 0) { ltcg = 0; }
+    if (ltcg > 0.40) { ltcg = 0.40; }
+    return {
+      year: Math.round(num(p.year, 2026)),
+      filing: filing,
+      horizon: horizon,
+      agi: Math.max(0, num(p.agi, 0)),
+      above_line: Math.max(0, num(p.above_line, 0)),
+      other_itemized: Math.max(0, num(p.other_itemized, 0)),
+      std_boxes: boxes,
+      annual_cash: Math.max(0, num(p.annual_cash, 0)),
+      off_year_cash: Math.max(0, num(p.off_year_cash, 0)),
+      stock_fmv: Math.max(0, num(p.stock_fmv, 0)),
+      stock_basis: Math.max(0, num(p.stock_basis, 0)),
+      ltcg_rate: ltcg,
+      niit: flag(p.niit, true)
+    };
+  }
+
+  function fedTax(taxable, filing, year) {
+    taxable = Math.max(0, Number(taxable) || 0);
+    var rows = BRACKETS[tableYear(year)][filing];
+    var tax = 0, lower = 0;
+    for (var i = 0; i < rows.length; i++) {
+      if (taxable <= lower) { break; }
+      var upper = rows[i][0], rate = rows[i][1];
+      var top = upper === null ? taxable : Math.min(taxable, upper);
+      tax += (top - lower) * rate;
+      if (upper === null) { break; }
+      lower = upper;
+    }
+    return r2(tax);
+  }
+
+  function marginalRate(taxable, filing, year) {
+    taxable = Math.max(0, Number(taxable) || 0);
+    var rows = BRACKETS[tableYear(year)][filing];
+    var rate = rows[0][1];
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i][0] === null || taxable <= rows[i][0]) { rate = rows[i][1]; break; }
+    }
+    return Math.round(rate * 1e6) / 1e6;
+  }
+
+  function zeroMap() {
+    return { D: 0, C: 0, B: 0, E: 0, A: 0, G: 0 };
+  }
+
+  function orderContribs(agi, contribs, carryIn) {
+    var c, pools = zeroMap(), floorAlloc = zeroMap(), afterFloor = zeroMap(), ceiling = zeroMap(),
+      allowed = zeroMap(), carryOut = zeroMap(), totalPool = 0;
+    for (var i = 0; i < CLASSES.length; i++) {
+      c = CLASSES[i];
+      pools[c] = r2(num(contribs[c], 0) + num(carryIn[c], 0));
+      totalPool = r2(totalPool + pools[c]);
+    }
+    var floor = r2(CHARITY_FLOOR_RATE * agi);
+    var remaining = floor;
+    for (var f = 0; f < FLOOR_ORDER.length; f++) {
+      c = FLOOR_ORDER[f];
+      var take = r2(Math.min(pools[c], remaining));
+      floorAlloc[c] = take;
+      remaining = r2(remaining - take);
+    }
+    var floorUsed = 0;
+    for (var a = 0; a < CLASSES.length; a++) {
+      c = CLASSES[a];
+      afterFloor[c] = r2(pools[c] - floorAlloc[c]);
+      floorUsed = r2(floorUsed + floorAlloc[c]);
+      ceiling[c] = r2(CLASS_LIMIT[c] * agi);
+    }
+    var floorLost = r2(floor - floorUsed);
+    var halfAgi = r2(0.50 * agi), thirty = r2(0.30 * agi), twenty = r2(0.20 * agi);
+
+    var allowedG = r2(Math.min(afterFloor.G, r2(COMBINED_LIMIT * agi)));
+    allowed.G = allowedG;
+    carryOut.G = r2(afterFloor.G - allowedG);
+    var cum = r2(allowedG);
+    var order = ['A', 'B', 'C', 'D', 'E'];
+    for (var k = 0; k < order.length; k++) {
+      c = order[k];
+      var room50 = r2(Math.max(0, halfAgi - cum));
+      var lim;
+      if (c === 'A') { lim = room50; }
+      else if (c === 'B') { lim = Math.min(room50, thirty); }
+      else if (c === 'C') { lim = Math.min(room50, thirty); }
+      else if (c === 'D') {
+        lim = Math.min(room50, r2(Math.max(0, thirty - allowed.B)), r2(Math.max(0, thirty - allowed.C)), twenty);
+      } else { lim = room50; }
+      allowed[c] = r2(Math.min(afterFloor[c], lim));
+      carryOut[c] = r2(afterFloor[c] - allowed[c]);
+      cum = r2(cum + allowed[c]);
+    }
+    var totalAllowed = 0, totalCarry = 0;
+    for (var s = 0; s < CLASSES.length; s++) {
+      totalAllowed = r2(totalAllowed + allowed[CLASSES[s]]);
+      totalCarry = r2(totalCarry + carryOut[CLASSES[s]]);
+    }
+    return {
+      pool: pools, total_pool: totalPool, floor: floor, floor_alloc: floorAlloc,
+      floor_used: floorUsed, floor_lost: floorLost, after_floor: afterFloor,
+      ceiling: ceiling, allowed: allowed, carry_out: carryOut,
+      charity_deduction: totalAllowed, carryover_total: totalCarry
+    };
+  }
+
+  function yearBlock(strategy, idx, p, contribs, carryIn, nonitemCash, stockDonated, stockGainAvoided, cgtRateUsed) {
+    var year = p.year + idx - 1;
+    var ty = tableYear(year);
+    var filing = p.filing;
+    var agi = p.agi;
+    var o = orderContribs(agi, contribs, carryIn);
+
+    var itemizedPre68 = r2(p.other_itemized + o.charity_deduction);
+    var thr68 = BRACKETS[ty][filing][5][0];
+    var exc68 = r2(Math.max(0, agi - p.above_line - thr68));
+    var base68 = r2(Math.min(itemizedPre68, exc68));
+    var red68 = r2(base68 * SEC68_NUM / SEC68_DEN);
+    var itemized = r2(Math.max(0, itemizedPre68 - red68));
+
+    var stdBase = STD_DEDUCTION[ty][filing];
+    var extraRate = STD_EXTRA[ty][MARRIED_STD[filing] ? 'married' : 'unmarried'];
+    var stdExtra = r2(p.std_boxes * extraRate);
+    var stdTotal = r2(stdBase + stdExtra);
+
+    var nonitemCap = NONITEM_CAP[filing];
+    var nonitemDed = r2(Math.min(Math.max(0, nonitemCash), nonitemCap));
+
+    var taxableItem = r2(Math.max(0, agi - itemized));
+    var taxableStd = r2(Math.max(0, agi - stdTotal - nonitemDed));
+    var itemizeWins = taxableItem < taxableStd;
+    var route = itemizeWins ? 'Itemize' : 'Standard';
+    var taxableUsed = itemizeWins ? taxableItem : taxableStd;
+    var tax = fedTax(taxableUsed, filing, year);
+    var marg = marginalRate(taxableUsed, filing, year);
+    var deductionUsed = itemizeWins ? itemized : r2(stdTotal + nonitemDed);
+    var cgtAvoided = r2(stockGainAvoided * cgtRateUsed);
+
+    var contribOut = {}, carryInOut = {}, i;
+    for (i = 0; i < CLASSES.length; i++) {
+      contribOut[CLASSES[i]] = r2(num(contribs[CLASSES[i]], 0));
+      carryInOut[CLASSES[i]] = r2(num(carryIn[CLASSES[i]], 0));
+    }
+    var res = {
+      strategy: strategy, idx: idx, year: year, table_year: ty, active: idx <= p.horizon,
+      contrib: contribOut, carry_in: carryInOut, nonitem_cash: r2(nonitemCash),
+      stock_donated: r2(stockDonated), stock_gain_avoided: r2(stockGainAvoided),
+      cgt_rate_used: Math.round(cgtRateUsed * 1e6) / 1e6, cgt_avoided: cgtAvoided
+    };
+    for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) { res[k] = o[k]; } }
+    var add = {
+      itemized_pre68: itemizedPre68, sec68_threshold: thr68, sec68_excess: exc68,
+      sec68_base: base68, sec68_reduction: red68, itemized_after_cap: itemized,
+      std_base: stdBase, std_extra_rate: extraRate, std_extra: stdExtra, std_total: stdTotal,
+      nonitem_cap: nonitemCap, nonitem_deduction: nonitemDed,
+      taxable_item_route: taxableItem, taxable_std_route: taxableStd,
+      itemize_wins: itemizeWins, route: route, taxable_used: taxableUsed,
+      tax: tax, marginal_rate: marg, deduction_used: deductionUsed
+    };
+    for (var k2 in add) { if (Object.prototype.hasOwnProperty.call(add, k2)) { res[k2] = add[k2]; } }
+    return res;
+  }
+
+  function runStrategy(strategy, p, contribsByIdx, nonitemByIdx, cgtRateUsed, stockByIdx, totalCash, totalStock) {
+    var carry = zeroMap(), blocks = [], gainAvoided = 0;
+    for (var i = 0; i < 3; i++) {
+      var idx = i + 1;
+      if (idx > p.horizon) {
+        blocks.push(yearBlock(strategy, idx, p, {}, zeroMap(), 0, 0, 0, cgtRateUsed));
+        continue;
+      }
+      var contribs = contribsByIdx[idx] || {};
+      var sd = num(stockByIdx[idx], 0);
+      var ga = 0;
+      if (sd > 0 && p.stock_fmv > 0) {
+        ga = r2((p.stock_fmv - p.stock_basis) * sd / p.stock_fmv);
+        if (ga < 0) { ga = 0; }
+      }
+      gainAvoided = r2(gainAvoided + ga);
+      var b = yearBlock(strategy, idx, p, contribs, carry, num(nonitemByIdx[idx], 0), sd, ga, cgtRateUsed);
+      blocks.push(b);
+      var nc = zeroMap();
+      for (var c = 0; c < CLASSES.length; c++) { nc[CLASSES[c]] = b.carry_out[CLASSES[c]]; }
+      carry = nc;
+    }
+    var totalTax = 0, cgtAvoided = 0;
+    for (var j = 0; j < blocks.length; j++) {
+      if (blocks[j].active) {
+        totalTax = r2(totalTax + blocks[j].tax);
+        cgtAvoided = r2(cgtAvoided + blocks[j].cgt_avoided);
+      }
+    }
+    return {
+      years: blocks, total_tax: totalTax, gain_avoided: gainAvoided, cgt_avoided: cgtAvoided,
+      total_cash: r2(totalCash), total_stock: r2(totalStock), total_given: r2(totalCash + totalStock)
+    };
+  }
+
+  var STRATEGY_META = {
+    annual: ['Strategy 1 · Annual cash giving',
+      'Cash directly to a public charity every year; §170(p) applies in years you take the standard deduction.'],
+    daf: ['Strategy 2 · DAF bunching (cash)',
+      'All horizon years of cash go to a donor-advised fund in Year 1; off-years may add a direct cash gift for §170(p).'],
+    stock: ['Strategy 3 · DAF bunching with appreciated stock',
+      'Year 1 funded with long-term appreciated stock (30% AGI ceiling) and any cash shortfall; the embedded gain escapes capital gains tax and NIIT.']
+  };
+
+  function evaluate(p) {
+    var n = norm(p);
+    var filing = n.filing, agi = n.agi, nyears = n.horizon;
+    var bunchTarget = r2(nyears * n.annual_cash);
+    var off = r2(n.off_year_cash);
+    var niitOn = !!(n.niit && agi > NIIT_THRESHOLD[filing]);
+    var cgtRateUsed = Math.round((n.ltcg_rate + (niitOn ? NIIT_RATE : 0)) * 1e6) / 1e6;
+
+    var base = runStrategy('baseline', n, {}, {}, cgtRateUsed, {}, 0, 0);
+    var baselineTax = base.total_tax;
+
+    var c1 = {}, n1 = {}, i;
+    for (i = 1; i <= 3; i++) { c1[i] = { G: n.annual_cash }; n1[i] = n.annual_cash; }
+    var s1 = runStrategy('annual', n, c1, n1, cgtRateUsed, {}, r2(nyears * n.annual_cash), 0);
+
+    var c2 = { 1: { G: bunchTarget } }, n2 = { 1: 0 };
+    for (i = 2; i <= 3; i++) { c2[i] = { G: off }; n2[i] = off; }
+    var s2 = runStrategy('daf', n, c2, n2, cgtRateUsed, {}, r2(bunchTarget + (nyears - 1) * off), 0);
+
+    var stockDonated = r2(Math.min(n.stock_fmv, bunchTarget));
+    var cashY1 = r2(Math.max(0, bunchTarget - stockDonated));
+    var c3 = { 1: { C: stockDonated, G: cashY1 } }, n3 = { 1: 0 }, st3 = { 1: stockDonated };
+    for (i = 2; i <= 3; i++) { c3[i] = { G: off }; n3[i] = off; }
+    var s3 = runStrategy('stock', n, c3, n3, cgtRateUsed, st3, r2(cashY1 + (nyears - 1) * off), stockDonated);
+
+    var pairs = [['annual', s1], ['daf', s2], ['stock', s3]], out = [], best = null;
+    for (i = 0; i < pairs.length; i++) {
+      var key = pairs[i][0], s = pairs[i][1];
+      var taxSaved = r2(baselineTax - s.total_tax);
+      var totalBenefit = r2(taxSaved + s.cgt_avoided);
+      var netCost = r2(s.total_given - totalBenefit);
+      var rate = s.total_given > 0 ? Math.round(totalBenefit / s.total_given * 1e6) / 1e6 : 0;
+      var obj = {
+        key: key, name: STRATEGY_META[key][0], blurb: STRATEGY_META[key][1],
+        years: s.years, total_tax: s.total_tax, tax_saved: taxSaved,
+        total_cash: s.total_cash, total_stock: s.total_stock, total_given: s.total_given,
+        gain_avoided: s.gain_avoided, cgt_avoided: s.cgt_avoided,
+        total_benefit: totalBenefit, net_cost: netCost, benefit_rate: rate
+      };
+      out.push(obj);
+      if (best === null || obj.total_benefit > best.total_benefit + 1e-9) { best = obj; }
+    }
+    var gainVsAnnual = r2(best.total_benefit - out[0].total_benefit);
+    var gainVsDaf = r2(out[2].total_benefit - out[1].total_benefit);
+
+    var res = {};
+    for (var k in n) { if (Object.prototype.hasOwnProperty.call(n, k)) { res[k] = n[k]; } }
+    var add = {
+      years: (function () { var a = []; for (var y = 0; y < nyears; y++) { a.push(n.year + y); } return a; })(),
+      bunch_target: bunchTarget, stock_donated: stockDonated, cash_y1: cashY1,
+      niit_on: niitOn, cgt_rate_used: cgtRateUsed,
+      baseline: base, baseline_tax: baselineTax,
+      strategies: out,
+      best: best.key, best_name: best.name, best_benefit: best.total_benefit,
+      best_net_cost: best.net_cost,
+      gain_vs_annual: gainVsAnnual, gain_vs_daf: gainVsDaf
+    };
+    for (var k2 in add) { if (Object.prototype.hasOwnProperty.call(add, k2)) { res[k2] = add[k2]; } }
+    return res;
+  }
+
+  var MT = {
+    r2: r2, norm: norm, tableYear: tableYear, fedTax: fedTax, marginalRate: marginalRate,
+    orderContribs: orderContribs, yearBlock: yearBlock, evaluate: evaluate,
+    STD_DEDUCTION: STD_DEDUCTION, STD_EXTRA: STD_EXTRA, BRACKETS: BRACKETS,
+    NONITEM_CAP: NONITEM_CAP, CLASSES: CLASSES, CLASS_LIMIT: CLASS_LIMIT,
+    COMBINED_LIMIT: COMBINED_LIMIT, NIIT_RATE: NIIT_RATE, NIIT_THRESHOLD: NIIT_THRESHOLD
+  };
+  root.MT = MT;
+  if (typeof module !== 'undefined' && module.exports) { module.exports = MT; }
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var DEMO = {"year": 2026, "filing": "MFJ", "horizon": 2, "agi": 260000, "above_line": 0, "other_itemized": 8000, "std_boxes": 0, "annual_cash": 20000, "off_year_cash": 2000, "stock_fmv": 40000, "stock_basis": 12000, "ltcg_rate": 0.15, "niit": "Yes"};
+  var PRESETS = [{"name": "Morgan & Riley Bennett \u00b7 MFJ 2026 \u00b7 2-yr (demo)", "p": {"year": 2026, "filing": "MFJ", "horizon": 2, "agi": 260000, "above_line": 0, "other_itemized": 8000, "std_boxes": 0, "annual_cash": 20000, "off_year_cash": 2000, "stock_fmv": 40000, "stock_basis": 12000, "ltcg_rate": 0.15, "niit": "Yes"}}, {"name": "Cash-only DAF buncher \u00b7 MFJ 2026 \u00b7 2-yr", "p": {"year": 2026, "filing": "MFJ", "horizon": 2, "agi": 220000, "above_line": 0, "other_itemized": 8000, "std_boxes": 0, "annual_cash": 20000, "off_year_cash": 2000, "stock_fmv": 0, "stock_basis": 0, "ltcg_rate": 0.15, "niit": "No"}}, {"name": "Upper-middle DAF buncher \u00b7 MFJ 2027 \u00b7 3-yr", "p": {"year": 2027, "filing": "MFJ", "horizon": 3, "agi": 310000, "above_line": 0, "other_itemized": 22000, "std_boxes": 0, "annual_cash": 18000, "off_year_cash": 2000, "stock_fmv": 54000, "stock_basis": 18000, "ltcg_rate": 0.15, "niit": "Yes"}}, {"name": "High-earner 37% stock donor \u00b7 Single 2026 \u00b7 2-yr", "p": {"year": 2026, "filing": "Single", "horizon": 2, "agi": 900000, "above_line": 0, "other_itemized": 62000, "std_boxes": 0, "annual_cash": 150000, "off_year_cash": 0, "stock_fmv": 300000, "stock_basis": 100000, "ltcg_rate": 0.2, "niit": "Yes"}}, {"name": "Retiree \u00b7 HoH 2026 \u00b7 3-yr", "p": {"year": 2026, "filing": "HoH", "horizon": 3, "agi": 85000, "above_line": 0, "other_itemized": 1500, "std_boxes": 1, "annual_cash": 9000, "off_year_cash": 1000, "stock_fmv": 27000, "stock_basis": 9000, "ltcg_rate": 0.15, "niit": "No"}}, {"name": "MFS 2026 \u00b7 $1,000 cap & half thresholds", "p": {"year": 2026, "filing": "MFS", "horizon": 2, "agi": 140000, "above_line": 0, "other_itemized": 4000, "std_boxes": 0, "annual_cash": 8000, "off_year_cash": 1000, "stock_fmv": 20000, "stock_basis": 6000, "ltcg_rate": 0.15, "niit": "No"}}];
+  var curYear = DEMO.year, curFiling = DEMO.filing, curHorizon = DEMO.horizon;
+  var FILING_LABEL = { MFJ: 'Married filing jointly', QSS: 'Qualifying surviving spouse',
+                       HoH: 'Head of household', Single: 'Single', MFS: 'Married filing separately' };
+  var CLASS_ROWS = [['D', 'D · 20% capital gain property to non-50% orgs'],
+                    ['C', 'C · 30% capital gain property to 50% limit orgs (stock)'],
+                    ['B', 'B · 30% other to non-50% orgs'],
+                    ['E', 'E · 50% qualified conservation'],
+                    ['A', 'A · 50% noncash to 50% limit orgs'],
+                    ['G', 'G · 60% cash to 50% limit orgs']];
+
+  function $(id) { return document.getElementById(id); }
+  function nv(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function fmt0(v) { var n = Math.round(v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US'); }
+  function fmt2(v) { var s = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return (v < 0 ? '-$' : '$') + s; }
+  function pct(v, d) { return (v * 100).toFixed(d === undefined ? 1 : d) + '%'; }
+
+  function state() {
+    return {
+      year: curYear, filing: curFiling, horizon: curHorizon,
+      agi: nv('agi'), above_line: nv('aboveLine'), other_itemized: nv('otherItemized'), std_boxes: nv('stdBoxes'),
+      annual_cash: nv('annualCash'), off_year_cash: nv('offYearCash'),
+      stock_fmv: nv('stockFmv'), stock_basis: nv('stockBasis'),
+      ltcg_rate: parseFloat($('ltcg').value), niit: $('niit').checked
+    };
+  }
+
+  function setSeg(id, attr, val) {
+    var btns = document.querySelectorAll('#' + id + ' button');
+    for (var i = 0; i < btns.length; i++) { btns[i].classList.toggle('on', btns[i].getAttribute(attr) === String(val)); }
+  }
+
+  function applyPreset(p) {
+    curYear = Number(p.year); curFiling = String(p.filing); curHorizon = Number(p.horizon || 2);
+    setSeg('segYear', 'data-year', curYear);
+    setSeg('segFiling', 'data-filing', curFiling);
+    setSeg('segHorizon', 'data-horizon', curHorizon);
+    $('agi').value = p.agi; $('aboveLine').value = p.above_line; $('otherItemized').value = p.other_itemized;
+    $('stdBoxes').value = p.std_boxes; $('annualCash').value = p.annual_cash; $('offYearCash').value = p.off_year_cash;
+    $('stockFmv').value = p.stock_fmv; $('stockBasis').value = p.stock_basis;
+    $('ltcg').value = Number(p.ltcg_rate).toFixed(2); $('niit').checked = !(String(p.niit).toLowerCase() === 'no' || p.niit === false);
+    render();
+  }
+
+  function shortName(key) {
+    return key === 'annual' ? 'Annual cash giving' : key === 'daf' ? 'DAF bunching — cash' : 'DAF bunching — appreciated stock';
+  }
+  function classLabel(c) {
+    for (var i = 0; i < CLASS_ROWS.length; i++) { if (CLASS_ROWS[i][0] === c) { return CLASS_ROWS[i][1]; } }
+    return c;
+  }
+
+  function render() {
+    var r = MT.evaluate(state());
+    window.__moatools = r;
+    var best = r.strategies[0];
+    for (var i = 1; i < r.strategies.length; i++) { if (r.strategies[i].key === r.best) { best = r.strategies[i]; } }
+    var idx = { annual: 0, daf: 1, stock: 2 }[r.best];
+
+    $('kpiBestLabel').textContent = 'Best strategy · ' + r.years.length + '-year horizon · ' + r.filing;
+    $('kpiBest').textContent = shortName(r.best);
+    $('kpiHeadline').textContent = r.gain_vs_annual > 0
+      ? ('Total tax benefit ' + fmt2(r.best_benefit) + ' — ' + fmt2(r.gain_vs_annual) + ' more than giving the same cash every year.')
+      : ('Total tax benefit ' + fmt2(r.best_benefit) + ' over the horizon.');
+    $('kpiBenefit').textContent = fmt2(r.best_benefit);
+    $('kpiBenefitSub').textContent = 'Tax saved ' + fmt2(best.tax_saved) + ' + capital gains tax avoided ' + fmt2(best.cgt_avoided)
+      + ' · net cost of giving ' + fmt2(best.net_cost) + ' on ' + fmt2(best.total_given) + ' given.';
+
+    for (var k = 0; k < 3; k++) {
+      var s = r.strategies[k];
+      $('card' + (k + 1) + 'Benefit').textContent = fmt2(s.total_benefit);
+      $('card' + (k + 1) + 'Sub').textContent = 'Tax saved ' + fmt2(s.tax_saved)
+        + (s.cgt_avoided > 0 ? ' + gains tax avoided ' + fmt2(s.cgt_avoided) : '')
+        + ' · given ' + fmt2(s.total_given);
+      $('card' + (k + 1)).classList.toggle('best', s.key === r.best);
+    }
+
+    // ---- compare table ----
+    $('cmpBadge').textContent = 'Best: ' + shortName(r.best);
+    $('thS1').classList.toggle('best', r.best === 'annual');
+    $('thS2').classList.toggle('best', r.best === 'daf');
+    $('thS3').classList.toggle('best', r.best === 'stock');
+    var rows = [
+      ['Total given over the horizon', function (s) { return fmt2(s.total_given); }, 'cash + stock at FMV', false],
+      ['Total federal income tax', function (s) { return fmt2(s.total_tax); }, 'sum of the horizon years', false],
+      ['Federal tax saved vs no giving', function (s) { return fmt2(s.tax_saved); }, 'baseline ' + fmt2(r.baseline_tax), false],
+      ['Capital gains tax + NIIT avoided', function (s) { return fmt2(s.cgt_avoided); }, 'embedded gain ' + fmt2(s.gain_avoided), false],
+      ['Total tax benefit', function (s) { return fmt2(s.total_benefit); }, 'tax saved + capital gains tax avoided', true],
+      ['Net cost of giving after tax benefits', function (s) { return fmt2(s.net_cost); }, 'total given − total benefit', false],
+      ['Benefit per $1 given', function (s) { return pct(s.benefit_rate, 1); }, '', false]
+    ];
+    var tbody = $('compareTable').querySelector('tbody');
+    var html = '';
+    for (var rr = 0; rr < rows.length; rr++) {
+      var row = rows[rr];
+      html += '<tr' + (row[3] ? ' class="gain"' : '') + '><td>' + row[0] + '<span class="sub">' + row[2] + '</span></td>';
+      for (var c = 0; c < 3; c++) {
+        var sc = r.strategies[c];
+        html += '<td class="' + (sc.key === r.best ? 'best' : '') + '">' + row[1](sc) + '</td>';
+      }
+      html += '</tr>';
+    }
+    html += '<tr class="sec"><td colspan="4">Year 1 — the bunch year</td></tr>';
+    var y1rows = [
+      ['Contribution', function (b) { return fmt2(b.contrib.G + b.contrib.C + b.contrib.D + b.contrib.B + b.contrib.E + b.contrib.A); }],
+      ['0.5% AGI floor', function (b) { return fmt2(b.floor); }],
+      ['Charitable deduction (line 15)', function (b) { return fmt2(b.charity_deduction); }],
+      ['Route taken', function (b) { return b.route; }],
+      ['Federal income tax', function (b) { return fmt2(b.tax); }]
+    ];
+    for (var y = 0; y < y1rows.length; y++) {
+      html += '<tr><td>' + y1rows[y][0] + '</td>';
+      for (var c2 = 0; c2 < 3; c2++) {
+        var s2 = r.strategies[c2], b2 = s2.years[0];
+        html += '<td class="' + (s2.key === r.best ? 'best' : '') + '">' + y1rows[y][1](b2) + '</td>';
+      }
+      html += '</tr>';
+    }
+    tbody.innerHTML = html;
+
+    // ---- detail table for the best strategy ----
+    $('detailName').textContent = best.name;
+    $('detailBadge').textContent = r.years.length + ' years · tax saved ' + fmt2(best.tax_saved);
+    var det = [
+      ['Cash contribution', function (b) { return fmt2(b.contrib.G); }],
+      ['Stock donated (FMV)', function (b) { return fmt2(b.contrib.C); }],
+      ['0.5% AGI floor', function (b) { return fmt2(b.floor); }],
+      ['Floor removed from contributions', function (b) { return fmt2(b.floor_used); }],
+      ['Charitable deduction — line 15', function (b) { return fmt2(b.charity_deduction); }],
+      ['Other itemized deductions', function (b) { return fmt2(b.other_itemized); }],
+      ['Itemized before §68', function (b) { return fmt2(b.itemized_pre68); }],
+      ['IRC §68 2/37 reduction', function (b) { return b.sec68_reduction > 0 ? '−' + fmt2(b.sec68_reduction) : fmt2(0); }],
+      ['Itemized after §68', function (b) { return fmt2(b.itemized_after_cap); }],
+      ['Standard deduction', function (b) { return fmt2(b.std_total); }],
+      ['§170(p) non-itemizer cash deduction', function (b) { return fmt2(b.nonitem_deduction); }],
+      ['Route taken', function (b) { return b.route; }],
+      ['Taxable income', function (b) { return fmt2(b.taxable_used); }],
+      ['Federal income tax', function (b) { return fmt2(b.tax); }],
+      ['Capital gains tax + NIIT avoided', function (b) { return fmt2(b.cgt_avoided); }],
+      ['Carryover to next year', function (b) { return fmt2(b.carryover_total); }]
+    ];
+    var db = $('detailTable').querySelector('tbody');
+    var dh = '';
+    for (var d = 0; d < det.length; d++) {
+      dh += '<tr' + (det[d][0] === 'Federal income tax' ? ' class="total"' : '') + '><td>' + det[d][0] + '</td>';
+      for (var yy = 0; yy < r.years.length; yy++) {
+        var bb = best.years[yy];
+        dh += '<td class="' + (det[d][0] === 'Route taken' ? 'muted' : '') + '">' + det[d][1](bb) + '</td>';
+      }
+      if (r.years.length < 3) { dh += '<td class="muted">—</td>'; }
+      dh += '</tr>';
+    }
+    db.innerHTML = dh;
+
+    // ---- floor ordering table: Year 1 of the best strategy (or Strategy 3) ----
+    var floorBlock = best.years[0];
+    if (!floorBlock || floorBlock.total_pool === 0) { floorBlock = r.strategies[2].years[0]; }
+    $('floorName').textContent = 'Year 1 of ' + (floorBlock === best.years[0] ? best.name : r.strategies[2].name);
+    $('floorBadge').textContent = 'floor ' + fmt2(floorBlock.floor) + ' = 0.5% × ' + fmt0(r.agi);
+    var fb = $('floorTable').querySelector('tbody');
+    var fh = '';
+    for (var q = 0; q < CLASS_ROWS.length; q++) {
+      var cc = CLASS_ROWS[q][0];
+      var pool = floorBlock.pool[cc], alloc = floorBlock.floor_alloc[cc], after = floorBlock.after_floor[cc];
+      var ceil = floorBlock.ceiling[cc], allowed = floorBlock.allowed[cc], carry = floorBlock.carry_out[cc];
+      fh += '<tr' + (pool > 0 ? '' : ' class="muted"') + '><td>' + classLabel(cc) + '</td><td>' + fmt2(pool) + '</td>'
+        + '<td' + (alloc > 0 ? ' class="best"' : '') + '>' + fmt2(alloc) + '</td><td>' + fmt2(after) + '</td>'
+        + '<td>' + fmt2(ceil) + '</td><td>' + fmt2(allowed) + '</td><td>' + fmt2(carry) + '</td></tr>';
+    }
+    fh += '<tr class="total"><td>Total</td><td>' + fmt2(floorBlock.total_pool) + '</td><td>' + fmt2(floorBlock.floor_used) + '</td>'
+      + '<td>' + fmt2(floorBlock.total_pool - floorBlock.floor_used) + '</td><td></td><td>' + fmt2(floorBlock.charity_deduction) + '</td>'
+      + '<td>' + fmt2(floorBlock.carryover_total) + '</td></tr>';
+    fb.innerHTML = fh;
+    var absorbed = [];
+    for (var q2 = 0; q2 < CLASS_ROWS.length; q2++) {
+      var c3 = CLASS_ROWS[q2][0];
+      if (floorBlock.floor_alloc[c3] > 0) { absorbed.push(c3 + ' ' + fmt2(floorBlock.floor_alloc[c3])); }
+    }
+    $('floorNote').textContent = 'Your 0.5% floor is ' + fmt2(floorBlock.floor) + '. It removes ' + fmt2(floorBlock.floor_used)
+      + (absorbed.length ? ' — absorbed by class ' + absorbed.join(', ') + '.' : ' — no contribution to absorb it.')
+      + (floorBlock.floor_lost > 0 ? ' ' + fmt2(floorBlock.floor_lost) + ' of the floor is not covered (no effect beyond the gifts).' : '')
+      + (floorBlock.carryover_total > 0 ? ' ' + fmt2(floorBlock.carryover_total) + ' carries to next year under the 30%/60% ceilings.' : '');
+
+    // ---- notes ----
+    var notes = [];
+    notes.push('Best strategy: ' + best.name + ' — total tax benefit ' + fmt2(best.total_benefit) + ' over ' + r.years.length
+      + ' years on ' + fmt2(best.total_given) + ' given (federal tax saved ' + fmt2(best.tax_saved)
+      + ', capital gains tax avoided ' + fmt2(best.cgt_avoided) + '). Net cost after tax benefits: ' + fmt2(best.net_cost) + '.');
+    if (r.strategies[1].tax_saved > r.strategies[0].tax_saved) {
+      notes.push('DAF bunching (cash) saves ' + fmt2(r.strategies[1].tax_saved - r.strategies[0].tax_saved)
+        + ' more federal income tax than giving the same cash every year — Year 1 clears the standard deduction and the 0.5% floor, and the off-years take the standard deduction plus the §170(p) cash deduction.');
+    } else if (r.strategies[1].tax_saved < r.strategies[0].tax_saved) {
+      notes.push('With these numbers annual giving saves ' + fmt2(r.strategies[0].tax_saved - r.strategies[1].tax_saved)
+        + ' more federal income tax than DAF bunching — your other itemized deductions are high enough that you itemize every year anyway.');
+    }
+    if (r.strategies[2].cgt_avoided > 0) {
+      notes.push('Donating appreciated stock instead of cash adds ' + fmt2(r.gain_vs_daf) + ': the ' + fmt2(r.strategies[2].gain_avoided)
+        + ' embedded gain escapes a ' + pct(r.cgt_rate_used, 1) + ' federal rate (' + pct(r.ltcg_rate, 0) + ' capital gains'
+        + (r.niit_on ? ' + 3.8% NIIT' : '') + '), and the stock deduction is the same as cash up to the 30% of AGI ceiling.');
+    } else if (r.stock_donated > 0) {
+      notes.push('The stock donation produces no capital gains tax saving here: the embedded gain is ' + fmt2(r.strategies[2].gain_avoided)
+        + ' at a ' + pct(r.cgt_rate_used, 1) + ' combined rate (' + (r.niit_on ? 'NIIT applies' : 'NIIT does not apply') + ').');
+    }
+    var firstBunch = best.years[0].total_pool > 0 ? best.years[0] : null;
+    if (firstBunch) {
+      notes.push('Year 1 of the best strategy: ' + fmt2(firstBunch.total_pool) + ' of contributions face the ' + fmt2(firstBunch.floor)
+        + ' floor (0.5% of ' + fmt2(r.agi) + ' AGI), leaving ' + fmt2(firstBunch.charity_deduction)
+        + ' deductible after the floor and ceilings → ' + firstBunch.route.toLowerCase()
+        + ' (' + fmt2(firstBunch.deduction_used) + ' deduction), taxable income ' + fmt2(firstBunch.taxable_used) + '.');
+    }
+    var any68 = 0, anyCarry = 0, anyP = 0;
+    for (var si = 0; si < 3; si++) {
+      for (var yi = 0; yi < r.years.length; yi++) {
+        var bl = r.strategies[si].years[yi];
+        any68 += bl.sec68_reduction; anyCarry += bl.carryover_total;
+        if (bl.route === 'Standard') { anyP += bl.nonitem_deduction; }
+      }
+    }
+    if (any68 > 0) { notes.push('The IRC §68 2/37 cap cuts itemized deductions in at least one year of your plan (total across strategies ' + fmt2(any68) + '): the 37% bracket start is ' + fmt0(best.years[0].sec68_threshold) + ', so a dollar of deduction saves at most 35 cents.'); }
+    if (anyCarry > 0) { notes.push('A percentage ceiling limits the deduction in a bunch year: up to ' + fmt2(anyCarry) + ' of contributions across the strategies carries forward to the next year (same class ceiling, 5-year window).'); }
+    if (anyP > 0) { notes.push('In standard-deduction years the model claims the §170(p) non-itemizer cash deduction (' + fmt0(MT.NONITEM_CAP[r.filing]) + ' cap for ' + r.filing + ') on the direct cash gift only — a DAF gift never qualifies, and the deduction lowers taxable income, not AGI.'); }
+    if (r.niit_on) { notes.push('NIIT: your AGI ' + fmt0(r.agi) + ' is above the ' + fmt0(MT.NIIT_THRESHOLD[r.filing]) + ' threshold, so the combined rate on the avoided gain is ' + pct(r.cgt_rate_used, 1) + '.'); }
+    if (r.off_year_cash > 0 && r.strategies[1].key) {
+      notes.push('The off-year direct cash gift (' + fmt2(r.off_year_cash) + ' per off-year) is extra giving on top of the ' + fmt2(r.bunch_target) + ' bunch — it is what lets the off-years claim the §170(p) deduction.');
+    }
+    notes.push('Assumptions: AGI and other itemized deductions are the same each year; a 3-year horizon starting in 2026 uses 2027 schedules for 2028; the model does not carry a deduction forward beyond the horizon.');
+    var ul = $('notes');
+    ul.innerHTML = '';
+    for (var n = 0; n < notes.length; n++) { var li = document.createElement('li'); li.textContent = notes[n]; ul.appendChild(li); }
+
+    var wb = $('warnBox');
+    if (r.best_benefit <= 1) {
+      wb.style.display = '';
+      wb.textContent = 'No tax benefit appears with these numbers. Check the AGI and the contribution amounts — the 0.5% floor and the standard deduction can absorb small gifts.';
+    } else if (r.gain_vs_annual > 0) {
+      wb.style.display = '';
+      wb.textContent = 'Switch from giving cash every year to ' + shortName(r.best) + ': that moves ' + fmt2(r.gain_vs_annual) + ' of total tax benefit over ' + r.years.length + ' years — the same charitable dollars, timed and sourced better.';
+    } else {
+      wb.style.display = 'none';
+    }
+  }
+
+  function init() {
+    var box = $('presets');
+    for (var i = 0; i < PRESETS.length; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'preset'; b.setAttribute('data-preset', i);
+      b.textContent = PRESETS[i].name;
+      b.addEventListener('click', (function (k) { return function () { applyPreset(PRESETS[k].p); }; })(i));
+      box.appendChild(b);
+    }
+    $('segYear').addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      curYear = Number(t.getAttribute('data-year')); setSeg('segYear', 'data-year', curYear); render();
+    });
+    $('segFiling').addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      curFiling = t.getAttribute('data-filing'); setSeg('segFiling', 'data-filing', curFiling); render();
+    });
+    $('segHorizon').addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      curHorizon = Number(t.getAttribute('data-horizon')); setSeg('segHorizon', 'data-horizon', curHorizon); render();
+    });
+    var ids = ['agi', 'aboveLine', 'otherItemized', 'stdBoxes', 'annualCash', 'offYearCash', 'stockFmv', 'stockBasis'];
+    for (var j = 0; j < ids.length; j++) { $(ids[j]).addEventListener('input', render); }
+    $('ltcg').addEventListener('change', render);
+    $('niit').addEventListener('change', render);
+    $('btnReset').addEventListener('click', function () { applyPreset(DEMO); });
+    $('btnExport').addEventListener('click', function () {
+      var r = window.__moatools;
+      var blob = new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'moatools-charitable-daf-' + r.year + '-' + r.filing + '.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+    applyPreset(DEMO);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

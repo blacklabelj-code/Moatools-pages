@@ -33,3 +33,5 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - Wash-Dry-Fold & Laundry Bag Ticket Studio (PWA) — `/wash-fold-ticket-studio-pwa/`
 - Gym, Martial Arts & Studio Membership Freeze, Guest Pass & Incident Log Studio (PWA) — `/gym-freeze-pass-studio/`
 - Trump Account (§530A) vs 529 vs UTMA Optimizer — `/trump-account-530a-optimizer/`
+- US 2026/2027 OBBBA Charitable Deduction (0.5% AGI Floor + $1,000/$2,000 Non-Itemizer) & DAF Bunching Optimizer — `/charitable-daf-optimizer/`
+- Marina, Boat Slip, Kayak & Paddleboard Rental Check-In & Waiver Studio (PWA) — `/marina-rental-studio/`
