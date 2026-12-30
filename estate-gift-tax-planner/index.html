@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoaTools — US 2026/2027 OBBBA Estate &amp; Gift Tax Exemption &amp; Annual Exclusion Planner</title>
+<style>
+  :root{
+    --ink:#0B1220; --navy:#132135; --navy-2:#1C314D;
+    --teal:#0F766E; --teal-d:#0B5D56; --teal-l:#E6F5F2; --teal-b:#BFE3DC;
+    --grey:#5B6B82; --grey-l:#8794A7; --line:#D8E0EA; --bg:#F4F7FB; --card:#FFFFFF;
+    --amber:#B45309; --amber-l:#FDF3E3; --amber-b:#E7C78A;
+    --red:#B42318; --red-l:#FDECEA; --green:#0B7A53; --green-l:#E9F7F1;
+    --blue:#1D4ED8; --blue-l:#EAF0FD;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(11,18,32,.18)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .logo{display:inline-flex;width:26px;height:26px;border-radius:7px;background:var(--teal);color:#fff;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:0 0 auto}
+  .brand .sep{color:#7C90AA}
+  .brand .sub{color:#C6D3E4;font-weight:500}
+  .cta-top{background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 13px;border-radius:9px;white-space:nowrap}
+  .cta-top:hover{background:#0d8a80}
+  main{padding:22px 0 60px}
+  .hero{margin:6px 0 18px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal-d);margin-bottom:6px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 8px;letter-spacing:-.01em}
+  .lede{color:var(--grey);font-size:15px;margin:0 0 12px;max-width:860px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--navy)}
+  .chip b{color:var(--teal-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(11,18,32,.04);margin-bottom:16px;overflow:hidden}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 10px}
+  .card-head h2,.card-head h3{margin:0;font-size:17px;letter-spacing:-.01em}
+  .card-sub{color:var(--grey);font-size:12.5px;margin-top:3px}
+  .card-pad{padding:14px 18px 18px}
+  .planner{padding-bottom:6px}
+  .seg-block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:4px 18px 8px}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--grey);margin-bottom:4px}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:9px;cursor:pointer}
+  .seg button:hover{border-color:var(--teal-b);background:var(--teal-l)}
+  .seg button.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .grid-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:6px 18px 10px}
+  .grid-inputs .field input[type=number]{width:100%;border:1px solid #D9B26A;background:#FFF7D6;border-radius:9px;padding:8px 10px;font:inherit;font-weight:700;color:var(--ink)}
+  .grp{padding:4px 18px 6px}
+  .grp h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--teal-d);margin:14px 0 6px}
+  .hint{font-size:12px;color:var(--grey)}
+  .donee-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px 6px;flex-wrap:wrap}
+  .tbl-wrap{overflow-x:auto;padding:0 18px 6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+  table.tbl th{background:var(--teal);color:#fff;font-weight:700;text-align:left;padding:8px 8px;font-size:11.5px;vertical-align:bottom;white-space:nowrap}
+  table.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle}
+  table.tbl td.r, table.tbl th.r{text-align:right;white-space:nowrap}
+  table.tbl tr.total td{font-weight:700;background:var(--teal-l);border-top:2px solid var(--teal-b)}
+  table.tbl tr:nth-child(even) td{background:#FBFCFE}
+  table.tbl tr.total td, table.tbl tr:nth-child(even) tr.total td{background:var(--teal-l)}
+  .inp{width:100%;border:1px solid #D9B26A;background:#FFF7D6;border-radius:7px;padding:5px 7px;font:inherit;font-size:12.5px;text-align:right;min-width:72px}
+  .inp.text{text-align:left;min-width:120px}
+  select.d-rel{border:1px solid #D9B26A;background:#FFF7D6;border-radius:7px;padding:5px 6px;font:inherit;font-size:12.5px;width:100%}
+  input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal)}
+  .c{text-align:center}
+  button.ghost{border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:9px;cursor:pointer}
+  button.ghost:hover{border-color:var(--teal-b);background:var(--teal-l)}
+  button.primary{border:1px solid var(--teal);background:var(--teal);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:9px;cursor:pointer}
+  .filebtn{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--teal-b);background:var(--teal-l);color:var(--teal-d);font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:9px;cursor:pointer}
+  .filebtn input{display:none}
+  .pm-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 18px 12px;flex-wrap:wrap}
+  .presets{display:flex;flex-wrap:wrap;gap:6px}
+  .actions{display:flex;flex-wrap:wrap;gap:6px}
+  .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:2px 0 16px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .kpi .lab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--grey)}
+  .kpi .val{font-size:21px;font-weight:800;letter-spacing:-.01em;margin-top:3px;color:var(--navy)}
+  .kpi .sub{font-size:11.5px;color:var(--grey);margin-top:2px}
+  .kpi.good .val{color:var(--teal-d)}
+  .kpi.warn .val{color:var(--amber)}
+  .kpi.red .val{color:var(--red)}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .kv{width:100%;border-collapse:collapse;font-size:13px}
+  .kv td{padding:5px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+  .kv td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+  .kv tr.strong td{font-weight:800;border-top:2px solid var(--teal-b);border-bottom:none;padding-top:8px;color:var(--navy)}
+  .kv td.small{font-size:11.5px;color:var(--grey);font-weight:400}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+  .badge.yes{background:var(--amber-l);color:var(--amber);border:1px solid var(--amber-b)}
+  .badge.no{background:var(--green-l);color:var(--green);border:1px solid #BFE3D2}
+  .badge.info{background:var(--blue-l);color:var(--blue);border:1px solid #C7D7F5}
+  .badge.grey{background:#EEF2F7;color:var(--grey);border:1px solid var(--line)}
+  ul.checklist{list-style:none;margin:0;padding:0}
+  ul.checklist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  ul.checklist li:last-child{border-bottom:none}
+  ul.checklist .cl-main{min-width:0}
+  ul.checklist .cl-title{font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  ul.checklist .cl-reason{font-size:12.5px;color:var(--ink);margin-top:2px}
+  ul.checklist .cl-action{font-size:12px;color:var(--grey);margin-top:2px}
+  ul.notes{margin:0;padding-left:18px}
+  ul.notes li{margin:5px 0;font-size:12.5px;color:var(--ink)}
+  .note-box{border:1px solid var(--amber-b);background:var(--amber-l);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#6B3F06;margin:0 18px 12px}
+  .note-box.blue{border-color:#C7D7F5;background:var(--blue-l);color:#1E3A8A}
+  .cta-card{background:linear-gradient(135deg,var(--navy),#1C3A5E);color:#fff;border-radius:14px;padding:20px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+  .cta-card h3{margin:0 0 4px;font-size:19px}
+  .cta-card p{margin:0;color:#C6D3E4;font-size:13px;max-width:680px}
+  .cta-card a{background:var(--teal);color:#fff;text-decoration:none;font-weight:800;padding:11px 16px;border-radius:10px;white-space:nowrap}
+  .disclaimer{font-size:12px;color:var(--grey);border-left:3px solid var(--amber-b);padding:8px 12px;background:#fff;border-radius:0 10px 10px 0;margin:0 0 16px}
+  footer{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-size:12px;color:var(--grey)}
+  footer a{color:var(--blue);text-decoration:none}
+  footer ul{margin:6px 0 0;padding-left:18px}
+  .print-only{display:none}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--navy);color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1}
+  @media (max-width:1020px){
+    .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .seg-block{grid-template-columns:1fr 1fr}
+    .grid-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    h1{font-size:22px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .two{grid-template-columns:1fr}
+    .seg-block{grid-template-columns:1fr}
+    .grid-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .brand .sub{display:none}
+    .cta-top{font-size:12px;padding:7px 10px}
+    .tbl-wrap{padding:0 10px 6px}
+    .card-head,.card-pad,.grp,.donee-bar,.pm-row{padding-left:12px;padding-right:12px}
+    .seg-block,.grid-inputs{padding-left:12px;padding-right:12px}
+    .note-box{margin-left:12px;margin-right:12px}
+  }
+  @media print{
+    body{background:#fff}
+    header.top,.no-print,.cta-card,footer .no-print,.planner,.kpis,.badge{display:none !important}
+    .print-only{display:block !important}
+    .card{break-inside:avoid;box-shadow:none;border:1px solid #999}
+    main{padding:0}
+    .wrap{max-width:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<header class="top no-print">
+  <div class="wrap">
+    <div class="brand"><span class="logo">M</span>MoaTools <span class="sub">· Estate &amp; Gift Tax Planner 2026–2027</span></div>
+    <a class="cta-top" href="https://blacklabel00.gumroad.com/l/estate-gift-tax-planner" target="_blank" rel="noopener">Get the $24 Pro Toolkit →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">OBBBA 2026–2027 · Federal estate &amp; gift tax planning</div>
+    <h1>Estate &amp; Gift Tax Exemption and Annual Exclusion Planner</h1>
+    <p class="lede">Plan family gifting under the 2026/2027 OBBBA rules: $15,000,000 / $15,480,000 lifetime exemption, $19,000 / $20,000 annual exclusion per donee, 529 five-year superfunding, the non-citizen spouse limit, unlimited direct tuition/medical payments, and automatic Form 709 filing detection. Worked example household: Arthur &amp; Evelyn Mercer (fictional).</p>
+    <div class="chips">
+      <span class="chip">2026 BEA <b>$15,000,000</b></span>
+      <span class="chip">2027 BEA <b>$15,480,000</b></span>
+      <span class="chip">Annual exclusion <b>$19,000 / $20,000</b></span>
+      <span class="chip">529 superfund <b>$95,000 / $100,000</b></span>
+      <span class="chip">Non-citizen spouse <b>$194,000 / $201,000</b></span>
+      <span class="chip">Federal rate <b>40%</b></span>
+    </div>
+  </section>
+
+  <!-- ============================ PLANNER ============================ -->
+  <section class="card planner no-print">
+    <div class="card-head">
+      <div>
+        <h2>Your gifting plan</h2>
+        <div class="card-sub">Edit the yellow fields — results update instantly. Everything stays in your browser; nothing is uploaded.</div>
+      </div>
+    </div>
+
+    <div class="seg-block">
+      <div class="field">
+        <label>Tax year</label>
+        <div class="seg" id="segYear" role="group" aria-label="Tax year">
+          <button type="button" data-year="2026" class="active">2026</button>
+          <button type="button" data-year="2027">2027</button>
+        </div>
+        <div class="hint" id="hintYear">2026: $15M BEA · $19,000 exclusion · $95,000 superfund cap</div>
+      </div>
+      <div class="field">
+        <label>Filing status</label>
+        <div class="seg" id="segFiling" role="group" aria-label="Filing status">
+          <button type="button" data-filing="Single">Single</button>
+          <button type="button" data-filing="Married - Split" class="active">Married · Split</button>
+          <button type="button" data-filing="Married - No Split">Married · No Split</button>
+        </div>
+        <div class="hint">Married - Split doubles the annual exclusion and the 529 cap.</div>
+      </div>
+      <div class="field">
+        <label>Spouse citizenship</label>
+        <div class="seg" id="segCitizen" role="group" aria-label="Spouse citizenship">
+          <button type="button" data-citizen="U.S. Citizen" class="active">U.S. Citizen</button>
+          <button type="button" data-citizen="Non-U.S. Citizen">Non-U.S. Citizen</button>
+        </div>
+        <div class="hint">Non-citizen spouse: $194,000 / $201,000 limit; no gift splitting.</div>
+      </div>
+    </div>
+
+    <div class="grid-inputs">
+      <div class="field">
+        <label for="grossEstate">Current gross estate ($)</label>
+        <input type="number" id="grossEstate" min="0" step="10000" value="0">
+      </div>
+      <div class="field">
+        <label for="priorGifts">Prior taxable gifts already used ($)</label>
+        <input type="number" id="priorGifts" min="0" step="1000" value="0">
+      </div>
+      <div class="field">
+        <label for="spouseGift">Gift to spouse this year ($)</label>
+        <input type="number" id="spouseGift" min="0" step="1000" value="0">
+      </div>
+      <div class="field">
+        <label>DSUE portability (deceased spouse unused exclusion)</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="checkbox" id="dsueChk" aria-label="DSUE ported">
+          <input type="number" id="dsueAmount" min="0" step="10000" value="0" style="flex:1" aria-label="DSUE amount">
+        </div>
+      </div>
+    </div>
+    <div class="grp" style="padding-top:0">
+      <label style="font-size:12.5px;font-weight:600;display:flex;gap:8px;align-items:center">
+        <input type="checkbox" id="futureChk"> This year includes a gift of a future interest (e.g., to a trust) — Form 709 required even if under the annual exclusion
+      </label>
+    </div>
+
+    <div class="donee-bar">
+      <div>
+        <h3 style="margin:0;font-size:14px">Donee roster</h3>
+        <div class="hint" id="doneeHint">Up to 20 recipients. Annual exclusion applies per donor, per donee, per year.</div>
+      </div>
+      <button class="ghost" id="btnAddDonee" type="button">+ Add donee</button>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="doneeTable">
+        <thead>
+          <tr>
+            <th>Name (optional)</th>
+            <th>Relationship</th>
+            <th class="c">Skip person? (GST)</th>
+            <th class="r">Cash / stock gift ($)</th>
+            <th class="r">529 contribution ($)</th>
+            <th class="c">5-yr superfund</th>
+            <th class="r">Direct tuition / medical ($)</th>
+            <th class="c"></th>
+          </tr>
+        </thead>
+        <tbody id="doneeBody"></tbody>
+      </table>
+    </div>
+
+    <div class="pm-row">
+      <div class="presets" id="presets"></div>
+      <div class="actions">
+        <button class="ghost" id="btnReset" type="button">Reset</button>
+        <button class="ghost" id="btnPrint" type="button">Print summary</button>
+        <button class="ghost" id="btnExportJson" type="button">Export JSON ↓</button>
+        <button class="ghost" id="btnExportCsv" type="button">Export CSV ↓</button>
+        <label class="filebtn">Import JSON / CSV<input type="file" id="fileImport" accept=".json,.csv,text/csv,application/json"></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PRINT SUMMARY ============================ -->
+  <div class="print-only" id="printSummary"></div>
+
+  <!-- ============================ KPI STRIP ============================ -->
+  <section class="kpis" id="kpiStrip">
+    <div class="kpi good">
+      <div class="lab">Remaining lifetime exemption</div>
+      <div class="val" id="kpiRemaining">—</div>
+      <div class="sub" id="kpiRemainingSub">after this year's plan</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">Taxable gifts this year</div>
+      <div class="val" id="kpiTaxable">—</div>
+      <div class="sub" id="kpiTaxableSub">uses lifetime exemption</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">Annual exclusion used</div>
+      <div class="val" id="kpiAeUsed">—</div>
+      <div class="sub" id="kpiAeUsedSub">per-donee exclusion</div>
+    </div>
+    <div class="kpi good">
+      <div class="lab">Est. net federal tax savings</div>
+      <div class="val" id="kpiSavings">—</div>
+      <div class="sub" id="kpiSavingsSub">estate tax saved − gift tax due</div>
+    </div>
+    <div class="kpi" id="kpiFormCard">
+      <div class="lab">Form 709 required?</div>
+      <div class="val" id="kpiForm709">—</div>
+      <div class="sub" id="kpiForm709Sub">—</div>
+    </div>
+  </section>
+
+  <div id="warnHolder"></div>
+
+  <!-- ============================ RESULTS GRID ============================ -->
+  <div class="two">
+    <div class="card">
+      <div class="card-head"><div><h3>Lifetime exemption &amp; gift summary</h3><div class="card-sub" id="exemptSub">—</div></div></div>
+      <div class="card-pad">
+        <table class="kv" id="exemptTable"><tbody></tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Estate tax trajectory &amp; savings</h3><div class="card-sub">40% federal rate on the taxable estate (current dollars)</div></div></div>
+      <div class="card-pad">
+        <table class="kv" id="estateTable"><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>Annual exclusion by donee — this year</h3><div class="card-sub" id="doneeResultSub">—</div></div></div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="doneeResultTable">
+        <thead>
+          <tr>
+            <th>Donee</th><th>Relationship</th><th class="c">Skip / GST</th>
+            <th class="r">Exclusion available</th><th class="r">Present-interest gift</th>
+            <th class="r">Exclusion used</th><th class="r">Taxable overflow</th>
+            <th class="r">529 excess</th><th class="r">Direct §2503(e)</th>
+            <th class="r">Taxable gift</th><th class="c">Form 709</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="card-head"><div><h3>529 five-year superfunding schedule</h3><div class="card-sub" id="scheduleSub">20% of the capped superfund amount is deemed a gift each year for 5 years</div></div></div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="scheduleTable">
+          <thead>
+            <tr><th>Year</th><th class="r">Deemed 529 gift</th><th class="r">Exclusion / donee</th><th class="r">Capacity</th><th class="r">Headroom</th><th class="r">Cumulative</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card-pad"><div class="hint" id="scheduleNote">—</div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Form 709 filing checklist</h3><div class="card-sub" id="checklistSub">—</div></div></div>
+      <div class="card-pad">
+        <ul class="checklist" id="checklist"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>Notes &amp; planning flags</h3><div class="card-sub">Automatic observations for your inputs</div></div></div>
+    <div class="card-pad"><ul class="notes" id="notes"></ul></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>2026 vs 2027 IRS / OBBBA reference</h3><div class="card-sub">Rev. Proc. 2025-32 (2026) · Rev. Proc. 2026-35 (2027) · IRC §2010(c)(3), §2631(c), §2503(b), §529(c)(2)(B), §2523(i)(2)</div></div></div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="refTable">
+        <thead><tr><th>Parameter</th><th class="r">2026</th><th class="r">2027</th><th class="r">Change</th></tr></thead>
+        <tbody><tr><td>Basic exclusion amount (unified lifetime exemption) — per donor</td><td class="r">$15,000,000</td><td class="r">$15,480,000</td><td class="r">+$480,000</td></tr>
+<tr><td>GST exemption</td><td class="r">$15,000,000</td><td class="r">$15,480,000</td><td class="r">+$480,000</td></tr>
+<tr><td>Married combined exclusion (2 × BEA)</td><td class="r">$30,000,000</td><td class="r">$30,960,000</td><td class="r">+$960,000</td></tr>
+<tr><td>Annual gift tax exclusion — per donee</td><td class="r">$19,000</td><td class="r">$20,000</td><td class="r">+$1,000</td></tr>
+<tr><td>Annual exclusion with gift splitting — per donee</td><td class="r">$38,000</td><td class="r">$40,000</td><td class="r">+$2,000</td></tr>
+<tr><td>529 5-year superfund cap — one donor</td><td class="r">$95,000</td><td class="r">$100,000</td><td class="r">+$5,000</td></tr>
+<tr><td>529 5-year superfund cap — gift splitting</td><td class="r">$190,000</td><td class="r">$200,000</td><td class="r">+$10,000</td></tr>
+<tr><td>529 deemed gift per year (20%) — one donor</td><td class="r">$19,000</td><td class="r">$20,000</td><td class="r">+$1,000</td></tr>
+<tr><td>Non-U.S. citizen spouse annual exclusion</td><td class="r">$194,000</td><td class="r">$201,000</td><td class="r">+$7,000</td></tr>
+<tr><td>IRC §2032A special use valuation limit (reference only)</td><td class="r">$1,460,000</td><td class="r">$1,500,000</td><td class="r">+$40,000</td></tr>
+<tr><td>Top federal estate &amp; gift tax rate</td><td class="r">40%</td><td class="r">40%</td><td class="r">—</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cta-card no-print">
+    <div>
+      <h3>MoaTools Pro Toolkit — $24</h3>
+      <p>The 7-sheet Excel workbook (Donee_Log up to 20 donees, 529_Superfund tracker, 10-year MultiYear_Projection 2026–2035, Form_709_Checklist, Tax_Tables), the offline Pro HTML calculator with scenario board and multi-year projection, and the PDF strategy guide with worked examples.</p>
+    </div>
+    <a href="https://blacklabel00.gumroad.com/l/estate-gift-tax-planner" target="_blank" rel="noopener">Get the Pro Toolkit — $24 →</a>
+  </div>
+
+  <div class="disclaimer">
+    <b>Disclaimer:</b> This is an educational planning tool, not legal, tax or accounting advice. It models federal estate and gift tax rules for 2026 and 2027 at a planning level. Verify state estate and gift taxes (including state estate tax cliffs), Form 706 / 709 positions, valuation discounts and income-tax basis with a CPA and an estate attorney before acting.
+  </div>
+
+  <footer>
+    <div><b>MoaTools</b> · US 2026/2027 OBBBA Estate &amp; Gift Tax Exemption &amp; Annual Exclusion Planner · all calculations run locally in your browser.</div>
+    <div style="margin-top:6px"><b>Primary sources</b></div>
+    <ul class="src"><li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">Rev. Proc. 2025-32 (2026 inflation adjustments, §2.14 & §4.42)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">Rev. Proc. 2026-35 (2027 inflation adjustments, §3.44 & §3.46)</a></li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/whats-new-estate-and-gift-tax" target="_blank" rel="noopener">IRS — What's new: Estate and gift tax</a></li>
+<li><a href="https://www.irs.gov/instructions/i709" target="_blank" rel="noopener">IRS Instructions for Form 709 (United States Gift Tax Return)</a></li></ul>
+    <div class="no-print" style="margin-top:8px">Free interactive web tool: <a href="https://blacklabelj-code.github.io/Moatools-pages/estate-gift-tax-planner/">open the planner</a> · Paid toolkit ($24): <a href="https://blacklabel00.gumroad.com/l/estate-gift-tax-planner">Gumroad product page</a></div>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* MoaTools Estate & Gift Tax Planner - JavaScript reference engine.
+ * Mirrors build/engine.py exactly (same rounding, same keys, same notes).
+ * 2026/2027 OBBBA: $15M / $15.48M BEA & GST; $19,000 / $20,000 annual exclusion;
+ * $95,000 / $100,000 529 5-yr superfund ($190,000 / $200,000 split);
+ * $194,000 / $201,000 non-citizen spouse annual exclusion; 40% rate.
+ */
+(function (root) {
+  'use strict';
+
+  var BEA = { 2026: 15000000, 2027: 15480000 };
+  var GST = { 2026: 15000000, 2027: 15480000 };
+  var AE = { 2026: 19000, 2027: 20000 };
+  var NC = { 2026: 194000, 2027: 201000 };
+  var SEC2032A = { 2026: 1460000, 2027: 1500000 };
+  var RATE = 0.40;
+  var YEARS = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035];
+  var FILINGS = ['Single', 'Married - Split', 'Married - No Split'];
+  var CITIZENSHIPS = ['U.S. Citizen', 'Non-U.S. Citizen'];
+  var RELATIONSHIPS = ['Child', 'Grandchild', 'Other'];
+  var MAX_DONEES = 20;
+
+  function r2(x) {
+    x = Number(x) || 0;
+    if (x >= 0) { return Math.floor(x * 100 + 0.5 + 1e-7) / 100; }
+    return -Math.floor(-x * 100 + 0.5 + 1e-7) / 100;
+  }
+  function roundTo(x, step) {
+    return Math.floor(Number(x) / step + 0.5 + 1e-9) * step;
+  }
+  function num(v, d) {
+    var x = Number(v);
+    if (!isFinite(x)) { return d || 0; }
+    return x;
+  }
+  function yn(v) {
+    if (v === true) { return 'Yes'; }
+    if (v === false) { return 'No'; }
+    var s = String(v === undefined || v === null ? 'No' : v).trim().toLowerCase();
+    return (s === 'yes' || s === 'y' || s === 'true' || s === '1') ? 'Yes' : 'No';
+  }
+  function money(x) {
+    x = Number(x) || 0;
+    var neg = x < 0, a = Math.abs(x);
+    var s;
+    if (Math.abs(a - Math.round(a)) < 0.005) {
+      s = Math.round(a).toLocaleString('en-US');
+    } else {
+      s = a.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    return (neg ? '-$' : '$') + s;
+  }
+
+  function norm(p) {
+    p = p || {};
+    var year = Math.round(num(p.year, 2026));
+    if (year !== 2026 && year !== 2027) { year = 2026; }
+    var filing = String(p.filing === undefined ? 'Married - Split' : p.filing);
+    if (FILINGS.indexOf(filing) < 0) { filing = 'Single'; }
+    var citizen = String(p.spouse_citizen === undefined ? 'U.S. Citizen' : p.spouse_citizen);
+    if (CITIZENSHIPS.indexOf(citizen) < 0) { citizen = 'U.S. Citizen'; }
+    var donees = [];
+    var raw = p.donees || [];
+    for (var i = 0; i < raw.length && donees.length < MAX_DONEES; i++) {
+      var d = raw[i];
+      if (!d || typeof d !== 'object') { continue; }
+      var rel = String(d.relationship === undefined ? 'Child' : d.relationship);
+      if (RELATIONSHIPS.indexOf(rel) < 0) { rel = 'Other'; }
+      donees.push({
+        label: String(d.label === undefined || d.label === null ? '' : d.label),
+        relationship: rel,
+        skip: yn(d.skip),
+        cash: Math.max(0, num(d.cash, 0)),
+        k529: Math.max(0, num(d.k529, 0)),
+        superfund: yn(d.superfund),
+        direct: Math.max(0, num(d.direct, 0))
+      });
+    }
+    var growth = Math.min(0.25, Math.max(0, num(p.growth, 0.05)));
+    var inflation = Math.min(0.15, Math.max(0, num(p.inflation, 0.025)));
+    return {
+      year: year,
+      filing: filing,
+      spouse_citizen: citizen,
+      gross_estate: Math.max(0, num(p.gross_estate, 0)),
+      prior_taxable_gifts: Math.max(0, num(p.prior_taxable_gifts, 0)),
+      dsue: yn(p.dsue),
+      dsue_amount: Math.max(0, num(p.dsue_amount, 0)),
+      spouse_gift: Math.max(0, num(p.spouse_gift, 0)),
+      future_interest: yn(p.future_interest),
+      donees: donees,
+      growth: Math.round(growth * 1e6) / 1e6,
+      inflation: Math.round(inflation * 1e6) / 1e6
+    };
+  }
+
+  function evaluate(p) {
+    var n = norm(p);
+    var year = n.year, filing = n.filing, citizen = n.spouse_citizen;
+    var married = filing !== 'Single';
+    var splitRequested = filing === 'Married - Split';
+    var split = splitRequested && citizen === 'U.S. Citizen';
+    var splitBlocked = splitRequested && !split;
+
+    var bea = BEA[year];
+    var gstExemption = GST[year];
+    var ae = AE[year];
+    var aeNext = AE[2027];
+    var splitMult = split ? 2 : 1;
+    var aePerDonee = ae * splitMult;
+    var super5One = ae * 5;
+    var super5Limit = aePerDonee * 5;
+    var ncLimit = NC[year];
+    var sec2032a = SEC2032A[year];
+
+    var spouseMult = married ? 2 : 1;
+    var dsueApplied = (n.dsue === 'Yes' && married) ? n.dsue_amount : 0;
+    var totalExemptionBefore = r2(bea * spouseMult + dsueApplied);
+    var priorUsed = n.prior_taxable_gifts;
+    var remainingBefore = r2(Math.max(0, totalExemptionBefore - priorUsed));
+
+    var per = [];
+    var totalCash = 0, totalK529 = 0, totalDirect = 0, totalPresent = 0, totalAeUsed = 0;
+    var totalOverflow = 0, total529Excess = 0, totalSuperCapped = 0, totalDeemedAll = 0;
+    var totalGst = 0, totalOutflow = 0, nOverflow = 0, nSuper = 0, deemedSuper = 0;
+    for (var i = 0; i < n.donees.length; i++) {
+      var d = n.donees[i];
+      var isSuper = d.superfund === 'Yes';
+      var superCapped, excess, deemed, sched;
+      if (isSuper) {
+        superCapped = r2(Math.min(d.k529, super5Limit));
+        excess = r2(Math.max(0, d.k529 - super5Limit));
+        deemed = r2(superCapped / 5);
+        sched = [deemed, deemed, deemed, deemed, r2(superCapped - 4 * deemed)];
+      } else {
+        superCapped = 0; excess = 0; deemed = r2(d.k529);
+        sched = [0, 0, 0, 0, 0];
+      }
+      var present = r2(d.cash + deemed);
+      var aeUsed = r2(Math.min(present, aePerDonee));
+      var overflow = r2(Math.max(0, present - aePerDonee));
+      var taxable = r2(overflow + excess);
+      var skip = d.skip === 'Yes';
+      var gstAlloc = skip ? taxable : 0;
+      var outflow = r2(d.cash + d.k529 + d.direct);
+      var headroom = [];
+      if (isSuper && d.k529 > 0) {
+        for (var yi = 0; yi < 5; yi++) {
+          var aeY = yi === 0 ? aePerDonee : aeNext * splitMult;
+          headroom.push(r2(Math.max(0, aeY - sched[yi])));
+        }
+      } else {
+        headroom = [0, 0, 0, 0, 0];
+      }
+      var codes = '';
+      if (overflow > 0) { codes += 'Annual exclusion overflow; '; }
+      if (excess > 0) { codes += '529 cap excess; '; }
+      if (isSuper && d.k529 > 0) { codes += '529 5-year election (Schedule A Line B); '; }
+      var triggered = (overflow > 0 || excess > 0 || (isSuper && d.k529 > 0));
+
+      per.push({
+        label: d.label, relationship: d.relationship, skip: skip ? 'Yes' : 'No',
+        cash: r2(d.cash), k529: r2(d.k529), superfund: isSuper ? 'Yes' : 'No', direct: r2(d.direct),
+        ae_available: r2(aePerDonee), super_capped: superCapped, excess: excess, deemed: deemed,
+        present: present, ae_used: aeUsed, overflow: overflow, taxable: taxable,
+        gst_allocated: r2(gstAlloc), outflow: outflow, schedule: sched, headroom: headroom,
+        trigger: triggered, reason_codes: codes
+      });
+      totalCash += d.cash; totalK529 += d.k529; totalDirect += d.direct;
+      totalPresent += present; totalAeUsed += aeUsed; totalOverflow += overflow;
+      total529Excess += excess; totalSuperCapped += superCapped;
+      if (isSuper || d.k529 > 0) { totalDeemedAll += deemed; }
+      if (isSuper && d.k529 > 0) { deemedSuper += deemed; }
+      totalGst += gstAlloc; totalOutflow += outflow;
+      if (overflow > 0 || excess > 0) { nOverflow++; }
+      if (isSuper && d.k529 > 0) { nSuper++; }
+    }
+    var superDeemedNow = 0;
+    for (var q0 = 0; q0 < per.length; q0++) {
+      if (per[q0].superfund === 'Yes' && per[q0].k529 > 0) { superDeemedNow += per[q0].schedule[0]; }
+    }
+    superDeemedNow = r2(superDeemedNow);
+    totalCash = r2(totalCash); totalK529 = r2(totalK529); totalDirect = r2(totalDirect);
+    totalPresent = r2(totalPresent); totalAeUsed = r2(totalAeUsed);
+    totalOverflow = r2(totalOverflow); total529Excess = r2(total529Excess);
+    totalSuperCapped = r2(totalSuperCapped); totalGst = r2(totalGst); totalOutflow = r2(totalOutflow);
+    var future529 = r2(Math.max(0, totalSuperCapped - deemedSuper));
+
+    var spouseGift = married ? n.spouse_gift : 0;
+    var spouseLimit, spouseAeUsed, spouseTaxable;
+    if (!married) { spouseLimit = 0; spouseAeUsed = 0; spouseTaxable = 0; }
+    else if (citizen === 'U.S. Citizen') { spouseLimit = 999999999; spouseAeUsed = spouseGift; spouseTaxable = 0; }
+    else {
+      spouseLimit = ncLimit;
+      spouseAeUsed = r2(Math.min(spouseGift, spouseLimit));
+      spouseTaxable = r2(Math.max(0, spouseGift - spouseLimit));
+    }
+
+    var taxableDonees = r2(totalOverflow + total529Excess);
+    var totalTaxable = r2(taxableDonees + spouseTaxable);
+    var exemptionUsedAfter = r2(priorUsed + totalTaxable);
+    var remainingAfter = r2(Math.max(0, totalExemptionBefore - exemptionUsedAfter));
+    var exemptionOverage = r2(Math.max(0, exemptionUsedAfter - totalExemptionBefore));
+    var giftTaxDue = r2(exemptionOverage * RATE);
+
+    var estateBefore = r2(n.gross_estate);
+    var taxableEstateBefore = r2(Math.max(0, estateBefore - remainingBefore));
+    var estateTaxBefore = r2(taxableEstateBefore * RATE);
+    var estateOutflow = totalOutflow;
+    var estateAfter = r2(Math.max(0, estateBefore - estateOutflow));
+    var taxableEstateAfter = r2(Math.max(0, estateAfter - remainingAfter));
+    var estateTaxAfter = r2(taxableEstateAfter * RATE);
+    var estateTaxSavings = r2(estateTaxBefore - estateTaxAfter);
+    var netSavings = r2(estateTaxSavings - giftTaxDue);
+    var taxFreeExcluded = r2(totalAeUsed + future529 + totalDirect);
+
+    var gstRemaining = r2(Math.max(0, gstExemption - totalGst));
+    var hasSkipGift = false;
+    for (var j = 0; j < n.donees.length; j++) {
+      var dd = n.donees[j];
+      if (dd.skip === 'Yes' && (dd.cash + dd.k529 + dd.direct) > 0) { hasSkipGift = true; }
+    }
+
+    var schedule5 = [];
+    var cum = 0;
+    for (var y5 = 0; y5 < 5; y5++) {
+      var yr5 = year + y5;
+      var aeY5 = y5 === 0 ? aePerDonee : aeNext * splitMult;
+      var deemedY5 = 0, headroomY5 = 0;
+      for (var k = 0; k < per.length; k++) {
+        deemedY5 += per[k].schedule[y5];
+        headroomY5 += per[k].headroom[y5];
+      }
+      deemedY5 = r2(deemedY5); headroomY5 = r2(headroomY5);
+      cum = r2(cum + deemedY5);
+      schedule5.push({ year: yr5, deemed: deemedY5, ae_per_donee: r2(aeY5),
+        capacity: r2(aeY5 * nSuper), headroom: headroomY5, cumulative: cum });
+    }
+
+    var triggers = [];
+    if (totalOverflow > 0) {
+      triggers.push({ key: 'annual_exclusion_overflow', label: 'Gift above the annual exclusion', triggered: true,
+        amount: totalOverflow,
+        reason: 'Present-interest gifts exceed the ' + money(aePerDonee) + ' per-donee annual exclusion by ' + money(totalOverflow) + ' (' + nOverflow + ' donee(s)).',
+        action: 'Report the excess on Form 709, Schedule A; the lifetime exemption covers it.' });
+    }
+    if (n.future_interest === 'Yes') {
+      triggers.push({ key: 'future_interest', label: 'Gift of a future interest', triggered: true, amount: 0,
+        reason: 'A gift of a future interest was made this year - Form 709 is required even when the gift is under the annual exclusion.',
+        action: 'Report the future-interest gift on Form 709, Schedule A.' });
+    }
+    if (split) {
+      triggers.push({ key: 'gift_splitting', label: 'Married gift-splitting election', triggered: true,
+        amount: r2(totalCash + totalK529 + totalDirect),
+        reason: 'Married gift splitting is elected: both spouses must file Form 709 and consent to split the gifts.',
+        action: 'Both spouses file Form 709 and check the gift-splitting box (Schedule A, Part 1).' });
+    }
+    if (nSuper > 0) {
+      triggers.push({ key: 'k529_superfund', label: '529 five-year superfunding election', triggered: true,
+        amount: totalSuperCapped,
+        reason: '529 five-year averaging election on ' + nSuper + ' donee(s) (' + money(totalSuperCapped) + '): report on Form 709, Schedule A, Line B.',
+        action: 'Complete Form 709 Schedule A, Line B for each 529 election (20% deemed per year).' });
+    }
+    if (spouseTaxable > 0) {
+      triggers.push({ key: 'noncitizen_spouse', label: 'Gift to a non-U.S. citizen spouse above the annual limit', triggered: true,
+        amount: spouseTaxable,
+        reason: 'Gift to a non-U.S. citizen spouse exceeds the ' + money(spouseLimit) + ' annual limit by ' + money(spouseTaxable) + '.',
+        action: 'Report on Form 709, Schedule A; the excess uses the lifetime exemption.' });
+    }
+    if (totalTaxable > 0) {
+      triggers.push({ key: 'taxable_gift', label: 'Any taxable gift reported', triggered: true, amount: totalTaxable,
+        reason: 'Taxable gifts of ' + money(totalTaxable) + ' must be reported on Form 709 and use the lifetime exemption.',
+        action: 'File Form 709 to report taxable gifts and apply the unified credit.' });
+    }
+
+    var notes = [];
+    if (splitBlocked) {
+      notes.push('Gift splitting is not available when the spouse is a non-U.S. citizen (IRC \u00a72513(a)). Calculated as Married - No Split.');
+    }
+    if (!married && n.dsue === 'Yes' && n.dsue_amount > 0) {
+      notes.push('DSUE portability applies only to a surviving spouse; the DSUE amount is ignored for Single filing status.');
+    }
+    if (married && n.dsue === 'Yes' && n.dsue_amount > 0) {
+      notes.push('DSUE of ' + money(n.dsue_amount) + ' adds to the household lifetime exemption. Portability requires a timely Form 706 filed for the deceased spouse.');
+    }
+    if (total529Excess > 0) {
+      notes.push('529 contribution above the 5-year superfund cap (' + money(super5Limit) + ') is an immediate taxable gift; the ' + money(total529Excess) + ' excess uses the lifetime exemption.');
+    }
+    if (nSuper > 0 && year === 2026) {
+      notes.push('2027 annual exclusion rises to $20,000: a 2026 maximum election of $95,000 (individual) or $190,000 (gift splitting) deems $19,000 or $38,000 in 2027, leaving $1,000 or $2,000 additional annual-exclusion headroom per donee that year.');
+    }
+    if (hasSkipGift) {
+      notes.push('GST: direct-skip gifts to skip persons (e.g., grandchildren) allocate GST exemption (estimated ' + money(totalGst) + ' this year); attach Form 709 Schedule C. GST exemption is ' + money(gstExemption) + ' for ' + year + '.');
+    }
+    if (spouseTaxable > 0) {
+      notes.push('A gift to a non-U.S. citizen spouse above ' + money(spouseLimit) + ' is taxable and uses lifetime exemption without reducing the household estate - consider the annual limit or QDOT planning.');
+    }
+    if (totalDirect > 0) {
+      notes.push('Direct tuition/medical payments of ' + money(totalDirect) + ' under IRC \u00a72503(e) are excluded only when paid directly to the qualifying school (tuition only - not room, board or books) or medical provider. 529 plan contributions do NOT qualify.');
+    }
+    if (totalTaxable > 0 && giftTaxDue === 0) {
+      notes.push('Form 709 reports ' + money(totalTaxable) + ' of taxable gifts this year; the lifetime exemption covers them and no federal gift tax is due.');
+    }
+    if (giftTaxDue > 0) {
+      notes.push('Taxable gifts exceed the available lifetime exemption by ' + money(exemptionOverage) + ': estimated federal gift tax at 40% is ' + money(giftTaxDue) + '.');
+    }
+    if (estateTaxBefore === 0 && estateOutflow > 0 && giftTaxDue === 0) {
+      notes.push('The estate is below the remaining lifetime exemption today - no federal estate tax is projected. The ' + money(estateOutflow) + ' gifted still leaves the estate, and future appreciation on it escapes estate tax.');
+    }
+
+    var res = {};
+    for (var key in n) { if (Object.prototype.hasOwnProperty.call(n, key)) { res[key] = n[key]; } }
+    var extra = {
+      married: married, split: split, split_requested: splitRequested, split_blocked: splitBlocked,
+      bea: bea, gst_exemption: gstExemption, ae: ae, ae_next: aeNext, split_mult: splitMult,
+      ae_per_donee: aePerDonee, super5_one: super5One, super5_limit: super5Limit,
+      nc_spouse_limit: ncLimit, sec2032a: sec2032a, rate: RATE, spouse_mult: spouseMult,
+      dsue_applied: dsueApplied, total_exemption_before: totalExemptionBefore,
+      prior_used: priorUsed, remaining_before: remainingBefore,
+      spouse_gift_effective: spouseGift, spouse_limit: spouseLimit,
+      spouse_ae_used: spouseAeUsed, spouse_taxable: spouseTaxable,
+      donees: per, total_cash: totalCash, total_k529: totalK529, total_direct: totalDirect,
+      total_present: totalPresent, total_ae_used: totalAeUsed, total_overflow: totalOverflow,
+      total_529_excess: total529Excess, total_super_capped: totalSuperCapped,
+      super_deemed_now: superDeemedNow,
+      total_deemed: r2(totalDeemedAll), future_529_deemed: future529,
+      taxable_gifts_donees: taxableDonees, taxable_gifts_year: totalTaxable, total_taxable: totalTaxable,
+      exemption_used_after: exemptionUsedAfter, remaining_after: remainingAfter,
+      exemption_overage: exemptionOverage, gift_tax_due: giftTaxDue,
+      estate_before: estateBefore, taxable_estate_before: taxableEstateBefore,
+      estate_tax_before: estateTaxBefore, estate_outflow: estateOutflow, estate_after: estateAfter,
+      taxable_estate_after: taxableEstateAfter, estate_tax_after: estateTaxAfter,
+      estate_tax_savings: estateTaxSavings, net_savings: netSavings, tax_free_excluded: taxFreeExcluded,
+      gst_allocated: totalGst, gst_remaining: gstRemaining, has_skip_gift: hasSkipGift,
+      n_overflow: nOverflow, n_super: nSuper, triggers: triggers, trigger_count: triggers.length,
+      form709_required: triggers.length > 0, schedule_5yr: schedule5, notes: notes
+    };
+    for (var k2 in extra) { if (Object.prototype.hasOwnProperty.call(extra, k2)) { res[k2] = extra[k2]; } }
+    return res;
+  }
+
+  function project(p) {
+    var n = norm(p);
+    var e = evaluate(n);
+    var year0 = n.year;
+    var mult = e.spouse_mult, dsue = e.dsue_applied, growth = n.growth, infl = n.inflation;
+    var prior = e.prior_used, splitMult = e.split_mult, donees = e.donees;
+
+    var cols = [];
+    var beaPrev = null, aePrev = null;
+    var cumTaxable = prior, endA = null, endB = null;
+    for (var i = 0; i < YEARS.length; i++) {
+      var yr = YEARS[i];
+      var beaY, aeY;
+      if (yr === 2026) { beaY = BEA[2026]; aeY = AE[2026]; }
+      else if (yr === 2027) { beaY = BEA[2027]; aeY = AE[2027]; }
+      else { beaY = roundTo(beaPrev * (1 + infl), 10000); aeY = roundTo(aePrev * (1 + infl), 1000); }
+      beaPrev = beaY; aePrev = aeY;
+      var exemptionY = r2(beaY * mult + dsue);
+      var active = yr >= year0 ? 1 : 0;
+      var cashY = active ? e.total_cash : 0;
+      var directY = active ? e.total_direct : 0;
+      var k529Y = (yr === year0) ? e.total_k529 : 0;
+      var outflowY = r2(cashY + directY + k529Y);
+
+      var taxableY = 0;
+      for (var j = 0; j < donees.length; j++) {
+        if (!active) { continue; }
+        var d = donees[j];
+        var t;
+        if (yr === year0) {
+          var present = d.cash + d.deemed;
+          t = Math.max(0, present - aeY * splitMult) + d.excess;
+        } else if (yr - year0 >= 1 && yr - year0 <= 4) {
+          t = Math.max(0, d.cash + d.schedule[yr - year0] - aeY * splitMult);
+        } else {
+          t = Math.max(0, d.cash - aeY * splitMult);
+        }
+        taxableY += t;
+      }
+      taxableY = r2(taxableY);
+      cumTaxable = r2(cumTaxable + taxableY);
+      var remainingY = r2(Math.max(0, exemptionY - cumTaxable));
+      var overageY = r2(Math.max(0, cumTaxable - exemptionY));
+
+      var beginA = i === 0 ? e.estate_before : endA;
+      var growthA = r2(beginA * growth);
+      endA = r2(beginA + growthA);
+      var remainingA = r2(Math.max(0, exemptionY - prior));
+      var taxableA = r2(Math.max(0, endA - remainingA));
+      var taxA = r2(taxableA * RATE);
+
+      var beginB = i === 0 ? e.estate_before : endB;
+      var growthB = r2(beginB * growth);
+      endB = r2(Math.max(0, beginB + growthB - outflowY));
+      var taxableB = r2(Math.max(0, endB - remainingY));
+      var taxB = r2(taxableB * RATE);
+      var saved = r2(taxA - taxB);
+
+      cols.push({
+        year: yr, bea: r2(beaY), ae: r2(aeY), spouse_mult: mult, dsue: dsue,
+        exemption: exemptionY, active: active, cash: r2(cashY), direct: r2(directY),
+        k529: r2(k529Y), outflow: outflowY, taxable: taxableY, cum_taxable: cumTaxable,
+        remaining: remainingY, overage: overageY,
+        a_begin: r2(beginA), a_growth: growthA, a_end: endA, a_remaining: remainingA,
+        a_taxable: taxableA, a_tax: taxA,
+        b_begin: r2(beginB), b_growth: growthB, b_outflow: outflowY, b_end: endB,
+        b_taxable: taxableB, b_tax: taxB, saved: saved
+      });
+    }
+    var first = cols[0], last = cols[cols.length - 1];
+    var totalGifts = 0, maxOverage = 0;
+    for (var q = 0; q < cols.length; q++) {
+      totalGifts += cols[q].outflow;
+      if (cols[q].overage > maxOverage) { maxOverage = cols[q].overage; }
+    }
+    return {
+      start_year: year0, years: YEARS, split: e.split, spouse_mult: mult, dsue: dsue,
+      growth: growth, inflation: infl, cols: cols,
+      est_a_2035: last.a_end, est_b_2035: last.b_end,
+      tax_a_2035: last.a_tax, tax_b_2035: last.b_tax,
+      saved_2035: r2(last.a_tax - last.b_tax),
+      total_gifts: r2(totalGifts), remaining_2035: last.remaining,
+      exemption_2035: last.exemption, max_overage: r2(maxOverage),
+      est_a_2026: first.a_end, tax_a_2026: first.a_tax
+    };
+  }
+
+  root.MT = {
+    BEA: BEA, GST: GST, AE: AE, NC: NC, SEC2032A: SEC2032A, RATE: RATE, YEARS: YEARS,
+    FILINGS: FILINGS, CITIZENSHIPS: CITIZENSHIPS, RELATIONSHIPS: RELATIONSHIPS,
+    MAX_DONEES: MAX_DONEES, r2: r2, roundTo: roundTo, money: money,
+    norm: norm, evaluate: evaluate, project: project
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var PRESETS = [{"name": "High-Net-Worth Family", "p": {"year": 2026, "filing": "Married - Split", "spouse_citizen": "U.S. Citizen", "gross_estate": 36000000.0, "prior_taxable_gifts": 0.0, "dsue": "No", "dsue_amount": 0.0, "spouse_gift": 0.0, "future_interest": "No", "donees": [{"label": "Daniel Mercer", "relationship": "Child", "skip": "No", "cash": 38000.0, "k529": 0.0, "superfund": "No", "direct": 0.0}, {"label": "Sophie Mercer", "relationship": "Child", "skip": "No", "cash": 38000.0, "k529": 0.0, "superfund": "No", "direct": 0.0}, {"label": "Henry Mercer", "relationship": "Grandchild", "skip": "Yes", "cash": 0.0, "k529": 190000.0, "superfund": "Yes", "direct": 30000.0}], "growth": 0.05, "inflation": 0.025}}, {"name": "529 Superfunding Grandparents", "p": {"year": 2027, "filing": "Married - Split", "spouse_citizen": "U.S. Citizen", "gross_estate": 34000000.0, "prior_taxable_gifts": 0.0, "dsue": "No", "dsue_amount": 0.0, "spouse_gift": 0.0, "future_interest": "No", "donees": [{"label": "Mia Carter", "relationship": "Grandchild", "skip": "Yes", "cash": 0.0, "k529": 200000.0, "superfund": "Yes", "direct": 0.0}, {"label": "Noah Carter", "relationship": "Grandchild", "skip": "Yes", "cash": 0.0, "k529": 200000.0, "superfund": "Yes", "direct": 0.0}, {"label": "Ava Carter", "relationship": "Grandchild", "skip": "Yes", "cash": 0.0, "k529": 250000.0, "superfund": "Yes", "direct": 0.0}, {"label": "Ethan Carter", "relationship": "Child", "skip": "No", "cash": 40000.0, "k529": 0.0, "superfund": "No", "direct": 0.0}], "growth": 0.05, "inflation": 0.025}}, {"name": "Non-Citizen Spouse", "p": {"year": 2026, "filing": "Married - No Split", "spouse_citizen": "Non-U.S. Citizen", "gross_estate": 33000000.0, "prior_taxable_gifts": 0.0, "dsue": "No", "dsue_amount": 0.0, "spouse_gift": 500000.0, "future_interest": "No", "donees": [{"label": "Lucas Nguyen", "relationship": "Child", "skip": "No", "cash": 19000.0, "k529": 0.0, "superfund": "No", "direct": 0.0}], "growth": 0.05, "inflation": 0.025}}, {"name": "Below-Exemption Annual Gifting", "p": {"year": 2026, "filing": "Single", "spouse_citizen": "U.S. Citizen", "gross_estate": 8000000.0, "prior_taxable_gifts": 0.0, "dsue": "No", "dsue_amount": 0.0, "spouse_gift": 0.0, "future_interest": "No", "donees": [{"label": "Grace Kim", "relationship": "Child", "skip": "No", "cash": 19000.0, "k529": 0.0, "superfund": "No", "direct": 0.0}, {"label": "Oliver Kim", "relationship": "Child", "skip": "No", "cash": 19000.0, "k529": 0.0, "superfund": "No", "direct": 0.0}, {"label": "Chloe Kim", "relationship": "Grandchild", "skip": "Yes", "cash": 10000.0, "k529": 0.0, "superfund": "No", "direct": 45000.0}], "growth": 0.05, "inflation": 0.025}}];
+  var DEMO = {"year": 2026, "filing": "Married - Split", "spouse_citizen": "U.S. Citizen", "gross_estate": 36000000.0, "prior_taxable_gifts": 0.0, "dsue": "No", "dsue_amount": 0.0, "spouse_gift": 0.0, "future_interest": "No", "donees": [{"label": "Daniel Mercer", "relationship": "Child", "skip": "No", "cash": 38000.0, "k529": 0.0, "superfund": "No", "direct": 0.0}, {"label": "Sophie Mercer", "relationship": "Child", "skip": "No", "cash": 38000.0, "k529": 0.0, "superfund": "No", "direct": 0.0}, {"label": "Henry Mercer", "relationship": "Grandchild", "skip": "Yes", "cash": 0.0, "k529": 190000.0, "superfund": "Yes", "direct": 30000.0}], "growth": 0.05, "inflation": 0.025};
+  var $ = function (id) { return document.getElementById(id); };
+  var MT = window.MT;
+
+  var cur = { year: 2026, filing: 'Married - Split', citizen: 'U.S. Citizen' };
+
+  function esc(s) {
+    return String(s === undefined || s === null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function m(x) { return MT.money(x); }
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function num(id) { var el = $(id); var v = Number(el && el.value); return isFinite(v) ? v : 0; }
+
+  /* ---------------- segmented controls ---------------- */
+  function syncSeg() {
+    Array.prototype.forEach.call(document.querySelectorAll('#segYear button'), function (b) {
+      b.classList.toggle('active', Number(b.getAttribute('data-year')) === cur.year);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#segFiling button'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filing') === cur.filing);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#segCitizen button'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-citizen') === cur.citizen);
+    });
+    $('hintYear').textContent = cur.year === 2026
+      ? '2026: $15M BEA · $19,000 exclusion · $95,000 superfund cap'
+      : '2027: $15.48M BEA · $20,000 exclusion · $100,000 superfund cap';
+  }
+  $('segYear').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) { return; }
+    cur.year = Number(b.getAttribute('data-year')); syncSeg(); render();
+  });
+  $('segFiling').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) { return; }
+    cur.filing = b.getAttribute('data-filing'); syncSeg(); render();
+  });
+  $('segCitizen').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) { return; }
+    cur.citizen = b.getAttribute('data-citizen'); syncSeg(); render();
+  });
+
+  /* ---------------- donee rows ---------------- */
+  function addDoneeRow(d, focus) {
+    d = d || { label: '', relationship: 'Child', skip: 'No', cash: 0, k529: 0, superfund: 'No', direct: 0 };
+    var tb = $('doneeBody');
+    if (tb.children.length >= MT.MAX_DONEES) { toast('Maximum 20 donees in the free tool.'); return null; }
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input class="inp text d-label" type="text" placeholder="e.g., Daniel Mercer" value="' + esc(d.label) + '"></td>' +
+      '<td><select class="d-rel"><option>Child</option><option>Grandchild</option><option>Other</option></select></td>' +
+      '<td class="c"><input class="d-skip" type="checkbox"' + (d.skip === 'Yes' ? ' checked' : '') + '></td>' +
+      '<td><input class="inp d-cash" type="number" min="0" step="1000" value="' + Number(d.cash || 0) + '"></td>' +
+      '<td><input class="inp d-k529" type="number" min="0" step="1000" value="' + Number(d.k529 || 0) + '"></td>' +
+      '<td class="c"><input class="d-super" type="checkbox"' + (d.superfund === 'Yes' ? ' checked' : '') + '></td>' +
+      '<td><input class="inp d-direct" type="number" min="0" step="1000" value="' + Number(d.direct || 0) + '"></td>' +
+      '<td class="c"><button type="button" class="ghost d-del" title="Remove donee" aria-label="Remove donee">×</button></td>';
+    tr.querySelector('.d-rel').value = d.relationship;
+    tb.appendChild(tr);
+    if (focus) { tr.querySelector('.d-label').focus(); }
+    return tr;
+  }
+  $('doneeBody').addEventListener('click', function (e) {
+    var b = e.target.closest('.d-del'); if (!b) { return; }
+    var tr = b.closest('tr');
+    tr.parentNode.removeChild(tr); render();
+  });
+  $('btnAddDonee').addEventListener('click', function () { addDoneeRow(null, true); render(); });
+
+  /* ---------------- state from / to DOM ---------------- */
+  function readState() {
+    var donees = [];
+    Array.prototype.forEach.call($('doneeBody').children, function (tr) {
+      donees.push({
+        label: tr.querySelector('.d-label').value,
+        relationship: tr.querySelector('.d-rel').value,
+        skip: tr.querySelector('.d-skip').checked ? 'Yes' : 'No',
+        cash: Number(tr.querySelector('.d-cash').value) || 0,
+        k529: Number(tr.querySelector('.d-k529').value) || 0,
+        superfund: tr.querySelector('.d-super').checked ? 'Yes' : 'No',
+        direct: Number(tr.querySelector('.d-direct').value) || 0
+      });
+    });
+    return {
+      year: cur.year, filing: cur.filing, spouse_citizen: cur.citizen,
+      gross_estate: num('grossEstate'), prior_taxable_gifts: num('priorGifts'),
+      dsue: $('dsueChk').checked ? 'Yes' : 'No', dsue_amount: num('dsueAmount'),
+      spouse_gift: num('spouseGift'), future_interest: $('futureChk').checked ? 'Yes' : 'No',
+      donees: donees, growth: 0.05, inflation: 0.025
+    };
+  }
+  function setState(s) {
+    s = s || {};
+    cur.year = Number(s.year) === 2027 ? 2027 : 2026;
+    cur.filing = s.filing || 'Single';
+    cur.citizen = s.spouse_citizen || 'U.S. Citizen';
+    syncSeg();
+    $('grossEstate').value = Number(s.gross_estate || 0);
+    $('priorGifts').value = Number(s.prior_taxable_gifts || 0);
+    $('dsueChk').checked = (s.dsue === 'Yes');
+    $('dsueAmount').value = Number(s.dsue_amount || 0);
+    $('spouseGift').value = Number(s.spouse_gift || 0);
+    $('futureChk').checked = (s.future_interest === 'Yes');
+    var tb = $('doneeBody'); tb.innerHTML = '';
+    var ds = s.donees || [];
+    for (var i = 0; i < ds.length; i++) { addDoneeRow(ds[i]); }
+    render();
+  }
+
+  /* ---------------- render ---------------- */
+  function badge(yes, yesText, noText) {
+    return '<span class="badge ' + (yes ? 'yes' : 'no') + '">' + (yes ? yesText : noText) + '</span>';
+  }
+
+  function render() {
+    var st = readState();
+    var r = MT.evaluate(st);
+    window.__moatools = r;
+    window.__state = st;
+
+    /* KPIs */
+    $('kpiRemaining').textContent = m(r.remaining_after);
+    $('kpiRemainingSub').textContent = 'household exemption ' + m(r.total_exemption_before);
+    $('kpiTaxable').textContent = m(r.total_taxable);
+    $('kpiTaxableSub').textContent = r.gift_tax_due > 0 ? 'gift tax due ' + m(r.gift_tax_due) : 'uses lifetime exemption';
+    $('kpiAeUsed').textContent = m(r.total_ae_used);
+    $('kpiAeUsedSub').textContent = 'exclusion ' + m(r.ae_per_donee) + ' per donee';
+    $('kpiSavings').textContent = m(r.net_savings);
+    $('kpiSavingsSub').textContent = 'estate tax saved ' + m(r.estate_tax_savings) + ' − gift tax ' + m(r.gift_tax_due);
+    $('kpiForm709').textContent = r.form709_required ? 'Yes' : 'No';
+    $('kpiForm709Sub').textContent = r.form709_required ? (r.trigger_count + ' trigger(s) detected') : 'no filing triggers';
+    $('kpiFormCard').className = 'kpi ' + (r.form709_required ? 'warn' : 'good');
+    $('kpiSavings').parentNode.className = 'kpi ' + (r.net_savings < 0 ? 'red' : 'good');
+
+    /* warnings */
+    var wh = '';
+    if (r.split_blocked) {
+      wh += '<div class="note-box">Gift splitting is not available when the spouse is a non-U.S. citizen (IRC §2513(a)). This plan is calculated as <b>Married - No Split</b>.</div>';
+    }
+    if (r.spouse_taxable > 0) {
+      wh += '<div class="note-box blue">Gift to a non-U.S. citizen spouse above ' + m(r.spouse_limit) + ': <b>' + m(r.spouse_taxable) + '</b> is taxable and uses lifetime exemption without reducing the household estate.</div>';
+    }
+    if (r.gift_tax_due > 0) {
+      wh += '<div class="note-box">Taxable gifts exceed the available lifetime exemption by <b>' + m(r.exemption_overage) + '</b> — estimated federal gift tax at 40% is <b>' + m(r.gift_tax_due) + '</b>.</div>';
+    }
+    $('warnHolder').innerHTML = wh;
+
+    /* exemption summary */
+    var usedPct = r.total_exemption_before > 0 ? (r.exemption_used_after / r.total_exemption_before) : 0;
+    $('exemptSub').textContent = r.year + ' · ' + r.filing + ' · ' + r.spouse_citizen + (r.split ? ' · gift splitting active' : '');
+    $('exemptTable').querySelector('tbody').innerHTML =
+      '<tr><td>Basic exclusion amount — per donor</td><td>' + m(r.bea) + '</td></tr>' +
+      '<tr><td>Spouse count (× BEA)</td><td>× ' + r.spouse_mult + '</td></tr>' +
+      '<tr><td>DSUE applied</td><td>' + m(r.dsue_applied) + '</td></tr>' +
+      '<tr><td>Household lifetime exemption</td><td>' + m(r.total_exemption_before) + '</td></tr>' +
+      '<tr><td>Prior taxable gifts used</td><td>− ' + m(r.prior_used) + '</td></tr>' +
+      '<tr><td>Taxable gifts this year <span class="badge grey">donees ' + m(r.taxable_gifts_donees) + ' + spouse ' + m(r.spouse_taxable) + '</span></td><td>− ' + m(r.total_taxable) + '</td></tr>' +
+      '<tr class="strong"><td>Lifetime exemption remaining after this year\'s plan</td><td>' + m(r.remaining_after) + '</td></tr>' +
+      '<tr><td>Exemption used (after plan)</td><td>' + (usedPct * 100).toFixed(1) + '%</td></tr>' +
+      '<tr><td>GST exemption allocated — estimate</td><td>' + m(r.gst_allocated) + ' of ' + m(r.gst_exemption) + '</td></tr>';
+
+    /* estate tax trajectory */
+    $('estateTable').querySelector('tbody').innerHTML =
+      '<tr><td>Gross estate today</td><td>' + m(r.estate_before) + '</td></tr>' +
+      '<tr><td>‑ No gifting: taxable estate</td><td>' + m(r.taxable_estate_before) + '</td></tr>' +
+      '<tr><td>‑ No gifting: federal estate tax @40%</td><td>' + m(r.estate_tax_before) + '</td></tr>' +
+      '<tr><td>Gifts out of the estate <span class="small">(cash + 529 + direct)</span></td><td>− ' + m(r.estate_outflow) + '</td></tr>' +
+      '<tr><td>‑ After plan: estate after gifts</td><td>' + m(r.estate_after) + '</td></tr>' +
+      '<tr><td>‑ After plan: remaining exemption</td><td>' + m(r.remaining_after) + '</td></tr>' +
+      '<tr><td>‑ After plan: taxable estate</td><td>' + m(r.taxable_estate_after) + '</td></tr>' +
+      '<tr><td>‑ After plan: federal estate tax @40%</td><td>' + m(r.estate_tax_after) + '</td></tr>' +
+      '<tr><td>Gross estate tax savings</td><td>' + m(r.estate_tax_savings) + '</td></tr>' +
+      '<tr><td>Gift tax due (exemption exhausted)</td><td>− ' + m(r.gift_tax_due) + '</td></tr>' +
+      '<tr class="strong"><td>Estimated NET federal tax savings</td><td>' + m(r.net_savings) + '</td></tr>' +
+      '<tr><td class="small">Removed tax-free: annual exclusion ' + m(r.total_ae_used) + ' + 529 future-year deemed ' + m(r.future_529_deemed) + ' + direct §2503(e) ' + m(r.total_direct) + '</td><td>' + m(r.tax_free_excluded) + '</td></tr>';
+
+    /* donee results */
+    $('doneeResultSub').textContent = r.donees.length + ' donee(s) · exclusion ' + m(r.ae_per_donee) + ' per donee' + (r.split ? ' (gift splitting ×2)' : '');
+    var rows = '';
+    for (var i = 0; i < r.donees.length; i++) {
+      var d = r.donees[i];
+      rows += '<tr>' +
+        '<td>' + esc(d.label || ('Donee ' + (i + 1))) + '</td>' +
+        '<td>' + esc(d.relationship) + '</td>' +
+        '<td class="c">' + (d.skip === 'Yes' ? '<span class="badge info">Skip · GST</span>' : '<span class="badge grey">No</span>') + '</td>' +
+        '<td class="r">' + m(d.ae_available) + '</td>' +
+        '<td class="r">' + m(d.present) + '</td>' +
+        '<td class="r">' + m(d.ae_used) + '</td>' +
+        '<td class="r">' + m(d.overflow) + '</td>' +
+        '<td class="r">' + m(d.excess) + '</td>' +
+        '<td class="r">' + m(d.direct) + '</td>' +
+        '<td class="r">' + m(d.taxable) + '</td>' +
+        '<td class="c">' + badge(d.trigger, 'File 709', 'No') + '</td>' +
+        '</tr>';
+    }
+    $('doneeResultTable').querySelector('tbody').innerHTML = rows || '<tr><td colspan="11" class="c">No donees yet — add one above.</td></tr>';
+    $('doneeResultTable').querySelector('tfoot').innerHTML =
+      '<tr class="total"><td colspan="3">TOTAL</td><td class="r">' + m(r.donees.reduce(function (a, d) { return a + d.ae_available; }, 0)) + '</td>' +
+      '<td class="r">' + m(r.total_present) + '</td><td class="r">' + m(r.total_ae_used) + '</td>' +
+      '<td class="r">' + m(r.total_overflow) + '</td><td class="r">' + m(r.total_529_excess) + '</td>' +
+      '<td class="r">' + m(r.total_direct) + '</td><td class="r">' + m(r.taxable_gifts_donees) + '</td>' +
+      '<td class="c">' + r.n_overflow + ' / ' + r.donees.length + '</td></tr>';
+
+    /* 529 schedule */
+    var srows = '';
+    for (var k = 0; k < r.schedule_5yr.length; k++) {
+      var s = r.schedule_5yr[k];
+      srows += '<tr><td>' + s.year + '</td><td class="r">' + m(s.deemed) + '</td><td class="r">' + m(s.ae_per_donee) +
+        '</td><td class="r">' + m(s.capacity) + '</td><td class="r">' + m(s.headroom) + '</td><td class="r">' + m(s.cumulative) + '</td></tr>';
+    }
+    $('scheduleTable').querySelector('tbody').innerHTML = srows;
+    var sn;
+    if (r.n_super > 0) {
+      sn = r.n_super + ' superfunding election(s): ' + m(r.total_super_capped) + ' capped 5-year amount; this year\'s deemed gift ' + m(r.super_deemed_now) + ', future-year deemed gifts ' + m(r.future_529_deemed) + '. Cap ' + m(r.super5_limit) + ' per donee ($95,000 / $100,000 one donor; $190,000 / $200,000 gift splitting).';
+      if (r.year === 2026) { sn += ' 2027 exclusion rises to $20,000 — a 2026 max election deems $19,000 (or $38,000 split) in 2027, leaving $1,000 ($2,000 split) extra headroom per donee.'; }
+    } else {
+      sn = 'No 529 superfunding elections yet. Toggle "5-yr superfund" on a donee to spread up to 5 × the annual exclusion over 5 years (20% deemed per year).';
+    }
+    $('scheduleNote').textContent = sn;
+
+    /* checklist */
+    $('checklistSub').textContent = r.form709_required
+      ? ('FORM 709 REQUIRED — ' + r.trigger_count + ' trigger(s) detected')
+      : 'No Form 709 filing triggers detected for this year';
+    var cl = '';
+    if (r.triggers.length === 0) {
+      cl += '<li><div class="cl-main"><div class="cl-title"><span class="badge no">No filing required</span></div>' +
+        '<div class="cl-reason">No trigger is present: every gift stays within the annual exclusion, no 529 superfunding election, no gift splitting and no future-interest gift.</div>' +
+        '<div class="cl-action">Still keep records of direct tuition / medical payments made under IRC §2503(e).</div></div></li>';
+    }
+    for (var t = 0; t < r.triggers.length; t++) {
+      var g = r.triggers[t];
+      cl += '<li><div class="cl-main"><div class="cl-title"><span class="badge yes">Form 709</span>' + esc(g.label) +
+        (g.amount > 0 ? ' <span class="badge grey">' + m(g.amount) + '</span>' : '') + '</div>' +
+        '<div class="cl-reason">' + esc(g.reason) + '</div>' +
+        '<div class="cl-action">→ ' + esc(g.action) + '</div></div></li>';
+    }
+    $('checklist').innerHTML = cl;
+
+    /* notes */
+    var nl = '';
+    for (var n = 0; n < r.notes.length; n++) { nl += '<li>' + esc(r.notes[n]) + '</li>'; }
+    $('notes').innerHTML = nl || '<li>No special notes for these inputs.</li>';
+
+    /* print summary */
+    $('printSummary').innerHTML =
+      '<h2 style="margin:0 0 4px">MoaTools — Estate &amp; Gift Tax Plan Summary</h2>' +
+      '<div style="font-size:12px;color:#555;margin-bottom:10px">' + r.year + ' · ' + esc(r.filing) + ' · ' + esc(r.spouse_citizen) +
+      ' · prepared ' + new Date().toISOString().slice(0, 10) + '</div>' +
+      '<table class="kv"><tbody>' +
+      '<tr><td>Household lifetime exemption</td><td>' + m(r.total_exemption_before) + '</td></tr>' +
+      '<tr><td>Prior taxable gifts used</td><td>' + m(r.prior_used) + '</td></tr>' +
+      '<tr><td>Taxable gifts this year</td><td>' + m(r.total_taxable) + '</td></tr>' +
+      '<tr><td>Lifetime exemption remaining after plan</td><td>' + m(r.remaining_after) + '</td></tr>' +
+      '<tr><td>Annual exclusion used</td><td>' + m(r.total_ae_used) + '</td></tr>' +
+      '<tr><td>Direct tuition / medical §2503(e)</td><td>' + m(r.total_direct) + '</td></tr>' +
+      '<tr><td>Federal estate tax — no gifting</td><td>' + m(r.estate_tax_before) + '</td></tr>' +
+      '<tr><td>Federal estate tax — after plan</td><td>' + m(r.estate_tax_after) + '</td></tr>' +
+      '<tr><td>Estimated NET federal tax savings</td><td>' + m(r.net_savings) + '</td></tr>' +
+      '<tr><td>Form 709 required?</td><td>' + (r.form709_required ? 'Yes (' + r.trigger_count + ' triggers)' : 'No') + '</td></tr>' +
+      '</tbody></table>' +
+      '<div style="font-size:11px;color:#555;margin-top:8px">Educational planning tool — not legal or tax advice. Verify with a CPA and estate attorney.</div>';
+  }
+
+  /* ---------------- presets ---------------- */
+  function initPresets() {
+    var box = $('presets');
+    var html = '<span class="hint" style="margin-right:4px;align-self:center">Presets:</span>';
+    for (var i = 0; i < PRESETS.length; i++) {
+      html += '<button type="button" class="ghost" data-preset="' + i + '">' + esc(PRESETS[i].name) + '</button>';
+    }
+    box.innerHTML = html;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) { return; }
+      var p = PRESETS[Number(b.getAttribute('data-preset'))];
+      if (p) { setState(p.p); toast('Preset applied: ' + p.name); }
+    });
+  }
+
+  /* ---------------- export / import ---------------- */
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function cq(v) { var s = String(v === undefined || v === null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+
+  function exportCsvText() {
+    var st = readState(); var r = MT.evaluate(st);
+    var lines = ['key,value'];
+    lines.push('tool,' + cq('MoaTools Estate & Gift Tax Planner'));
+    lines.push('year,' + st.year);
+    lines.push('filing,' + cq(st.filing));
+    lines.push('spouse_citizen,' + cq(st.spouse_citizen));
+    lines.push('gross_estate,' + st.gross_estate);
+    lines.push('prior_taxable_gifts,' + st.prior_taxable_gifts);
+    lines.push('dsue,' + st.dsue);
+    lines.push('dsue_amount,' + st.dsue_amount);
+    lines.push('spouse_gift,' + st.spouse_gift);
+    lines.push('future_interest,' + st.future_interest);
+    lines.push('growth,' + st.growth);
+    lines.push('inflation,' + st.inflation);
+    lines.push('donee_count,' + st.donees.length);
+    for (var i = 0; i < st.donees.length; i++) {
+      var d = st.donees[i], n = i + 1;
+      lines.push('d' + n + '_label,' + cq(d.label));
+      lines.push('d' + n + '_relationship,' + cq(d.relationship));
+      lines.push('d' + n + '_skip,' + d.skip);
+      lines.push('d' + n + '_cash,' + d.cash);
+      lines.push('d' + n + '_k529,' + d.k529);
+      lines.push('d' + n + '_superfund,' + d.superfund);
+      lines.push('d' + n + '_direct,' + d.direct);
+    }
+    lines.push('result_remaining_after,' + r.remaining_after);
+    lines.push('result_taxable_gifts,' + r.total_taxable);
+    lines.push('result_estate_tax_before,' + r.estate_tax_before);
+    lines.push('result_estate_tax_after,' + r.estate_tax_after);
+    lines.push('result_net_savings,' + r.net_savings);
+    lines.push('result_form709_required,' + (r.form709_required ? 'Yes' : 'No'));
+    lines.push('result_trigger_count,' + r.trigger_count);
+    return lines.join('\n') + '\n';
+  }
+
+  function parseCsvState(text) {
+    var map = {};
+    var rows = text.replace(/\r/g, '').split('\n');
+    for (var i = 0; i < rows.length; i++) {
+      var line = rows[i]; if (!line.trim()) { continue; }
+      var mch = line.match(/^\s*("(?:[^"]|"")*"|[^,]*)\s*,\s*("(?:[^"]|"")*"|.*)$/);
+      if (!mch) { continue; }
+      var k = mch[1].replace(/^"|"$/g, '').replace(/""/g, '"').trim();
+      var v = mch[2].replace(/^"|"$/g, '').replace(/""/g, '"').trim();
+      map[k] = v;
+    }
+    if (!map.key && !map.year) { return null; }
+    var st = {
+      year: Number(map.year) || 2026, filing: map.filing || 'Single',
+      spouse_citizen: map.spouse_citizen || 'U.S. Citizen',
+      gross_estate: Number(map.gross_estate) || 0, prior_taxable_gifts: Number(map.prior_taxable_gifts) || 0,
+      dsue: map.dsue === 'Yes' ? 'Yes' : 'No', dsue_amount: Number(map.dsue_amount) || 0,
+      spouse_gift: Number(map.spouse_gift) || 0, future_interest: map.future_interest === 'Yes' ? 'Yes' : 'No',
+      growth: map.growth !== undefined ? Number(map.growth) : 0.05,
+      inflation: map.inflation !== undefined ? Number(map.inflation) : 0.025,
+      donees: []
+    };
+    var n = Number(map.donee_count) || 0;
+    for (var j = 1; j <= n; j++) {
+      st.donees.push({
+        label: map['d' + j + '_label'] || '', relationship: map['d' + j + '_relationship'] || 'Child',
+        skip: map['d' + j + '_skip'] === 'Yes' ? 'Yes' : 'No',
+        cash: Number(map['d' + j + '_cash']) || 0, k529: Number(map['d' + j + '_k529']) || 0,
+        superfund: map['d' + j + '_superfund'] === 'Yes' ? 'Yes' : 'No',
+        direct: Number(map['d' + j + '_direct']) || 0
+      });
+    }
+    return st;
+  }
+
+  $('btnExportJson').addEventListener('click', function () {
+    var st = readState(); var r = MT.evaluate(st);
+    var payload = {
+      tool: 'MoaTools Estate & Gift Tax Planner', version: '2026-2027', exported: new Date().toISOString(),
+      state: st,
+      summary: {
+        year: r.year, remaining_after: r.remaining_after, total_taxable: r.total_taxable,
+        total_ae_used: r.total_ae_used, estate_tax_before: r.estate_tax_before,
+        estate_tax_after: r.estate_tax_after, net_savings: r.net_savings,
+        form709_required: r.form709_required, trigger_count: r.trigger_count,
+        triggers: r.triggers
+      }
+    };
+    download('moatools-estate-gift-plan-' + st.year + '.json', JSON.stringify(payload, null, 2), 'application/json');
+    toast('JSON exported');
+  });
+  $('btnExportCsv').addEventListener('click', function () {
+    download('moatools-estate-gift-plan-' + cur.year + '.csv', exportCsvText(), 'text/csv');
+    toast('CSV exported');
+  });
+  $('fileImport').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) { return; }
+    var rd = new FileReader();
+    rd.onload = function () {
+      var text = String(rd.result || '');
+      var st = null;
+      try {
+        if (text.trim().charAt(0) === '{') {
+          var obj = JSON.parse(text);
+          st = obj.state ? obj.state : obj;
+        } else {
+          st = parseCsvState(text);
+        }
+      } catch (err) { st = null; }
+      if (!st) { toast('Could not read that file — use a JSON or CSV exported from this tool.'); return; }
+      setState(st);
+      toast('Imported: ' + f.name);
+    };
+    rd.readAsText(f);
+    e.target.value = '';
+  });
+
+  $('btnReset').addEventListener('click', function () { setState(DEMO); toast('Reset to the example household'); });
+  $('btnPrint').addEventListener('click', function () { window.print(); });
+
+  var planner = document.querySelector('.planner');
+  planner.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'fileImport') { return; }
+    render();
+  });
+  planner.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'fileImport') { return; }
+    render();
+  });
+
+  function init() {
+    initPresets();
+    setState(DEMO);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); }
+  else { init(); }
+})();
+</script>
+</body>
+</html>

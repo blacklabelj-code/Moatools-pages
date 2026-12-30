@@ -35,3 +35,5 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - Trump Account (§530A) vs 529 vs UTMA Optimizer — `/trump-account-530a-optimizer/`
 - US 2026/2027 OBBBA Charitable Deduction (0.5% AGI Floor + $1,000/$2,000 Non-Itemizer) & DAF Bunching Optimizer — `/charitable-daf-optimizer/`
 - Marina, Boat Slip, Kayak & Paddleboard Rental Check-In & Waiver Studio (PWA) — `/marina-rental-studio/`
+- US 2026/2027 OBBBA Estate & Gift Tax Exemption & Annual Exclusion Planner — `/estate-gift-tax-planner/`
+- Bike, E-Bike, Scooter & Ski/Snowboard Rental Check-Out, Sizing & Damage Waiver Studio (PWA) — `/outdoor-gear-rental-studio/`

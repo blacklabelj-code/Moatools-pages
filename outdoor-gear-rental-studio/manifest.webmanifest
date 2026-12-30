@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "MoaTools Bike, E-Bike, Scooter & Ski/Snowboard Rental Check-Out, Sizing & Damage Waiver Studio",
+  "short_name": "Outdoor Gear Studio",
+  "description": "Offline outdoor gear rental studio: gear inventory and check-out board for bikes, e-bikes, scooters, ski/snowboard sets and helmets, checkout with sizing profile and battery check, pre-checkout inspection and existing damage tags, damage and liability waiver with canvas signature, return check-in with automatic late fee and deposit settlement, printable receipts, gear tickets and 80mm QR gear tags, JSON backup and CSV export. 100% local data, zero server calls.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E293B",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "sports"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

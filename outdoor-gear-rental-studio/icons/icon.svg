@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MoaTools Outdoor Gear Rental Studio">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F6F4F"/>
+      <stop offset="1" stop-color="#0B1F16"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="376" cy="120" r="42" fill="#D97706"/>
+  <path d="M70 397 L202 172 L287 318 L241 397 Z" fill="#FFFFFF"/>
+  <path d="M230 397 L325 240 L443 397 Z" fill="#B7D2C4"/>
+  <path d="M72 437 Q108 424 144 437 T216 437 T288 437 T360 437 T432 437" fill="none" stroke="#D97706" stroke-width="24" stroke-linecap="round"/>
+</svg>
