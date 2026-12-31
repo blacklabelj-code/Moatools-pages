@@ -37,3 +37,5 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - Marina, Boat Slip, Kayak & Paddleboard Rental Check-In & Waiver Studio (PWA) — `/marina-rental-studio/`
 - US 2026/2027 OBBBA Estate & Gift Tax Exemption & Annual Exclusion Planner — `/estate-gift-tax-planner/`
 - Bike, E-Bike, Scooter & Ski/Snowboard Rental Check-Out, Sizing & Damage Waiver Studio (PWA) — `/outdoor-gear-rental-studio/`
+- US 2026/2027 Section 121 Home Sale Exclusion ($250K/$500K) & Capital Improvements Basis Tracker — `/home-sale-121-planner/`
+- Music Lesson & Instrument Rental Check-Out, Deposit & Repair Log Studio (PWA) — `/instrument-rental-studio/`

@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoaTools — US 2026/2027 Section 121 Home Sale Exclusion ($250K/$500K) &amp; Capital Improvements Basis Tracker</title>
+<style>
+  :root{
+    --ink:#0B1220; --navy:#132135; --navy-2:#1C314D;
+    --teal:#0F766E; --teal-d:#0B5D56; --teal-l:#E6F5F2; --teal-b:#BFE3DC;
+    --grey:#5B6B82; --grey-l:#8794A7; --line:#D8E0EA; --bg:#F4F7FB; --card:#FFFFFF;
+    --amber:#B45309; --amber-l:#FDF3E3; --amber-b:#E7C78A;
+    --red:#B42318; --red-l:#FDECEA; --green:#0B7A53; --green-l:#E9F7F1;
+    --blue:#1D4ED8; --blue-l:#EAF0FD;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(11,18,32,.18)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .logo{display:inline-flex;width:26px;height:26px;border-radius:7px;background:var(--teal);color:#fff;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:0 0 auto}
+  .brand .sep{color:#7C90AA}
+  .brand .sub{color:#C6D3E4;font-weight:500}
+  .cta-top{background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 13px;border-radius:9px;white-space:nowrap}
+  .cta-top:hover{background:#0d8a80}
+  main{padding:22px 0 60px}
+  .hero{margin:6px 0 18px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal-d);margin-bottom:6px}
+  h1{font-size:28px;line-height:1.18;margin:0 0 8px;letter-spacing:-.01em}
+  .lede{color:var(--grey);font-size:15px;margin:0 0 12px;max-width:880px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--navy)}
+  .chip b{color:var(--teal-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(11,18,32,.04);margin-bottom:16px;overflow:hidden}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 10px}
+  .card-head h2,.card-head h3{margin:0;font-size:17px;letter-spacing:-.01em}
+  .card-sub{color:var(--grey);font-size:12.5px;margin-top:3px}
+  .card-pad{padding:14px 18px 18px}
+  .planner{padding-bottom:6px}
+  .seg-block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 18px 8px}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--grey);margin-bottom:4px}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:9px;cursor:pointer}
+  .seg button:hover{border-color:var(--teal-b);background:var(--teal-l)}
+  .seg button.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .grid-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:6px 18px 10px}
+  .grid-inputs .field input[type=number],.grid-inputs .field input[type=date],.grid-inputs .field select{
+    width:100%;border:1px solid #D9B26A;background:#FFF7D6;border-radius:9px;padding:8px 10px;font:inherit;font-weight:700;color:var(--ink)}
+  .grid-inputs .field select{font-weight:600}
+  .grp{padding:4px 18px 6px}
+  .grp h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--teal-d);margin:14px 0 6px}
+  .hint{font-size:12px;color:var(--grey)}
+  .imp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px 6px;flex-wrap:wrap}
+  .tbl-wrap{overflow-x:auto;padding:0 18px 6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+  table.tbl th{background:var(--teal);color:#fff;font-weight:700;text-align:left;padding:8px 8px;font-size:11.5px;vertical-align:bottom;white-space:nowrap}
+  table.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle}
+  table.tbl td.r, table.tbl th.r{text-align:right;white-space:nowrap}
+  table.tbl tr.total td{font-weight:700;background:var(--teal-l);border-top:2px solid var(--teal-b)}
+  table.tbl tr:nth-child(even) td{background:#FBFCFE}
+  .inp{width:100%;border:1px solid #D9B26A;background:#FFF7D6;border-radius:7px;padding:5px 7px;font:inherit;font-size:12.5px;text-align:right;min-width:72px}
+  .inp.text{text-align:left;min-width:160px}
+  .inp.date{text-align:left;min-width:118px}
+  select.d-rel,select.i-cat,select.i-treat{border:1px solid #D9B26A;background:#FFF7D6;border-radius:7px;padding:5px 6px;font:inherit;font-size:12.5px;width:100%}
+  select.i-treat{min-width:150px}
+  .c{text-align:center}
+  button.ghost{border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:9px;cursor:pointer}
+  button.ghost:hover{border-color:var(--teal-b);background:var(--teal-l)}
+  .filebtn{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--teal-b);background:var(--teal-l);color:var(--teal-d);font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:9px;cursor:pointer}
+  .filebtn input{display:none}
+  .pm-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 18px 12px;flex-wrap:wrap}
+  .presets{display:flex;flex-wrap:wrap;gap:6px}
+  .actions{display:flex;flex-wrap:wrap;gap:6px}
+  .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:2px 0 16px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .kpi .lab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--grey)}
+  .kpi .val{font-size:21px;font-weight:800;letter-spacing:-.01em;margin-top:3px;color:var(--navy)}
+  .kpi .sub{font-size:11.5px;color:var(--grey);margin-top:2px}
+  .kpi.good .val{color:var(--teal-d)}
+  .kpi.warn .val{color:var(--amber)}
+  .kpi.red .val{color:var(--red)}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .kv{width:100%;border-collapse:collapse;font-size:13px}
+  .kv td{padding:5px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+  .kv td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+  .kv tr.strong td{font-weight:800;border-top:2px solid var(--teal-b);border-bottom:none;padding-top:8px;color:var(--navy)}
+  .kv td.small{font-size:11.5px;color:var(--grey);font-weight:400}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+  .badge.yes{background:var(--amber-l);color:var(--amber);border:1px solid var(--amber-b)}
+  .badge.no{background:var(--green-l);color:var(--green);border:1px solid #BFE3D2}
+  .badge.info{background:var(--blue-l);color:var(--blue);border:1px solid #C7D7F5}
+  .badge.grey{background:#EEF2F7;color:var(--grey);border:1px solid var(--line)}
+  ul.checklist{list-style:none;margin:0;padding:0}
+  ul.checklist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  ul.checklist li:last-child{border-bottom:none}
+  ul.checklist .cl-main{min-width:0}
+  ul.checklist .cl-title{font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  ul.checklist .cl-reason{font-size:12.5px;color:var(--ink);margin-top:2px}
+  ul.checklist .cl-action{font-size:12px;color:var(--grey);margin-top:2px}
+  ul.notes{margin:0;padding-left:18px}
+  ul.notes li{margin:5px 0;font-size:12.5px;color:var(--ink)}
+  .note-box{border:1px solid var(--amber-b);background:var(--amber-l);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#6B3F06;margin:0 18px 12px}
+  .note-box.blue{border-color:#C7D7F5;background:var(--blue-l);color:#1E3A8A}
+  .cta-card{background:linear-gradient(135deg,var(--navy),#1C3A5E);color:#fff;border-radius:14px;padding:20px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+  .cta-card h3{margin:0 0 4px;font-size:19px}
+  .cta-card p{margin:0;color:#C6D3E4;font-size:13px;max-width:680px}
+  .cta-card a{background:var(--teal);color:#fff;text-decoration:none;font-weight:800;padding:11px 16px;border-radius:10px;white-space:nowrap}
+  .disclaimer{font-size:12px;color:var(--grey);border-left:3px solid var(--amber-b);padding:8px 12px;background:#fff;border-radius:0 10px 10px 0;margin:0 0 16px}
+  footer{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-size:12px;color:var(--grey)}
+  footer a{color:var(--blue);text-decoration:none}
+  footer ul{margin:6px 0 0;padding-left:18px}
+  .print-only{display:none}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--navy);color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1}
+  @media (max-width:1020px){
+    .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    h1{font-size:22px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .two{grid-template-columns:1fr}
+    .seg-block{grid-template-columns:1fr}
+    .grid-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .brand .sub{display:none}
+    .cta-top{font-size:12px;padding:7px 10px}
+    .tbl-wrap{padding:0 10px 6px}
+    .card-head,.card-pad,.grp,.imp-bar,.pm-row{padding-left:12px;padding-right:12px}
+    .seg-block,.grid-inputs{padding-left:12px;padding-right:12px}
+    .note-box{margin-left:12px;margin-right:12px}
+  }
+  @media print{
+    body{background:#fff}
+    header.top,.no-print,.cta-card,footer .no-print,.planner,.kpis,.badge{display:none !important}
+    .print-only{display:block !important}
+    .card{break-inside:avoid;box-shadow:none;border:1px solid #999}
+    main{padding:0}
+    .wrap{max-width:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<header class="top no-print">
+  <div class="wrap">
+    <div class="brand"><span class="logo">M</span>MoaTools <span class="sub">· Section 121 Home Sale Planner 2026–2027</span></div>
+    <a class="cta-top" href="https://blacklabel00.gumroad.com/l/home-sale-121-planner" target="_blank" rel="noopener">Get the $24 Pro Toolkit →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Section 121 · 2026–2027 federal home sale exclusion</div>
+    <h1>Section 121 Home Sale Exclusion &amp; Capital Improvements Basis Tracker</h1>
+    <p class="lede">Estimate how much of your home-sale gain is tax-free under IRC §121 ($250,000 / $500,000), test the 2-of-5-year rule, log capital improvements vs. repairs, run the IRS Pub 523 Worksheet 3 nonqualified-use and depreciation-recapture math, and see the federal capital gains + 3.8% NIIT bill on what is left. Worked example household: Morgan &amp; Riley Bennett (fictional).</p>
+    <div class="chips">
+      <span class="chip">§121 exclusion <b>$250,000 / $500,000</b></span>
+      <span class="chip">2-of-5 test <b>730 days</b></span>
+      <span class="chip">Partial exclusion <b>months ÷ 24</b></span>
+      <span class="chip">Unrecaptured §1250 <b>25% max</b></span>
+      <span class="chip">NIIT <b>3.8%</b></span>
+      <span class="chip">0% LTCG <b>$49,450 / $51,050</b></span>
+    </div>
+  </section>
+
+  <!-- ============================ PLANNER ============================ -->
+  <section class="card planner no-print">
+    <div class="card-head">
+      <div>
+        <h2>Your home sale</h2>
+        <div class="card-sub">Edit the yellow fields — results update instantly. Everything stays in your browser; nothing is uploaded.</div>
+      </div>
+    </div>
+
+    <div class="seg-block">
+      <div class="field">
+        <label>Tax year (year of sale)</label>
+        <div class="seg" id="segYear" role="group" aria-label="Tax year">
+          <button type="button" data-year="2026" class="active">2026</button>
+          <button type="button" data-year="2027">2027</button>
+        </div>
+        <div class="hint" id="hintYear">2026: 0% LTCG up to $49,450 (Single) · $98,900 (MFJ)</div>
+      </div>
+      <div class="field">
+        <label>Filing status</label>
+        <div class="seg" id="segFiling" role="group" aria-label="Filing status">
+          <button type="button" data-filing="Single">Single</button>
+          <button type="button" data-filing="Married Filing Jointly" class="active">MFJ</button>
+          <button type="button" data-filing="Married Filing Separately">MFS</button>
+          <button type="button" data-filing="Head of Household">HoH</button>
+        </div>
+        <div class="hint">$500,000 cap requires a qualifying joint return or a surviving spouse.</div>
+      </div>
+    </div>
+
+    <div class="grid-inputs">
+      <div class="field"><label for="salePrice">Sale price ($)</label><input type="number" id="salePrice" min="0" step="1000" value="0"></div>
+      <div class="field"><label for="sellingExpenses">Selling expenses ($)</label><input type="number" id="sellingExpenses" min="0" step="500" value="0"></div>
+      <div class="field"><label for="purchasePrice">Purchase price ($)</label><input type="number" id="purchasePrice" min="0" step="1000" value="0"></div>
+      <div class="field"><label for="purchaseClosing">Purchase closing costs ($)</label><input type="number" id="purchaseClosing" min="0" step="500" value="0"></div>
+      <div class="field"><label for="otherInc">Other basis increases ($)</label><input type="number" id="otherInc" min="0" step="500" value="0"></div>
+      <div class="field"><label for="otherRed">Other basis reductions ($)</label><input type="number" id="otherRed" min="0" step="500" value="0"></div>
+      <div class="field"><label for="depTotal">Depreciation claimed after May 6, 1997 ($)</label><input type="number" id="depTotal" min="0" step="500" value="0"></div>
+      <div class="field"><label for="otherIncome">Other taxable income before this sale ($)</label><input type="number" id="otherIncome" min="0" step="1000" value="0"></div>
+      <div class="field"><label for="ownedStart">Ownership start date</label><input type="date" id="ownedStart" value="2012-05-15"></div>
+      <div class="field"><label for="residenceStart">Principal residence start date</label><input type="date" id="residenceStart" value="2012-05-15"></div>
+      <div class="field"><label for="saleDate">Sale (closing) date</label><input type="date" id="saleDate" value="2026-09-12"></div>
+      <div class="field"><label for="nqDays">Nonqualified use days after 2008</label><input type="number" id="nqDays" min="0" step="1" value="0"></div>
+      <div class="field">
+        <label for="spouseQual">MFJ $500,000 rule met? (both spouses use test; one owns; no prior 2-year use)</label>
+        <select id="spouseQual"><option>Yes</option><option>No</option></select>
+      </div>
+      <div class="field">
+        <label for="survSpouse">Surviving spouse — sale within 2 years of death, not remarried?</label>
+        <select id="survSpouse"><option>No</option><option>Yes</option></select>
+      </div>
+      <div class="field">
+        <label for="priorUse">Used §121 exclusion in the 2 years before this sale?</label>
+        <select id="priorUse"><option>No</option><option>Yes</option></select>
+      </div>
+      <div class="field">
+        <label for="s1099">Form 1099-S received?</label>
+        <select id="s1099"><option>Yes</option><option>No</option></select>
+      </div>
+      <div class="field" style="grid-column:span 2">
+        <label for="partialReason">Partial exclusion reason (only used when the 2-of-5 test fails)</label>
+        <select id="partialReason">
+          <option>None</option>
+          <option>Change in employment</option>
+          <option>Health</option>
+          <option>Unforeseen circumstances</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="imp-bar">
+      <div>
+        <h3 style="margin:0;font-size:14px">Capital improvements &amp; repairs (up to 40 items)</h3>
+        <div class="hint" id="impHint">Capital Improvement adds to basis · Repair or Maintenance does not.</div>
+      </div>
+      <button class="ghost" id="btnAddImp" type="button">+ Add item</button>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="impTable">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th class="r">Amount ($)</th>
+            <th>Treatment</th>
+            <th class="c"></th>
+          </tr>
+        </thead>
+        <tbody id="impBody"></tbody>
+      </table>
+    </div>
+
+    <div class="pm-row">
+      <div class="presets" id="presets"></div>
+      <div class="actions">
+        <button class="ghost" id="btnReset" type="button">Reset</button>
+        <button class="ghost" id="btnPrint" type="button">Print summary</button>
+        <button class="ghost" id="btnExportJson" type="button">Export JSON ↓</button>
+        <button class="ghost" id="btnExportCsv" type="button">Export CSV ↓</button>
+        <label class="filebtn">Import JSON / CSV<input type="file" id="fileImport" accept=".json,.csv,text/csv,application/json"></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PRINT SUMMARY ============================ -->
+  <div class="print-only" id="printSummary"></div>
+
+  <!-- ============================ KPI STRIP ============================ -->
+  <section class="kpis" id="kpiStrip">
+    <div class="kpi good">
+      <div class="lab">Gain excluded under §121</div>
+      <div class="val" id="kpiExcluded">—</div>
+      <div class="sub" id="kpiExcludedSub">—</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">Taxable gain</div>
+      <div class="val" id="kpiTaxable">—</div>
+      <div class="sub" id="kpiTaxableSub">—</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">Est. federal tax</div>
+      <div class="val" id="kpiTax">—</div>
+      <div class="sub" id="kpiTaxSub">—</div>
+    </div>
+    <div class="kpi good">
+      <div class="lab">After-tax gain</div>
+      <div class="val" id="kpiAfterTax">—</div>
+      <div class="sub" id="kpiAfterTaxSub">—</div>
+    </div>
+    <div class="kpi" id="kpiReportCard">
+      <div class="lab">Form 8949 / Schedule D?</div>
+      <div class="val" id="kpiReport">—</div>
+      <div class="sub" id="kpiReportSub">—</div>
+    </div>
+  </section>
+
+  <div id="warnHolder"></div>
+
+  <!-- ============================ RESULTS GRID ============================ -->
+  <div class="two">
+    <div class="card">
+      <div class="card-head"><div><h3>Cost basis &amp; gain</h3><div class="card-sub" id="basisSub">—</div></div></div>
+      <div class="card-pad">
+        <table class="kv" id="basisTable"><tbody></tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Section 121 exclusion &amp; Pub 523 Worksheet 3</h3><div class="card-sub" id="exclSub">—</div></div></div>
+      <div class="card-pad">
+        <table class="kv" id="exclTable"><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>Federal income tax on the taxable gain</h3><div class="card-sub" id="taxSub">—</div></div></div>
+    <div class="card-pad">
+      <table class="kv" id="taxTable"><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>Improvement log — capitalized vs. repairs</h3><div class="card-sub" id="impResultSub">—</div></div></div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="impResultTable">
+        <thead>
+          <tr><th>Description</th><th>Category</th><th>Date</th><th class="r">Amount</th><th>Treatment</th><th class="c">Adds to basis?</th><th class="r">Qualifying amount</th></tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>Filing checklist — Form 8949 / Schedule D</h3><div class="card-sub" id="checklistSub">—</div></div></div>
+    <div class="card-pad">
+      <ul class="checklist" id="checklist"></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>Notes &amp; planning flags</h3><div class="card-sub">Automatic observations for your inputs</div></div></div>
+    <div class="card-pad"><ul class="notes" id="notes"></ul></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>2026 vs 2027 thresholds &amp; Section 121 reference</h3><div class="card-sub">Rev. Proc. 2025-32 (2026) · Rev. Proc. 2026-35 (2027) · IRC §121, §1(h), §1411 · IRS Pub 523</div></div></div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="refTable">
+        <thead><tr><th>Parameter</th><th class="r">2026</th><th class="r">2027</th><th class="r">Change</th></tr></thead>
+        <tbody><tr><td>§121 maximum exclusion — Single / MFS / Head of Household</td><td class="r">$250,000</td><td class="r">$250,000</td><td class="r">—</td></tr>
+<tr><td>§121 maximum exclusion — MFJ / surviving spouse</td><td class="r">$500,000</td><td class="r">$500,000</td><td class="r">—</td></tr>
+<tr><td>Capital gain 0% rate up to — Single</td><td class="r">$49,450</td><td class="r">$51,050</td><td class="r">+$1,600</td></tr>
+<tr><td>Capital gain 0% rate up to — Married filing jointly</td><td class="r">$98,900</td><td class="r">$102,100</td><td class="r">+$3,200</td></tr>
+<tr><td>Capital gain 0% rate up to — Married filing separately</td><td class="r">$49,450</td><td class="r">$51,050</td><td class="r">+$1,600</td></tr>
+<tr><td>Capital gain 0% rate up to — Head of household</td><td class="r">$66,200</td><td class="r">$68,350</td><td class="r">+$2,150</td></tr>
+<tr><td>Capital gain 15% rate up to — Single</td><td class="r">$545,500</td><td class="r">$563,200</td><td class="r">+$17,700</td></tr>
+<tr><td>Capital gain 15% rate up to — Married filing jointly</td><td class="r">$613,700</td><td class="r">$633,600</td><td class="r">+$19,900</td></tr>
+<tr><td>Capital gain 15% rate up to — Married filing separately</td><td class="r">$306,850</td><td class="r">$316,800</td><td class="r">+$9,950</td></tr>
+<tr><td>Capital gain 15% rate up to — Head of household</td><td class="r">$579,600</td><td class="r">$598,400</td><td class="r">+$18,800</td></tr>
+<tr><td>NIIT MAGI threshold — Single / Head of Household</td><td class="r">$200,000</td><td class="r">$200,000</td><td class="r">—</td></tr>
+<tr><td>NIIT MAGI threshold — Married filing jointly</td><td class="r">$250,000</td><td class="r">$250,000</td><td class="r">—</td></tr>
+<tr><td>NIIT MAGI threshold — Married filing separately</td><td class="r">$125,000</td><td class="r">$125,000</td><td class="r">—</td></tr>
+<tr><td>Unrecaptured §1250 gain — maximum rate</td><td class="r">25.0%</td><td class="r">25.0%</td><td class="r">—</td></tr>
+<tr><td>Net investment income tax rate</td><td class="r">3.8%</td><td class="r">3.8%</td><td class="r">—</td></tr>
+<tr><td>Ownership and use test in the 5-year lookback (days)</td><td class="r">730</td><td class="r">730</td><td class="r">—</td></tr>
+<tr><td>Partial exclusion denominator (months)</td><td class="r">24</td><td class="r">24</td><td class="r">—</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cta-card no-print">
+    <div>
+      <h3>MoaTools Pro Toolkit — $24</h3>
+      <p>The 7-sheet Excel workbook (Capital_Improvements log up to 40 items, Section_121_Calc walk-through, Nonqualified_Use_WS3 tracker, Filing_Checklist, Tax_Tables), the offline Pro HTML calculator with scenario board and worksheet, and the PDF strategy guide with worked examples.</p>
+    </div>
+    <a href="https://blacklabel00.gumroad.com/l/home-sale-121-planner" target="_blank" rel="noopener">Get the Pro Toolkit — $24 →</a>
+  </div>
+
+  <div class="disclaimer">
+    <b>Disclaimer:</b> Educational planning estimate only, not tax or legal advice. Verify against IRS Publication 523 and a CPA before filing. State income tax and state exclusion rules are not modeled.
+  </div>
+
+  <footer>
+    <div><b>MoaTools</b> · US 2026/2027 Section 121 Home Sale Exclusion ($250K/$500K) &amp; Capital Improvements Basis Tracker · all calculations run locally in your browser.</div>
+    <div style="margin-top:6px"><b>Primary sources</b></div>
+    <ul class="src"><li><a href="https://www.irs.gov/publications/p523" target="_blank" rel="noopener">IRS Publication 523 (Selling Your Home) — Worksheet 3, capital improvements, exclusions</a></li>
+<li><a href="https://www.irs.gov/taxtopics/tc701" target="_blank" rel="noopener">IRS Topic No. 701 — Sale of Your Home</a></li>
+<li><a href="https://www.irs.gov/instructions/i8949" target="_blank" rel="noopener">IRS Instructions for Form 8949 (Sales and Other Dispositions of Capital Assets)</a></li>
+<li><a href="https://www.irs.gov/instructions/i8960" target="_blank" rel="noopener">IRS Instructions for Form 8960 (Net Investment Income Tax)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">Rev. Proc. 2025-32 — 2026 inflation adjustments (§4.03 capital gains, §4.01 rate tables)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener">Rev. Proc. 2026-35 — 2027 inflation adjustments (§3.03 capital gains, §3.01 rate tables)</a></li></ul>
+    <div class="no-print" style="margin-top:8px">Free interactive web tool: <a href="https://blacklabelj-code.github.io/Moatools-pages/home-sale-121-planner/">open the planner</a> · Paid toolkit ($24): <a href="https://blacklabel00.gumroad.com/l/home-sale-121-planner">Gumroad product page</a></div>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* MoaTools — US 2026/2027 Section 121 Home Sale Exclusion ($250K/$500K) &
+   Capital Improvements Basis Tracker — JavaScript reference engine.
+   Mirrors build/engine.py line for line (same rounding, same notes, same triggers). */
+(function (global) {
+  'use strict';
+
+  var CAP_SINGLE = 250000, CAP_MFJ = 500000;
+  var LOOKBACK_DAYS = 1826, TEST_DAYS = 730, PARTIAL_MONTHS = 24;
+  var UNC_RATE_CAP = 0.25, NIIT_RATE = 0.038;
+  var MAX_IMPROVEMENTS = 40, MAX_DEP_ITEMS = 10, MAX_NQ_PERIODS = 10;
+  var FILINGS = ['Single', 'Married Filing Jointly', 'Married Filing Separately', 'Head of Household'];
+  var PARTIAL_REASONS = ['None', 'Change in employment', 'Health', 'Unforeseen circumstances'];
+  var TREATMENTS = ['Capital Improvement', 'Repair or Maintenance'];
+  var CATEGORIES = ['Roof', 'Kitchen', 'Bathroom', 'HVAC', 'Windows/Doors', 'Addition', 'Deck/Patio',
+    'Electrical/Plumbing', 'Flooring', 'Landscaping', 'Solar', 'Insulation', 'Exterior/Siding',
+    'Driveway', 'Other', 'Repair/Maintenance'];
+  var EXCEPTIONS = ['None', 'Qualified official extended duty', 'Temporary absence'];
+
+  var LTCG = {
+    2026: { 'Single': [49450, 545500], 'Married Filing Jointly': [98900, 613700],
+            'Married Filing Separately': [49450, 306850], 'Head of Household': [66200, 579600] },
+    2027: { 'Single': [51050, 563200], 'Married Filing Jointly': [102100, 633600],
+            'Married Filing Separately': [51050, 316800], 'Head of Household': [68350, 598400] }
+  };
+  var NIIT_THRESHOLD = { 'Single': 200000, 'Married Filing Jointly': 250000,
+    'Married Filing Separately': 125000, 'Head of Household': 200000 };
+  var ORDINARY_RATES = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
+  var ORDINARY = {
+    2026: { 'Single': [12400, 50400, 105700, 201775, 256225, 640600],
+            'Married Filing Jointly': [24800, 100800, 211400, 403550, 512450, 768700],
+            'Married Filing Separately': [12400, 50400, 105700, 201775, 256225, 384350],
+            'Head of Household': [17700, 67450, 105700, 201750, 256200, 640600] },
+    2027: { 'Single': [12800, 52025, 109125, 208325, 264550, 661375],
+            'Married Filing Jointly': [25600, 104050, 218250, 416650, 529100, 793650],
+            'Married Filing Separately': [12800, 52025, 109125, 208325, 264550, 396825],
+            'Head of Household': [18250, 69650, 109100, 208300, 264550, 661350] }
+  };
+
+  function r2(x) {
+    x = Number(x);
+    if (!isFinite(x)) { return 0; }
+    if (x >= 0) { return Math.floor(x * 100 + 0.5 + 1e-7) / 100; }
+    return -Math.floor(-x * 100 + 0.5 + 1e-7) / 100;
+  }
+  function num(v, d) {
+    var x = Number(v);
+    if (v === null || v === undefined || v === '' || !isFinite(x)) { return d === undefined ? 0 : d; }
+    return x;
+  }
+  function yn(v) {
+    if (v === true) { return 'Yes'; }
+    if (v === false) { return 'No'; }
+    var s = String(v === null || v === undefined ? 'No' : v).trim().toLowerCase();
+    return (s === 'yes' || s === 'y' || s === 'true' || s === '1') ? 'Yes' : 'No';
+  }
+  function pad(n, w) { var s = String(n); while (s.length < w) { s = '0' + s; } return s; }
+  function parseYMD(s) {
+    if (s === null || s === undefined) { return null; }
+    s = String(s).trim();
+    if (s.length < 10) { return null; }
+    var y = parseInt(s.slice(0, 4), 10), m = parseInt(s.slice(5, 7), 10), d = parseInt(s.slice(8, 10), 10);
+    if (!(y > 1900 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) { return null; }
+    var t = Date.UTC(y, m - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) { return null; }
+    return { y: y, m: m, d: d, t: t };
+  }
+  function daysBetween(a, b) {
+    if (!a || !b) { return 0; }
+    var diff = Math.round((b.t - a.t) / 86400000);
+    return diff > 0 ? diff : 0;
+  }
+  function isoDate(s) {
+    var p = parseYMD(s);
+    return p ? pad(p.y, 4) + '-' + pad(p.m, 2) + '-' + pad(p.d, 2) : '';
+  }
+  function money(x) {
+    x = Number(x) || 0;
+    var neg = x < 0; x = Math.abs(x);
+    var s;
+    if (Math.abs(x - Math.round(x)) < 0.005) {
+      s = Math.round(x).toLocaleString('en-US');
+    } else {
+      s = x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    return (neg ? '-$' : '$') + s;
+  }
+  function pct1(x) { return (Number(x) * 100).toFixed(1) + '%'; }
+
+  function norm(p) {
+    p = p || {};
+    var year = parseInt(num(p.year, 2026), 10);
+    if (!LTCG[year]) { year = 2026; }
+    var filing = String(p.filing || 'Single');
+    if (FILINGS.indexOf(filing) < 0) { filing = 'Single'; }
+    var partial_reason = String(p.partial_reason || 'None');
+    if (PARTIAL_REASONS.indexOf(partial_reason) < 0) { partial_reason = 'None'; }
+    var imps = [];
+    var rawImps = (p.improvements || []).slice(0, MAX_IMPROVEMENTS);
+    for (var i = 0; i < rawImps.length; i++) {
+      var it = rawImps[i];
+      if (!it || typeof it !== 'object') { continue; }
+      var cat = String(it.category || 'Other');
+      if (CATEGORIES.indexOf(cat) < 0) { cat = 'Other'; }
+      var tr = String(it.treatment || 'Capital Improvement');
+      if (TREATMENTS.indexOf(tr) < 0) { tr = 'Repair or Maintenance'; }
+      imps.push({ description: String(it.description || ''), category: cat, date: isoDate(it.date),
+                  amount: r2(Math.max(0, num(it.amount, 0))), treatment: tr });
+    }
+    var deps = [];
+    var rawDeps = (p.dep_items || []).slice(0, MAX_DEP_ITEMS);
+    for (var j = 0; j < rawDeps.length; j++) {
+      var dj = rawDeps[j];
+      if (!dj || typeof dj !== 'object') { continue; }
+      deps.push({ year: parseInt(num(dj.year, year), 10), description: String(dj.description || ''),
+                  amount: r2(Math.max(0, num(dj.amount, 0))) });
+    }
+    var nqs = [];
+    var rawNqs = (p.nq_periods || []).slice(0, MAX_NQ_PERIODS);
+    for (var k = 0; k < rawNqs.length; k++) {
+      var nk = rawNqs[k];
+      if (!nk || typeof nk !== 'object') { continue; }
+      var ex = String(nk.exception || 'None');
+      if (EXCEPTIONS.indexOf(ex) < 0) { ex = 'None'; }
+      var sd = parseYMD(nk.start), ed = parseYMD(nk.end);
+      var days = daysBetween(sd, ed);
+      nqs.push({ label: String(nk.label || ''), start: sd ? isoDate(nk.start) : '',
+                 end: ed ? isoDate(nk.end) : '', exception: ex, days: days,
+                 counted: ex === 'None' ? days : 0 });
+    }
+    var dep_total;
+    if (deps.length) {
+      var ds = 0; for (var a = 0; a < deps.length; a++) { ds += deps[a].amount; }
+      dep_total = r2(ds);
+    } else {
+      dep_total = r2(Math.max(0, num(p.depreciation_total, 0)));
+    }
+    var nq_days;
+    if (nqs.length) {
+      var nd = 0; for (var b = 0; b < nqs.length; b++) { nd += nqs[b].counted; }
+      nq_days = parseInt(nd, 10);
+    } else {
+      nq_days = Math.max(0, Math.round(num(p.nq_days, 0)));
+    }
+    return {
+      year: year, filing: filing,
+      spouse_qualifies: yn(p.spouse_qualifies === undefined ? 'Yes' : p.spouse_qualifies),
+      surviving_spouse: yn(p.surviving_spouse === undefined ? 'No' : p.surviving_spouse),
+      prior_121_use: yn(p.prior_121_use === undefined ? 'No' : p.prior_121_use),
+      received_1099s: yn(p.received_1099s === undefined ? 'Yes' : p.received_1099s),
+      sale_price: r2(Math.max(0, num(p.sale_price, 0))),
+      selling_expenses: r2(Math.max(0, num(p.selling_expenses, 0))),
+      purchase_price: r2(Math.max(0, num(p.purchase_price, 0))),
+      purchase_closing_costs: r2(Math.max(0, num(p.purchase_closing_costs, 0))),
+      other_basis_increases: r2(Math.max(0, num(p.other_basis_increases, 0))),
+      other_basis_reductions: r2(Math.max(0, num(p.other_basis_reductions, 0))),
+      improvements: imps, dep_items: deps, depreciation_total: dep_total,
+      nq_periods: nqs, nq_days: nq_days,
+      owned_start: isoDate(p.owned_start), residence_start: isoDate(p.residence_start),
+      sale_date: isoDate(p.sale_date), partial_reason: partial_reason,
+      other_taxable_income: r2(Math.max(0, num(p.other_taxable_income, 0)))
+    };
+  }
+
+  function evaluate(p) {
+    var n = norm(p);
+    var year = n.year, filing = n.filing;
+    var ltcg_zero = LTCG[year][filing][0], ltcg_fifteen = LTCG[year][filing][1];
+    var niit_threshold = NIIT_THRESHOLD[filing];
+    var ordinary_tops = ORDINARY[year][filing];
+
+    var mfj = filing === 'Married Filing Jointly';
+    var base_cap = ((mfj && n.spouse_qualifies === 'Yes') || n.surviving_spouse === 'Yes') ? CAP_MFJ : CAP_SINGLE;
+
+    var owned = parseYMD(n.owned_start), res = parseYMD(n.residence_start), sale = parseYMD(n.sale_date);
+    var days_owned_total = daysBetween(owned, sale);
+    var days_residence_total = daysBetween(res, sale);
+    var owned_days_lookback = Math.min(days_owned_total, LOOKBACK_DAYS);
+    var residence_days_lookback = Math.min(days_residence_total, LOOKBACK_DAYS);
+    var ownership_test = owned_days_lookback >= TEST_DAYS;
+    var residence_test = residence_days_lookback >= TEST_DAYS;
+    var prior_use_ok = n.prior_121_use === 'No';
+    var full_eligible = ownership_test && residence_test && prior_use_ok;
+
+    var qualifying_months = 0;
+    if (owned && res && sale) {
+      var start = owned.t >= res.t ? owned : res;
+      var months = (sale.y - start.y) * 12 + (sale.m - start.m);
+      if (sale.d < start.d) { months -= 1; }
+      qualifying_months = Math.max(0, Math.min(PARTIAL_MONTHS, months));
+    }
+    var partial_factor = Math.min(1, qualifying_months / PARTIAL_MONTHS);
+    var partial_present = n.partial_reason !== 'None';
+    var exclusion_factor;
+    if (full_eligible) { exclusion_factor = 1; }
+    else if (prior_use_ok && partial_present) { exclusion_factor = partial_factor; }
+    else { exclusion_factor = 0; }
+    var exclusion_limit = r2(base_cap * exclusion_factor);
+    var eligibility_status;
+    if (!prior_use_ok) { eligibility_status = 'Blocked - prior 2-year use'; }
+    else if (full_eligible) { eligibility_status = 'Full exclusion qualified'; }
+    else if (exclusion_factor > 0) { eligibility_status = 'Partial exclusion'; }
+    else { eligibility_status = 'Not eligible - failed 2-of-5 test'; }
+
+    var imps = n.improvements;
+    var improvements_total = 0, repairs_total = 0, n_improvements = 0, n_qualifying = 0;
+    for (var i = 0; i < imps.length; i++) {
+      var im = imps[i];
+      if (im.treatment === 'Capital Improvement') { improvements_total += im.amount; }
+      else { repairs_total += im.amount; }
+      if (im.amount > 0) {
+        n_improvements += 1;
+        if (im.treatment === 'Capital Improvement') { n_qualifying += 1; }
+      }
+    }
+    improvements_total = r2(improvements_total);
+    repairs_total = r2(repairs_total);
+
+    var depreciation_total = n.depreciation_total;
+    var adjusted_basis = r2(n.purchase_price + n.purchase_closing_costs + improvements_total
+      + n.other_basis_increases - depreciation_total - n.other_basis_reductions);
+    var amount_realized = r2(n.sale_price - n.selling_expenses);
+    var raw_gain = r2(amount_realized - adjusted_basis);
+    var total_gain = Math.max(0, raw_gain);
+    var capital_loss = r2(Math.max(0, -raw_gain));
+    var dep_allowed = r2(Math.min(depreciation_total, total_gain));
+    var net_gain_after_dep = r2(total_gain - dep_allowed);
+    var nq_days = n.nq_days;
+    var nq_ratio = days_owned_total > 0 ? Math.min(1, nq_days / days_owned_total) : 0;
+    var nq_gain = r2(net_gain_after_dep * nq_ratio);
+    var eligible_exclusion_gain = r2(Math.max(0, net_gain_after_dep - nq_gain));
+    var excluded_gain = r2(Math.min(eligible_exclusion_gain, exclusion_limit));
+    var taxable_gain = r2(total_gain - excluded_gain);
+    var unrecaptured_1250 = dep_allowed;
+    var ltcg_taxable = r2(taxable_gain - unrecaptured_1250);
+
+    var other_income = n.other_taxable_income;
+    var ord_income = r2(other_income + unrecaptured_1250);
+    var marginal_ordinary_rate = ORDINARY_RATES[ORDINARY_RATES.length - 1];
+    for (var b = 0; b < ordinary_tops.length; b++) {
+      if (ord_income <= ordinary_tops[b]) { marginal_ordinary_rate = ORDINARY_RATES[b]; break; }
+    }
+    var rate_1250 = Math.min(UNC_RATE_CAP, marginal_ordinary_rate);
+    var tax_1250 = r2(unrecaptured_1250 * rate_1250);
+
+    var ltcg_base = ord_income;
+    var zero_room = Math.max(0, ltcg_zero - ltcg_base);
+    var gain_0 = Math.max(0, Math.min(ltcg_taxable, zero_room));
+    var fifteen_room = Math.max(0, ltcg_fifteen - ltcg_base);
+    var gain_15 = Math.max(0, Math.min(ltcg_taxable, fifteen_room) - gain_0);
+    var gain_20 = ltcg_taxable - gain_0 - gain_15;
+    var tax_ltcg = r2(0.15 * gain_15 + 0.20 * gain_20);
+
+    var magi = r2(other_income + taxable_gain);
+    var niit_base = Math.min(taxable_gain, Math.max(0, r2(magi - niit_threshold)));
+    var niit = r2(NIIT_RATE * niit_base);
+
+    var total_federal_tax = r2(tax_1250 + tax_ltcg + niit);
+    var after_tax_gain = r2(total_gain - total_federal_tax);
+    var effective_rate = total_gain > 0 ? (total_federal_tax / total_gain) : 0;
+
+    var nx_taxable = total_gain;
+    var nx_ltcg = r2(total_gain - unrecaptured_1250);
+    var nx_gain_0 = Math.max(0, Math.min(nx_ltcg, zero_room));
+    var nx_gain_15 = Math.max(0, Math.min(nx_ltcg, fifteen_room) - nx_gain_0);
+    var nx_gain_20 = nx_ltcg - nx_gain_0 - nx_gain_15;
+    var nx_tax_ltcg = r2(0.15 * nx_gain_15 + 0.20 * nx_gain_20);
+    var nx_magi = r2(other_income + nx_taxable);
+    var nx_niit_base = Math.min(nx_taxable, Math.max(0, r2(nx_magi - niit_threshold)));
+    var nx_niit = r2(NIIT_RATE * nx_niit_base);
+    var nx_total_tax = r2(tax_1250 + nx_tax_ltcg + nx_niit);
+    var tax_saved = r2(nx_total_tax - total_federal_tax);
+    var tax_without_exclusion = nx_total_tax;
+
+    var gain_trig = taxable_gain > 0;
+    var dep_trig = dep_allowed > 0;
+    var nq_trig = nq_gain > 0;
+    var niit_trig = niit > 0;
+    var s1099_trig = n.received_1099s === 'Yes';
+    var partial_trig = (!full_eligible) && (exclusion_factor > 0);
+    var blocked_trig = ((!prior_use_ok) || ((!full_eligible) && exclusion_factor === 0)) && total_gain > 0;
+    var loss_trig = capital_loss > 0;
+
+    var spec = [
+      ['taxable_gain', 'Taxable gain after the section 121 exclusion', gain_trig, taxable_gain,
+        'Gain above the exclusion limit, gain allocated to nonqualified use and unrecaptured section 1250 depreciation gain are taxable long-term capital gain.',
+        'Report on Form 8949 (Part II, long-term) and Schedule D (Form 1040); keep the basis and improvement records with your return.'],
+      ['depreciation_recapture', 'Unrecaptured section 1250 depreciation gain (25% max rate)', dep_trig, dep_allowed,
+        'Section 121 does not exclude depreciation claimed after May 6, 1997 for home office or rental use; it is taxed at ordinary rates capped at 25% (IRC 1(h)(1)(E)).',
+        'Report on Form 8949 / Schedule D (Form 4797 Part III if business use is still in service); keep the depreciation schedules.'],
+      ['nonqualified_use', 'Gain allocated to nonqualified use after 2008', nq_trig, nq_gain,
+        'Gain allocable to periods of nonqualified use after 2008 is not excluded (IRC 121(b)(5); Pub 523 Worksheet 3).',
+        'Report on Form 8949 / Schedule D; keep rental and absence records supporting the days.'],
+      ['niit', 'Net investment income tax (3.8%)', niit_trig, niit,
+        'A 3.8% NIIT applies to the lesser of your net investment income or MAGI above the threshold ($200,000 Single / Head of Household; $250,000 married filing jointly; $125,000 married filing separately) (IRC 1411).',
+        'File Form 8960 with your return; NIIT is in addition to the capital gains tax.'],
+      ['form_1099_s', 'Form 1099-S received - report the sale even if fully excluded', s1099_trig, amount_realized,
+        'If you received Form 1099-S, the sale must be reported on Form 8949 even when all of the gain is excluded.',
+        'Form 8949: enter code H (exclusion of gain on sale of main home) in column (b) and enter the excluded amount as an adjustment in column (g).'],
+      ['partial_exclusion', 'Partial exclusion claimed (job change, health, or unforeseen)', partial_trig, excluded_gain,
+        'A partial exclusion requires the sale to be by reason of a change in place of employment (50+ miles), health, or unforeseen circumstances (IRC 121(c); Pub 523).',
+        'Keep documentation of the date and reason (new job offer letter, medical records, event records) and attach an explanation statement.'],
+      ['exclusion_blocked', 'Exclusion unavailable - failed 2-of-5 test or prior 2-year use', blocked_trig, total_gain,
+        'The 2-of-5-year ownership and use test or the 2-year re-use limitation was not met, so no section 121 exclusion (or only a partial exclusion) applies.',
+        'Review eligibility with a CPA before filing; do not claim an exclusion you do not qualify for.'],
+      ['capital_loss', 'Capital loss on the sale (not deductible)', loss_trig, capital_loss,
+        'A loss on the sale of a personal residence is not deductible.',
+        'Do not claim the loss on Schedule D.']
+    ];
+    var triggers = [], status = {};
+    for (var s = 0; s < spec.length; s++) {
+      var sp = spec[s];
+      status[sp[0]] = { triggered: !!sp[2], amount: r2(sp[2] ? sp[3] : 0) };
+      if (sp[2]) {
+        triggers.push({ key: sp[0], label: sp[1], triggered: true, amount: r2(sp[3]), reason: sp[4], action: sp[5] });
+      }
+    }
+    var trigger_count = triggers.length;
+    var report_required = gain_trig || s1099_trig;
+
+    var checklist = [
+      { item: 'Form 8949 - Sales and Other Dispositions of Capital Assets', status: report_required ? 'Yes' : 'No',
+        details: 'Report the sale (and the section 121 adjustment) on Part II (long-term).' },
+      { item: 'Schedule D (Form 1040) - Capital Gains and Losses', status: report_required ? 'Yes' : 'No',
+        details: 'Form 8949 totals flow to Schedule D, line 8a (or line 8b if box B/F not checked).' },
+      { item: 'Form 8949 exclusion code H + adjustment for excluded gain', status: excluded_gain > 0 ? 'Yes' : 'No',
+        details: 'Code H in column (b); enter the excluded gain as a negative adjustment in column (g).' },
+      { item: 'Form 8960 - Net Investment Income Tax', status: niit > 0 ? 'Yes' : 'No',
+        details: '3.8% on the lesser of net investment income or MAGI over the threshold.' },
+      { item: 'Form 4797 Part III - business or rental portion (if any)', status: dep_allowed > 0 ? 'Review' : 'No',
+        details: 'Depreciation after May 6, 1997 is recaptured (unrecaptured section 1250 gain).' },
+      { item: 'Closing statement and Form 1099-S', status: 'Always',
+        details: 'Keep the settlement statement showing sale price, commissions and selling costs.' },
+      { item: 'Purchase documents and capital improvement receipts', status: 'Always',
+        details: 'Closing disclosure from the purchase plus invoices and permits for improvements.' },
+      { item: 'Depreciation records (home office / rental)', status: dep_allowed > 0 ? 'Yes' : 'No',
+        details: 'Depreciation claimed or allowable reduces basis and is not excluded.' },
+      { item: 'Proof of residence and ownership (utility bills, tax records, voter registration)', status: 'Always',
+        details: 'Supports the 2-of-5-year ownership and principal-residence use test.' },
+      { item: 'Partial exclusion documentation (job change / health / unforeseen)', status: partial_trig ? 'Yes' : 'No',
+        details: 'Keep evidence of the date and reason for the move or sale.' },
+      { item: 'State income tax return and state exclusion rules', status: 'Review',
+        details: 'State rules differ - this workbook models federal tax only.' },
+      { item: 'Record-keeping - keep records at least 3 years after the filing', status: 'Always',
+        details: 'Keep basis, improvement, depreciation and residence records with your tax files.' }
+    ];
+
+    var notes = [];
+    if (capital_loss > 0) {
+      notes.push('The sale produces a capital loss of ' + money(capital_loss) + '. A loss on a personal residence is not deductible (IRC 165(c)); it cannot be claimed on Schedule D.');
+    }
+    if (!prior_use_ok) {
+      notes.push('You (or your spouse) used the section 121 exclusion within the 2 years before this sale: the exclusion is not available for this sale (IRC 121(b)(3), 121(d)(1)).');
+    }
+    if ((!full_eligible) && (!partial_present) && total_gain > 0) {
+      notes.push('The 2-of-5-year ownership and use test was not met and no qualifying partial-exclusion reason was selected: no section 121 exclusion applies to this sale.');
+    }
+    if (partial_trig) {
+      notes.push('Partial exclusion applied: ' + qualifying_months + ' qualifying month(s) / 24 = ' + pct1(exclusion_factor) +
+        ' of the ' + money(base_cap) + ' cap = ' + money(exclusion_limit) + ' limit. The sale must be by reason of a change in place of employment (50+ miles), health, or unforeseen circumstances (IRC 121(c); Pub 523).');
+    }
+    if (mfj && n.spouse_qualifies === 'No') {
+      notes.push('Married filing jointly but the $500,000 rule was not met (both spouses must meet the use test, one spouse must meet ownership, and neither used section 121 in the prior 2 years): the exclusion cap is limited to $250,000 (IRC 121(b)(2)).');
+    }
+    if (n.surviving_spouse === 'Yes') {
+      notes.push('Surviving spouse rule: a sale within 2 years of the spouse\'s death without remarriage keeps the $500,000 cap (IRC 121(b)(4)).');
+    }
+    if (nq_days > 0 && nq_gain > 0) {
+      notes.push('Nonqualified use of ' + nq_days.toLocaleString('en-US') + ' day(s) after 2008 allocates ' + money(nq_gain) +
+        ' of gain (after depreciation) to taxable gain: ' + money(nq_gain) + ' of the ' + money(net_gain_after_dep) +
+        ' net gain is not excludable (IRC 121(b)(5); Pub 523 Worksheet 3).');
+    }
+    if (dep_allowed > 0) {
+      notes.push('Depreciation of ' + money(dep_allowed) + ' claimed after May 6, 1997 (home office / rental) is not excluded by section 121 and is taxed at ordinary rates capped at 25% (unrecaptured section 1250 gain, IRC 1(h)(1)(E)).');
+    }
+    if (total_gain > 0 && excluded_gain > 0 && taxable_gain === 0) {
+      notes.push('All capital gain is excluded under section 121: no federal income tax is due on this sale. If you received Form 1099-S, still report the sale on Form 8949 with exclusion code H.');
+    }
+    if (eligible_exclusion_gain > exclusion_limit && exclusion_limit > 0 && total_gain > 0) {
+      notes.push('Gain eligible for exclusion (' + money(eligible_exclusion_gain) + ') exceeds the ' + money(exclusion_limit) +
+        ' exclusion limit by ' + money(r2(eligible_exclusion_gain - exclusion_limit)) + ': the excess is taxable long-term capital gain.');
+    }
+    if (repairs_total > 0) {
+      notes.push('Repairs and maintenance of ' + money(repairs_total) + ' were recorded on the improvement log and are not added to basis (ordinary upkeep that does not add value or extend useful life; Pub 523).');
+    }
+    if (niit > 0) {
+      notes.push('The 3.8% net investment income tax applies: ' + money(niit) + ' on the lesser of the taxable gain or MAGI above ' + money(niit_threshold) + ' (IRC 1411; Form 8960).');
+    }
+    if (s1099_trig) {
+      notes.push('Form 1099-S was received: report the sale on Form 8949 / Schedule D even when all of the gain is excluded (code H adjustment).');
+    }
+    if (n.year === 2027) {
+      notes.push('2027 figures are applied: long-term capital gain 0% band up to ' + money(ltcg_zero) + ' and 15% band up to ' + money(ltcg_fifteen) + ' for ' + filing + ' (Rev. Proc. 2026-35).');
+    }
+
+    var res = {};
+    for (var key in n) { if (Object.prototype.hasOwnProperty.call(n, key)) { res[key] = n[key]; } }
+    var extra = {
+      ltcg_zero: ltcg_zero, ltcg_fifteen: ltcg_fifteen, niit_threshold: niit_threshold, base_cap: base_cap,
+      days_owned_total: days_owned_total, owned_days_lookback: owned_days_lookback,
+      days_residence_total: days_residence_total, residence_days_lookback: residence_days_lookback,
+      ownership_test: !!ownership_test, residence_test: !!residence_test, prior_use_ok: !!prior_use_ok,
+      full_eligible: !!full_eligible, qualifying_months: qualifying_months, partial_factor: partial_factor,
+      partial_reason_present: !!partial_present, exclusion_factor: exclusion_factor,
+      exclusion_limit: exclusion_limit, eligibility_status: eligibility_status,
+      improvements_total: improvements_total, repairs_total: repairs_total,
+      n_improvements: n_improvements, n_qualifying: n_qualifying,
+      adjusted_basis: adjusted_basis, amount_realized: amount_realized, total_gain: total_gain,
+      capital_loss: capital_loss, dep_allowed: dep_allowed, net_gain_after_dep: net_gain_after_dep,
+      nq_ratio: nq_ratio, nq_gain: nq_gain, eligible_exclusion_gain: eligible_exclusion_gain,
+      excluded_gain: excluded_gain, taxable_gain: taxable_gain, unrecaptured_1250: unrecaptured_1250,
+      ltcg_taxable: ltcg_taxable, marginal_ordinary_rate: marginal_ordinary_rate, rate_1250: rate_1250,
+      tax_1250: tax_1250, ltcg_base: ltcg_base, zero_room: zero_room, gain_0: gain_0,
+      fifteen_room: fifteen_room, gain_15: gain_15, gain_20: gain_20, tax_ltcg: tax_ltcg,
+      magi: magi, niit_base: niit_base, niit: niit, total_federal_tax: total_federal_tax,
+      after_tax_gain: after_tax_gain, effective_rate: effective_rate,
+      nx_taxable: nx_taxable, nx_ltcg: nx_ltcg, nx_gain_0: nx_gain_0, nx_gain_15: nx_gain_15,
+      nx_gain_20: nx_gain_20, nx_tax_ltcg: nx_tax_ltcg, nx_magi: nx_magi, nx_niit_base: nx_niit_base,
+      nx_niit: nx_niit, nx_total_tax: nx_total_tax, tax_without_exclusion: tax_without_exclusion,
+      tax_saved: tax_saved, triggers: triggers, trigger_status: status, trigger_count: trigger_count,
+      report_required: !!report_required, checklist: checklist, notes: notes
+    };
+    for (var k2 in extra) { if (Object.prototype.hasOwnProperty.call(extra, k2)) { res[k2] = extra[k2]; } }
+    return res;
+  }
+
+  global.MT = {
+    evaluate: evaluate, norm: norm, money: money, r2: r2,
+    MAX_IMPROVEMENTS: MAX_IMPROVEMENTS, MAX_DEP_ITEMS: MAX_DEP_ITEMS, MAX_NQ_PERIODS: MAX_NQ_PERIODS,
+    FILINGS: FILINGS, PARTIAL_REASONS: PARTIAL_REASONS, TREATMENTS: TREATMENTS,
+    CATEGORIES: CATEGORIES, EXCEPTIONS: EXCEPTIONS, LTCG: LTCG, NIIT_THRESHOLD: NIIT_THRESHOLD,
+    CAP_SINGLE: CAP_SINGLE, CAP_MFJ: CAP_MFJ, LOOKBACK_DAYS: LOOKBACK_DAYS, TEST_DAYS: TEST_DAYS
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var PRESETS = [{"name": "Rental History & Depreciation (Bennett)", "p": {"year": 2026, "filing": "Married Filing Jointly", "spouse_qualifies": "Yes", "surviving_spouse": "No", "prior_121_use": "No", "received_1099s": "Yes", "sale_price": 780000.0, "selling_expenses": 46800.0, "purchase_price": 420000.0, "purchase_closing_costs": 9500.0, "other_basis_increases": 0.0, "other_basis_reductions": 0.0, "improvements": [{"description": "Roof replacement \u2014 full tear-off and new shingles", "category": "Roof", "date": "2020-04-10", "amount": 18500.0, "treatment": "Capital Improvement"}, {"description": "Kitchen remodel \u2014 cabinets, counters, appliances", "category": "Kitchen", "date": "2018-06-15", "amount": 42000.0, "treatment": "Capital Improvement"}, {"description": "HVAC system replacement \u2014 furnace and central air", "category": "HVAC", "date": "2022-03-20", "amount": 9200.0, "treatment": "Capital Improvement"}, {"description": "Deck addition \u2014 16 x 20 ft pressure-treated deck", "category": "Deck/Patio", "date": "2019-05-05", "amount": 14000.0, "treatment": "Capital Improvement"}, {"description": "Solar panel installation \u2014 6.4 kW rooftop array", "category": "Solar", "date": "2021-08-18", "amount": 21000.0, "treatment": "Capital Improvement"}, {"description": "Interior repainting \u2014 hallway and living room", "category": "Repair/Maintenance", "date": "2023-02-10", "amount": 4200.0, "treatment": "Repair or Maintenance"}, {"description": "Water heater replacement \u2014 like-for-like swap", "category": "Repair/Maintenance", "date": "2017-11-02", "amount": 1800.0, "treatment": "Repair or Maintenance"}, {"description": "Lawn reseeding and mulch", "category": "Repair/Maintenance", "date": "2024-09-01", "amount": 2400.0, "treatment": "Repair or Maintenance"}], "dep_items": [{"year": 2019, "description": "Home office \u2014 220 sq ft (depreciated)", "amount": 2100.0}, {"year": 2020, "description": "Home office \u2014 220 sq ft (depreciated)", "amount": 2200.0}, {"year": 2021, "description": "Home office \u2014 220 sq ft (depreciated)", "amount": 2500.0}], "depreciation_total": 6800.0, "nq_periods": [{"label": "Rented the entire home while living abroad", "start": "2016-06-01", "end": "2017-06-01", "exception": "None"}], "nq_days": 365, "owned_start": "2012-05-15", "residence_start": "2012-05-15", "sale_date": "2026-09-12", "partial_reason": "None", "other_taxable_income": 95000.0}}, {"name": "Full $500K Exclusion \u2014 MFJ 2027", "p": {"year": 2027, "filing": "Married Filing Jointly", "spouse_qualifies": "Yes", "surviving_spouse": "No", "prior_121_use": "No", "received_1099s": "Yes", "sale_price": 1150000.0, "selling_expenses": 69000.0, "purchase_price": 480000.0, "purchase_closing_costs": 10500.0, "other_basis_increases": 0.0, "other_basis_reductions": 0.0, "improvements": [{"description": "Roof replacement", "category": "Roof", "date": "2019-07-01", "amount": 22000.0, "treatment": "Capital Improvement"}, {"description": "Kitchen remodel", "category": "Kitchen", "date": "2021-04-12", "amount": 55000.0, "treatment": "Capital Improvement"}, {"description": "Primary suite addition \u2014 420 sq ft", "category": "Addition", "date": "2022-09-20", "amount": 90000.0, "treatment": "Capital Improvement"}], "dep_items": [], "depreciation_total": 0, "nq_periods": [], "nq_days": 0, "owned_start": "2014-03-01", "residence_start": "2014-03-01", "sale_date": "2027-06-15", "partial_reason": "None", "other_taxable_income": 140000.0}}, {"name": "Job-Change Partial Exclusion", "p": {"year": 2026, "filing": "Single", "spouse_qualifies": "Yes", "surviving_spouse": "No", "prior_121_use": "No", "received_1099s": "Yes", "sale_price": 505000.0, "selling_expenses": 30300.0, "purchase_price": 330000.0, "purchase_closing_costs": 7000.0, "other_basis_increases": 0.0, "other_basis_reductions": 0.0, "improvements": [{"description": "HVAC replacement", "category": "HVAC", "date": "2025-11-10", "amount": 8500.0, "treatment": "Capital Improvement"}], "dep_items": [], "depreciation_total": 0, "nq_periods": [], "nq_days": 0, "owned_start": "2025-10-01", "residence_start": "2025-10-01", "sale_date": "2026-08-01", "partial_reason": "Change in employment", "other_taxable_income": 72000.0}}, {"name": "Ineligible \u2014 Sold After 14 Months", "p": {"year": 2027, "filing": "Single", "spouse_qualifies": "Yes", "surviving_spouse": "No", "prior_121_use": "No", "received_1099s": "Yes", "sale_price": 465000.0, "selling_expenses": 27900.0, "purchase_price": 320000.0, "purchase_closing_costs": 6500.0, "other_basis_increases": 0.0, "other_basis_reductions": 0.0, "improvements": [{"description": "Luxury vinyl plank flooring \u2014 full home", "category": "Flooring", "date": "2026-09-15", "amount": 12000.0, "treatment": "Capital Improvement"}], "dep_items": [], "depreciation_total": 0, "nq_periods": [], "nq_days": 0, "owned_start": "2025-11-01", "residence_start": "2025-11-01", "sale_date": "2027-01-15", "partial_reason": "None", "other_taxable_income": 85000.0}}];
+  var DEMO = {"year": 2026, "filing": "Married Filing Jointly", "spouse_qualifies": "Yes", "surviving_spouse": "No", "prior_121_use": "No", "received_1099s": "Yes", "sale_price": 780000.0, "selling_expenses": 46800.0, "purchase_price": 420000.0, "purchase_closing_costs": 9500.0, "other_basis_increases": 0.0, "other_basis_reductions": 0.0, "improvements": [{"description": "Roof replacement \u2014 full tear-off and new shingles", "category": "Roof", "date": "2020-04-10", "amount": 18500.0, "treatment": "Capital Improvement"}, {"description": "Kitchen remodel \u2014 cabinets, counters, appliances", "category": "Kitchen", "date": "2018-06-15", "amount": 42000.0, "treatment": "Capital Improvement"}, {"description": "HVAC system replacement \u2014 furnace and central air", "category": "HVAC", "date": "2022-03-20", "amount": 9200.0, "treatment": "Capital Improvement"}, {"description": "Deck addition \u2014 16 x 20 ft pressure-treated deck", "category": "Deck/Patio", "date": "2019-05-05", "amount": 14000.0, "treatment": "Capital Improvement"}, {"description": "Solar panel installation \u2014 6.4 kW rooftop array", "category": "Solar", "date": "2021-08-18", "amount": 21000.0, "treatment": "Capital Improvement"}, {"description": "Interior repainting \u2014 hallway and living room", "category": "Repair/Maintenance", "date": "2023-02-10", "amount": 4200.0, "treatment": "Repair or Maintenance"}, {"description": "Water heater replacement \u2014 like-for-like swap", "category": "Repair/Maintenance", "date": "2017-11-02", "amount": 1800.0, "treatment": "Repair or Maintenance"}, {"description": "Lawn reseeding and mulch", "category": "Repair/Maintenance", "date": "2024-09-01", "amount": 2400.0, "treatment": "Repair or Maintenance"}], "dep_items": [{"year": 2019, "description": "Home office \u2014 220 sq ft (depreciated)", "amount": 2100.0}, {"year": 2020, "description": "Home office \u2014 220 sq ft (depreciated)", "amount": 2200.0}, {"year": 2021, "description": "Home office \u2014 220 sq ft (depreciated)", "amount": 2500.0}], "depreciation_total": 6800.0, "nq_periods": [{"label": "Rented the entire home while living abroad", "start": "2016-06-01", "end": "2017-06-01", "exception": "None"}], "nq_days": 365, "owned_start": "2012-05-15", "residence_start": "2012-05-15", "sale_date": "2026-09-12", "partial_reason": "None", "other_taxable_income": 95000.0};
+  var $ = function (id) { return document.getElementById(id); };
+  var MT = window.MT;
+  var cur = { year: 2026, filing: 'Married Filing Jointly' };
+
+  function esc(s) {
+    return String(s === undefined || s === null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function m(x) { return MT.money(x); }
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function num(id) { var el = $(id); var v = Number(el && el.value); return isFinite(v) ? v : 0; }
+  function val(id) { var el = $(id); return el ? el.value : ''; }
+
+  function syncSeg() {
+    Array.prototype.forEach.call(document.querySelectorAll('#segYear button'), function (b) {
+      b.classList.toggle('active', Number(b.getAttribute('data-year')) === cur.year);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#segFiling button'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-filing') === cur.filing);
+    });
+    $('hintYear').textContent = cur.year === 2026
+      ? '2026: 0% LTCG up to $49,450 (Single) · $98,900 (MFJ) — 15% up to $545,500 / $613,700'
+      : '2027: 0% LTCG up to $51,050 (Single) · $102,100 (MFJ) — 15% up to $563,200 / $633,600';
+  }
+  $('segYear').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) { return; }
+    cur.year = Number(b.getAttribute('data-year')); syncSeg(); render();
+  });
+  $('segFiling').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) { return; }
+    cur.filing = b.getAttribute('data-filing'); syncSeg(); render();
+  });
+
+  /* ---------------- improvement rows ---------------- */
+  function addImpRow(d, focus) {
+    d = d || { description: '', category: 'Other', date: '', amount: 0, treatment: 'Capital Improvement' };
+    var tb = $('impBody');
+    if (tb.children.length >= MT.MAX_IMPROVEMENTS) { toast('Maximum 40 improvement items.'); return null; }
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input class="inp text i-desc" type="text" placeholder="e.g., Roof replacement" value="' + esc(d.description || '') + '"></td>' +
+      '<td><select class="i-cat"></select></td>' +
+      '<td><input class="inp date i-date" type="date" value="' + esc(d.date || '') + '"></td>' +
+      '<td><input class="inp i-amt" type="number" min="0" step="100" value="' + Number(d.amount || 0) + '"></td>' +
+      '<td><select class="i-treat"><option>Capital Improvement</option><option>Repair or Maintenance</option></select></td>' +
+      '<td class="c"><button type="button" class="ghost i-del" title="Remove item" aria-label="Remove item">×</button></td>';
+    var catSel = tr.querySelector('.i-cat');
+    for (var i = 0; i < MT.CATEGORIES.length; i++) {
+      var o = document.createElement('option'); o.textContent = MT.CATEGORIES[i]; catSel.appendChild(o);
+    }
+    catSel.value = MT.CATEGORIES.indexOf(d.category) >= 0 ? d.category : 'Other';
+    tr.querySelector('.i-treat').value = MT.TREATMENTS.indexOf(d.treatment) >= 0 ? d.treatment : 'Capital Improvement';
+    tb.appendChild(tr);
+    if (focus) { tr.querySelector('.i-desc').focus(); }
+    return tr;
+  }
+  $('impBody').addEventListener('click', function (e) {
+    var b = e.target.closest('.i-del'); if (!b) { return; }
+    var tr = b.closest('tr');
+    tr.parentNode.removeChild(tr); render();
+  });
+  $('btnAddImp').addEventListener('click', function () { addImpRow(null, true); render(); });
+
+  /* ---------------- state from / to DOM ---------------- */
+  function readState() {
+    var imps = [];
+    Array.prototype.forEach.call($('impBody').children, function (tr) {
+      var desc = tr.querySelector('.i-desc').value;
+      var amt = Number(tr.querySelector('.i-amt').value) || 0;
+      var dt = tr.querySelector('.i-date').value || '';
+      if (!desc && !amt) { return; }
+      imps.push({
+        description: desc, category: tr.querySelector('.i-cat').value, date: dt, amount: amt,
+        treatment: tr.querySelector('.i-treat').value
+      });
+    });
+    return {
+      year: cur.year, filing: cur.filing,
+      spouse_qualifies: val('spouseQual'), surviving_spouse: val('survSpouse'),
+      prior_121_use: val('priorUse'), received_1099s: val('s1099'),
+      partial_reason: val('partialReason'), other_taxable_income: num('otherIncome'),
+      sale_price: num('salePrice'), selling_expenses: num('sellingExpenses'),
+      purchase_price: num('purchasePrice'), purchase_closing_costs: num('purchaseClosing'),
+      other_basis_increases: num('otherInc'), other_basis_reductions: num('otherRed'),
+      depreciation_total: num('depTotal'), nq_days: num('nqDays'),
+      owned_start: val('ownedStart'), residence_start: val('residenceStart'), sale_date: val('saleDate'),
+      improvements: imps
+    };
+  }
+  function setState(s) {
+    s = s || {};
+    cur.year = Number(s.year) === 2027 ? 2027 : 2026;
+    cur.filing = MT.FILINGS.indexOf(s.filing) >= 0 ? s.filing : 'Single';
+    syncSeg();
+    $('spouseQual').value = s.spouse_qualifies === 'No' ? 'No' : 'Yes';
+    $('survSpouse').value = s.surviving_spouse === 'Yes' ? 'Yes' : 'No';
+    $('priorUse').value = s.prior_121_use === 'Yes' ? 'Yes' : 'No';
+    $('s1099').value = s.received_1099s === 'No' ? 'No' : 'Yes';
+    $('partialReason').value = MT.PARTIAL_REASONS.indexOf(s.partial_reason) >= 0 ? s.partial_reason : 'None';
+    $('otherIncome').value = Number(s.other_taxable_income || 0);
+    $('salePrice').value = Number(s.sale_price || 0);
+    $('sellingExpenses').value = Number(s.selling_expenses || 0);
+    $('purchasePrice').value = Number(s.purchase_price || 0);
+    $('purchaseClosing').value = Number(s.purchase_closing_costs || 0);
+    $('otherInc').value = Number(s.other_basis_increases || 0);
+    $('otherRed').value = Number(s.other_basis_reductions || 0);
+    $('depTotal').value = Number(s.depreciation_total || 0);
+    $('nqDays').value = Number(s.nq_days || 0);
+    $('ownedStart').value = s.owned_start || '';
+    $('residenceStart').value = s.residence_start || '';
+    $('saleDate').value = s.sale_date || '';
+    var tb = $('impBody'); tb.innerHTML = '';
+    var imps = s.improvements || [];
+    for (var i = 0; i < imps.length; i++) { addImpRow(imps[i]); }
+    render();
+  }
+
+  function badge(yes, yesText, noText) {
+    return '<span class="badge ' + (yes ? 'yes' : 'no') + '">' + (yes ? yesText : noText) + '</span>';
+  }
+
+  function render() {
+    var st = readState();
+    var r = MT.evaluate(st);
+    window.__moatools = r;
+    window.__state = st;
+
+    /* KPIs */
+    $('kpiExcluded').textContent = m(r.excluded_gain);
+    $('kpiExcludedSub').textContent = 'exclusion limit ' + m(r.exclusion_limit) + ' · ' + r.eligibility_status;
+    $('kpiTaxable').textContent = m(r.taxable_gain);
+    $('kpiTaxableSub').textContent = 'total gain ' + m(r.total_gain);
+    $('kpiTax').textContent = m(r.total_federal_tax);
+    $('kpiTaxSub').textContent = 'saved ' + m(r.tax_saved) + ' vs. no exclusion';
+    $('kpiAfterTax').textContent = m(r.after_tax_gain);
+    $('kpiAfterTaxSub').textContent = 'effective rate ' + (r.total_gain > 0 ? (r.effective_rate * 100).toFixed(1) + '%' : '0.0%');
+    $('kpiReport').textContent = r.report_required ? 'Yes' : 'No';
+    $('kpiReportSub').textContent = r.trigger_count + ' trigger(s) detected';
+    $('kpiReportCard').className = 'kpi ' + (r.report_required ? 'warn' : 'good');
+    $('kpiTax').parentNode.className = 'kpi ' + (r.total_federal_tax > 0 ? 'warn' : 'good');
+
+    /* warnings */
+    var wh = '';
+    if (r.capital_loss > 0) {
+      wh += '<div class="note-box">The sale produces a capital loss of <b>' + m(r.capital_loss) + '</b> — a personal-residence loss is not deductible.</div>';
+    }
+    if (!r.prior_use_ok) {
+      wh += '<div class="note-box">You (or your spouse) used the §121 exclusion within the 2 years before this sale: <b>no exclusion is available</b> for this sale (IRC §121(b)(3)).</div>';
+    } else if (!r.full_eligible && r.exclusion_factor === 0) {
+      wh += '<div class="note-box">The 2-of-5-year ownership and use test was not met and no qualifying partial-exclusion reason was selected: <b>no §121 exclusion applies</b>.</div>';
+    }
+    if (r.exclusion_factor > 0 && r.exclusion_factor < 1) {
+      wh += '<div class="note-box blue">Partial exclusion applied: <b>' + r.qualifying_months + ' month(s) ÷ 24 = ' + (r.exclusion_factor * 100).toFixed(1) + '%</b> of the ' + m(r.base_cap) + ' cap = ' + m(r.exclusion_limit) + ' limit.</div>';
+    }
+    $('warnHolder').innerHTML = wh;
+
+    /* basis & gain */
+    $('basisSub').textContent = r.year + ' · ' + r.filing + ' · sale ' + (r.sale_date || '—');
+    $('basisTable').querySelector('tbody').innerHTML =
+      '<tr><td>Purchase price</td><td>' + m(r.purchase_price) + '</td></tr>' +
+      '<tr><td>+ Purchase closing costs</td><td>' + m(r.purchase_closing_costs) + '</td></tr>' +
+      '<tr><td>+ Capital improvements capitalized <span class="badge grey">' + r.n_qualifying + ' item(s)</span></td><td>' + m(r.improvements_total) + '</td></tr>' +
+      '<tr><td>+ Other basis increases</td><td>' + m(r.other_basis_increases) + '</td></tr>' +
+      '<tr><td>− Depreciation claimed after May 6, 1997</td><td>− ' + m(r.depreciation_total) + '</td></tr>' +
+      '<tr><td>− Other basis reductions</td><td>− ' + m(r.other_basis_reductions) + '</td></tr>' +
+      '<tr class="strong"><td>Adjusted basis</td><td>' + m(r.adjusted_basis) + '</td></tr>' +
+      '<tr><td>Sale price</td><td>' + m(r.sale_price) + '</td></tr>' +
+      '<tr><td>− Selling expenses</td><td>− ' + m(r.selling_expenses) + '</td></tr>' +
+      '<tr><td>Amount realized</td><td>' + m(r.amount_realized) + '</td></tr>' +
+      '<tr class="strong"><td>Total gain <span class="small">(loss: ' + m(r.capital_loss) + ')</span></td><td>' + m(r.total_gain) + '</td></tr>' +
+      '<tr><td class="small">Repairs &amp; maintenance recorded — not added to basis</td><td>' + m(r.repairs_total) + '</td></tr>';
+
+    /* exclusion */
+    $('exclSub').textContent = r.eligibility_status + ' · owned ' + r.days_owned_total.toLocaleString('en-US') + ' days · residence ' + r.days_residence_total.toLocaleString('en-US') + ' days';
+    $('exclTable').querySelector('tbody').innerHTML =
+      '<tr><td>Ownership test — ' + r.owned_days_lookback.toLocaleString('en-US') + ' of 730 days in lookback</td><td>' + badge(r.ownership_test, 'Pass', 'Fail') + '</td></tr>' +
+      '<tr><td>Residence use test — ' + r.residence_days_lookback.toLocaleString('en-US') + ' of 730 days in lookback</td><td>' + badge(r.residence_test, 'Pass', 'Fail') + '</td></tr>' +
+      '<tr><td>Prior 2-year §121 re-use check</td><td>' + badge(r.prior_use_ok, 'Pass', 'Blocked') + '</td></tr>' +
+      '<tr><td>Qualifying months (max 24)</td><td>' + r.qualifying_months + ' mo · factor ' + (r.partial_factor * 100).toFixed(1) + '%</td></tr>' +
+      '<tr><td>Section 121 base cap</td><td>' + m(r.base_cap) + '</td></tr>' +
+      '<tr><td>Exclusion factor applied</td><td>' + (r.exclusion_factor * 100).toFixed(1) + '%</td></tr>' +
+      '<tr class="strong"><td>Exclusion limit</td><td>' + m(r.exclusion_limit) + '</td></tr>' +
+      '<tr><td>Unrecaptured §1250 depreciation gain <span class="small">(not excluded)</span></td><td>' + m(r.dep_allowed) + '</td></tr>' +
+      '<tr><td>Net gain after depreciation</td><td>' + m(r.net_gain_after_dep) + '</td></tr>' +
+      '<tr><td>Nonqualified use days ' + r.nq_days.toLocaleString('en-US') + ' ÷ ' + r.days_owned_total.toLocaleString('en-US') + ' days = ' + (r.nq_ratio * 100).toFixed(2) + '%</td><td>' + m(r.nq_gain) + '</td></tr>' +
+      '<tr><td>Gain eligible for exclusion</td><td>' + m(r.eligible_exclusion_gain) + '</td></tr>' +
+      '<tr class="strong"><td>Gain excluded under §121</td><td>' + m(r.excluded_gain) + '</td></tr>' +
+      '<tr class="strong"><td>Taxable gain</td><td>' + m(r.taxable_gain) + '</td></tr>';
+
+    /* federal tax */
+    $('taxSub').textContent = r.year + ' rates · ' + r.filing + ' · other taxable income ' + m(r.other_taxable_income);
+    $('taxTable').querySelector('tbody').innerHTML =
+      '<tr><td>Unrecaptured §1250 gain ' + m(r.unrecaptured_1250) + ' × ' + (r.rate_1250 * 100).toFixed(1) + '% <span class="small">(ordinary rate ' + (r.marginal_ordinary_rate * 100).toFixed(0) + '%, capped at 25%)</span></td><td>' + m(r.tax_1250) + '</td></tr>' +
+      '<tr><td>Long-term capital gain ' + m(r.ltcg_taxable) + ' — 0%: ' + m(r.gain_0) + ' · 15%: ' + m(r.gain_15) + ' · 20%: ' + m(r.gain_20) + '</td><td>' + m(r.tax_ltcg) + '</td></tr>' +
+      '<tr><td>Net investment income tax 3.8% <span class="small">(MAGI ' + m(r.magi) + ', threshold ' + m(r.niit_threshold) + ')</span></td><td>' + m(r.niit) + '</td></tr>' +
+      '<tr class="strong"><td>Total estimated federal tax</td><td>' + m(r.total_federal_tax) + '</td></tr>' +
+      '<tr><td>After-tax gain</td><td>' + m(r.after_tax_gain) + '</td></tr>' +
+      '<tr><td>Federal tax if no exclusion were available</td><td>' + m(r.tax_without_exclusion) + '</td></tr>' +
+      '<tr class="strong"><td>Federal tax saved by the §121 exclusion</td><td>' + m(r.tax_saved) + '</td></tr>';
+
+    /* improvement results */
+    $('impResultSub').textContent = r.n_improvements + ' item(s) · capitalized ' + m(r.improvements_total) + ' · repairs ' + m(r.repairs_total);
+    var irows = '';
+    for (var i = 0; i < r.improvements.length; i++) {
+      var im = r.improvements[i];
+      var q = im.treatment === 'Capital Improvement';
+      irows += '<tr><td>' + esc(im.description || ('Item ' + (i + 1))) + '</td><td>' + esc(im.category) + '</td><td>' + esc(im.date || '—') +
+        '</td><td class="r">' + m(im.amount) + '</td><td>' + esc(im.treatment) + '</td>' +
+        '<td class="c">' + (im.amount > 0 ? badge(q, 'Yes', 'No') : '<span class="badge grey">—</span>') + '</td>' +
+        '<td class="r">' + m(q ? im.amount : 0) + '</td></tr>';
+    }
+    $('impResultTable').querySelector('tbody').innerHTML = irows || '<tr><td colspan="7" class="c">No improvement items yet — add one above.</td></tr>';
+    $('impResultTable').querySelector('tfoot').innerHTML =
+      '<tr class="total"><td colspan="3">TOTAL</td><td class="r">' + m(r.improvements_total + r.repairs_total) +
+      '</td><td colspan="2">Capitalized / repairs</td><td class="r">' + m(r.improvements_total) + ' / ' + m(r.repairs_total) + '</td></tr>';
+
+    /* checklist */
+    $('checklistSub').textContent = r.report_required
+      ? ('REPORT ON FORM 8949 / SCHEDULE D — ' + r.trigger_count + ' trigger(s) detected')
+      : 'No Form 8949 / Schedule D reporting trigger detected';
+    var cl = '';
+    if (r.triggers.length === 0) {
+      cl += '<li><div class="cl-main"><div class="cl-title"><span class="badge no">No filing trigger</span></div>' +
+        '<div class="cl-reason">No gain is taxable, no 1099-S was received and no special reporting item applies.</div>' +
+        '<div class="cl-action">Still keep your closing statement, purchase documents and improvement receipts.</div></div></li>';
+    }
+    for (var t = 0; t < r.triggers.length; t++) {
+      var g = r.triggers[t];
+      cl += '<li><div class="cl-main"><div class="cl-title"><span class="badge yes">Report</span>' + esc(g.label) +
+        (g.amount > 0 ? ' <span class="badge grey">' + m(g.amount) + '</span>' : '') + '</div>' +
+        '<div class="cl-reason">' + esc(g.reason) + '</div>' +
+        '<div class="cl-action">→ ' + esc(g.action) + '</div></div></li>';
+    }
+    $('checklist').innerHTML = cl;
+
+    /* notes */
+    var nl = '';
+    for (var n = 0; n < r.notes.length; n++) { nl += '<li>' + esc(r.notes[n]) + '</li>'; }
+    $('notes').innerHTML = nl || '<li>No special notes for these inputs.</li>';
+
+    /* print summary */
+    $('printSummary').innerHTML =
+      '<h2 style="margin:0 0 4px">MoaTools — Section 121 Home Sale Summary</h2>' +
+      '<div style="font-size:12px;color:#555;margin-bottom:10px">' + r.year + ' · ' + esc(r.filing) + ' · sale ' + esc(r.sale_date || '—') +
+      ' · prepared ' + new Date().toISOString().slice(0, 10) + '</div>' +
+      '<table class="kv"><tbody>' +
+      '<tr><td>Sale price</td><td>' + m(r.sale_price) + '</td></tr>' +
+      '<tr><td>Amount realized</td><td>' + m(r.amount_realized) + '</td></tr>' +
+      '<tr><td>Adjusted basis</td><td>' + m(r.adjusted_basis) + '</td></tr>' +
+      '<tr><td>Total gain</td><td>' + m(r.total_gain) + '</td></tr>' +
+      '<tr><td>Eligibility status</td><td>' + esc(r.eligibility_status) + '</td></tr>' +
+      '<tr><td>Exclusion limit</td><td>' + m(r.exclusion_limit) + '</td></tr>' +
+      '<tr><td>Gain excluded under §121</td><td>' + m(r.excluded_gain) + '</td></tr>' +
+      '<tr><td>Taxable gain</td><td>' + m(r.taxable_gain) + '</td></tr>' +
+      '<tr><td>Total estimated federal tax</td><td>' + m(r.total_federal_tax) + '</td></tr>' +
+      '<tr><td>After-tax gain</td><td>' + m(r.after_tax_gain) + '</td></tr>' +
+      '<tr><td>Federal tax saved by §121</td><td>' + m(r.tax_saved) + '</td></tr>' +
+      '<tr><td>Report on Form 8949 / Schedule D?</td><td>' + (r.report_required ? 'Yes (' + r.trigger_count + ' triggers)' : 'No') + '</td></tr>' +
+      '</tbody></table>' +
+      '<div style="font-size:11px;color:#555;margin-top:8px">Educational planning estimate only — not tax or legal advice. Verify against IRS Publication 523 and a CPA before filing.</div>';
+  }
+
+  /* ---------------- presets ---------------- */
+  function initPresets() {
+    var box = $('presets');
+    var html = '<span class="hint" style="margin-right:4px;align-self:center">Presets:</span>';
+    for (var i = 0; i < PRESETS.length; i++) {
+      html += '<button type="button" class="ghost" data-preset="' + i + '">' + esc(PRESETS[i].name) + '</button>';
+    }
+    box.innerHTML = html;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) { return; }
+      var p = PRESETS[Number(b.getAttribute('data-preset'))];
+      if (p) { setState(p.p); toast('Preset applied: ' + p.name); }
+    });
+  }
+
+  /* ---------------- export / import ---------------- */
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function cq(v) { var s = String(v === undefined || v === null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+
+  function exportCsvText() {
+    var st = readState(); var r = MT.evaluate(st);
+    var lines = ['key,value'];
+    lines.push('tool,' + cq('MoaTools Section 121 Home Sale Planner'));
+    ['year', 'filing', 'spouse_qualifies', 'surviving_spouse', 'prior_121_use', 'received_1099s', 'partial_reason',
+     'other_taxable_income', 'sale_price', 'selling_expenses', 'purchase_price', 'purchase_closing_costs',
+     'other_basis_increases', 'other_basis_reductions', 'depreciation_total', 'nq_days',
+     'owned_start', 'residence_start', 'sale_date'].forEach(function (k) {
+      lines.push(k + ',' + cq(st[k]));
+    });
+    lines.push('improvement_count,' + st.improvements.length);
+    for (var i = 0; i < st.improvements.length; i++) {
+      var d = st.improvements[i], n = i + 1;
+      lines.push('i' + n + '_description,' + cq(d.description));
+      lines.push('i' + n + '_category,' + cq(d.category));
+      lines.push('i' + n + '_date,' + cq(d.date));
+      lines.push('i' + n + '_amount,' + d.amount);
+      lines.push('i' + n + '_treatment,' + cq(d.treatment));
+    }
+    lines.push('result_adjusted_basis,' + r.adjusted_basis);
+    lines.push('result_total_gain,' + r.total_gain);
+    lines.push('result_exclusion_limit,' + r.exclusion_limit);
+    lines.push('result_excluded_gain,' + r.excluded_gain);
+    lines.push('result_taxable_gain,' + r.taxable_gain);
+    lines.push('result_total_federal_tax,' + r.total_federal_tax);
+    lines.push('result_after_tax_gain,' + r.after_tax_gain);
+    lines.push('result_tax_saved,' + r.tax_saved);
+    lines.push('result_report_required,' + (r.report_required ? 'Yes' : 'No'));
+    lines.push('result_trigger_count,' + r.trigger_count);
+    return lines.join('\n') + '\n';
+  }
+
+  function parseCsvState(text) {
+    var map = {};
+    var rows = text.replace(/\r/g, '').split('\n');
+    for (var i = 0; i < rows.length; i++) {
+      var line = rows[i]; if (!line.trim()) { continue; }
+      var mch = line.match(/^\s*("(?:[^"]|"")*"|[^,]*)\s*,\s*("(?:[^"]|"")*"|.*)$/);
+      if (!mch) { continue; }
+      var k = mch[1].replace(/^"|"$/g, '').replace(/""/g, '"').trim();
+      var v = mch[2].replace(/^"|"$/g, '').replace(/""/g, '"').trim();
+      map[k] = v;
+    }
+    if (!map.key && !map.year) { return null; }
+    var st = {
+      year: Number(map.year) || 2026, filing: map.filing || 'Single',
+      spouse_qualifies: map.spouse_qualifies === 'No' ? 'No' : 'Yes',
+      surviving_spouse: map.surviving_spouse === 'Yes' ? 'Yes' : 'No',
+      prior_121_use: map.prior_121_use === 'Yes' ? 'Yes' : 'No',
+      received_1099s: map.received_1099s === 'No' ? 'No' : 'Yes',
+      partial_reason: MT.PARTIAL_REASONS.indexOf(map.partial_reason) >= 0 ? map.partial_reason : 'None',
+      other_taxable_income: Number(map.other_taxable_income) || 0,
+      sale_price: Number(map.sale_price) || 0, selling_expenses: Number(map.selling_expenses) || 0,
+      purchase_price: Number(map.purchase_price) || 0, purchase_closing_costs: Number(map.purchase_closing_costs) || 0,
+      other_basis_increases: Number(map.other_basis_increases) || 0,
+      other_basis_reductions: Number(map.other_basis_reductions) || 0,
+      depreciation_total: Number(map.depreciation_total) || 0, nq_days: Number(map.nq_days) || 0,
+      owned_start: map.owned_start || '', residence_start: map.residence_start || '', sale_date: map.sale_date || '',
+      improvements: []
+    };
+    var n = Number(map.improvement_count) || 0;
+    for (var j = 1; j <= n; j++) {
+      st.improvements.push({
+        description: map['i' + j + '_description'] || '',
+        category: map['i' + j + '_category'] || 'Other',
+        date: map['i' + j + '_date'] || '',
+        amount: Number(map['i' + j + '_amount']) || 0,
+        treatment: map['i' + j + '_treatment'] || 'Capital Improvement'
+      });
+    }
+    return st;
+  }
+
+  $('btnExportJson').addEventListener('click', function () {
+    var st = readState(); var r = MT.evaluate(st);
+    var payload = {
+      tool: 'MoaTools Section 121 Home Sale Planner', version: '2026-2027', exported: new Date().toISOString(),
+      state: st,
+      summary: {
+        year: r.year, adjusted_basis: r.adjusted_basis, total_gain: r.total_gain,
+        exclusion_limit: r.exclusion_limit, excluded_gain: r.excluded_gain, taxable_gain: r.taxable_gain,
+        total_federal_tax: r.total_federal_tax, after_tax_gain: r.after_tax_gain, tax_saved: r.tax_saved,
+        report_required: r.report_required, trigger_count: r.trigger_count,
+        eligibility_status: r.eligibility_status
+      }
+    };
+    download('moatools-home-sale-121-plan-' + st.year + '.json', JSON.stringify(payload, null, 2), 'application/json');
+    toast('JSON exported');
+  });
+  $('btnExportCsv').addEventListener('click', function () {
+    download('moatools-home-sale-121-plan-' + cur.year + '.csv', exportCsvText(), 'text/csv');
+    toast('CSV exported');
+  });
+  $('fileImport').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) { return; }
+    var rd = new FileReader();
+    rd.onload = function () {
+      var text = String(rd.result || '');
+      var st = null;
+      try {
+        if (text.trim().charAt(0) === '{') {
+          var obj = JSON.parse(text);
+          st = obj.state ? obj.state : obj;
+        } else {
+          st = parseCsvState(text);
+        }
+      } catch (err) { st = null; }
+      if (!st) { toast('Could not read that file — use a JSON or CSV exported from this tool.'); return; }
+      setState(st);
+      toast('Imported: ' + f.name);
+    };
+    rd.readAsText(f);
+    e.target.value = '';
+  });
+
+  $('btnReset').addEventListener('click', function () { setState(DEMO); toast('Reset to the example household'); });
+  $('btnPrint').addEventListener('click', function () { window.print(); });
+
+  var planner = document.querySelector('.planner');
+  planner.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'fileImport') { return; }
+    render();
+  });
+  planner.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'fileImport') { return; }
+    render();
+  });
+
+  window.__render = render; window.__setState = setState; window.__readState = readState;
+
+  function init() {
+    initPresets();
+    setState(DEMO);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); }
+  else { init(); }
+})();
+</script>
+</body>
+</html>

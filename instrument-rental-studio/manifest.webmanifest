@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "MoaTools Music Lesson & Instrument Rental Check-Out, Deposit & Repair Log Studio",
+  "short_name": "Instrument Rental Studio",
+  "description": "Offline music studio instrument rental PWA: instrument inventory with serial numbers, sizes, categories, statuses and QR tags; student and guardian check-out and return log with checklists and signature pad; security deposit and monthly rent ledger with overdue filter and automatic balances; damage and repair log with repair type, cost, bearer and completion; printable rental agreement and 80mm receipts; JSON backup and CSV export. 100% local data, zero server calls.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F9F7F8",
+  "theme_color": "#1E293B",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["business", "education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
