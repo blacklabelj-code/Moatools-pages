@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "MoaTools Watch, Jewelry & Clock Repair Claim Ticket, Parts Estimate & Pickup Log Studio",
+  "short_name": "Watch & Jewelry Repair",
+  "description": "Offline watch, jewelry and clock repair studio PWA: intake and claim tickets with serial and engraving, condition checklist and scratch notes, pouch/tray QR tag, parts and labor estimate with tax, deposit and balance, customer approval, 8-stage repair pipeline, pickup log with signature and warranty expiry, printable A4 / Letter claim ticket, estimate and pickup record plus 80mm receipt and tray tags. 100% local data, zero server calls.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F7F9",
+  "theme_color": "#16243A",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

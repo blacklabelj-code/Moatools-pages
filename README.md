@@ -39,3 +39,5 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - Bike, E-Bike, Scooter & Ski/Snowboard Rental Check-Out, Sizing & Damage Waiver Studio (PWA) — `/outdoor-gear-rental-studio/`
 - US 2026/2027 Section 121 Home Sale Exclusion ($250K/$500K) & Capital Improvements Basis Tracker — `/home-sale-121-planner/`
 - Music Lesson & Instrument Rental Check-Out, Deposit & Repair Log Studio (PWA) — `/instrument-rental-studio/`
+- US 2026/2027 Early Retirement Withdrawal Optimizer (Rule of 55 / 72(t) SEPP / Roth Ladder) — `/early-retirement-sepp-planner/`
+- MoaTools Watch, Jewelry & Clock Repair Studio (PWA) — `/watch-jewelry-repair-studio/`
