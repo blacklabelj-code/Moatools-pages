@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "MoaTools Framing Order Studio",
+  "short_name": "Framing Studio",
+  "description": "Offline custom picture framing order studio: mat and frame sizing calculator with live scaled preview, QR claim tickets, workshop cut sheets, pickup log and deposit and balance tracking. 100% local data, zero server calls.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EFE9DE",
+  "theme_color": "#1E1A16",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

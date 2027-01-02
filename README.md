@@ -41,3 +41,5 @@ Static privacy policy pages for MoaTools Chrome extensions, served with GitHub P
 - Music Lesson & Instrument Rental Check-Out, Deposit & Repair Log Studio (PWA) — `/instrument-rental-studio/`
 - US 2026/2027 Early Retirement Withdrawal Optimizer (Rule of 55 / 72(t) SEPP / Roth Ladder) — `/early-retirement-sepp-planner/`
 - MoaTools Watch, Jewelry & Clock Repair Studio (PWA) — `/watch-jewelry-repair-studio/`
+- US 2027 Saver's Match (SECURE 2.0) & Roth vs Traditional Contribution Optimizer — `/savers-match-2027-optimizer/`
+- MoaTools Framing Order Studio (PWA) — `/framing-order-studio/`
